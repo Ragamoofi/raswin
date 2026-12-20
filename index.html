@@ -163,9 +163,9 @@ body.rareFlash #modal{animation:rareFlash .5s 5}
 /* Dulce Explosión · bombas multiplicadoras */
 .cell{position:relative}
 .mBomb{position:absolute;inset:4%;z-index:5;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 0 10px #ff6ad5)}
-.mBomb>img,.mBomb>svg{width:100%;height:100%;object-fit:contain}
+.mBomb>img,.mBomb>svg,.mBomb>span{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain}
 .mBomb>b{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font:900 clamp(14px,2.6vw,24px)/1 'Arial Black',Impact,sans-serif;color:#fff;-webkit-text-stroke:2px #8a0b5c;paint-order:stroke;text-shadow:0 2px 6px #000}
-.mBomb.big>b{color:#ffe36a;font-size:clamp(17px,3vw,30px)}
+.mBomb.mBig>b{color:#ffe36a;font-size:clamp(17px,3vw,30px)}
 /* Reglas y pagos en dos columnas */
 .info.info2{z-index:80;display:flex;flex-direction:column;padding:0;overflow:hidden;background:linear-gradient(160deg,#0b1024f7,#070a14fa);border:1px solid #ffffff1a;box-shadow:0 20px 60px #000a}
 .info2>header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid #ffffff14;background:#ffffff08}
@@ -196,6 +196,11 @@ body.rareFlash #modal{animation:rareFlash .5s 5}
 
 /* Símbolos de Horizonte: recorta un margen fino para que no se cuelen pedazos de la fila vecina de la hoja */
 .hIcon{clip-path:inset(4% 4% 7% 4% round 14%)}
+/* Recorte limpio de símbolos de hojas: borde difuminado para que no se vea el dibujo vecino */
+.sprFix{-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 90%);mask-image:radial-gradient(closest-side,#000 66%,transparent 90%)}
+.mBomb{border-radius:18%;background:radial-gradient(circle,#3a0d34f0 52%,#3a0d3400 74%)}
+.mBomb>b{left:0!important;right:0!important;transform:none!important;text-align:center}
+.mBomb>b{top:47%!important;bottom:auto!important}
 
 /* ───── HUD de casino (pantalla grande) ───── */
 dialog:has(#hud){width:min(1480px,99vw);max-width:99vw;height:98dvh;max-height:98dvh;padding:10px;background:#0a0c16;display:flex;flex-direction:column;overflow:hidden}
@@ -866,7 +871,7 @@ async function bombDrop(vals,hot){
  const bu=typeof axUrl==='function'&&axUrl('escenas/3_bomba'),art=bu?'<img src="'+bu+'" alt="">':typeof artSymbol==='function'?artSymbol(3,7):''
  for(const v of vals){
   const c=cells[pool.splice(Math.floor(Math.random()*pool.length),1)[0]];if(!c)continue
-  const b=document.createElement('div');b.className='mBomb'+(v>=20?' big':'');b.innerHTML=art+'<b>×'+v+'</b>'
+  const b=document.createElement('div');b.className='mBomb'+(v>=20?' mBig':'');b.innerHTML=art+'<b>×'+v+'</b>'
   c.append(b);b.animate([{transform:'translateY(-320%) scale(.6)',opacity:0},{transform:'translateY(8%) scale(1.15)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.3,.7,.4,1)'})
   cue('bonus');await wait(520)
  }
@@ -4830,7 +4835,7 @@ function autoPick(t,labels){
  return autoPick(t,labels)
 }}
 
-const WB_ART={"0":"arte/simbolos/0_wild.png","11":"arte/simbolos/11_wild.png","17":"arte/simbolos/17_wild.png"};ART.symbols[8]=Object.assign(ART.symbols[8]||[],[null,"arte/simbolos/8_1.png","arte/simbolos/8_2.png","arte/simbolos/8_3.png","arte/simbolos/8_4.png","arte/simbolos/8_5.png"]);ART.symbols[20]=Object.assign(ART.symbols[20]||[],["arte/simbolos/20_0.png","arte/simbolos/20_1.png","arte/simbolos/20_2.png","arte/simbolos/20_3.png"]);ART.symbols[25]=Object.assign(ART.symbols[25]||[],["arte/simbolos/25_0.png",null,"arte/simbolos/25_2.png","arte/simbolos/25_3.png",null,null,"arte/simbolos/25_6.png"]);ART.symbols[29]=Object.assign(ART.symbols[29]||[],["arte/simbolos/29_0.png","arte/simbolos/29_1.png","arte/simbolos/29_2.png","arte/simbolos/29_3.png","arte/simbolos/29_4.png","arte/simbolos/29_5.png"]);ART.symbols[31]=Object.assign(ART.symbols[31]||[],["arte/simbolos/31_0.png","arte/simbolos/31_1.png","arte/simbolos/31_2.png","arte/simbolos/31_3.png","arte/simbolos/31_4.png","arte/simbolos/31_5.png","arte/simbolos/31_6.png","arte/simbolos/31_7.png"]);ART.symbols[35]=Object.assign(ART.symbols[35]||[],["arte/simbolos/35_0.png","arte/simbolos/35_1.png","arte/simbolos/35_2.png","arte/simbolos/35_3.png","arte/simbolos/35_4.png","arte/simbolos/35_5.png"]);ART.symbols[36]=Object.assign(ART.symbols[36]||[],["arte/simbolos/36_0.png","arte/simbolos/36_1.png","arte/simbolos/36_2.png","arte/simbolos/36_3.png","arte/simbolos/36_4.png","arte/simbolos/36_5.png"]);
+const WB_ART={"0":"arte/simbolos/0_wild.png","11":"arte/simbolos/11_wild.png","17":"arte/simbolos/17_wild.png","41":"arte/simbolos/41_wild.png","42":"arte/simbolos/42_wild.png","43":"arte/simbolos/43_wild.png","44":"arte/simbolos/44_wild.png","45":"arte/simbolos/45_wild.png","46":"arte/simbolos/46_wild.png","47":"arte/simbolos/47_wild.png","48":"arte/simbolos/48_wild.png","49":"arte/simbolos/49_wild.png","50":"arte/simbolos/50_wild.png","51":"arte/simbolos/51_wild.png","52":"arte/simbolos/52_wild.png","53":"arte/simbolos/53_wild.png","54":"arte/simbolos/54_wild.png","55":"arte/simbolos/55_wild.png","56":"arte/simbolos/56_wild.png"};ART.symbols[8]=Object.assign(ART.symbols[8]||[],[null,"arte/simbolos/8_1.png","arte/simbolos/8_2.png","arte/simbolos/8_3.png","arte/simbolos/8_4.png","arte/simbolos/8_5.png"]);ART.symbols[20]=Object.assign(ART.symbols[20]||[],["arte/simbolos/20_0.png","arte/simbolos/20_1.png","arte/simbolos/20_2.png","arte/simbolos/20_3.png"]);ART.symbols[25]=Object.assign(ART.symbols[25]||[],["arte/simbolos/25_0.png",null,"arte/simbolos/25_2.png","arte/simbolos/25_3.png",null,null,"arte/simbolos/25_6.png"]);ART.symbols[29]=Object.assign(ART.symbols[29]||[],["arte/simbolos/29_0.png","arte/simbolos/29_1.png","arte/simbolos/29_2.png","arte/simbolos/29_3.png","arte/simbolos/29_4.png","arte/simbolos/29_5.png"]);ART.symbols[31]=Object.assign(ART.symbols[31]||[],["arte/simbolos/31_0.png","arte/simbolos/31_1.png","arte/simbolos/31_2.png","arte/simbolos/31_3.png","arte/simbolos/31_4.png","arte/simbolos/31_5.png","arte/simbolos/31_6.png","arte/simbolos/31_7.png"]);ART.symbols[35]=Object.assign(ART.symbols[35]||[],["arte/simbolos/35_0.png","arte/simbolos/35_1.png","arte/simbolos/35_2.png","arte/simbolos/35_3.png","arte/simbolos/35_4.png","arte/simbolos/35_5.png"]);ART.symbols[36]=Object.assign(ART.symbols[36]||[],["arte/simbolos/36_0.png","arte/simbolos/36_1.png","arte/simbolos/36_2.png","arte/simbolos/36_3.png","arte/simbolos/36_4.png","arte/simbolos/36_5.png"]);ART.symbols[41]=Object.assign(ART.symbols[41]||[],["arte/simbolos/41_0.png","arte/simbolos/41_1.png","arte/simbolos/41_2.png","arte/simbolos/41_3.png","arte/simbolos/41_4.png","arte/simbolos/41_5.png"]);ART.symbols[42]=Object.assign(ART.symbols[42]||[],["arte/simbolos/42_0.png","arte/simbolos/42_1.png","arte/simbolos/42_2.png","arte/simbolos/42_3.png","arte/simbolos/42_4.png","arte/simbolos/42_5.png"]);ART.symbols[43]=Object.assign(ART.symbols[43]||[],["arte/simbolos/43_0.png","arte/simbolos/43_1.png","arte/simbolos/43_2.png","arte/simbolos/43_3.png","arte/simbolos/43_4.png","arte/simbolos/43_5.png"]);ART.symbols[44]=Object.assign(ART.symbols[44]||[],["arte/simbolos/44_0.png","arte/simbolos/44_1.png","arte/simbolos/44_2.png","arte/simbolos/44_3.png","arte/simbolos/44_4.png","arte/simbolos/44_5.png"]);ART.symbols[45]=Object.assign(ART.symbols[45]||[],["arte/simbolos/45_0.png","arte/simbolos/45_1.png","arte/simbolos/45_2.png","arte/simbolos/45_3.png","arte/simbolos/45_4.png","arte/simbolos/45_5.png"]);ART.symbols[46]=Object.assign(ART.symbols[46]||[],["arte/simbolos/46_0.png","arte/simbolos/46_1.png","arte/simbolos/46_2.png","arte/simbolos/46_3.png","arte/simbolos/46_4.png","arte/simbolos/46_5.png"]);ART.symbols[47]=Object.assign(ART.symbols[47]||[],["arte/simbolos/47_0.png","arte/simbolos/47_1.png","arte/simbolos/47_2.png","arte/simbolos/47_3.png","arte/simbolos/47_4.png","arte/simbolos/47_5.png"]);ART.symbols[48]=Object.assign(ART.symbols[48]||[],["arte/simbolos/48_0.png","arte/simbolos/48_1.png","arte/simbolos/48_2.png","arte/simbolos/48_3.png","arte/simbolos/48_4.png","arte/simbolos/48_5.png"]);ART.symbols[49]=Object.assign(ART.symbols[49]||[],["arte/simbolos/49_0.png","arte/simbolos/49_1.png","arte/simbolos/49_2.png","arte/simbolos/49_3.png","arte/simbolos/49_4.png","arte/simbolos/49_5.png"]);ART.symbols[50]=Object.assign(ART.symbols[50]||[],["arte/simbolos/50_0.png","arte/simbolos/50_1.png","arte/simbolos/50_2.png","arte/simbolos/50_3.png","arte/simbolos/50_4.png","arte/simbolos/50_5.png"]);ART.symbols[51]=Object.assign(ART.symbols[51]||[],["arte/simbolos/51_0.png","arte/simbolos/51_1.png","arte/simbolos/51_2.png","arte/simbolos/51_3.png","arte/simbolos/51_4.png","arte/simbolos/51_5.png"]);ART.symbols[52]=Object.assign(ART.symbols[52]||[],["arte/simbolos/52_0.png","arte/simbolos/52_1.png","arte/simbolos/52_2.png","arte/simbolos/52_3.png","arte/simbolos/52_4.png","arte/simbolos/52_5.png"]);ART.symbols[53]=Object.assign(ART.symbols[53]||[],["arte/simbolos/53_0.png","arte/simbolos/53_1.png","arte/simbolos/53_2.png","arte/simbolos/53_3.png","arte/simbolos/53_4.png","arte/simbolos/53_5.png"]);ART.symbols[54]=Object.assign(ART.symbols[54]||[],["arte/simbolos/54_0.png","arte/simbolos/54_1.png","arte/simbolos/54_2.png","arte/simbolos/54_3.png","arte/simbolos/54_4.png","arte/simbolos/54_5.png"]);ART.symbols[55]=Object.assign(ART.symbols[55]||[],["arte/simbolos/55_0.png","arte/simbolos/55_1.png","arte/simbolos/55_2.png","arte/simbolos/55_3.png","arte/simbolos/55_4.png","arte/simbolos/55_5.png"]);ART.symbols[56]=Object.assign(ART.symbols[56]||[],["arte/simbolos/56_0.png","arte/simbolos/56_1.png","arte/simbolos/56_2.png","arte/simbolos/56_3.png","arte/simbolos/56_4.png","arte/simbolos/56_5.png"]);
 // RasWin · Bonos de comodines (giros gratis automáticos, al estilo de las tragamonedas actuales).
 //  0 Rey Solar ......... Soles pegajosos: cada comodín que cae en los rodillos 2-4 se queda hasta el final con ×2 o ×3; en una línea los multiplicadores se suman.
 //  4 Dragón Imperial ... Columnas de jade: un dragón que cae en los rodillos 2-4 convierte su columna entera en comodín y se queda hasta el final.
@@ -4988,7 +4993,7 @@ function scCols(cols,s,redraw){
 // Si llega un símbolo nuevo desde arte/simbolos, manda sobre el arte especial antiguo
 {const a0=artSymbol;artSymbol=function(id,v){const p=id>=37&&v===6&&typeof WB_ART!=='undefined'&&WB_ART[id]||ART.symbols[id]?.[v];if(p&&/^(data:|arte\/)/.test(String(p)))return '<img class=artSym src="'+p+'" alt="">';return a0.apply(this,arguments)}}
 
-const ARTX={"escenas/10_oro":"arte/escenas/10_oro.png","escenas/10_roca":"arte/escenas/10_roca.png","escenas/10_tunel":"arte/escenas/10_tunel.png","escenas/16_burbuja":"arte/escenas/16_burbuja.png","escenas/16_perla":"arte/escenas/16_perla.png","escenas/18_aguja":"arte/escenas/18_aguja.png","escenas/18_esfera":"arte/escenas/18_esfera.png","escenas/19_corte":"arte/escenas/19_corte.png","escenas/19_panel_azul":"arte/escenas/19_panel_azul.png","escenas/19_panel_oro":"arte/escenas/19_panel_oro.png","escenas/19_panel_rosa":"arte/escenas/19_panel_rosa.png","escenas/19_panel_verde":"arte/escenas/19_panel_verde.png","escenas/26_barra":"arte/escenas/26_barra.png","escenas/26_yunque":"arte/escenas/26_yunque.png","escenas/27_vinilo":"arte/escenas/27_vinilo.png","escenas/29_casilla":"arte/escenas/29_casilla.png","escenas/2_cofre_abierto":"arte/escenas/2_cofre_abierto.png","escenas/2_cofre_calavera":"arte/escenas/2_cofre_calavera.png","escenas/6_oro":"arte/escenas/6_oro.png","escenas/6_tierra":"arte/escenas/6_tierra.png","mesas/blackjack_mesa":"arte/mesas/blackjack_mesa.png","mesas/carta_frente":"arte/mesas/carta_frente.png","mesas/carta_j":"arte/mesas/carta_j.png","mesas/carta_k":"arte/mesas/carta_k.png","mesas/carta_q":"arte/mesas/carta_q.png","mesas/carta_reverso":"arte/mesas/carta_reverso.png","mesas/dados_mesa":"arte/mesas/dados_mesa.png","mesas/moneda_sello":"arte/mesas/moneda_sello.png","mesas/ruleta_aro":"arte/mesas/ruleta_aro.png","mesas/ruleta_centro":"arte/mesas/ruleta_centro.png","mesas/ruleta_mesa":"arte/mesas/ruleta_mesa.png","portadas/fenix":"arte/portadas/fenix.png"};
+const ARTX={"escenas/10_oro":"arte/escenas/10_oro.png","escenas/10_roca":"arte/escenas/10_roca.png","escenas/10_tunel":"arte/escenas/10_tunel.png","escenas/16_burbuja":"arte/escenas/16_burbuja.png","escenas/16_perla":"arte/escenas/16_perla.png","escenas/18_aguja":"arte/escenas/18_aguja.png","escenas/18_esfera":"arte/escenas/18_esfera.png","escenas/19_corte":"arte/escenas/19_corte.png","escenas/19_panel_azul":"arte/escenas/19_panel_azul.png","escenas/19_panel_oro":"arte/escenas/19_panel_oro.png","escenas/19_panel_rosa":"arte/escenas/19_panel_rosa.png","escenas/19_panel_verde":"arte/escenas/19_panel_verde.png","escenas/26_barra":"arte/escenas/26_barra.png","escenas/26_yunque":"arte/escenas/26_yunque.png","escenas/27_vinilo":"arte/escenas/27_vinilo.png","escenas/29_casilla":"arte/escenas/29_casilla.png","escenas/2_cofre_abierto":"arte/escenas/2_cofre_abierto.png","escenas/2_cofre_calavera":"arte/escenas/2_cofre_calavera.png","escenas/3_bomba":"arte/escenas/3_bomba.png","escenas/6_oro":"arte/escenas/6_oro.png","escenas/6_tierra":"arte/escenas/6_tierra.png","mesas/blackjack_mesa":"arte/mesas/blackjack_mesa.png","mesas/carta_frente":"arte/mesas/carta_frente.png","mesas/carta_j":"arte/mesas/carta_j.png","mesas/carta_k":"arte/mesas/carta_k.png","mesas/carta_q":"arte/mesas/carta_q.png","mesas/carta_reverso":"arte/mesas/carta_reverso.png","mesas/dados_mesa":"arte/mesas/dados_mesa.png","mesas/moneda_sello":"arte/mesas/moneda_sello.png","mesas/ruleta_aro":"arte/mesas/ruleta_aro.png","mesas/ruleta_centro":"arte/mesas/ruleta_centro.png","mesas/ruleta_mesa":"arte/mesas/ruleta_mesa.png","portadas/fenix":"arte/portadas/fenix.png"};
 // RasWin · Arte de la tanda completa (ARTE_GPT_TANDA_COMPLETA.md): escenas de bono, mesas y portadas.
 // build.cjs define ARTX = { 'escenas/6_oro': url, 'mesas/carta_reverso': url, … } con lo que exista en arte/.
 // Todo tiene respaldo: si una imagen falta, se sigue viendo lo de antes.
@@ -5118,6 +5123,33 @@ showInfo=function(){
   +'</aside></div>'
  s.append(p);p.querySelector('.infoX').onclick=()=>p.remove()
 }
+
+// RasWin · Recorte limpio de los símbolos que salen de hojas (sprites).
+// En varias hojas los dibujos son un poco más grandes que su casilla: el recorte exacto los cortaba en el borde
+// o dejaba ver pedazos del dibujo vecino. Aquí cada símbolo se muestra con una ventana un poco más amplia
+// (SPR_ZOOM casillas), centrada en el mismo punto, y el borde se difumina (clase sprFix) para que lo vecino no se vea.
+const SPR_ZOOM=1.18
+const SPR_SHEETS=[['goldGem',8,806],['gem',8,806],['specialArt',4,402],['prize',4,406]]
+function sprFix(html){
+ if(typeof html!=='string')return html
+ if(!/background-position/.test(html)||/sprFix/.test(html))return html
+ return html.replace(/<(span|i|b|div)([^>]*?)class="([^"]*)"([^>]*?)style="([^"]*?)background-position:\s*([-\d.]+)%\s+([-\d.]+)%([^"]*)"/g,(m,tag,a,cls,b,pre,px,py,post)=>{
+  const sh=SPR_SHEETS.find(([c])=>cls.split(/\s+/).includes(c));if(!sh)return m
+  const [,n,S]=sh,S1=S/100,S2=n/SPR_ZOOM
+  const conv=p=>{const c=(p/100*(S1-1)+.5)/S1;return ((c*S2-.5)/(S2-1)*100).toFixed(3)}
+  return '<'+tag+a+'class="'+cls+' sprFix"'+b+'style="'+pre+'background-size:'+(S2*100).toFixed(2)+'% '+(S2*100).toFixed(2)+'%;background-position:'+conv(+px)+'% '+conv(+py)+'%'+post+'"'
+ })
+}
+for(const fn of ['glyph','mGlyph','artSymbol','specialSymbol']){
+ if(typeof window!=='undefined'&&typeof window[fn]==='function'){const f0=window[fn];window[fn]=function(){return sprFix(f0.apply(this,arguments))}}
+}
+
+// Horizonte: el tablero dibuja con hSymbol(k,v). Si la máquina tiene sus símbolos propios (arte/simbolos/<id>_<v>.png
+// y <id>_wild.png), se usan esas imágenes en vez de la hoja compartida.
+if(typeof hSymbol==='function'){const h0=hSymbol;hSymbol=function(k,v){
+ const id=37+k,p=v===6?(typeof WB_ART!=='undefined'&&WB_ART[id]):(v>=0&&v<=5&&ART.symbols[id]?.[v])
+ if(p&&/^(data:|arte\/)/.test(String(p)))return '<img class=artSym src="'+p+'" alt="'+(v===6?'WILD':'')+'">'
+ return h0.apply(this,arguments)}}
 
 /*endjs*/
 render()
