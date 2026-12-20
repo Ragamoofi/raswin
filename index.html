@@ -779,11 +779,11 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 #stage.vStage .vHit{background:radial-gradient(var(--accent),#140d30);box-shadow:inset 0 0 0 2px var(--accent)}
 .vCast{position:absolute;bottom:4%;right:-3%;width:29%;aspect-ratio:1;background:var(--vchar) 100% 100%/300% 300%;filter:drop-shadow(0 0 20px var(--glow));z-index:-1;pointer-events:none}
 #stage.vStage.vActive:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#07032255,#05031a66),var(--vbonus);animation:vArrival .75s ease-out}
-#vTrack{position:absolute;left:1.4%;top:20%;width:17%;display:flex;flex-direction:column;gap:5px;align-items:center;pointer-events:none}
-#vTrack span,#vTrack small{font:800 clamp(10px,1vw,15px) system-ui;color:#fff;text-shadow:0 1px 2px #000}
-#vTrack span{padding:6px 8px;background:#090622c9;border-radius:12px;border:1px solid var(--glow);display:flex;align-items:center;justify-content:center;gap:3px}
-#vTrack .vIcon{width:clamp(18px,3vw,46px);height:auto}
-#vTrack progress{accent-color:var(--accent);max-width:96%;height:16px}
+
+
+
+
+
 .vGain{position:absolute;top:42%;left:50%;transform:translateX(-50%);font:1000 clamp(23px,4vw,52px) system-ui;color:#fff9b8;text-shadow:0 3px 0 #b64b02,0 0 15px #000;z-index:6;pointer-events:none;animation:vCash 1s ease-out both}
 @keyframes vCash{from{opacity:0;transform:translate(-50%,40%) scale(.6)}30%,72%{opacity:1;transform:translate(-50%,0) scale(1.06)}to{opacity:0;transform:translate(-50%,-65%)}}
 .vPin{position:absolute;inset:0;z-index:6;background:radial-gradient(#491b58,#100923);border-radius:14px}
@@ -794,9 +794,9 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 #matrix .vFleet .cell{min-height:0;min-width:0}
 #matrix .vFleet .hValue{font-size:2.5cqw}
 @media(max-width:1050px),(max-aspect-ratio:7/5){
- #vTrack:not(:empty){position:relative;top:auto;left:auto;width:100%;order:0;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:3px;min-height:32px}
- #vTrack span{padding:3px 5px;font-size:10px}
- #vTrack progress{width:14%}
+ 
+ 
+ 
  .vCast{width:23%}
 }
 @media(prefers-reduced-motion:reduce){.vGain{animation:none}}
@@ -819,7 +819,7 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 #matrix .vFleet section:has(.vLock){box-shadow:0 0 10px var(--glow)}
 #stage.vStage #decide button{max-width:47%;white-space:normal}
 #stage.vStage #decide{flex-wrap:wrap}
-@media(max-width:600px){#stage.vStage #decide button{padding:5px 8px;font-size:12px}#stage.vStage .vCast{display:none}#vTrack span{max-height:28px}#stage.vStage #event{font-size:11px}}
+@media(max-width:600px){#stage.vStage #decide button{padding:5px 8px;font-size:12px}#stage.vStage .vCast{display:none}#stage.vStage #event{font-size:11px}}
 
 @keyframes vArrival{from{opacity:.1;transform:scale(1.28);filter:brightness(2.2)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#stage.vStage.vActive:before{animation:none}}
@@ -829,8 +829,8 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 @media(max-width:600px){
  #stage.vStage.vActive #decide{min-height:32px}
  #stage.vStage.vActive #event{min-height:28px;padding:2px 5px;max-width:100%}
- #stage.vStage.vActive #vTrack{min-height:32px;flex-wrap:nowrap}
- #stage.vStage.vActive #vTrack span{padding:2px;white-space:nowrap;font-size:clamp(8px,2.4vw,10px)}
+ 
+ 
 }
 .vPockets{position:absolute;inset:auto 0 0;height:10%;display:grid;grid-template-columns:repeat(9,1fr);gap:2px}
 .vPockets b{background:#391764;color:#fff;display:grid;place-items:center;font:900 clamp(9px,1vw,15px) system-ui;border-radius:5px;border:1px solid #fdbaff75}
@@ -848,9 +848,9 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 #hudMain #stage.vStage.vActive #decide button:is(:hover,:focus-visible){filter:brightness(1.36);transform:translateY(-2px)}
 #hudMain #stage.vStage.vActive #matrix{border-color:var(--vTint)!important;box-shadow:0 0 0 3px #130f21,0 0 24px color-mix(in srgb,var(--vTint) 46%,transparent)!important;animation:none}
 #hudMain #stage.vStage.vActive #event{color:#fff;min-height:36px;text-wrap:balance;background:linear-gradient(90deg,transparent,#08071bed 13% 87%,transparent);padding:2px 14px;margin:3px auto}
-#stage.vStage #vTrack progress{accent-color:var(--vTint)}
-#stage.vStage #vTrack span{background:linear-gradient(135deg,#0a0b1af5,#18172cef);border:1px solid color-mix(in srgb,var(--vTint) 50%,#19192d)}
-#stage.vStage #vTrack span:has(.vIcon){justify-content:start}
+
+
+
 @media(max-width:760px){
  #hudMain #stage.vStage.vActive #matrix,#hudMain #stage.vStage.vActive:has(#decide button) #matrix{width:min(95%,calc(max(138px,100dvh - 485px)*var(--ratio,1)));max-height:none}
  #hudMain #stage.vStage.vActive #decide button{font-size:clamp(10px,2.95vw,12px);padding:5px 7px}
@@ -943,7 +943,7 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 
 
 /* El resultado completo está sobre los rodillos. Evitar marcadores laterales duplicados. */
-#stage.vStage:is([data-act="6"],[data-act="18"]) #vTrack{display:none}
+
 #stage.vStage[data-act="6"] .vMoment section{background:radial-gradient(ellipse at top,#711f3b,#22091b 74%);border:2px solid #f2c372}
 #stage.vStage[data-act="18"] .vMoment section{background:linear-gradient(115deg,#3e151c,#0c1021 65%);border-radius:6px;border-left:5px solid #fa552f}
 #stage.vStage[data-act="18"] .vRace span{background:repeating-linear-gradient(90deg,#06071a 0 9%,#565465 9% 10%)}
@@ -955,6 +955,87 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 #stage.vStage[data-act="10"] .vMoment section{border:3px double #ccc4a5}
 #stage.vStage[data-act="9"] .vMoment section{background:linear-gradient(160deg,#741e63,#24102d);border-radius:40px}
 #stage.vStage[data-act="19"] .vSteps .on{background:linear-gradient(#f6e5a1,#8c6c22)}
+
+
+.vExplanation{margin:14px 0;color:white;text-wrap:balance}
+.vConveyor{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:min(100%,380px);margin:10px auto;padding:6px;border-radius:14px;background:#1e0d2c;box-sizing:border-box}
+.vConveyor>div{position:relative;aspect-ratio:.8;display:grid;place-items:center;border-radius:9px;color:#c8aeca;background:#ffffff0c;border:1px dashed #ffb3ed70}
+.vConveyor .loaded{border:1px solid #ff91d3;background:linear-gradient(#9f4376,#481439)}
+.vConveyor .combined{border:2px solid #ffe975;box-shadow:0 0 10px #ffe760}
+.vConveyor .vIcon{position:absolute;top:1%;width:85%;height:auto}
+.vConveyor b{font:900 clamp(12px,1.3vw,18px) system-ui}
+.vConveyor .loaded b{position:absolute;bottom:1px;color:white;text-shadow:0 2px 4px black}
+.vStage[data-act="9"] .vMoment{place-items:center}
+.vStage[data-act="9"] .vMoment section{border-radius:18px}
+
+
+/* Los pagos se trazan en las celdas y se resumen en la resolución del turno. */
+#hudMain #stage.vStage #feed{display:none!important}
+#stage.vStage #triesBox{pointer-events:none}
+#stage.vStage #triesBox .tSum strong{font-size:clamp(21px,2vw,29px);overflow-wrap:anywhere}
+#stage.vStage #triesBox.compact{
+ position:relative;top:auto!important;left:auto!important;order:-1;flex:none;align-self:center;
+ margin:2px auto;height:32px;padding:3px 9px;gap:6px;box-sizing:border-box;max-width:100%
+}
+#stage.vStage #triesBox.compact b{font-size:19px}
+#stage.vStage #triesBox.compact em{margin:0;font-size:10px}
+#stage.vStage #triesBox.compact .tSum{display:flex;align-items:center;gap:5px;border:0;border-left:1px solid #fff4;padding:0 0 0 7px;margin:0}
+#stage.vStage #triesBox.compact .tSum strong{font-size:17px;margin:0}
+#stage.vStage #triesBox.compact .tSum small{font-size:9px;letter-spacing:.3px}
+#stage.vStage #triesBox.compact .tPips{gap:3px}
+
+
+#stage.vStage.vActive .vCast{opacity:0;transition:opacity .25s}
+#stage.vStage #triesBox:not(.compact){z-index:230}
+@media(max-width:900px){#stage.vStage:has(.vAsk) #triesBox:not(.compact){z-index:7}}
+
+
+/* La acción queda en los rodillos. Las decisiones ocupan el espacio de instrucciones. */
+#hudMain #stage.vStage[data-playing] #feature{position:relative;display:flex;align-items:center;justify-content:center;min-height:60px;height:60px;box-sizing:border-box;width:100%;padding:0 42px;flex:none}
+#stage.vStage[data-playing] .bonusTag{display:none!important}
+#vSceneBar{display:flex;position:relative;gap:clamp(6px,1.5vw,22px);align-items:center;justify-content:center;width:min(100%,620px);height:100%;color:#fff9d1;font:900 clamp(12px,1.3vw,19px)/1.05 system-ui;text-shadow:0 2px 4px black;white-space:nowrap}
+#vSceneBar>span{display:flex;gap:4px;align-items:center;justify-content:center}
+#vSceneBar .vIcon{width:clamp(29px,3.5vw,48px);height:auto}
+#vSceneBar progress{accent-color:var(--vTint);height:22px;width:40%}
+#vSceneBar .current{color:#ffe773;text-shadow:0 0 12px gold;border-bottom:3px solid gold}
+#vSceneBar .vConveyor{margin:0;padding:2px;width:min(260px,100%);border-radius:10px;overflow:hidden}
+#vSceneBar .vConveyor>div{height:48px;aspect-ratio:auto}
+#vSceneBar .vConveyor .vIcon{width:34px;max-width:90%;height:auto}
+#vSceneBar .vConveyor b{font-size:13px}
+#hudMain #stage.vStage[data-playing] #event{pointer-events:auto;height:71px;min-height:71px;max-height:71px;padding:1px;display:flex;flex-direction:column;justify-content:center;gap:4px;margin:0;flex:none;font-size:clamp(12px,1.15vw,16px);white-space:normal}
+#stage.vStage[data-playing] #event .vAsk{display:flex;align-items:center;justify-content:center;gap:6px;position:static;inset:auto;width:100%;padding:0;background:none;backdrop-filter:none;overflow:visible}
+#stage.vStage #event .vAsk button{display:flex;justify-content:center;align-items:center;gap:5px;min-height:37px;padding:3px 13px;border:1px solid var(--vTint);border-radius:28px;background:linear-gradient(165deg,color-mix(in srgb,var(--vTint) 45%,#211532),#090719);color:#fff;font:850 clamp(12px,1.1vw,16px) system-ui;text-shadow:0 2px 3px #000;box-shadow:inset 0 2px 3px #fff3;opacity:1}
+#stage.vStage #event .vAsk button:hover,#stage.vStage #event .vAsk button.picked{filter:brightness(1.45)}
+#stage.vStage #event .vAsk .vIcon{width:31px;height:31px}
+#stage.vStage #event small{font:650 clamp(10px,1vw,14px)/1.12 system-ui;color:#fff}
+.vTravel,.vDelta{position:absolute;z-index:260;pointer-events:none;left:0;top:0;color:#fff3a0;font:1000 clamp(18px,2.3vw,36px)/1 system-ui;text-shadow:0 2px 1px #5a2200,0 0 6px #000;white-space:nowrap}
+.vTravel .vIcon{width:clamp(32px,4vw,55px);height:auto}
+.vDelta{left:50%;top:42%;font-size:clamp(14px,2vw,29px);-webkit-text-stroke:.6px #4e2400}
+.vStage.vActive:is([data-act="1"],[data-act="10"]) .cell:not(.hEmpty){background:radial-gradient(#ffbd4560,#39180980);box-shadow:inset 0 0 0 1px #ffcd6f77}
+.vStage.vActive:is([data-act="1"],[data-act="10"]) .hValue{font-size:clamp(15px,2.1vw,32px);color:#fff4bc;bottom:3%;text-shadow:0 2px 3px black}
+.vDoor{position:absolute;inset:0;z-index:6;transform-origin:left;animation:vUnlock .9s ease-in both;background:#443731;border:2px solid #ffd480;border-radius:12%}
+@keyframes vUnlock{0%{filter:brightness(2)}40%{transform:rotate(-12deg)}100%{transform:perspective(220px) rotateY(-100deg);opacity:0}}
+.vMagic{display:flex;gap:12px}
+.vMagic b{display:grid;place-items:center;width:38px;height:48px;border:1px solid #ffcf73;background:#801d42;border-radius:6px}
+.vMagic b.turned{background:#ffd77a;color:#3c1210;text-shadow:none;animation:vTurn .5s}
+.vAcrobat{transform-origin:top;animation:vSwing .95s}
+.vTrackRoad{width:65%;display:grid;gap:6px}
+.vTrackRoad div{display:flex;gap:8px;align-items:center}
+.vTrackRoad b{width:25%;font-size:13px}
+.vTrackRoad i{position:relative;height:9px;background:#050513aa;border-bottom:1px dashed #eee9;width:75%;margin-right:10px}
+.vTrackRoad span{position:absolute;top:50%;transform:translate(-50%,-50%);left:var(--finish);animation:vDrive .96s ease both}
+#vSceneBar .vTrackRoad .vIcon{width:26px}
+@keyframes vDrive{from{left:var(--start)}to{left:var(--finish)}}
+@media(max-width:700px){
+ #hudMain #stage.vStage[data-playing] #feature{padding:0 35px}
+ #vSceneBar{font-size:11px;gap:6px;white-space:normal;line-height:1.08}
+ #vSceneBar>span{flex-direction:column;gap:2px}
+ #stage.vStage #event .vAsk button{padding:3px 7px;gap:2px;font-size:11px}
+ #stage.vStage #event .vAsk .vIcon{width:18px;height:18px}
+ #stage.vStage #event .vAsk{gap:3px}
+ .vTrackRoad b{font-size:10px;width:35%}
+}
+@media(prefers-reduced-motion:reduce){#vSceneBar *,.vDoor{animation:none!important}}
 
 
 /* RasWin · Mi vida, tienda y top — diseño completo */
@@ -5941,11 +6022,11 @@ function vStep(s,c,r,opening){
   if(empty.length&&(s.t===1||r(100)<49)){
    const i=k===10&&s.worlds<4&&!s.fixed[s.worlds*20-1]&&r(2)===0?s.worlds*20-1:pick(empty)
    s.fixed[i]=1+r(5);s.left=3;lit.push(i);event='Depósito +'+s.fixed[i]+'×'
-   if(k===10&&i%20===19&&s.worlds<4){s.worlds++;boards.push(Array(20).fill(-1));event='Bóveda '+s.worlds+' abierta'}
+   if(k===10&&i%20===19&&s.worlds<4){sync();frame('La bolsa abre la cerradura',[i]);s.worlds++;boards.push(Array(20).fill(-1));event='Bóveda '+s.worlds+' abierta'}
    if(k===1){
     const job=r(3),near=job===0?all.filter(j=>Math.floor(j/5)===Math.floor(i/5)&&j!==i):job===1?vAdjacent(i):all
     const hits=near.filter(j=>s.fixed[j]);lit.push(...hits)
-    event=['Bandido · suma la fila','Dinamita · vecinos ×2','Maquinista · carga +2'][job]
+    event=job===0?(hits.length?'El bandido recoge una copia de cada lingote de su fila':'El bandido llegó a una fila vacía'):job===1?(hits.length?'La dinamita duplica los lingotes vecinos':'No hay lingotes al lado de la dinamita'):'El maquinista añade 2× a cada lingote'
     sync();a[i]=[1,2,0][job];frame(event,lit)
     if(!job)s.fixed[i]+=vSum(hits.map(j=>s.fixed[j]))
     else hits.forEach(j=>s.fixed[j]=job===1?s.fixed[j]*2:s.fixed[j]+2)
@@ -5999,8 +6080,10 @@ function vStep(s,c,r,opening){
     let n=0;boards[c].forEach((v,i)=>{if(v===3){boards[1-c][19-i]=6;lit.push(20*c+i,20*(1-c)+19-i);n++}})
     frames[0].source=c;track=['Violeta',c?'←':'→','Azul'];msg=n+' portales cruzados';break}
    case 9:{
+    const before=s.belt.slice(),merges=[]
     const exit=c?s.belt.pop():s.belt.shift();add(exit);const v=1+r(2);if(c)s.belt.unshift(v);else s.belt.push(v)
-    for(let j=0;j<4;j++)if(s.belt[j]&&s.belt[j]===s.belt[j+1]){s.belt[j+c]*=2;s.belt[j+1-c]=0}
+    for(let j=0;j<4;j++)if(s.belt[j]&&s.belt[j]===s.belt[j+1]){merges.push({at:j+c,value:s.belt[j]});s.belt[j+c]*=2;s.belt[j+1-c]=0}
+    s.delivery={before,merges,exit,added:v,remaining:s.left?0:vSum(s.belt)}
     if(!s.left)add(vSum(s.belt));track=s.belt.map(n=>n?n+'×':'·');msg=s.left?'Salida '+exit+'×':'Cierre de cinta · '+pay+'×';break}
    case 11:{
     s.counts[c]+=count(c)+1
@@ -6084,7 +6167,7 @@ function vStep(s,c,r,opening){
   const score=vLines(boards[j],levels,k);add(score.pay*factor);wins.push(...score.groups.map(x=>({ids:x.ids.map(i=>i+j*20),n:x.n*factor})));lit.push(...score.groups.flatMap(x=>x.ids.map(i=>i+j*20)))
  }
  frame(msg,[...new Set(lit)])
- frames.at(-1).wins=wins;frames.at(-1).choice=c
+ frames.at(-1).factor=factor;frames.at(-1).wins=wins;frames.at(-1).choice=c
  return frames
 }
 
@@ -6142,7 +6225,7 @@ function vMount(){
  st.style.setProperty('--portrait',vPortrait(k))
  st.dataset.act=k
  st.style.setProperty('--vTint','#'+VERT[k][2])
- st.insertAdjacentHTML('afterbegin','<aside class="vCast" aria-hidden="true"></aside><aside id="vTrack"></aside>')
+ st.insertAdjacentHTML('afterbegin','<aside class="vCast" aria-hidden="true"></aside>')
  vPaint({boards:[vBase(rnd,false,k)],tags:{},hot:[],rail:[]})
 }
 function vPaint(f,spin=false){
@@ -6163,24 +6246,12 @@ function vPaint(f,spin=false){
  if(spin&&[58,67].includes(g)&&$('stage').classList.contains('vActive')){
   mx.querySelectorAll('.hEmpty').forEach((e,j)=>e.animate([{background:'var(--glow)'},{background:'transparent'}],{duration:400,delay:450*(j/(20*f.boards.length))}))
  }else if(spin){reelNew=true;reelAfterPaint('roll',many?null:f.boards[0])}
- const track=$('vTrack')
- if(f.rail.length)track.innerHTML=f.rail.map((v,i)=>'<span style="--vi:'+i+'">'+v+'</span>').join('')
 }
 function vDrama(k,s,f){
- const track=$('vTrack'),stage=$('stage')
- vTheatre(k,s,f);vAccent(k,s,f)
+ const stage=$('stage')
+ if(![0,1,2,6,9,10,11,13,14,17,18,19].includes(k))vTheatre(k,s,f)
+ vAccent(k,s,f)
  stage.dataset.act=k
- const meter=(label,n,d)=>'<small>'+label+'</small><progress max="'+d+'" value="'+n+'"></progress>'
- const tokens=(a,ids)=>a.map((t,i)=>'<span>'+vIcon(g,ids[i])+t+'</span>').join('')
- const rail=f.rail
- if(k===0)track.innerHTML=meter('Rey · '+Math.max(0,24-s.n),Math.max(0,24-s.n),24)+'<span>Fuerza ×'+s.power+'</span>'
- if(k===2||k===11||k===17)track.innerHTML=tokens(rail,k===17?[1,3,4]:[0,1,2,3])
- if(k===4||k===15||k===19){
-  const n=k===4?s.n:k===15?s.m:s.t
-  track.innerHTML=rail.map(r=>'<span>'+r+'</span>').join('')+meter(['Ruta','Regiones','Torre'][[4,15,19].indexOf(k)],n,k===4?36:k===15?3:7)
- }
- if(k===9)track.innerHTML=tokens(rail,rail.map(x=>x==='·'? -1:Math.min(5,Math.log2(parseInt(x)))))
- if(k===18)track.innerHTML=meter('Tú · '+s.n,s.n,Math.max(35,s.m,s.n))+meter('Rival · '+s.m,s.m,Math.max(35,s.m,s.n))+'<span>Nitro '+s.z+'</span>'
  const cast=stage.querySelector('.vCast')
  if(calm())return
  const moves=['translateX(-12%) rotate(-8deg)','translateX(20%)','scale(1.2)','scaleX(.65)','translateY(-12%)','skew(-18deg)','rotateY(160deg)','translateY(20%)','scaleX(-1)','translateX(-28%)','rotate(-25deg)','scale(1.25)','rotate(120deg)','translateX(-25%)','skewY(-16deg)','translateY(-22%)','rotate(32deg)','scale(.6)','translateX(30%)','translateY(-35%)']
@@ -6203,11 +6274,37 @@ async function vPinball(f){
  pockets.children[f.route.at(-1)].classList.add('landed')
  note(660,.35,.04,'triangle',0,990);await wait(650);field.remove()
 }
+// Misma caja que en Lobo Boreal y Dulce Explosión. Los valores salen del motor.
+function vRight(s,f){
+ const k=s.k,hold=k===1||k===10
+ if(hold)triesShow(s.left,3)
+ else spinHud(s.t,s.left+s.t)
+ const box=$('triesBox')
+ if(!box)return
+ if(!s.t&&!hold)box.querySelector('em').textContent=VERT[k][3]+' en total'
+ const value=f?.factor??1
+ let stat=null
+ if(hold)stat=['Suma',s.t?vSum(Object.values(s.fixed)):6]
+ if(k===0)stat=['Daño',s.power]
+ if(k===2||k===11||k===19)stat=['Líneas',value]
+ if(k===3)stat=['Niveles',s.t?vSum(Object.values(s.fixed)):1]
+ if(k===9)stat=['En cinta',vSum(s.belt)]
+ if(k===13)stat=['Este giro',value]
+ if(k===16)stat=['Bola',f?.level||1]
+ let sum=box.querySelector('.tSum')
+ if(stat){
+  if(!sum){sum=document.createElement('div');sum.className='tSum';sum.innerHTML='<small></small><strong></strong>';box.append(sum)}
+  sum.querySelector('small').textContent=stat[0]
+  const num=sum.querySelector('strong'),txt='×'+stat[1]
+  if(num.textContent!==txt){num.textContent=txt;sum.classList.remove('bump');void sum.offsetWidth;sum.classList.add('bump')}
+ }
+ triesPlace()
+}
 async function vRun(demo,buy){
  const k=g-57,[,title]=VERT[k],a=vBase(rnd,demo||buy,k),result=vLines(a,{},k)
  const hits=vRange(20).filter(i=>a[i]===7),st=$('stage')
  let total=result.pay
- $('vTrack').replaceChildren();st.classList.remove('vActive')
+ st.classList.remove('vActive')
  cue('spin');vPaint({boards:[a],hot:[],tags:{},rail:[]},true)
  await wait(950);await highlight(result);counter(total)
  if(hits.length>=3){
@@ -6215,6 +6312,8 @@ async function vRun(demo,buy){
   vPaint({boards:[a],hot:hits,tags:{},rail:[title]})
   vMotif(k,0);await splash(title,practice?'PRÁCTICA':'BONO')
   const s=vStart(k),hold=k===1||k===10
+  vRight(s)
+  await vBegin(s,hits)
   while(s.left){
    const remain=s.left+(hold?' intentos':' giros')
    announce(s.t?title+' · '+remain:vGoals[k])
@@ -6222,7 +6321,7 @@ async function vRun(demo,buy){
    if(k===19&&(!s.t||s.t%2))opt=null
    if(k===0&&s.left===1)opt=null
    const decision=opt?vDecision(s,opt,remain):null
-   if(decision&&!s.t)announce(vGoals[k])
+   if(!decision&&s.t)announce(s.summary)
    let pick=decision?await decision:0
    if(opt)announce(opt[pick+1]+' · '+remain)
    const next=vManual(s.t+1)
@@ -6240,36 +6339,36 @@ async function vRun(demo,buy){
     }
    }
    const frames=vStep(s,pick,rnd,opening)
+   if(!hold)vRight(s,{factor:k===13?1:s.lastFactor})
    for(const [i,f] of frames.entries()){
     if(!i&&opening)continue
     vPaint(f,i===0);announce(f.title+' · '+s.left+(hold?' intentos':' giros'))
     if(i===0){await wait(940);continue}
+    if(i===frames.length-1){s.lastFactor=f.factor;if(!hold)vRight(s,f)}
+    else if(f.route)vRight(s,f)
     vDrama(k,s,f)
+    await vResolve(s,f,frames[i-1],i===frames.length-1)
     if(f.route)await vPinball(f)
     if(f.wins?.length){
      const pay=vSum(f.wins.map(w=>w.n))
      await highlight({pay,groups:f.wins,lit:f.hot},1,total+f.pay-pay)
     }
     counter(total+f.pay)
-    if(i===frames.length-1&&k!==6)await wait(660)
-    const show=vMoment(s,f,i===frames.length-1)
-    if(!show&&f.pay&&i===frames.length-1&&!f.wins?.length){
-     const gain=document.createElement('b');gain.className='vGain';gain.textContent='+'+money(Math.floor(f.pay*unit))
-     $('matrix').append(gain)
-    }
-    await wait(show?show.ms:i===frames.length-1?1060:710)
-    if(!(k===6&&i===frames.length-1&&s.left))show?.el.remove()
-    $('matrix').querySelector('.vGain')?.remove()
+    if(i===frames.length-1){
+     if(hold)vRight(s,f)
+     vSettled(s,f)
+     await wait(760)
+    }else await wait(420)
    }
    const outcome=frames.at(-1)
    total+=outcome.pay
    s.last=outcome.title+' · '+(outcome.pay?'+'+money(Math.floor(outcome.pay*unit)):'Sin premio')
-   s.summary=outcome.title+' · '+(outcome.pay?'+'+money(Math.floor(outcome.pay*unit)):'Sin premio')+' · '+s.left+(hold?' intentos':' giros')
+   s.summary=hold?(s.left?'Guardado '+money(vSum(Object.values(s.fixed))*unit)+' · '+s.left+' intentos':'Cobras '+money(outcome.pay*unit)):outcome.title+(outcome.pay?' · +'+money(Math.floor(outcome.pay*unit)):'')
    if(s.left)$('msg').textContent=s.summary
   }
-  vMotif(k,2);await splash(title,practice?'SIMULACIÓN':'FIN DEL BONO',Math.floor(total*unit))
+  vEnd();triesHide();vMotif(k,2);await splash(title,practice?'SIMULACIÓN':'FIN DEL BONO',Math.floor(total*unit))
  }
- counter(total);fxBonusReset();st.classList.remove('vActive');$('vTrack').replaceChildren();announce('Fin de ronda · '+money(Math.floor(total*unit)))
+ counter(total);fxBonusReset();st.classList.remove('vActive');announce('Fin de ronda · '+money(Math.floor(total*unit)))
  if(demo){$('msg').textContent='Práctica terminada · saldo sin cambios';lock(false)}
  else finish(total*unit,'Fin de ronda')
  practice=false
@@ -6285,6 +6384,9 @@ const vScores=[
 ]
 
 // Las decisiones se superponen al escenario y nunca participan en su altura.
+function vCandyRow(values,marked=[]){
+ return '<div class="vConveyor">'+values.map((v,i)=>'<div class="'+(v?'loaded ':'')+(marked.includes(i)?'combined':'')+'">'+(v?vIcon(g,Math.min(5,Math.log2(v)))+'<b>'+v+'×</b>':'<b>—</b>')+'</div>').join('')+'</div>'
+}
 function vDecision(s,opt,remain){
  const k=s.k
  const descriptions={
@@ -6293,7 +6395,7 @@ function vDecision(s,opt,remain){
   5:['Protege las tres columnas de la izquierda.','Protege las dos columnas de la derecha.'],
   6:['Revela tres cartas de 0× a 4×. Se suman las tres.','Cada salto dobla el premio. Si caes conservas lo ganado.'],
   8:['Los prismas violetas crean WILD azules.','Los prismas azules crean WILD violetas.'],
-  9:['Cobra el dulce del extremo izquierdo.','Cobra el del extremo derecho.'],
+  9:[0,4].map(i=>(s.belt[i]?'Cobras '+s.belt[i]+'× ahora.':'Salida vacía · 0×.')+' Entra otro dulce por '+(i?'la izquierda.':'la derecha.')),
   11:['Duplica las líneas.','Añade un WILD por giro.','Cada huevo paga 1×.','Convierte escamas en WILD.'],
   12:['↓ Caen al fondo.','← Van a la izquierda.','↑ Suben al techo.','→ Van a la derecha.'],
   13:['Vences con empate o un valor mayor.','Vences con un valor mayor. El empate favorece a Bronce.'],
@@ -6309,7 +6411,7 @@ function vDecision(s,opt,remain){
   4:'Casilla '+s.n+' · '+s.m+' llaves · Templo cada 4 pasos',
   5:'Bases '+s.zones.filter(x=>x===1).length+' de 20',
   6:'Elige un acto. El resultado se añade a tus líneas.',
-  9:s.belt.map(x=>x+'×').join('   •   '),
+  9:'Elige por dónde sale el dulce. Dos iguales juntos se fusionan.'+vCandyRow(s.belt)+(s.left===1?'Último giro · también cobras lo que quede.':''),
   11:'Cada elección suma una carga más los dragones de su color.',
   12:'Elige la primera caída. Después cambia de dirección.',
   13:'Cada victoria convierte una columna en WILD.',
@@ -6320,119 +6422,235 @@ function vDecision(s,opt,remain){
   18:'Tú '+s.n+' · Rival '+s.m+' · Nitro '+s.z,
   19:'Piso '+(s.t+1)+' · '+(s.n+1)+' WILD · Factor ×'+s.power
  }
- const root=document.createElement('section')
- root.className='vAsk';root.setAttribute('role','group');root.setAttribute('aria-label',opt[0])
- root.innerHTML='<div class="vPrompt"><header><div class="vPicture"></div><div><small>'+remain+'</small><strong>'+opt[0]+'</strong></div></header><p>'+(stats[k]||vGoals[k])+'</p><div class="vOptions"></div>'+(s.last&&k!==6?'<footer>Anterior · '+s.last+'</footer>':'')+'</div>'
- const choices=root.querySelector('.vOptions')
+
+ const host=$('event'),root=document.createElement('nav')
+ root.className='vAsk';root.setAttribute('aria-label',opt[0])
+ const hints=descriptions[k],icons={0:[1,4],4:[0,2],5:[1,0],6:[5,2],8:[3,3],11:[0,1,2,3],13:[0,1],15:[1,4],17:[1,3,4],18:[4,0],19:[6,4]}
+ const names={6:['Mago','Trapecio'],9:['← Izquierda','Derecha →'],12:['↓','←','↑','→'],14:['↔ Horizontal','↕ Vertical'],16:['↙ Izquierda','↓ Centro','↘ Derecha']}
+ const hint=document.createElement('small')
+ hint.textContent=k===9?'Elige qué extremo de la cinta cobrar':k===6?'Mago suma tres cartas. Trapecio dobla cada salto.':opt[0]+' · '+(stats[k]||vGoals[k])
+ host.replaceChildren(root,hint)
+ $('msg').textContent=(s.t&&k!==6?s.summary+' · ':'')+'Elige una opción en el tablero'
  return new Promise(resolve=>{
   opt.slice(1).forEach((label,j)=>{
-   const btn=document.createElement('button')
-   btn.type='button'
-   const charge=k===11?' · '+(s.counts[j]>=4?'Activo':s.counts[j]+'/4'):''
-   btn.innerHTML='<b>'+label+charge+'</b> <span>'+descriptions[k][j]+'</span>'
-   btn.onclick=()=>{
-    if(root.dataset.picked)return
-    root.dataset.picked='1';cue('choice',j)
-    btn.classList.add('vPicked')
-    for(const button of choices.children)button.disabled=true
-    setTimeout(()=>{root.remove();resolve(j)},calm()?0:270)
+   const b=document.createElement('button')
+   const face=names[k]?.[j]||label
+   b.type='button';b.title=hints[j];b.setAttribute('aria-label',face+'. '+hints[j])
+   b.innerHTML=(icons[k]?vIcon(g,icons[k][j]):'')+'<b>'+face+'</b>'
+   b.onpointerenter=b.onfocus=()=>{hint.textContent=hints[j]}
+   b.onclick=()=>{
+    if(b.disabled)return
+    for(const x of root.children)x.disabled=true
+    b.classList.add('picked');cue('choice',j);hint.textContent=hints[j]
+    setTimeout(()=>{root.remove();hint.remove();resolve(j)},calm()?0:320)
    }
-   choices.append(btn)
+   root.append(b)
   })
-  $('stage').append(root)
-  choices.firstChild.focus({preventScroll:true})
  })
 }
-function vMoment(s,f,end){
- const k=s.k
- const el=document.createElement('div')
- el.className='vMoment'+(end?' vFinal':'');el.setAttribute('role','status')
- let ms=end?1750:1120
- const badge=(n,x)=>'<div class="vMedal">'+vIcon(g,n)+'<b>'+x+'</b></div>'
- let title=f.title,inside='',detail=f.rail.join(' · ')
- if(k===6){
-  if(title.startsWith('Truco')){
-   inside='<div class="vCards">'+vRange(3).map(j=>'<i class="'+(j===f.rail.length-1?'reveal':'')+'">'+(f.rail[j]||'✦')+'</i>').join('')+'</div>'
-   title='Mago · carta '+f.rail.length+' de 3'
-   detail='Suma parcial · '+vSum(f.rail.map(x=>parseInt(x)))+'×';ms=1200
-  }else if(title.startsWith('Salto')){
-   inside='<div class="vRope">'+vIcon(g,8)+'</div>';detail='Si se detiene, conservas '+f.rail[1];ms=1120
-  }else if(title.startsWith('Trapecio'))detail=title.endsWith(' 0×')?'Falló el primer salto':title.includes('16×')?'Último salto completado':'Conservas el último salto'
-  else if(title.startsWith('Mago')){
-   inside='<div class="vCards">'+f.rail.map(x=>'<i>'+x+'</i>').join('')+'</div>'
-   detail=f.rail.join(' + ');ms=2600
-  }
-  else detail='Necesitas tres máscaras o un billete.'
- }else if(k===18){
-  const d=Math.max(12,s.m,s.n)
-  inside='<div class="vRace">'+[s.n,s.m].map((n,i)=>'<div><b>'+(i?'Rival':'Tú')+' '+n+'</b><span><i style="--from:'+Math.min(100,(s.previous?.[i]||0)*100/d)+'%;--to:'+n*100/d+'%">'+vIcon(g,i?8:0)+'</i></span></div>').join('')+'</div>'
-  detail='Avanzaste '+(s.n-(s.previous?.[0]||0))+' · Rival +'+(s.m-(s.previous?.[1]||0))+' · Nitro '+s.z
-  s.previous=[s.n,s.m];ms=2050
- }else if(k===13&&!end){
-  inside=badge(0,f.rail[0])+badge(1,f.rail[1]);detail='El empate favorece a Bronce'
- }else if(k===2&&end){
-  detail=['WILD','Doble','Giro extra'].map((v,i)=>v+' '+(s.counts[i]>=4?'✓':s.counts[i]+'/4')).join(' · ')
- }else if(k===11){
-  detail=f.rail.join(' · ');title=['Fuego','Agua','Tierra','Viento'][f.choice]+' · '+(s.counts[f.choice]>=4?'Poder activo':'Cargando')
- }else if(k===0){
-  inside='<div class="vHealth"><i style="width:'+Math.max(0,100-100*s.n/24)+'%"></i></div>'
-  detail='Vida '+Math.max(0,24-s.n)+'/24 · Próximo ataque ×'+s.power
- }else if(k===9){
-  inside='<div class="vBelt">'+f.rail.map(n=>'<i>'+n+'</i>').join('')+'</div>';detail='La cinta avanza a la '+(f.choice?'derecha':'izquierda')
- }else if(k===1||k===10){
-  if(!end)return
-  detail='Acumulado '+f.rail[1]+' · '+(s.left?s.left+' intentos':'Cobro final')
- }else if(k===8)detail=f.choice?'Azul → Violeta':'Violeta → Azul'
- else if(k===16&&end)detail='Bolas y líneas'
- else if(k===12&&end)detail='Se necesitan cuatro símbolos conectados'
- else if(!end)return
- if(end&&!inside){
-  const items=(arr,cls='')=>'<div class="vSteps '+cls+'">'+arr.join('')+'</div>'
-  const pip=(txt,on=true)=>'<i class="'+(on?'on':'')+'">'+txt+'</i>'
-  const path=(n,at,labels)=>items(vRange(n).map(j=>pip(labels?.[j]??(j+1),j<at)))
-  switch(k){
-   case 1:inside=items([badge(4,f.rail[1]),path(3,s.left,['◆','◆','◆'])]);break
-   case 2:case 11:case 17:{
-    const icons=k===17?[1,3,4]:k===11?[0,1,2,3]:[0,1,2]
-    inside=items(icons.map(i=>badge(i,k===17?s.counts[icons.indexOf(i)]:s.counts[i]>=4?'✓':s.counts[i]+'/4')))
-    break}
-   case 3:inside=badge(3,'Nivel '+Math.max(...Object.values(s.fixed)));break
-   case 4:inside=items(['Templo','Puerto','Isla','Oasis'].map((x,j)=>pip(x,s.n%4===j)));break
-   case 5:inside=items([badge(1,'Bases '+s.zones.filter(x=>x===1).length),badge(0,'OVNI '+s.zones.filter(x=>x<0).length)]);break
-   case 6:if(title.startsWith('Trapecio'))inside=path(5,Math.log2(parseInt(title.split(' · ')[1])||.5)+1,['1×','2×','4×','8×','16×']);break
-   case 7:inside=path(4,Math.min(4,s.n),['◆','◆','◆','◆']);break
-   case 8:inside=items([pip('Violeta',!f.choice),pip(f.choice?'←':'→'),pip('Azul',!!f.choice)]);break
-   case 10:inside=path(4,s.worlds,['I','II','III','IV']);break
-   case 12:inside=items(['↓','←','↑','→'].map((x,j)=>pip(x,f.choice===j)));break
-   case 13:inside=badge(f.choice,detail);detail='Factor del giro';break
-   case 14:inside='<div class="vZone">'+s.zones.map((_,j)=>pip('',!!s.fixed[j])).join('')+'</div>';break
-   case 15:inside=path(3,s.m,['Selva','Ruinas','Cámara']);break
-   case 16:inside=badge(2,'★');break
-   case 19:inside=path(7,s.t);break
-  }
- }
- if(end&&f.pay>0){
-  const lines=vSum((f.wins||[]).map(x=>x.n))
-  if(lines&&(k===6||lines<f.pay))detail+=(detail?' · ':'')+'Líneas +'+money(Math.floor(lines*unit))
-  detail+=(detail?' · ':'')+'Total del giro +'+money(Math.floor(f.pay*unit))
- }
- el.innerHTML='<section><strong>'+title+'</strong>'+(inside?'<div class="vAction">'+inside+'</div>':'')+'<small>'+detail+'</small></section>'
- $('matrix').append(el)
- if(!calm()){
-  const moves=[
-   'translateY(-20px) scale(1.15)','translateX(-45%)','translateY(28px) scale(.6)','scale(.35) rotate(32deg)',
-   'rotate(-15deg) translateY(14px)','perspective(480px) rotateX(-70deg)','rotateY(80deg)','scale(1.65)',
-   'rotateY(-90deg)','translateX('+(f.choice?'-':'')+'60%)','perspective(420px) rotateY(-72deg)','translateY(22px) rotate(12deg)',
-   'rotate(90deg) scale(.6)','skewX(-24deg) translateX(40%)','scale(.2)','translateX(-15px) translateY(15px)',
-   'translateY(-40px)','translateY(24px) rotate(-12deg)','translateX(-35%) skewX(18deg)','translateY(38px)'
-  ]
-  const elements=el.querySelectorAll('.vSteps>i,.vMedal,.vZone i,.vBelt i,.vRace div,.vHealth')
-  elements.forEach((item,j)=>item.animate([{opacity:0,transform:moves[k]},{opacity:1,transform:'none'}],{
-   duration:k===7?260:390,delay:Math.min(350,j*(k===14?23:58)),easing:'cubic-bezier(.2,.84,.28,1.12)',fill:'backwards'
-  }))
- }
- return {el,ms}
+
+function vEnd(){
+ $('vSceneBar')?.remove()
+ $('stage').removeAttribute('data-playing')
 }
+function vTravel(a,b,markup,ms=520,delay=0){
+ if(!a||!b||calm())return
+ const st=$('stage'),r=st.getBoundingClientRect()
+ const point=el=>{const t=el.getBoundingClientRect();return [t.left+t.width/2-r.left,t.top+t.height/2-r.top]}
+ const [x,y]=point(a),[u,v]=point(b)
+ const el=document.createElement('span');el.className='vTravel';el.innerHTML=markup
+ st.append(el)
+ const pose=(x,y,z)=>({transform:'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+z+')'})
+ el.animate([pose(x,y,.72),pose((x+u)/2,Math.max(25,(v+y)/2-40),1.14),pose(u,v,.48)],{duration:ms,delay,easing:'ease-in-out',fill:'backwards'}).onfinish=()=>el.remove()
+}
+function vPop(el,txt,delay=0){
+ if(!el)return
+ const mark=document.createElement('span')
+ mark.className='vDelta';mark.textContent=txt;el.append(mark)
+ if(calm()){setTimeout(()=>mark.remove(),800);return}
+ mark.animate([{opacity:0,transform:'translate(-50%,20%) scale(.6)'},{opacity:1,transform:'translate(-50%,-30%) scale(1.1)',offset:.23},{opacity:1,transform:'translate(-50%,-70%)',offset:.78},{opacity:0,transform:'translate(-50%,-100%)'}],{duration:1050,delay,fill:'both'}).onfinish=()=>mark.remove()
+}
+function vBar(s,f){
+ const bar=$('vSceneBar'),k=s.k
+ if(!bar)return
+ const items=(ids,labels)=>ids.map((id,i)=>'<span data-token="'+id+'">'+vIcon(g,id)+'<b>'+labels[i]+'</b></span>').join('')
+ const meter=(name,n,max,icon)=>items([icon],[name])+'<progress max="'+max+'" value="'+n+'"></progress><b>'+n+'/'+max+'</b>'
+ const n=s.n,m=s.m
+ let html=''
+ switch(k){
+ case 0:html=meter(n<12?'Armadura':'Vida',Math.max(0,n<12?12-n:24-n),12,8);break
+ case 1:html=items([1,2,0],['Copia fila','Duplica','+2× a todos']);break
+ case 2:case 11:case 17:{
+  const ids=k===17?[1,3,4]:k===2?[0,1,2]:[0,1,2,3]
+  html=items(ids,ids.map((_,i)=>k===17?s.counts[i]:s.counts[i]>=4?['WILD','×2','Extra'][i]&&k===2?['WILD','×2','Extra'][i]:['×2','WILD','Oro','Aire'][i]:s.counts[i]+'/4'));break}
+ case 3:html=items([3,6],['Cultivos '+Math.max(1,Object.keys(s.fixed).length),'Nivel '+Math.max(1,...Object.values(s.fixed))]);break
+ case 4:html=['Templo','Puerto','Isla','Oasis'].map((v,i)=>'<span class="'+(i===s.n%4?'current':'')+'">'+v+'</span>').join('')+'<b>'+m+' llaves</b>';break
+ case 5:html=items([1,0],['Bases '+s.zones.filter(x=>x===1).length,'Invasores '+s.zones.filter(x=>x<0).length]);break
+ case 6:html=items([2,5],['3 máscaras','1 billete']);break
+ case 7:html=meter(m?'Titán 3×3':'Titán 2×2',n,4,1);break
+ case 8:html=items([3,6],['Prisma','WILD al otro lado']);break
+ case 9:html=vCandyRow(s.belt,s.delivery?.merges.map(x=>x.at));break
+ case 10:html=items([2,0],['Bóvedas '+s.worlds+'/4',s.worlds<4?'Abre otra':'Todas abiertas']);break
+ case 12:html='<b>'+(f?.title.startsWith('Reacción')?f.title:'Junta 4 iguales')+'</b> <span>↓　←　↑　→</span>';break
+ case 13:html=items([0,1],f?.title.startsWith('Columna')?f.rail:['Bronce','León']);break
+ case 14:html=meter('Infección',Math.max(1,Object.keys(s.fixed).length),20,4);break
+ case 15:html=meter('Zona '+m+'/3',m===3?7:n,7,2);break
+ case 16:html=items([2],[f?.level===2?'Segunda bola · premios dobles':'Los extremos dan otra bola']);break
+ case 18:{
+  const d=Math.max(14,n,m)
+  html='<div class="vTrackRoad">'+[n,m].map((x,j)=>'<div><b>'+(j?'Rival ':'Tú ')+x+'</b><i><span style="--start:'+((s.oldRace?.[j]||0)*100/d)+'%;--finish:'+x*100/d+'%">'+vIcon(g,j?8:0)+'</span></i></div>').join('')+'</div><b>Nitro '+s.z+'</b>'
+  s.oldRace=[n,m];break}
+ case 19:html=items([4,6],['Piso '+s.t+'/7',(n+1)+' WILD']);break
+ }
+ if(bar.innerHTML!==html)bar.innerHTML=html
+}
+async function vBegin(s,hits){
+ const bar=document.createElement('div')
+ bar.id='vSceneBar';$('stage').dataset.playing='1';$('feature').append(bar)
+ vBar(s)
+ const k=s.k
+ if(k===1||k===10){
+  const cells=$('matrix').querySelectorAll('.cell'),ids=[0,6,12]
+  announce('Los tres símbolos se convierten en premios')
+  hits.forEach((h,j)=>vTravel(cells[h],cells[ids[j]],vIcon(g,k===1?4:2),540,j*115))
+  await wait(810)
+  const a=Array(20).fill(-1);ids.forEach(i=>a[i]=k===1?4:2)
+  vPaint({boards:[a],tags:{0:'×2',6:'×1',12:'×3'},hot:ids,rail:[]})
+  ids.forEach((i,j)=>{vPop($('matrix').querySelectorAll('.cell')[i],['+2×','+1×','+3×'][j],j*160);note(330+j*110,.26,.035,'triangle',j*.16)})
+  await wait(1000)
+ }
+}
+function vSettled(s,f){
+ const mx=$('matrix')
+ mx.dataset.turn=s.t
+ if(f.pay>0)announce(f.title+' · +'+money(Math.floor(f.pay*unit)))
+}
+
+
+async function vResolve(s,f,prev,end){
+ const k=s.k,mx=$('matrix'),cells=mx.querySelectorAll('.cell'),bar=$('vSceneBar')
+ const value=(frame,i)=>Number((frame.tags[i]||'×0').slice(1))
+ const light=(node,ms=560,delay=0)=>{
+  if(!node||calm())return
+  node.animate([{filter:'brightness(1)'},{filter:'brightness(1.9)',boxShadow:'inset 0 0 24px var(--vTint)'},{filter:'brightness(1)'}],{duration:ms,delay})
+ }
+ const fly=(i,dest,v,delay=0)=>vTravel(cells[i],dest,vIcon(g,v),510,delay)
+ const home=()=>document.querySelector('#triesBox .tSum strong')||bar
+ if(k===1||k===10){
+  const src=f.hot[0],origin=cells[src]
+  if(!end&&k===10){
+   const door=document.createElement('div');door.className='vDoor';door.innerHTML=vIcon(g,0);origin.append(door)
+   note(125,.52,.08,'triangle',0,44);await wait(900);return
+  }
+  if(!end){
+   const job=f.boards[0][src]
+   light(origin);vPop(origin,'+'+value(f,src)+'×')
+   await wait(450)
+   const touched=[...new Set(f.hot.slice(1))]
+   touched.forEach((i,j)=>{
+    const delay=Math.min(450,j*85)
+    light(cells[i],620,delay)
+    if(job===1)fly(i,origin,4,delay)
+    else vTravel(origin,cells[i],job===2?'×2':'+2×',520,delay)
+   })
+   if(!touched.length)announce('Se guarda el lingote · sin vecinos para combinar')
+   await wait(touched.length?880:360);return
+  }
+  const added=[]
+  cells.forEach((cell,i)=>{
+   const amount=value(f,i),delta=amount-value(prev,i)
+   if(delta<=0)return
+   const delay=Math.min(420,added.length*90)
+   added.push(i);light(cell,850,delay)
+   vPop(cell,'+'+delta+'×',delay)
+   note(350+added.length*45,.28,.032,'triangle',delay/1000)
+  })
+  if(f.boards.length>prev.boards.length){
+   const newBoard=mx.querySelector('section:last-child')
+   if(newBoard&&!calm())newBoard.animate([{opacity:0,transform:'perspective(500px) rotateY(-88deg)'},{opacity:1,transform:'none'}],{duration:880,easing:'ease-out'})
+   announce('Una nueva bóveda entra en juego')
+   cue('bonus');await wait(730)
+  }
+  if(origin){
+   await wait(460)
+   for(const [j,i] of (added.length?added:[src]).entries())fly(i,home(),k===1?4:2,Math.min(300,j*52))
+   await wait(640);light(home())
+   announce('Nuevo depósito · recuperas los tres intentos')
+  }else announce(s.left?'Sin depósito · queda'+(s.left===1?' un intento':'n '+s.left+' intentos'):'Fin de los intentos')
+  if(!s.left){
+   const all=Array.from(cells).map((_,i)=>i).filter(i=>value(f,i))
+   announce('Cobras todos los '+(k===1?'lingotes':'depósitos'))
+   all.forEach((i,j)=>{const t=j*1000/all.length;light(cells[i],430,t);fly(i,$('paid')||home(),k===1?4:2,t)})
+   await wait(1550)
+  }
+  vBar(s,f);return
+ }
+ const sources=prev.boards[0]
+ if([0,2,7,11,15,17,18].includes(k)&&end){
+  const targets={0:[1,4],2:[0,1,2],7:[1],11:[f.choice],15:[f.choice?4:1],17:[1,3,4],18:[2,3,4]}[k]
+  let j=0
+  sources.forEach((v,i)=>{
+   if(!targets.includes(v))return
+   const dest=bar.querySelector('[data-token="'+v+'"]')||(k===18?bar.querySelectorAll('.vTrackRoad i')[v===2?1:0]:null)||bar
+   fly(i,dest,v,j*32);light(cells[i],430,j*32);j++
+  })
+  if(j)await wait(490+32*j)
+ }
+ if(k===6&&!end){
+  const magic=f.title.startsWith('Truco')
+  if(magic){
+   const idx=f.rail.length-1
+   if(!idx)bar.innerHTML='<div class="vMagic"><b>?</b><b>?</b><b>?</b></div>'
+   const card=bar.querySelectorAll('b')[idx]
+   card.textContent=f.rail[idx];card.classList.add('turned');note(410+idx*130,.27,.04)
+   announce('Carta '+(idx+1)+' de 3 · sumas '+vSum(f.rail.map(x=>parseInt(x)))+'×')
+  }else{
+   bar.innerHTML='<div class="vAcrobat">'+vIcon(g,8)+'</div><strong>'+f.rail[1]+'</strong>'
+   note(320,.5,.04,'sine',0,960)
+  }
+  await wait(750);return
+ }
+ if(k===9){
+  const {exit,added,merges}=s.delivery,items=bar.querySelectorAll('.vConveyor>div')
+  const out=items[f.choice?4:0]
+  if(exit){vTravel(out,$('paid'),exit+'×');note(510,.36,.035,'sine',0,950)}
+  if(!calm())items.forEach(x=>x.animate([{transform:'none'},{transform:'translateX('+(f.choice?'':'-')+'105%)'}],{duration:500,fill:'forwards'}))
+  await wait(520)
+  const moved=s.delivery.before.slice()
+  if(f.choice){moved.pop();moved.unshift(added)}else{moved.shift();moved.push(added)}
+  bar.innerHTML=vCandyRow(moved)
+  const now=bar.querySelectorAll('.vConveyor>div')
+  for(const {at,value} of merges){
+   const from=at+(f.choice?-1:1)
+   vTravel(now[from],now[at],vIcon(g,Math.log2(value)));light(now[at])
+   announce(value+'× + '+value+'× = '+(value*2)+'×')
+   await wait(590)
+  }
+ }
+ if(k===13&&!end){
+  const lane=f.hot[0]%5
+  const left=cells[lane+5],right=cells[lane+10]
+  vPop(left,f.rail[0]);vPop(right,f.rail[1])
+  f.hot.forEach(i=>light(cells[i]));await wait(800)
+ }
+ if(k===14||k===19||k===11||k===2||k===5){
+  let n=0
+  cells.forEach((cell,i)=>{
+   if(k===5?!f.tags[i]:f.boards[0][i]!==6||sources[i]===6)return
+   const delay=Math.min(510,n++*65)
+   light(cell,580,delay)
+   if(!calm())cell.animate([{transform:'rotateY(95deg) scale(.55)'},{transform:'rotateY(0) scale(1)'}],{delay,duration:490,fill:'backwards'})
+  })
+  if(n)await wait(620)
+ }
+ if(k===12&&f.title.startsWith('Reacción'))f.hot.forEach(i=>light(cells[i]))
+ if(k!==6||f.title==='Carpa cerrada')vBar(s,f)
+ if(k===18)await wait(990)
+ if(k===0&&s.n>=24){cue('win');light(bar);await wait(630)}
+ if(k===4||k===15||k===19)light(bar)
+ if(!end&&!f.route)await wait(470)
+}
+
 
 // Acciones en coordenadas del tablero. Las animaciones no alteran el sorteo.
 function vTheatre(k,s,f){
