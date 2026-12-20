@@ -942,6 +942,21 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 @media(max-height:650px){.vMoment .vAction{margin:2px auto}.vMoment section{padding:6px}.vCards i{width:34px}.vMoment .vMedal .vIcon{width:26px}}
 
 
+/* El resultado completo está sobre los rodillos. Evitar marcadores laterales duplicados. */
+#stage.vStage:is([data-act="6"],[data-act="18"]) #vTrack{display:none}
+#stage.vStage[data-act="6"] .vMoment section{background:radial-gradient(ellipse at top,#711f3b,#22091b 74%);border:2px solid #f2c372}
+#stage.vStage[data-act="18"] .vMoment section{background:linear-gradient(115deg,#3e151c,#0c1021 65%);border-radius:6px;border-left:5px solid #fa552f}
+#stage.vStage[data-act="18"] .vRace span{background:repeating-linear-gradient(90deg,#06071a 0 9%,#565465 9% 10%)}
+#stage.vStage[data-act="18"] .vRace span:after{content:"";position:absolute;right:0;top:-4px;width:4px;height:22px;background:repeating-linear-gradient(white 0 4px,black 4px 8px)}
+#stage.vStage[data-act="18"] .vRace i .vIcon{z-index:2}
+#stage.vStage[data-act="13"] .vAction{background:linear-gradient(110deg,#a13b1b70 49%,#ffe596 50%,#232e6970 51%)}
+#stage.vStage[data-act="8"] .vMoment section{background:linear-gradient(120deg,#461377,#0c0c26,#094370)}
+#stage.vStage[data-act="14"] .vMoment section{border-style:dashed;background:#101f0cf5}
+#stage.vStage[data-act="10"] .vMoment section{border:3px double #ccc4a5}
+#stage.vStage[data-act="9"] .vMoment section{background:linear-gradient(160deg,#741e63,#24102d);border-radius:40px}
+#stage.vStage[data-act="19"] .vSteps .on{background:linear-gradient(#f6e5a1,#8c6c22)}
+
+
 /* RasWin · Mi vida, tienda y top — diseño completo */
 .vIco,.vUi{display:inline-block;flex:0 0 auto}
 .vUi{width:18px;height:18px}
@@ -6304,7 +6319,7 @@ function vDecision(s,opt,remain){
    const btn=document.createElement('button')
    btn.type='button'
    const charge=k===11?' · '+(s.counts[j]>=4?'Activo':s.counts[j]+'/4'):''
-   btn.innerHTML='<b>'+label+charge+'</b><span>'+descriptions[k][j]+'</span>'
+   btn.innerHTML='<b>'+label+charge+'</b> <span>'+descriptions[k][j]+'</span>'
    btn.onclick=()=>{
     if(root.dataset.picked)return
     root.dataset.picked='1';cue('choice',j)
@@ -6322,7 +6337,7 @@ function vMoment(s,f,end){
  const k=s.k
  const el=document.createElement('div')
  el.className='vMoment'+(end?' vFinal':'');el.setAttribute('role','status')
- let ms=end?1500:1040
+ let ms=end?1750:1120
  const badge=(n,x)=>'<div class="vMedal">'+vIcon(g,n)+'<b>'+x+'</b></div>'
  let title=f.title,inside='',detail=f.rail.join(' · ')
  if(k===6){
@@ -6332,7 +6347,7 @@ function vMoment(s,f,end){
    detail='Suma parcial · '+vSum(f.rail.map(x=>parseInt(x)))+'×';ms=1200
   }else if(title.startsWith('Salto')){
    inside='<div class="vRope">'+vIcon(g,8)+'</div>';detail='Si se detiene, conservas '+f.rail[1];ms=1120
-  }else if(title.startsWith('Trapecio'))detail=title.includes('16×')?'Último salto completado':'Fin de los saltos'
+  }else if(title.startsWith('Trapecio'))detail=title.endsWith(' 0×')?'Falló el primer salto':title.includes('16×')?'Último salto completado':'Conservas el último salto'
   else if(title.startsWith('Mago')){
    inside='<div class="vCards">'+f.rail.map(x=>'<i>'+x+'</i>').join('')+'</div>'
    detail=f.rail.join(' + ');ms=2600
@@ -6386,9 +6401,26 @@ function vMoment(s,f,end){
    case 19:inside=path(7,s.t);break
   }
  }
- if(end&&f.pay>0)detail+=(detail?' · ':'')+'+'+money(Math.floor(f.pay*unit))
+ if(end&&f.pay>0){
+  const lines=vSum((f.wins||[]).map(x=>x.n))
+  if(lines&&(k===6||lines<f.pay))detail+=(detail?' · ':'')+'Líneas +'+money(Math.floor(lines*unit))
+  detail+=(detail?' · ':'')+'Total del giro +'+money(Math.floor(f.pay*unit))
+ }
  el.innerHTML='<section><strong>'+title+'</strong>'+(inside?'<div class="vAction">'+inside+'</div>':'')+'<small>'+detail+'</small></section>'
  $('matrix').append(el)
+ if(!calm()){
+  const moves=[
+   'translateY(-20px) scale(1.15)','translateX(-45%)','translateY(28px) scale(.6)','scale(.35) rotate(32deg)',
+   'rotate(-15deg) translateY(14px)','perspective(480px) rotateX(-70deg)','rotateY(80deg)','scale(1.65)',
+   'rotateY(-90deg)','translateX('+(f.choice?'-':'')+'60%)','perspective(420px) rotateY(-72deg)','translateY(22px) rotate(12deg)',
+   'rotate(90deg) scale(.6)','skewX(-24deg) translateX(40%)','scale(.2)','translateX(-15px) translateY(15px)',
+   'translateY(-40px)','translateY(24px) rotate(-12deg)','translateX(-35%) skewX(18deg)','translateY(38px)'
+  ]
+  const elements=el.querySelectorAll('.vSteps>i,.vMedal,.vZone i,.vBelt i,.vRace div,.vHealth')
+  elements.forEach((item,j)=>item.animate([{opacity:0,transform:moves[k]},{opacity:1,transform:'none'}],{
+   duration:k===7?260:390,delay:Math.min(350,j*(k===14?23:58)),easing:'cubic-bezier(.2,.84,.28,1.12)',fill:'backwards'
+  }))
+ }
  return {el,ms}
 }
 
