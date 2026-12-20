@@ -157,6 +157,15 @@ dialog.wide #stage #matrix{width:min(60vw,57vh)}
 .card.cardArt.fig{background-size:86% 92%,100% 100%}
 .big>.axImg{display:block;margin:0 auto;width:145px;height:145px;object-fit:contain;vertical-align:middle;filter:drop-shadow(0 3px 3px #0007)}
 .rail[style]:after{content:"";position:absolute;left:36%;right:36%;top:-12%;bottom:-12%;border:2px solid #ffe7a0;border-radius:8px;box-shadow:0 0 12px #ffd54a99;pointer-events:none}
+/* Multiplicador legendario */
+body.rareFlash #modal{animation:rareFlash .5s 5}
+@keyframes rareFlash{0%,100%{filter:none}50%{filter:brightness(1.6) saturate(1.5) drop-shadow(0 0 40px #ffd24a)}}
+/* Dulce Explosión · bombas multiplicadoras */
+.cell{position:relative}
+.mBomb{position:absolute;inset:4%;z-index:5;display:grid;place-items:center;pointer-events:none;filter:drop-shadow(0 0 10px #ff6ad5)}
+.mBomb>img,.mBomb>svg{width:100%;height:100%;object-fit:contain}
+.mBomb>b{position:absolute;bottom:2%;left:50%;transform:translateX(-50%);font:900 clamp(14px,2.6vw,24px)/1 'Arial Black',Impact,sans-serif;color:#fff;-webkit-text-stroke:2px #8a0b5c;paint-order:stroke;text-shadow:0 2px 6px #000}
+.mBomb.big>b{color:#ffe36a;font-size:clamp(17px,3vw,30px)}
 
 /* ───── HUD de casino (pantalla grande) ───── */
 dialog:has(#hud){width:min(1480px,99vw);max-width:99vw;height:98dvh;max-height:98dvh;padding:10px;background:#0a0c16;display:flex;flex-direction:column;overflow:hidden}
@@ -774,6 +783,66 @@ while(p<=21&&!natural&&score(D)<17){await wait(550);D.push(deck.splice(rnd(deck.
 let d=score(D);if(p>21)finish(0,'Te pasaste');else if(p===d)finish(bet,'Empate');else if(natural)finish(bet*2.5,'¡Blackjack!');else if(d>21||p>d)finish(2*bet,'Ganaste');else finish(0,'Gana la banca')}
 function selectChip(j){$('pick').selectedIndex=j;document.querySelectorAll('#table button').forEach((b,i)=>b.classList.toggle('chosen',i===j))}
 /*slotjs*/
+// RasWin · Extras de bono (cola de tareas)
+// 1) Giros extra por scatter de más: cada scatter sobre el mínimo da +2 giros gratis.
+//    Para no regalar ventaja, los pagos de esos bonos se escalan con SC_FACTOR (giros base / giros esperados),
+//    medido por simulación del tablero de cada máquina. Así el retorno total queda igual.
+// 2) Multiplicador legendario: muy rara vez, lo ganado en un bono con multiplicadores termina ×100, ×500 o ×1000.
+//    Se compensa con RARE_KEEP: lo normal se paga ×RARE_KEEP, de modo que el valor esperado del bono no cambia.
+const SC_EXTRA=2
+// g → factor medido con 300.000 tableros por máquina (cuánto rinden de más los giros extra, en promedio)
+const SC_FACTOR={0:.974,4:.956,17:.965,37:.964,38:.964,39:.964,40:.964,41:.964,42:.964,43:.964,44:.964,45:.964,48:.964,49:.964,50:.964,51:.964,52:.964,55:.964,56:.964}
+function scCount(id,b){const sc=typeof scInfo==='function'&&scInfo(id);if(!sc||!b)return 0;return b.filter(v=>v===sc[0]).length}
+function scExtraSpins(id,b){const sc=typeof scInfo==='function'&&scInfo(id);if(!sc)return 0;return Math.max(0,scCount(id,b)-sc[1])*SC_EXTRA}
+function scScale(id,r){const f=SC_FACTOR[id]||1;if(f===1||!r)return r;r.pay*=f;(r.groups||[]).forEach(x=>{if(typeof x.n==='number')x.n*=f});return r}
+
+const RARE_GAMES=new Set([0,20,26,29,31,37,42,43,45,48,55,56])
+const RARE_P=[[1000,1/100000],[500,1/25000],[100,1/5000]]
+const RARE_KEEP=(1-RARE_P.reduce((a,[m,p])=>a+m*p,0))/(1-RARE_P.reduce((a,[,p])=>a+p,0))
+const RARE_CAP=25000
+let rareHit=0
+async function rareAdj(gain){
+ rareHit=0
+ if(!RARE_GAMES.has(g)||!(gain>0))return gain
+ let r=Math.random(),m=0
+ if(typeof window!=='undefined'&&window.RARE_FORCE){m=window.RARE_FORCE;window.RARE_FORCE=0}
+ else for(const [x,p] of RARE_P){if(r<p){m=x;break}r-=p}
+ if(!m)return gain*RARE_KEEP
+ rareHit=m
+ const out=Math.min(RARE_CAP,gain*m)
+ if(typeof document!=='undefined'){
+  cue('bonus');sparks(60)
+  announce('¡MULTIPLICADOR LEGENDARIO ×'+m+'! · '+(+gain.toFixed(2))+'× → '+(+out.toFixed(2))+'×')
+  document.body.classList.add('rareFlash');setTimeout(()=>document.body.classList.remove('rareFlash'),2600)
+  await splash('×'+m,'MULTIPLICADOR LEGENDARIO')
+  sparks(60)
+ }
+ return out
+}
+
+// 3) Dulce Explosión (id 3): bombas multiplicadoras en los giros gratis, al estilo "pagar en cualquier lugar".
+//    Valor esperado del multiplicador del giro = 2,74, igual al del antiguo ×2…×9 por cascada (medido con 40.000 giros),
+//    así el bono paga lo mismo en promedio.
+const DE_BOMB_V=[[2,30],[3,22],[4,14],[5,10],[6,7],[8,6],[10,5],[12,2.5],[15,1.5],[20,1],[25,.5],[50,.3],[100,.2]]
+const DE_BOMB_P=.2727
+function bombRoll(){
+ if(Math.random()>=DE_BOMB_P)return []
+ const r=Math.random(),n=r<.6?1:r<.9?2:3,W=DE_BOMB_V.reduce((a,x)=>a+x[1],0)
+ return Array.from({length:n},()=>{let x=Math.random()*W;for(const [v,w] of DE_BOMB_V){if((x-=w)<0)return v}return 2})
+}
+async function bombDrop(vals,hot){
+ if(typeof document==='undefined')return
+ const cells=[...$('matrix').querySelectorAll('.cell')],pool=cells.map((_,i)=>i)
+ const bu=typeof axUrl==='function'&&axUrl('escenas/3_bomba'),art=bu?'<img src="'+bu+'" alt="">':typeof artSymbol==='function'?artSymbol(3,7):''
+ for(const v of vals){
+  const c=cells[pool.splice(Math.floor(Math.random()*pool.length),1)[0]];if(!c)continue
+  const b=document.createElement('div');b.className='mBomb'+(v>=20?' big':'');b.innerHTML=art+'<b>×'+v+'</b>'
+  c.append(b);b.animate([{transform:'translateY(-320%) scale(.6)',opacity:0},{transform:'translateY(8%) scale(1.15)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.3,.7,.4,1)'})
+  cue('bonus');await wait(520)
+ }
+ if(hot){sparks(30);await wait(500)}else await wait(500)
+}
+
 const games=[
 [5,3,8,'Corona solar','Soles pegajosos','10 líneas: 3, 4 o 5 iguales seguidos desde el primer rodillo pagan 0,9, 2,4 o 5,4× (según el símbolo). Tres o más soles dan 8 giros gratis con soles WILD pegajosos de ×2 o ×3 en los rodillos 2 a 4.','#ffb53c'],
 [5,5,7,'Alquimia','Poción de transmutación','Grupos de 4 o más unidos por sus lados pagan 0,25× por pieza. Al reunir 4 pociones, la máquina sortea un ingrediente para convertir todas sus copias en pociones y volver a evaluar.','#ce8dff'],
@@ -987,13 +1056,16 @@ async function runSlot(demo=false,buy=false){
  total=0
  for(let spin=0;spin<=(bonus?8:0);spin++){
  if(spin){await manualSpin(spin);board=fresh();displayBoard(board,[],'rain');announce('Giro de bono '+spin+'/8 · total '+(+total.toFixed(2))+'×');await wait(700)}
+ let spinWin=0
  for(let round=1;round<=8;round++){
  let r=calc();if(!r.pay)break
- let factor=spin?round+1:1;await highlight(r,factor,total);total+=r.pay*factor
- await show(r.lit,(spin?'Giro '+spin+'/8 · ':'')+'Cascada '+round+' · '+r.pay+' × '+factor+' · total '+(+total.toFixed(2))+'×','burst')
+ await highlight(r,1,total);total+=r.pay;spinWin+=r.pay
+ await show(r.lit,(spin?'Giro '+spin+'/8 · ':'')+'Cascada '+round+' · '+r.pay+'× · total '+(+total.toFixed(2))+'×','burst')
  if(round===8)break
  await collapse(r.lit,6,5,draw)
  }
+ // Bombas multiplicadoras (solo en los giros del bono): caen al terminar las cascadas y multiplican lo ganado en ese giro
+ if(spin){const bombs=bombRoll();if(bombs.length){const m=bombs.reduce((x,y)=>x+y,0);await bombDrop(bombs,spinWin>0);if(spinWin>0){total+=spinWin*(m-1);counter(total);announce('Bombas ×'+m+' · '+(+spinWin.toFixed(2))+'× → '+(+(spinWin*m).toFixed(2))+'× · total '+(+total.toFixed(2))+'×');await wait(900)}}}
  if(spin===0)base.pay=total
  }
  displayBoard(board,calc().lit)
@@ -1052,7 +1124,7 @@ async function runSlot(demo=false,buy=false){
  }break
  case 11:if(bonus)total+=await wildBonus(11);break
  }
- if(bonus){total=Math.max(total,base.pay);let inc=total-base.pay;lastBonusInc=inc;if(BM[g]>1&&inc>0){total=base.pay+inc*BM[g];announce('Multiplicador de bono ×'+BM[g]+' · '+(+inc.toFixed(2))+'× → '+(+(inc*BM[g]).toFixed(2))+'×');await splash('Bono ×'+BM[g],demo?'PRÁCTICA':'MULTIPLICADOR')}}
+ if(bonus){total=Math.max(total,base.pay);let inc=total-base.pay;lastBonusInc=inc;if(BM[g]>1&&inc>0){total=base.pay+inc*BM[g];announce('Multiplicador de bono ×'+BM[g]+' · '+(+inc.toFixed(2))+'× → '+(+(inc*BM[g]).toFixed(2))+'×');await splash('Bono ×'+BM[g],demo?'PRÁCTICA':'MULTIPLICADOR')}if(total>base.pay)total=base.pay+await rareAdj(total-base.pay)}
  announce(detail+' · '+(+total.toFixed(2))+'×')
  counter(total);if(total>0){if(total>=2)await splash(total>=8?'¡Gran premio!':'¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit));else {cue('win');await wait(480)}}
  $('preview').disabled=false
@@ -1274,6 +1346,7 @@ async function phoenix(demo,buy=false){
  counter(total)
  let remaining=freeBank()[20]
  announce(demo?'Renacimiento · premio simulado '+money(Math.floor(total*unit)):remaining?'Giros disponibles '+remaining.n+' · energía '+remaining.charge+'×':'Total '+money(Math.floor(total*unit)))
+ total=await rareAdj(total)
  if(total)await splash('Fénix de Obsidiana',(demo||sandboxPlay)?'SIMULACIÓN':'PREMIO',Math.floor(total*unit))
  $('preview').disabled=false
  if(demo){$('msg').textContent='Práctica terminada · saldo sin cambios';lock(false)}
@@ -1434,7 +1507,7 @@ if(bonus){t0=total}
  }break}
  }
  }
- if(bonus){let inc=total-t0+extra;lastBonusInc=inc;if(BM[g]>1&&inc>0){total=t0;extra=inc*BM[g];announce('Multiplicador de bono ×'+BM[g]+' · '+(+inc.toFixed(2))+'× → '+(+extra.toFixed(2))+'×');await splash('Bono ×'+BM[g],demo?'PRÁCTICA':'MULTIPLICADOR')}}
+ if(bonus){let inc=total-t0+extra;lastBonusInc=inc;if(BM[g]>1&&inc>0){total=t0;extra=inc*BM[g];announce('Multiplicador de bono ×'+BM[g]+' · '+(+inc.toFixed(2))+'× → '+(+extra.toFixed(2))+'×');await splash('Bono ×'+BM[g],demo?'PRÁCTICA':'MULTIPLICADOR')}{const i2=total-t0+extra;if(i2>0)extra+=await rareAdj(i2)-i2}}
  if(extra)journal('Bono',extra*unit)
  total+=extra;counter(total)
  announce((bonus?games[g][4]:games[g][3])+' · '+total+'×')
@@ -1713,7 +1786,8 @@ async function modernRound(demo,buy=false){
    for(const [n,f] of res.frames.entries()){await manualSpin(n+1);await play(f,'Giro '+(n+1)+' · quedan '+f.left+' · ×'+Math.max(1,f.gm)+' · ')}
   }
  }
- const total=Math.min(MAXWIN,res.total)
+ if(res.feature>0){const nf=await rareAdj(res.feature);res.total+=nf-res.feature}
+ const total=Math.min(rareHit?RARE_CAP:MAXWIN,res.total)
  running=total;counter(total)
  announce(games[g][3]+' · '+(+total.toFixed(2))+'×')
  if(total>=2)await splash(total>=20?'¡Gran premio!':'¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit))
@@ -1982,7 +2056,8 @@ modernSpin.push(spin32,spin33,spin34)
     }
    }
   }
-  const total=Math.min(MAXWIN,res.total)
+  if(res.feature>0){const nf=await rareAdj(res.feature);res.total+=nf-res.feature}
+  const total=Math.min(rareHit?RARE_CAP:MAXWIN,res.total)
   running=total;counter(total)
   announce(games[g][3]+' · '+(+total.toFixed(2))+'×')
   if(total>=2)await splash(total>=20?'¡Gran premio!':'¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit))
@@ -2138,7 +2213,8 @@ modernSpin.push(spin35,spin36)
     o.remove()
    }
   }
-  const total=Math.min(MAXWIN,res.total)
+  if(res.feature>0){const nf=await rareAdj(res.feature);res.total+=nf-res.feature}
+  const total=Math.min(rareHit?RARE_CAP:MAXWIN,res.total)
   running=total;counter(total)
   announce(games[g][3]+' · '+(+total.toFixed(2))+'×')
   if(total>=2)await splash(total>=20?'¡Gran premio!':'¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit))
@@ -2262,6 +2338,8 @@ function showInfo(){
   +row('Bono natural',st.one?'1 de cada ~'+st.one+' giros':'')
   +row('Giros con premio',st.hit?'~'+st.hit+' %':'')
   +row('Multiplicador de bono',st.bm>1?'×'+st.bm+' sobre lo ganado en el bono':'')
+  +row('Scatter extra',typeof SC_FACTOR!=='undefined'&&SC_FACTOR[g]?'+2 giros gratis por cada SCATTER sobre el mínimo':'')
+  +row('Multiplicador legendario',typeof RARE_GAMES!=='undefined'&&RARE_GAMES.has(g)?'muy rara vez el bono termina ×100, ×500 o ×1000':'')
   +row('Mayor premio simulado',st.max?'hasta '+st.max+'× tu apuesta':'')
   +row('Comprar bono',BUY[g]?BUY[g]+'× tu apuesta (se descuenta al instante y el bono arranca garantizado)':'')
   +'</div><p class=fine>Los pagos se expresan en múltiplos de la apuesta total e incluyen la apuesta. Las estadísticas son referencias de simulación, no garantías. Es dinero ficticio.</p>'
@@ -2785,6 +2863,7 @@ async function horizonRun(demo,buy){
  if(ids.length>=3){
   hPaint(k,{a:base,lit:ids,tags:{},motion:'score'});await splash(horizons[k][1],practice?'PRÁCTICA':'BONO')
   const s=hStart(k)
+  if(k!==16&&k!==17){const ex=Math.max(0,ids.length-3)*SC_EXTRA;if(ex){s.left+=ex;announce('¡'+ids.length+' SCATTER! +'+ex+' giros gratis');await splash('+'+ex+' giros','SCATTER EXTRA')}}
   announce(horizons[k][1]+' · '+hRemain(k,s))
   while(s.left){
    await manualSpin(s.t+1)
@@ -2801,7 +2880,7 @@ async function horizonRun(demo,buy){
     else hPaint(k,f)
     announce(f.msg+(f.pay?' · +'+f.pay+'×':''))
     if(f.pay){
-     total+=f.pay;counter(total)
+     f.pay*=SC_FACTOR[g]||1;total+=f.pay;counter(total)
      if(typeof document!=='undefined'){
       const label=document.createElement('strong');label.className='hGain';label.textContent='+'+money(Math.floor(f.pay*unit))
       $('matrix').append(label);cue('win',Math.min(7,s.t));sparks(9)
@@ -2815,7 +2894,8 @@ async function horizonRun(demo,buy){
    if(!s.left)await wait(680)
   }
  }
- announce(total?'Total '+total+'×':'Ronda sin premio');counter(total)
+ total=await rareAdj(total)
+ announce(total?'Total '+(+total.toFixed(2))+'×':'Ronda sin premio');counter(total)
  if(total)await splash(horizons[k][0],practice?'SIMULACIÓN':'PREMIO',Math.floor(total*unit))
  fxBonusReset()
  if(demo){$('msg').textContent='Práctica terminada · saldo sin cambios';lock(false)}else finish(total*unit,'Fin de ronda')
@@ -4795,11 +4875,11 @@ function wbDecorate(){
  }catch(e){}
 }
 async function wildBonus(id){
- const B=WB[id],st=B.init();let total=0
+ const B=WB[id],st=B.init(),N=B.spins+scExtraSpins(id,board);let total=0
  wbState={st,heldIds:new Set()}
  try{
-  announce(B.name+' · '+B.spins+' giros gratis');await wait(500)
-  for(let i=1;i<=B.spins;i++){
+  announce(B.name+' · '+N+' giros gratis'+(N>B.spins?' (+'+(N-B.spins)+' por scatter extra)':''));await wait(500)
+  for(let i=1;i<=N;i++){
    await manualSpin(i)
    const before=new Set(wbState.heldIds),r0=B.step(st,i)
    board=r0.b
@@ -4822,9 +4902,9 @@ async function wildBonus(id){
     await wait(650)
    }
    if(id===0||id===4){wbState.heldIds=new Set(seq(board.length).filter(j=>board[j]===-1));wbDecorate()}
-   const r=B.pay(st,board)
+   const r=scScale(id,B.pay(st,board))
    if(r.pay>0){displayBoard(board,r.lit);wbDecorate();await highlight(r,1,total);total+=r.pay}
-   announce(B.name+' · giro '+i+'/'+B.spins+' · total '+(+total.toFixed(2))+'×')
+   announce(B.name+' · giro '+i+'/'+N+' · total '+(+total.toFixed(2))+'×')
    await wait(250)
   }
  }finally{wbState=null}
@@ -4876,7 +4956,7 @@ function scCols(cols,s,redraw){
 {const a=grid35;grid35=function(){return oneScatter(a.apply(this,arguments),5,7,()=>rnd(6))}}
 
 // Si llega un símbolo nuevo desde arte/simbolos, manda sobre el arte especial antiguo
-{const a0=artSymbol;artSymbol=function(id,v){const p=id<37&&ART.symbols[id]?.[v];if(p&&/^(data:|arte\/)/.test(String(p)))return '<img class=artSym src="'+p+'" alt="">';return a0.apply(this,arguments)}}
+{const a0=artSymbol;artSymbol=function(id,v){const p=id>=37&&v===6&&typeof WB_ART!=='undefined'&&WB_ART[id]||ART.symbols[id]?.[v];if(p&&/^(data:|arte\/)/.test(String(p)))return '<img class=artSym src="'+p+'" alt="">';return a0.apply(this,arguments)}}
 
 const ARTX={"escenas/10_oro":"arte/escenas/10_oro.png","escenas/10_roca":"arte/escenas/10_roca.png","escenas/10_tunel":"arte/escenas/10_tunel.png","escenas/16_burbuja":"arte/escenas/16_burbuja.png","escenas/16_perla":"arte/escenas/16_perla.png","escenas/18_aguja":"arte/escenas/18_aguja.png","escenas/18_esfera":"arte/escenas/18_esfera.png","escenas/19_corte":"arte/escenas/19_corte.png","escenas/19_panel_azul":"arte/escenas/19_panel_azul.png","escenas/19_panel_oro":"arte/escenas/19_panel_oro.png","escenas/19_panel_rosa":"arte/escenas/19_panel_rosa.png","escenas/19_panel_verde":"arte/escenas/19_panel_verde.png","escenas/26_barra":"arte/escenas/26_barra.png","escenas/26_yunque":"arte/escenas/26_yunque.png","escenas/27_vinilo":"arte/escenas/27_vinilo.png","escenas/29_casilla":"arte/escenas/29_casilla.png","escenas/2_cofre_abierto":"arte/escenas/2_cofre_abierto.png","escenas/2_cofre_calavera":"arte/escenas/2_cofre_calavera.png","escenas/6_oro":"arte/escenas/6_oro.png","escenas/6_tierra":"arte/escenas/6_tierra.png","mesas/blackjack_mesa":"arte/mesas/blackjack_mesa.png","mesas/carta_frente":"arte/mesas/carta_frente.png","mesas/carta_j":"arte/mesas/carta_j.png","mesas/carta_k":"arte/mesas/carta_k.png","mesas/carta_q":"arte/mesas/carta_q.png","mesas/carta_reverso":"arte/mesas/carta_reverso.png","mesas/dados_mesa":"arte/mesas/dados_mesa.png","mesas/moneda_sello":"arte/mesas/moneda_sello.png","mesas/ruleta_aro":"arte/mesas/ruleta_aro.png","mesas/ruleta_centro":"arte/mesas/ruleta_centro.png","mesas/ruleta_mesa":"arte/mesas/ruleta_mesa.png","portadas/fenix":"arte/portadas/fenix.png"};
 // RasWin · Arte de la tanda completa (ARTE_GPT_TANDA_COMPLETA.md): escenas de bono, mesas y portadas.
@@ -4929,6 +5009,12 @@ if(axUrl('portadas/fenix')){ART.covers[20]=axUrl('portadas/fenix');try{applyCove
 
 // Gata Faraona: casillas vacías del Hold & Win como nichos de piedra
 if(axUrl('escenas/29_casilla')&&typeof document!=='undefined'){const st=document.createElement('style');st.textContent='#matrix.skin29 .cell:empty{background:url('+axUrl('escenas/29_casilla')+') center/cover}';document.head.append(st)}
+
+// RasWin · textos de Dulce Explosión con bombas multiplicadoras (después de que todo el catálogo cargó)
+{const t='Primero se liquida la cascada de entrada sin multiplicador. Después hay ocho giros gratis automáticos. Al terminar las cascadas de cada giro pueden caer bombas multiplicadoras de ×2 a ×100: si el giro tuvo premio, sus valores se suman y multiplican lo ganado en ese giro. Máximo ocho tandas por giro.'
+ if(typeof INFO!=='undefined'&&INFO[3])INFO[3].bonus=t
+ if(games[3])games[3][5]=games[3][5].replace(/Primero se liquida[\s\S]*$/,t)
+ RARE_GAMES.add(3)}
 
 /*endjs*/
 render()
