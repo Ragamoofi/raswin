@@ -1022,6 +1022,40 @@ dialog.vida #body{height:calc(94vh - 74px);max-height:none;overflow:auto;padding
 .vCredit{margin:22px 0 4px;text-align:center;font-size:11px;color:#6c7499}.vCredit a{color:#8f98c2}
 .vWinBox .vPic{aspect-ratio:4/3}
 
+/* RasWin · bonos: contador de giros arriba y pantalla estable (nada baja ni sube al aparecer textos o botones) */
+.bonusTag{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.bonusTag .spinCt{display:inline-flex;align-items:baseline;gap:5px;padding-left:12px;border-left:2px solid #2b170066;font-size:14px}
+.bonusTag .spinCt u{text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.bonusTag .spinCt b{font-size:20px;line-height:1}.bonusTag .spinCt s{text-decoration:none;opacity:.6}
+.spinCt.tick b{animation:spinTick .45s cubic-bezier(.2,1.6,.4,1)}
+.spinCt .spinPlus{font-style:normal;margin-left:6px;background:#2b1700;color:#ffe07a;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:900;animation:spinTick .6s}
+@keyframes spinTick{from{transform:scale(1.9);opacity:.4}}
+#event{min-height:2.4em;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#event:empty{visibility:hidden}
+#decide{min-height:56px;align-content:flex-start}
+#msg{min-height:1.4em}
+/* Fiebre del Oeste: los túneles y el botón de cobrar van dentro del tablero */
+.westGal{grid-template-rows:auto auto 1fr auto;gap:6px;padding:10px;align-content:stretch}
+.westGal h3{margin:0;font-size:clamp(14px,2.4vw,20px)}.westGal h3 b{color:#ffd24a}
+.wHint{margin:0;font-size:clamp(11px,1.6vw,13px);color:#fff;text-align:center;max-width:92%;opacity:.85;line-height:1.3}
+.westGal .duel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;align-self:stretch}
+.wTun{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#0009;border:2px solid #ffffff33;border-radius:12px;padding:6px;color:#fff;font-weight:900;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:0}
+.wTun:not(:disabled):hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 0 18px var(--glow)}
+.wTun img,.wTun .prize,.wTun .sprite{max-height:68%;max-width:80%;object-fit:contain}
+.wTun em{font-style:normal;font-size:clamp(11px,1.7vw,14px)}
+.wTun.wPick{border-color:#ffd24a;box-shadow:0 0 22px #ffd24a;animation:wPulse .5s 2}
+.wTun.wGold{border-color:#63ffc7;background:#063a2ccc}.wTun.wRock{border-color:#ff506c;background:#3a0612cc;animation:wShake .45s}
+@keyframes wPulse{50%{transform:scale(1.07)}}@keyframes wShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wCash{background:linear-gradient(#d4ff6e,#9be61e);color:#13260a;border:0;border-radius:12px;padding:9px 22px;font-weight:900;font-size:clamp(12px,1.8vw,15px)}
+.wCash:disabled,.wTun:disabled{cursor:default}
+.wRes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 22px;border-radius:14px;font-weight:900;font-size:clamp(16px,3.4vw,28px);white-space:nowrap;animation:wRes .5s cubic-bezier(.2,1.5,.4,1)}
+.wRes.ok{background:#063a2cf0;color:#63ffc7;border:2px solid #63ffc7}.wRes.bad{background:#3a0612f0;color:#ff7088;border:2px solid #ff506c}
+@keyframes wRes{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
+.westGal{position:relative}
+.westGal .wRes{top:auto;bottom:8px;transform:translateX(-50%);font-size:clamp(12px,2.3vw,17px);padding:8px 16px;max-width:92%;white-space:normal;text-align:center;animation:wRes2 .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes wRes2{from{transform:translateX(-50%) scale(.3);opacity:0}}
+.westGal:has(.wRes) .wCash{visibility:hidden}
+
 /*endcss*/</style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><small>Solo dinero ficticio</small><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
 <main><section class=hero><b class=tag>✦ BONO DIARIO</b><h1>$50.000 <span>CLP</span></h1><p>Saldo ficticio gratis cada 24 horas</p><button class=lime id=claim></button></section>
@@ -1404,8 +1438,12 @@ async function runSlot(demo=false,buy=false){
  }break
  case 3:{
  total=0
- for(let spin=0;spin<=(bonus?8:0);spin++){
- if(spin){await manualSpin(spin);board=fresh();displayBoard(board,[],'rain');announce('Giro de bono '+spin+'/8 · total '+(+total.toFixed(2))+'×');await wait(700)}
+ let spins=bonus?8:0
+ for(let spin=0;spin<=spins;spin++){
+ if(spin){spinHud(spin,spins);await manualSpin(spin);board=fresh();displayBoard(board,[],'rain');announce('Giro de bono '+spin+'/'+spins+' · total '+(+total.toFixed(2))+'×');await wait(700)
+  // Cinco o más chocolates dentro del bono suman 2 giros extra (seis o más, 3); máx. 20 en total. Compensado en el precio de compra.
+  const choc=board.filter(x=>x===7).length
+  if(choc>=5&&spins<20){const extra=choc>=6?3:2;spins=Math.min(20,spins+extra);spinHud(spin,spins,'+'+extra);announce('¡'+choc+' chocolates! +'+extra+' giros extra · '+spin+'/'+spins);if(typeof sparks==='function')sparks(40);cue('bonus');await wait(1100)}}
  let spinWin=0
  for(let round=1;round<=8;round++){
  let r=calc();if(!r.pay)break
@@ -1468,12 +1506,17 @@ async function runSlot(demo=false,buy=false){
  case 10:if(bonus){
  let extra=1
  for(let i=1;i<=3;i++){
- $('matrix').innerHTML='<div class=arena><h3>Galería '+i+' · '+extra+'×</h3><div class=duel>'+axImg('escenas/10_tunel',glyph(1)).repeat(3)+'</div></div>'
- let rock=rnd(3),path=await choose('Nivel '+i+' · Una roca en tres túneles',['Túnel A','Túnel B','Túnel C','Cobrar '+extra+'×'])
- if(path===3)break
- $('matrix').querySelector('.duel').innerHTML=seq(3).map(x=>'<span class="'+(x===path?'shine':'')+'">'+(x===rock?axImg('escenas/10_roca',prop(7)):axImg('escenas/10_oro',prop(6)))+'</span>').join('')
+ const rock=rnd(3)
+ $('matrix').innerHTML='<div class="arena westGal"><h3>Galería '+i+' de 3 · extra <b>'+extra+'×</b></h3><p class=wHint>Una roca se esconde en uno de los tres túneles. Oro: el extra se duplica. Roca: lo pierdes. O cobra ahora.</p><div class=duel>'+seq(3).map(x=>'<button class=wTun data-i='+x+'>'+axImg('escenas/10_tunel',glyph(1))+'<em>Túnel '+'ABC'[x]+'</em></button>').join('')+'</div><button class=wCash data-i=3>Cobrar '+extra+'×</button></div>'
+ announce('Galería '+i+' · toca un túnel o cobra tu extra')
+ const path=await new Promise(res=>{$('matrix').querySelectorAll('[data-i]').forEach(el=>el.onclick=()=>{$('matrix').querySelectorAll('[data-i]').forEach(x=>x.disabled=true);res(+el.dataset.i)})})
+ if(path===3){announce('Cobraste el extra · '+extra+'×');break}
+ const tun=[...$('matrix').querySelectorAll('.wTun')];tun[path].classList.add('wPick');announce('Entras al túnel '+'ABC'[path]+'…');note(220,.5,.06,'triangle',0,330);await wait(900)
+ tun.forEach((el,x)=>{el.classList.add(x===rock?'wRock':'wGold');el.innerHTML=(x===rock?axImg('escenas/10_roca',prop(7)):axImg('escenas/10_oro',prop(6)))+'<em>'+(x===rock?'Roca':'Oro')+'</em>'})
  extra=path===rock?0:extra*2;note(extra?390:120,.54,.09,'triangle',0,extra?870:35)
- announce(extra?'¡Oro! '+extra+'×':'Roca · extra perdido');await wait(900);if(!extra)break
+ $('matrix').querySelector('.westGal').insertAdjacentHTML('beforeend','<div class="wRes '+(extra?'ok':'bad')+'">'+(extra?'¡ORO! extra ×'+extra:'¡ROCA! extra perdido')+'</div>')
+ announce(extra?'¡Oro! El extra sube a '+extra+'×':'Roca · el extra se pierde')
+ await wait(1500);if(!extra)break
  }
  total+=extra;detail+=' · +'+extra+'×'
  }break
@@ -2095,7 +2138,7 @@ async function modernRound(demo,buy=false){
   if(res.frames.length){
    const coins=seq(15).filter(i=>res.grid[i]===5);mShow(res.grid,coins);await T(600)
    await splash('Hold & Win',demo||buy?'BONO':'BONO ACTIVADO')
-   for(const [n,f] of res.frames.entries()){if(n)await manualSpin(n);
+   window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){if(n)await manualSpin(n);
     const grid=f.vals.map(v=>v?5:-1)
     if(n){mShow(grid,[],'',f.vals);await holdSpin(seq(15).filter(i=>!res.frames[n-1].vals[i]),res.frames[n-1].respins===1)}
     mShow(grid,f.fresh,'',f.vals);legacyAccent(f.fresh);triesShow(f.respins)
@@ -2115,7 +2158,7 @@ async function modernRound(demo,buy=false){
   if(res.frames.length){
    mShow(res.grid,seq(15).filter(i=>res.grid[i]===6));await T(620)
    await splash(res.spinsAwarded+' giros gratis','BAMBÚ ENCANTADO')
-   for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+   window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
     announce('Giro gratis '+(n+1)+' · quedan '+f.left+' · multiplicador ×'+f.gm+(f.wilds?' (+'+f.wilds+')':'')+(f.retrig?' · ¡+5 giros!':''))
     mShow(f.grid,[],'wave');cue('land',n%7);await T(820);if(f.wilds){legacyAccent(seq(15).filter(i=>f.grid[i]===5));await T(490)}
     if(f.wins.length){await lines(f.wins,f.gm)}else await T(220)
@@ -2140,7 +2183,7 @@ async function modernRound(demo,buy=false){
   await play(res.base,'')
   if(res.frames.length){
    await splash(res.spinsAwarded+' giros gratis','TORMENTA DE HIELO')
-   for(const [n,f] of res.frames.entries()){await manualSpin(n+1);await play(f,'Giro '+(n+1)+' · quedan '+f.left+' · ×'+Math.max(1,f.gm)+' · ')}
+   window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);await play(f,'Giro '+(n+1)+' · quedan '+f.left+' · ×'+Math.max(1,f.gm)+' · ')}
   }
  }
  if(res.feature>0){const nf=await rareAdj(res.feature);res.total+=nf-res.feature}
@@ -2377,7 +2420,7 @@ modernSpin.push(spin32,spin33,spin34)
    if(res.frames.length){
     mShow(res.grid,seq(15).filter(i=>res.grid[i]===7));await T(620)
     await splash(res.spinsAwarded+' giros gratis','BOTE DE PESCA')
-    for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
      announce('Giro gratis '+(n+1)+' · quedan '+f.left+' · peces ×'+(f.coll.mult||f.mult)+' · pescadores '+f.fishers)
      mShow(f.grid,[],'rain',f.vals);cue('land',n%7);await T(820)
      await lines(f.wins)
@@ -2393,7 +2436,7 @@ modernSpin.push(spin32,spin33,spin34)
    if(res.frames.length){
     mShow(res.first,[],'');await T(200)
     await splash(res.spinsAwarded+' giros gratis','MÁSCARAS DEL TEMPLO')
-    for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
      announce('Giro '+(n+1)+' · quedan '+f.left)
      mShow(f.first,[],'rain');cue('land',n%7);await T(820)
      await cascadeShow(f,'Giro '+(n+1)+' · quedan '+f.left+' · ',false)
@@ -2406,7 +2449,7 @@ modernSpin.push(spin32,spin33,spin34)
    if(res.frames.length){
     mShow(res.first,seq(36).filter(i=>res.first[i]===7));await T(500)
     await splash(res.spinsAwarded+' giros gratis','FRASCOS DE LUNA')
-    for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
      announce('Giro '+(n+1)+' · quedan '+f.left)
      mShow(f.first,[],'rain',n?res.frames[n-1].marks:Array(36).fill(0));cue('land',n%7);await T(820)
      await cascadeShow(f,'Giro '+(n+1)+' · quedan '+f.left+' · ',true)
@@ -2527,7 +2570,7 @@ modernSpin.push(spin35,spin36)
    mShow(res.grid,seq(15).filter(i=>res.grid[i]===7));await T(620)
    if(id===35){
     await splash(MODE35[res.mode],res.spinsAwarded+' GIROS')
-    for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
      announce(MODE35[f.mode]+' · giro '+(n+1)+' · quedan '+f.left+(f.phase?' · ¡DUELO FINAL!':''))
      mShow(f.grid,[],'rain',f.vals);cue('land',n%7);await T(820)
      if(f.mode===1||f.phase)legacyAccent(seq(15).filter(i=>f.vals[i]>1));if(f.phase){fxFlash('#e8a33d');fxShake(5,300)}
@@ -2538,7 +2581,7 @@ modernSpin.push(spin35,spin36)
     await splash(res.wheelSpins+(res.wheelSpins>1?' giros de rueda':' giro de rueda'),'RUEDA DEL DRAGÓN')
     const o=wheelEl();await T(500)
     let rot=0
-    for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
      const wh=o.querySelector('.wheel'),res$=o.querySelector('.wRes');res$.textContent='';o.classList.remove('hit')
      const center=(f.seg+.5)*360/WH36.length,target=rot+360*5-((rot%360)+center)+360
      cue('spin');announce('Giro de rueda '+(n+1)+' de '+res.frames.length)
@@ -3225,7 +3268,7 @@ async function horizonRun(demo,buy){
   announce(horizons[k][1]+' · '+hRemain(k,s))
   if(k===16||k===17)triesShow(s.left)
   while(s.left){
-   await manualSpin(s.t+1)
+   window.__spinTotal=s.t+s.left;await manualSpin(s.t+1)
    const before=total,a=hInput(k,s)
    const tags=k===10?s.beats:k===16||k===17?s.tokens:k===18?s.worlds[0]:{}
    const paths=k===4||k===19?[...hPaths[4],...hPaths[5]]:k===14?[0,6,12,18,15,11,7,3]:[]
@@ -3388,9 +3431,11 @@ async function fxBonusIntro(label,sub){
   const tip=document.createElement('em');tip.textContent=legacyById[g].goal;o.querySelector('.tap').before(tip)
   if(!calm())o.querySelector('strong').animate([{transform:legMotion[g],opacity:0},{transform:'none',opacity:1}],{duration:570,easing:'ease-out'})
  }
+ if(!o.querySelector('em')&&typeof INFO!=='undefined'&&INFO[g]?.bonus){const tip=document.createElement('em');tip.textContent=INFO[g].bonus;o.querySelector('.tap').before(tip)}
+ const hasTip=!!o.querySelector('em')
  s.append(o);let done=false;o.onclick=()=>{done=true}
  const c=fxCanvas();if(c){fxCoins(46,c.width/2,c.height*.7,{power:700,spread:1.9,size:11});fxRain(2.2,14)}
- const t0=performance.now();while(performance.now()-t0<2400&&!done)await introWait(60)
+ const t0=performance.now();while(performance.now()-t0<(hasTip?4800:2400)&&!done)await introWait(60)
  o.animate([{opacity:1},{opacity:0}],{duration:260}).onfinish=()=>o.remove()
  await introWait(260)
  // 3) modo bono
@@ -5140,7 +5185,7 @@ discoPhrase=()=>luckBeat(true)
 const AUTO_PICK=/^(Convierte un ingrediente|Elige una reliquia|Baja un rodillo|Alinea las lunas|Elige tu poder|Convierte en cobras|Duplica una columna|Selecciona un campo magnético|Elige el cuervo|Columna \d+ · elige una fila|Elige una abeja|Traza el vuelo)/
 const AUTO_H=[1,3,4,6,13,14,19]
 function autoPick(t,labels){
- announce(t.replace(/^(Elige|Selecciona|Busca)\b/,'Sorteo:').replace(/ · .*$/,'')+' · la suerte decide')
+ announce('Elección al azar · '+t.replace(/ · .*$/,'').replace(/[¿?]/g,'')+' · una luz recorre las opciones y frena en una')
  return new Promise(resolve=>{
   const pane=$('decide');pane.replaceChildren()
   const bs=labels.map(l=>{const b=document.createElement('button');b.textContent=l;b.disabled=true;b.className='pickBtn';pane.append(b);return b})
@@ -5149,7 +5194,7 @@ function autoPick(t,labels){
   const tick=()=>{
    bs.forEach(b=>b.classList.remove('pickRun'));bs[i%n].classList.add('pickRun')
    if(typeof note==='function')note(520+(i%n)*60,.06,.03,'square')
-   if(i>=steps){bs[win].classList.add('pickWin');cue('choice',win);setTimeout(()=>{pane.replaceChildren();resolve(win)},fast?250:600);return}
+   if(i>=steps){bs[win].classList.add('pickWin');cue('choice',win);announce('Salió «'+labels[win].replace(/^[^\wÁÉÍÓÚÑáéíóúñ¿¡]+/,'')+'» · se aplica ahora');setTimeout(()=>{pane.replaceChildren();resolve(win)},fast?250:600);return}
    i++;setTimeout(tick,(fast?45:70)+Math.pow(i/steps,3)*(fast?160:320))
   }
   // Espera a que se vaya el cartel de presentación del bono, para que el sorteo se vea completo
@@ -5243,7 +5288,7 @@ async function wildBonus(id){
  try{
   announce(B.name+' · '+N+' giros gratis'+(N>B.spins?' (+'+(N-B.spins)+' por scatter extra)':''));await wait(500)
   for(let i=1;i<=N;i++){
-   await manualSpin(i)
+   window.__spinTotal=N;await manualSpin(i)
    const before=new Set(wbState.heldIds),r0=B.step(st,i)
    board=r0.b
    // las casillas que ya eran comodín se quedan quietas mientras el resto gira
@@ -5374,7 +5419,7 @@ if(axUrl('portadas/fenix')){ART.covers[20]=axUrl('portadas/fenix');try{applyCove
 if(axUrl('escenas/29_casilla')&&typeof document!=='undefined'){const st=document.createElement('style');st.textContent='#matrix.skin29 .cell:empty{background:url('+axUrl('escenas/29_casilla')+') center/cover}';document.head.append(st)}
 
 // RasWin · textos de Dulce Explosión con bombas multiplicadoras (después de que todo el catálogo cargó)
-{const t='Primero se liquida la cascada de entrada sin multiplicador. Después hay ocho giros gratis automáticos. Al terminar las cascadas de cada giro pueden caer bombas multiplicadoras de ×2 a ×100: si el giro tuvo premio, sus valores se suman y multiplican lo ganado en ese giro. Máximo ocho tandas por giro.'
+{const t='Primero se liquida la cascada de entrada sin multiplicador. Después hay ocho giros gratis. Si en un giro del bono salen cinco o más chocolates, ganas 2 giros extra (3 con seis o más), hasta 20 giros en total. Al terminar las cascadas de cada giro pueden caer bombas multiplicadoras de ×2 a ×100: si el giro tuvo premio, sus valores se suman y multiplican lo ganado en ese giro. Máximo ocho tandas por giro.'
  if(typeof INFO!=='undefined'&&INFO[3])INFO[3].bonus=t
  if(games[3])games[3][5]=games[3][5].replace(/Primero se liquida[\s\S]*$/,t)
  RARE_GAMES.add(3)}
@@ -5385,7 +5430,7 @@ if(typeof INFO!=='undefined'&&INFO[7])INFO[7].bonus='Las huellas se congelan y t
 // Balance de bonos (diciembre 2026): precio de compra ≈ pago promedio del bono / 0,94,
 // medido con bonus-sim.cjs (5.000–8.000 bonos por máquina). Así comprar el bono tiene la misma
 // ventaja de la casa que jugar normal, ni regalado ni abusivo.
-Object.assign(BUY,{0:37,5:43,7:44,8:11,9:28,10:31,11:36,17:41,18:22,19:26,20:67,22:44,23:17,25:43,26:26,27:40,28:37,31:28,35:85})
+Object.assign(BUY,{3:50,0:37,5:43,7:44,8:11,9:28,10:31,11:36,17:41,18:22,19:26,20:67,22:44,23:17,25:43,26:26,27:40,28:37,31:28,35:85})
 
 // MAX WIN: la pantalla de gran premio se titula "MAX WIN" cuando se alcanzó el tope
 if(typeof fxTier==='function'){const ft=fxTier;fxTier=function(r){return window.__maxWin?[0,'MAX WIN',4,'#ffd24a']:ft(r)}}
@@ -5948,23 +5993,36 @@ function vTop(){const k=vMonth(),ps=vPlayers(),netOf=p=>(p.month||{})[k]||0,rank
  const mk=(id,label,ic,fn)=>{const b=document.createElement('button');b.id=id;b.className='vNavBtn';b.title=label;b.innerHTML=vUi(ic)+'<span>'+label+'</span>';b.onclick=fn;nav.append(b);return b}
  mk('vShopBtn','Tienda','shop',()=>vShop());mk('vLifeBtn','Mi vida','life',()=>vLife());mk('vTopBtn','Top','top',()=>vTop())}
 
-// RasWin · Modo online con Firebase (inicio de sesión con Google o como invitado, saldo y bienes en la nube,
-// perfiles de los amigos y muro en vivo). Mientras FB_CONFIG sea null, la página funciona en modo local.
-// Para activarlo: pega aquí la configuración web de tu proyecto de Firebase (ver FIREBASE.md).
-const FB_CONFIG={apiKey:'AIzaSyBLtp_vrVvnX0pByi-az61eSb_8e0aNip0',authDomain:'raswin-1a8a2.firebaseapp.com',projectId:'raswin-1a8a2',storageBucket:'raswin-1a8a2.firebasestorage.app',messagingSenderId:'982742226545',appId:'1:982742226545:web:d767c08221ec982aac2dd0'}
+// RasWin · Contador de giros del bono: va arriba, junto al nombre del bono, y no mueve nada de la pantalla.
+// spinHud(giro actual, total, "+N") lo actualiza; manualSpin lo llama solo (con window.__spinTotal si se conoce el total).
+function spinHud(cur,total,flash){
+ if(typeof document==='undefined')return
+ const st=$('stage');if(!st)return
+ let t=st.querySelector('.bonusTag')
+ if(!t){t=document.createElement('div');t.className='bonusTag';t.textContent='★ '+names[g];st.append(t)}
+ let sp=t.querySelector('.spinCt');if(!sp){sp=document.createElement('span');sp.className='spinCt';t.append(sp)}
+ total=total||sp._total||0;sp._total=total
+ sp.innerHTML='<u>Giro</u> <b>'+cur+'</b>'+(total?'<s>/</s>'+total:'')+(flash?'<i class=spinPlus>'+flash+'</i>':'')
+ if(flash||sp._last!==cur){sp.classList.remove('tick');void sp.offsetWidth;sp.classList.add('tick')}
+ sp._last=cur
+}
+{const m0=manualSpin;manualSpin=function(i){if(!window.H)spinHud(i,window.__spinTotal||0);return m0.apply(this,arguments)}}
+{const r0=runSlot;runSlot=function(){window.__spinTotal=0;return r0.apply(this,arguments)}}
+
+// RasWin · Modo online con Firebase (Realtime Database): inicio con Google o invitado, saldo y bienes en la nube,
+// perfiles de los amigos y muro en vivo. Si FB_CONFIG es null la página funciona en modo local.
+const FB_CONFIG={apiKey:'AIzaSyBLtp_vrVvnX0pByi-az61eSb_8e0aNip0',authDomain:'raswin-1a8a2.firebaseapp.com',databaseURL:'https://raswin-1a8a2-default-rtdb.firebaseio.com',projectId:'raswin-1a8a2',storageBucket:'raswin-1a8a2.firebasestorage.app',messagingSenderId:'982742226545',appId:'1:982742226545:web:d767c08221ec982aac2dd0'}
 const FB_V='11.0.2'
 if(FB_CONFIG&&typeof document!=='undefined')(async()=>{
  const base='https://www.gstatic.com/firebasejs/'+FB_V+'/'
- const [{initializeApp},A,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')])
- const app=initializeApp(FB_CONFIG),auth=A.getAuth(app),db=F.getFirestore(app)
- const KEEP=['cash','last','items','month','home','name','photo','best','free','stakes','fav','recent']
+ const [{initializeApp},A,D]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js')])
+ const app=initializeApp(FB_CONFIG),auth=A.getAuth(app),db=D.getDatabase(app)
+ const KEEP=['cash','last','items','month','home','name','photo','best']
+ const DEF={cash:0,last:0,items:[],month:{},home:null,best:0,photo:''}
  let me=null,timer=null,unsubs=[],ready=false
-
- // botón de sesión en la cabecera
  const bar=document.querySelector('header .bar'),btn=document.createElement('button');btn.id='vLogin';btn.className='vNavBtn';document.querySelector('.vNav').append(btn)
  const paint=()=>{btn.innerHTML=vUi('user')+'<span>'+vEsc(me?(state.name||'Mi cuenta'):'Entrar')+'</span>';btn.classList.toggle('in',!!me)}
  btn.onclick=()=>me?account():login();paint()
-
  function login(){vOpen('Entrar a RasWin','<div class=vLoginBox><p>Entra para guardar tu plata y tus cosas en el servidor, y competir con tus amigos en el top del mes.</p>'
   +'<button class=vGoogle onclick="fbGoogle()">Entrar con Google</button><div class=vOr>o</div>'
   +'<input id=vGuest maxlength=24 placeholder="Tu nombre"><button class=vGuestBtn onclick="fbGuest()">Entrar como invitado</button>'
@@ -5975,27 +6033,25 @@ if(FB_CONFIG&&typeof document!=='undefined')(async()=>{
  const err=e=>{const p=$('vErr');if(p)p.textContent='No se pudo: '+(e.code||e.message||e)}
  window.fbGoogle=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).then(()=>$('modal').close()).catch(err)
  window.fbGuest=()=>{const n=($('vGuest')?.value||'').trim();if(!n){err({message:'escribe tu nombre'});return}state.name=n.slice(0,24);A.signInAnonymously(auth).then(()=>$('modal').close()).catch(err)}
- window.fbLink=()=>A.linkWithPopup(me,new A.GoogleAuthProvider()).then(()=>{$('modal').close()}).catch(err)
+ window.fbLink=()=>A.linkWithPopup(me,new A.GoogleAuthProvider()).then(()=>$('modal').close()).catch(err)
  window.fbOut=()=>A.signOut(auth).then(()=>location.reload())
-
- // guardar en la nube (con pausa, para no escribir en cada giro)
- function push(){if(!me||!ready||pendingRound)return;clearTimeout(timer);timer=setTimeout(()=>{const d={updated:Date.now()};for(const k of KEEP)if(state[k]!==undefined)d[k]=state[k]
-  F.setDoc(F.doc(db,'users',me.uid),JSON.parse(JSON.stringify(d)),{merge:true}).catch(e=>console.warn('RasWin sync',e))},1200)}
+ const snap=()=>{const d={updated:Date.now()};for(const k of KEEP)d[k]=state[k]===undefined?null:state[k];return JSON.parse(JSON.stringify(d,(k,v)=>v===undefined?null:v))}
+ function push(){if(!me||!ready||pendingRound)return;clearTimeout(timer);timer=setTimeout(()=>{timer=null;D.update(D.ref(db,'users/'+me.uid),snap()).catch(e=>console.warn('RasWin sync',e))},1200)}
  {const s0=save;save=function(){const r=s0.apply(this,arguments);push();return r}}
- addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);timer=null;ready&&me&&!pendingRound&&F.setDoc(F.doc(db,'users',me.uid),JSON.parse(JSON.stringify(Object.fromEntries(KEEP.filter(k=>state[k]!==undefined).map(k=>[k,state[k]])))),{merge:true})}})
- VIDA.push=e=>F.addDoc(F.collection(db,'feed'),e).catch(()=>{})
+ addEventListener('pagehide',()=>{if(timer&&ready&&me&&!pendingRound){clearTimeout(timer);timer=null;D.update(D.ref(db,'users/'+me.uid),snap())}})
+ VIDA.push=e=>D.push(D.ref(db,'feed'),JSON.parse(JSON.stringify(e))).catch(()=>{})
  VIDA.rename=()=>push()
-
  A.onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];me=u;ready=false
   if(!u){VIDA.online=false;VIDA.uid='local';paint();return}
-  const ref=F.doc(db,'users',u.uid),snap=await F.getDoc(ref)
-  if(snap.exists()){const d=snap.data();for(const k of KEEP)if(d[k]!==undefined)state[k]=d[k]}
-  else{Object.assign(state,{cash:0,last:0,items:[],month:{},home:null,best:0,free:{},log:[]});state.name=state.name||u.displayName||'Jugador';state.photo=u.photoURL||''
-   await F.setDoc(ref,JSON.parse(JSON.stringify({...Object.fromEntries(KEEP.filter(k=>state[k]!==undefined).map(k=>[k,state[k]])),created:Date.now()})))}
-  if(!state.photo&&u.photoURL)state.photo=u.photoURL
-  VIDA.online=true;VIDA.uid=u.uid;ready=true;save();paint();render()
-  unsubs.push(F.onSnapshot(F.collection(db,'users'),qs=>{VIDA.others=qs.docs.map(d=>({uid:d.id,...d.data()})).filter(p=>p.uid!==u.uid).map(p=>({...p,cash:p.cash||0,items:p.items||[],month:p.month||{}}))}))
-  unsubs.push(F.onSnapshot(F.query(F.collection(db,'feed'),F.orderBy('ts','desc'),F.limit(40)),qs=>{VIDA.feed=qs.docs.map(d=>d.data())}))
+  try{
+   const ref=D.ref(db,'users/'+u.uid),s=await D.get(ref)
+   if(s.exists()){const d=s.val();for(const k of KEEP)state[k]=d[k]!==undefined?d[k]:(DEF[k]!==undefined?JSON.parse(JSON.stringify(DEF[k])):state[k])}
+   else{Object.assign(state,JSON.parse(JSON.stringify(DEF)),{log:[]});state.name=state.name||u.displayName||'Jugador';state.photo=u.photoURL||'';await D.set(ref,{...snap(),created:Date.now()})}
+   if(!state.photo&&u.photoURL)state.photo=u.photoURL
+   VIDA.online=true;VIDA.uid=u.uid;ready=true;save();paint();render()
+   unsubs.push(D.onValue(D.ref(db,'users'),qs=>{const o=qs.val()||{};VIDA.others=Object.entries(o).filter(([id])=>id!==u.uid).map(([id,p])=>({...p,uid:id,cash:p.cash||0,items:p.items||[],month:p.month||{}}))}))
+   unsubs.push(D.onValue(D.query(D.ref(db,'feed'),D.orderByChild('ts'),D.limitToLast(40)),qs=>{const a=[];qs.forEach(c=>{a.push(c.val())});VIDA.feed=a.reverse()}))
+  }catch(e){console.warn('RasWin online',e);VIDA.online=false}
  })
 })().catch(e=>console.warn('RasWin online no disponible',e))
 
