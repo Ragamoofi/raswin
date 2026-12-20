@@ -197,7 +197,6 @@ body.rareFlash #modal{animation:rareFlash .5s 5}
 /* Símbolos de Horizonte: recorta un margen fino para que no se cuelen pedazos de la fila vecina de la hoja */
 .hIcon{clip-path:inset(4% 4% 7% 4% round 14%)}
 /* Recorte limpio de símbolos de hojas: borde difuminado para que no se vea el dibujo vecino */
-.sprFix{-webkit-mask-image:radial-gradient(closest-side,#000 66%,transparent 90%);mask-image:radial-gradient(closest-side,#000 66%,transparent 90%)}
 .mBomb{border-radius:18%;background:radial-gradient(circle,#3a0d34f0 52%,#3a0d3400 74%)}
 .mBomb>b{left:0!important;right:0!important;transform:none!important;text-align:center}
 .mBomb>b{top:47%!important;bottom:auto!important}
@@ -5213,25 +5212,8 @@ showInfo=function(){
  s.append(p);p.querySelector('.infoX').onclick=()=>p.remove()
 }
 
-// RasWin · Recorte limpio de los símbolos que salen de hojas (sprites).
-// En varias hojas los dibujos son un poco más grandes que su casilla: el recorte exacto los cortaba en el borde
-// o dejaba ver pedazos del dibujo vecino. Aquí cada símbolo se muestra con una ventana un poco más amplia
-// (SPR_ZOOM casillas), centrada en el mismo punto, y el borde se difumina (clase sprFix) para que lo vecino no se vea.
-const SPR_ZOOM=1.18
-const SPR_SHEETS=[['goldGem',8,806],['gem',8,806],['specialArt',4,402],['prize',4,406]]
-function sprFix(html){
- if(typeof html!=='string')return html
- if(!/background-position/.test(html)||/sprFix/.test(html))return html
- return html.replace(/<(span|i|b|div)([^>]*?)class="([^"]*)"([^>]*?)style="([^"]*?)background-position:\s*([-\d.]+)%\s+([-\d.]+)%([^"]*)"/g,(m,tag,a,cls,b,pre,px,py,post)=>{
-  const sh=SPR_SHEETS.find(([c])=>cls.split(/\s+/).includes(c));if(!sh)return m
-  const [,n,S]=sh,S1=S/100,S2=n/SPR_ZOOM
-  const conv=p=>{const c=(p/100*(S1-1)+.5)/S1;return ((c*S2-.5)/(S2-1)*100).toFixed(3)}
-  return '<'+tag+a+'class="'+cls+' sprFix"'+b+'style="'+pre+'background-size:'+(S2*100).toFixed(2)+'% '+(S2*100).toFixed(2)+'%;background-position:'+conv(+px)+'% '+conv(+py)+'%'+post+'"'
- })
-}
-for(const fn of ['glyph','mGlyph','artSymbol','specialSymbol']){
- if(typeof window!=='undefined'&&typeof window[fn]==='function'){const f0=window[fn];window[fn]=function(){return sprFix(f0.apply(this,arguments))}}
-}
+// RasWin · Símbolos de Horizonte propios.
+// (Las hojas de símbolos ya vienen limpias: cada dibujo está entero dentro de su casilla, ver hojas-limpias/ y hojas-originales/.)
 
 // Horizonte: el tablero dibuja con hSymbol(k,v). Si la máquina tiene sus símbolos propios (arte/simbolos/<id>_<v>.png
 // y <id>_wild.png), se usan esas imágenes en vez de la hoja compartida.
