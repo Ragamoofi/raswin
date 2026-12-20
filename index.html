@@ -4252,7 +4252,7 @@ function arcCrazy(root){ctLoadArt();
    // Segmentos de bono: si existe su arte a medida (arte/crazytime/segmento_<bono>.png), se dibuja recortado a la forma del segmento
    const bim=CT_ART['segmento_'+k]
    if(bim){cx.save();cx.clip();cx.rotate(a0+STEP/2);cx.translate((IN+OUT)/2,0);cx.rotate(Math.PI/2)
-    const h=OUT-IN,w=2*OUT*Math.sin(STEP/2)*1.08;cx.drawImage(bim,-w/2,-h/2,w,h);cx.restore()}
+    const top=OUT*.84,h=top-IN,w=2*top*Math.sin(STEP/2)*1.15;cx.drawImage(bim,-w/2,-(top-(IN+OUT)/2),w,h);cx.restore()}
    cx.lineWidth=3;cx.strokeStyle='#12091f';cx.stroke()
    cx.lineWidth=2;cx.strokeStyle='#ffffff40';cx.beginPath();cx.arc(0,0,OUT-3,a0+.01,a1-.01);cx.stroke()
   })
@@ -4266,7 +4266,7 @@ function arcCrazy(root){ctLoadArt();
     cx.strokeText(k,0,2);cx.fillText(k,0,2);cx.restore()
     cx.fillStyle='#ffffffcc';cx.beginPath();cx.arc(R*.84,0,6,0,7);cx.fill()
    }else{
-    cx.save();cx.translate(R*.72,0);cx.rotate(Math.PI/2);const ai=CT_ART[{cf:'ico_coinflip',ch:'ico_cashhunt',pa:'ico_pachinko',ct:'ico_crazytime'}[k]];if(!CT_ART['segmento_'+k]){if(ai){cx.drawImage(ai,-34,-34,68,68);cx.globalAlpha=.85;cx.drawImage(ai,-26,R*.2-26,52,52);cx.globalAlpha=1}else{cx.font='46px serif';cx.fillText(s.ico,0,2)}};cx.restore()
+    cx.save();cx.translate(R*.72,0);cx.rotate(Math.PI/2);const ai=CT_ART[{cf:'ico_coinflip',ch:'ico_cashhunt',pa:'ico_pachinko',ct:'ico_crazytime'}[k]];if(ai){cx.shadowColor='#000';cx.shadowBlur=10;cx.drawImage(ai,-32,-32,64,64);cx.shadowBlur=0;if(!CT_ART['segmento_'+k]){cx.globalAlpha=.85;cx.drawImage(ai,-26,R*.2-26,52,52);cx.globalAlpha=1}}else{cx.font='46px serif';cx.fillText(s.ico,0,2)};cx.restore()
     cx.fillStyle='#ffffffcc';cx.beginPath();cx.arc(R*.84,0,6,0,7);cx.fill()
    }
    cx.restore()
