@@ -7313,7 +7313,7 @@ function spinHud(cur,total,flash){
 // Vértice: visible pero marcado "Pronto" mientras se terminan los bonos (no se puede abrir)
 const VERT_SOON=i=>i>=57&&i<=76
 {const p0=play;play=function(i){if(VERT_SOON(i)){const m=$('msg')||document.body;try{const t=document.createElement('div');t.className='soonToast';t.textContent='Pronto · estamos terminando esta máquina';document.body.append(t);setTimeout(()=>t.remove(),2400)}catch(e){}return}return p0.apply(this,arguments)}}
-{const r0=render;render=function(){r0.apply(this,arguments);document.querySelectorAll('#grid article').forEach(c=>{const i=+c.querySelector('.art')?.dataset.g;if(VERT_SOON(i)&&!c.classList.contains('soon')){c.classList.add('soon');c.insertAdjacentHTML('beforeend','<span class=soonTag>PRONTO</span>')}})}}
+{const r0=render;render=function(){r0.apply(this,arguments);document.querySelectorAll('#grid article').forEach(c=>{const i=+c.querySelector('.art')?.dataset.g;if(VERT_SOON(i)&&!c.classList.contains('soon')){c.classList.add('soon');c.insertAdjacentHTML('beforeend','<span class=soonTag>PRONTO</span>')}});const g=$('grid');if(g)[...g.querySelectorAll('article.soon')].forEach(c=>g.append(c))}}
 
 // RasWin · Modo online con Firebase (Realtime Database): inicio con Google o invitado, saldo y bienes en la nube,
 // perfiles de los amigos y muro en vivo. Si FB_CONFIG es null la página funciona en modo local.
