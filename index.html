@@ -772,7 +772,308 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
  .avBets{grid-template-columns:1fr}.avBet{gap:6px}
 }
 
-/*endcss*/</style>
+.vIcon.sprite{display:block;width:100%;height:100%;aspect-ratio:1;filter:drop-shadow(0 3px 3px #050214aa)}
+#stage.vStage{isolation:isolate;overflow:hidden;position:relative}
+#stage.vStage #matrix{position:relative;border-color:var(--accent);background:linear-gradient(145deg,#130e28e8,#080917da);box-shadow:0 0 0 3px #1a1027,0 0 30px var(--glow)}
+#stage.vStage .cell{background:linear-gradient(148deg,#ffffff10,#09092077);position:relative}
+#stage.vStage .vHit{background:radial-gradient(var(--accent),#140d30);box-shadow:inset 0 0 0 2px var(--accent)}
+.vCast{position:absolute;bottom:4%;right:-3%;width:29%;aspect-ratio:1;background:var(--vchar) 100% 100%/300% 300%;filter:drop-shadow(0 0 20px var(--glow));z-index:-1;pointer-events:none}
+#stage.vStage.vActive:before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(#07032255,#05031a66),var(--vbonus);animation:vArrival .75s ease-out}
+#vTrack{position:absolute;left:1.4%;top:20%;width:17%;display:flex;flex-direction:column;gap:5px;align-items:center;pointer-events:none}
+#vTrack span,#vTrack small{font:800 clamp(10px,1vw,15px) system-ui;color:#fff;text-shadow:0 1px 2px #000}
+#vTrack span{padding:6px 8px;background:#090622c9;border-radius:12px;border:1px solid var(--glow);display:flex;align-items:center;justify-content:center;gap:3px}
+#vTrack .vIcon{width:clamp(18px,3vw,46px);height:auto}
+#vTrack progress{accent-color:var(--accent);max-width:96%;height:16px}
+.vGain{position:absolute;top:42%;left:50%;transform:translateX(-50%);font:1000 clamp(23px,4vw,52px) system-ui;color:#fff9b8;text-shadow:0 3px 0 #b64b02,0 0 15px #000;z-index:6;pointer-events:none;animation:vCash 1s ease-out both}
+@keyframes vCash{from{opacity:0;transform:translate(-50%,40%) scale(.6)}30%,72%{opacity:1;transform:translate(-50%,0) scale(1.06)}to{opacity:0;transform:translate(-50%,-65%)}}
+.vPin{position:absolute;inset:0;z-index:6;background:radial-gradient(#491b58,#100923);border-radius:14px}
+.vPin i,.vPin em{position:absolute;transform:translate(-50%,-50%);border-radius:50%}
+.vPin i{width:2%;aspect-ratio:1;background:#fff;box-shadow:0 0 8px #fa5af8}
+.vPin em{width:10%;transition:top .14s ease-in,left .14s linear}
+#matrix .vFleet section{aspect-ratio:5/4;overflow:hidden}
+#matrix .vFleet .cell{min-height:0;min-width:0}
+#matrix .vFleet .hValue{font-size:2.5cqw}
+@media(max-width:1050px),(max-aspect-ratio:7/5){
+ #vTrack:not(:empty){position:relative;top:auto;left:auto;width:100%;order:0;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:3px;min-height:32px}
+ #vTrack span{padding:3px 5px;font-size:10px}
+ #vTrack progress{width:14%}
+ .vCast{width:23%}
+}
+@media(prefers-reduced-motion:reduce){.vGain{animation:none}}
+
+.vFlight{position:absolute;aspect-ratio:1;z-index:5;pointer-events:none;filter:drop-shadow(0 0 9px var(--accent))}
+#stage.vStage .vCast{mask-image:radial-gradient(ellipse closest-side,#000 66%,transparent 100%);width:31%;right:-4%}
+
+.vWorlds,.vHint{position:absolute;left:0;width:100%;display:flex;justify-content:space-evenly;align-items:center;pointer-events:none;font:800 clamp(10px,3cqw,18px) system-ui;color:white;text-shadow:0 2px 6px #000}
+.vWorlds{top:8%}.vWorlds span{padding:.3em .6em;border:1px solid var(--accent);border-radius:2em;background:#0d101e}
+#matrix.skin65 .vWorlds span:last-child{border-color:#40cdff;color:#80ddff}
+#matrix.skin65 .vWorlds span:first-child{border-color:#b790ff;color:#d2b1ff}
+.vHint{bottom:8%;font-size:clamp(10px,2.6cqw,15px);color:#e3e3ff}
+#matrix:has(.vFleet section:nth-child(3)) .vWorlds{display:none}
+.vLock{position:absolute;inset:0;display:grid;place-items:center;border-radius:8px;border:2px dashed #ffda75;filter:drop-shadow(0 0 4px #ffb638)}
+.vStage #matrix .hEmpty:has(.vLock){opacity:1}
+#matrix.skin65 .vFleet section:first-child{background:#321451;border-color:#ae79fc}
+#matrix.skin65 .vFleet section:last-child{background:#092a4b}
+#matrix .vFleet section:only-child{width:100%}
+#matrix.skin67 .vFleet section{background:linear-gradient(#2a1c24,#151322);border:2px solid #d9a04b}
+#matrix .vFleet section:has(.vLock){box-shadow:0 0 10px var(--glow)}
+#stage.vStage #decide button{max-width:47%;white-space:normal}
+#stage.vStage #decide{flex-wrap:wrap}
+@media(max-width:600px){#stage.vStage #decide button{padding:5px 8px;font-size:12px}#stage.vStage .vCast{display:none}#vTrack span{max-height:28px}#stage.vStage #event{font-size:11px}}
+
+@keyframes vArrival{from{opacity:.1;transform:scale(1.28);filter:brightness(2.2)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#stage.vStage.vActive:before{animation:none}}
+
+/* RasWin · Mi vida, tienda y top — diseño completo */
+.vIco,.vUi{display:inline-block;flex:0 0 auto}
+.vUi{width:18px;height:18px}
+
+/* Botones de la cabecera */
+.vNav{display:flex;align-items:stretch;background:#1b1f2d;border:1px solid #2c3146;border-radius:12px;overflow:hidden;flex:0 0 auto}
+.vNavBtn{display:inline-flex;align-items:center;gap:7px;background:none;border:0;border-radius:0;color:#dfe4fa;font-weight:800;font-size:14px;padding:0 15px;min-height:42px;white-space:nowrap;position:relative;transition:background .2s,color .2s}
+.vNavBtn+.vNavBtn::before{content:'';position:absolute;left:0;top:10px;bottom:10px;width:1px;background:#2f3550}
+.vNavBtn .vUi{width:18px;height:18px;color:#ffd24a;transition:transform .2s}
+.vNavBtn:hover{background:#242940;color:#fff}.vNavBtn:hover .vUi{transform:scale(1.12)}
+@media(max-width:980px){.vNavBtn span{display:none}.vNavBtn{padding:0 12px}}
+header .bar{flex-wrap:nowrap}
+
+/* Ventana */
+dialog.vida{width:min(1140px,97%);height:94vh;max-height:94vh;padding:16px 18px 0;text-align:left;overflow:hidden;
+ background:radial-gradient(1200px 500px at 50% -10%,#2a2350 0%,transparent 60%),linear-gradient(180deg,#151827,#0e1019);border-color:#3a3560;box-shadow:0 30px 90px #000a}
+dialog.vida #title{font-weight:900;letter-spacing:.02em}
+dialog.vida #body{height:calc(94vh - 74px);max-height:none;overflow:auto;padding:0 4px 26px 0;scrollbar-width:thin;scrollbar-color:#3a4160 transparent}
+.vTabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:0 0 14px;padding:4px;background:#0d0f19ee;border:1px solid #262b42;border-radius:16px;backdrop-filter:blur(8px)}
+.vTabs button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;color:#aab3d6;font-weight:800;font-size:15px;border-radius:12px;padding:10px;transition:background .2s,color .2s}
+.vTabs button:hover{color:#fff;background:#1c2034}
+.vTabs button.on{background:linear-gradient(180deg,#ffe07a,#f0b323);color:#2a1a00;box-shadow:0 4px 18px #f0b32344,inset 0 1px 0 #fff8}
+
+/* Barra de la tienda */
+.vShopTop{display:flex;gap:10px;align-items:stretch;margin-bottom:12px}
+.vCash{display:flex;align-items:center;gap:8px;background:linear-gradient(135deg,#1f2a14,#141a0e);border:1px solid #bdff4644;border-radius:14px;padding:0 16px;white-space:nowrap;color:#c9e7a0;font-size:13px}
+.vCash .vUi{color:#bdff46}.vCash b{color:#bdff46;font-size:17px}
+.vSearchBox{flex:1;display:flex;align-items:center;gap:8px;background:#0e1120;border:1px solid #2a2f45;border-radius:14px;padding:0 14px;transition:border-color .2s}
+.vSearchBox:focus-within{border-color:#ffd24a99}
+.vSearchBox svg{width:18px;height:18px;color:#8f98c2;flex:0 0 auto}
+#vSearch{flex:1;background:none;border:0;outline:0;color:#fff;padding:11px 0;font-size:15px;min-width:0}
+.vTools{display:flex;gap:6px}
+.vPill{background:#141827;border:1px solid #2a2f45;color:#c9d0f0;border-radius:14px;padding:0 14px;font-weight:800;font-size:13px;white-space:nowrap}
+.vPill.on{background:#bdff4622;border-color:#bdff46;color:#bdff46}
+.vCats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.vCats button{display:inline-flex;align-items:center;gap:7px;background:#141827;border:1px solid #262b42;color:#c9d0f0;border-radius:999px;padding:7px 15px 7px 11px;font-size:13px;font-weight:800;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
+.vCats button .vIco{width:19px;height:19px;color:var(--cc);stroke-width:3}
+.vCats button:hover{border-color:color-mix(in srgb,var(--cc) 55%,transparent);color:#fff}
+.vCats button.on{background:var(--cc);border-color:var(--cc);color:#0c0e16;box-shadow:0 4px 16px color-mix(in srgb,var(--cc) 35%,transparent)}
+.vCats button.on .vIco{color:#0c0e16}
+
+/* Portada de categoría */
+.vBanner{position:relative;overflow:hidden;display:flex;align-items:center;gap:20px;border-radius:20px;padding:22px 26px;margin-bottom:16px;border:1px solid color-mix(in srgb,var(--cc) 40%,transparent);
+ background:radial-gradient(600px 220px at 0% 0%,color-mix(in srgb,var(--cc) 35%,transparent),transparent 70%),linear-gradient(120deg,#171a2b,#10121d)}
+.vBanner .vIco.big{width:84px;height:84px;color:var(--cc);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--cc) 60%,transparent));flex:0 0 auto}
+.vBanner small{color:var(--cc);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.vBanner h2{margin:2px 0 4px;font-size:30px;letter-spacing:-.5px}
+.vBanner p{margin:0;color:#c9d0f0;max-width:620px}
+.vRange{display:inline-block;margin-top:10px;font-size:12px;color:#aab3d6;background:#0008;border:1px solid #ffffff14;border-radius:999px;padding:4px 12px}
+
+/* Tarjetas */
+.vGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:14px}
+.vCard{position:relative;background:linear-gradient(180deg,#1a1e30,#131624);border:1px solid #262b42;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s}
+.vCard:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--cc) 60%,transparent);box-shadow:0 14px 34px #0008,0 0 0 1px color-mix(in srgb,var(--cc) 25%,transparent)}
+.vCard.home{border-color:#3ee0a1;box-shadow:0 0 0 1px #3ee0a155}
+.vPic{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:radial-gradient(circle at 50% 42%,color-mix(in srgb,var(--cc) 30%,#1a1d30) 0%,#0c0e18 72%)}
+.vPic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.vCard:hover .vPic img{transform:scale(1.05)}
+.vPic.ph{display:grid;place-items:center}
+.vPic.ph::after{content:'';position:absolute;left:12%;right:12%;bottom:15%;height:10%;background:radial-gradient(closest-side,#0009,transparent);}
+.vSpot{position:absolute;inset:-20% -20% auto;height:80%;background:conic-gradient(from 180deg at 50% 0%,transparent 160deg,color-mix(in srgb,var(--cc) 22%,transparent) 180deg,transparent 200deg);opacity:.9}
+.vPic.ph .vIco{width:30%;height:30%;color:color-mix(in srgb,var(--cc) 85%,#fff);filter:drop-shadow(0 6px 14px #000c) drop-shadow(0 0 22px color-mix(in srgb,var(--cc) 45%,transparent));transition:transform .4s}
+.vCard:hover .vPh{transform:translateY(-4px)}
+.vPh{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:8px;width:88%;text-align:center;transition:transform .4s}
+.vPic.ph .vMark{position:static;font:900 26px/1 'Arial Black',Arial,sans-serif;letter-spacing:-.5px;text-transform:none;color:#fff;text-shadow:0 2px 0 #0006,0 0 24px color-mix(in srgb,var(--cc) 55%,transparent);white-space:normal;padding:0;overflow:visible}
+.vPic.ph .vMark.md{font-size:20px}.vPic.ph .vMark.sm{font-size:15px}
+.vModel{font-size:12px;color:#c9d0f0bb;font-weight:700;letter-spacing:.04em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vPic.ph.r3{background:radial-gradient(circle at 50% 42%,color-mix(in srgb,#ffd24a 26%,#1a1d30),#0c0e18 72%)}.vPic.ph.r3 .vSpot{background:conic-gradient(from 180deg at 50% 0%,transparent 155deg,#ffd24a33 180deg,transparent 205deg)}
+.vPic.ph.r4{background:radial-gradient(circle at 50% 42%,#4a2a6a,#0c0e18 72%)}.vPic.ph.r4 .vSpot{background:conic-gradient(from 180deg at 50% 0%,transparent 150deg,#ff4fa344 170deg,#ffd24a44 190deg,transparent 210deg)}
+.vPic.ph.r4::before{content:'';position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 75% 22%,#fff,transparent),radial-gradient(2px 2px at 64% 70%,#ffd24a,transparent),radial-gradient(1.5px 1.5px at 30% 75%,#fff,transparent);animation:vTw 2.4s ease-in-out infinite alternate}
+@keyframes vTw{from{opacity:.3}}
+.vMark{position:absolute;z-index:1;left:0;right:0;bottom:8%;text-align:center;font:900 13px/1 'Arial Black',Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#ffffff38;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+.vTier{position:absolute;z-index:2;top:10px;left:10px;font-style:normal;font-size:10px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 9px;backdrop-filter:blur(6px);border:1px solid #ffffff22;background:#0009;color:#c9d0f0}
+.vTier.t1{color:#9fd6ff;border-color:#9fd6ff55}.vTier.t2{color:#ffd24a;border-color:#ffd24a66}
+.vTier.t3{color:#2a1a00;background:linear-gradient(90deg,#ffe9a0,#f0b323);border-color:transparent}
+.vTier.t4{color:#fff;background:linear-gradient(90deg,#8a3cff,#ff4fa3,#ffb02e);border-color:transparent;box-shadow:0 0 14px #ff4fa366}
+.vOwn{position:absolute;z-index:2;top:10px;right:10px;display:inline-flex;align-items:center;gap:4px;background:#bdff46;color:#13260a;border-radius:999px;padding:4px 9px 4px 7px;font-size:11px;font-weight:900;box-shadow:0 2px 10px #0008}
+.vOwn .vUi{width:13px;height:13px}
+.vCard.home .vOwn{background:#3ee0a1;color:#05261a}
+.vInfo{display:flex;flex-direction:column;gap:3px;padding:12px 14px 14px;flex:1}
+.vInfo small{color:color-mix(in srgb,var(--cc) 70%,#aab3d6);font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.vInfo b{font-size:15px;line-height:1.25}
+.vInfo em{font-style:normal;color:#ffd24a;font-weight:900;font-size:17px;margin:4px 0 10px;letter-spacing:-.2px}
+.vBuy{margin-top:auto;background:linear-gradient(180deg,#d4ff6e,#9be61e);color:#13260a;border:0;border-radius:12px;padding:10px;font-weight:900;font-size:14px;box-shadow:0 4px 14px #9be61e33,inset 0 1px 0 #fff8;transition:filter .2s,transform .2s}
+.vBuy:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.vNeed{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.vNeed span{font-size:12px;color:#8f98c2}.vNeed span b{color:#c9d0f0}
+.vBar{height:6px;border-radius:99px;background:#0b0d16;overflow:hidden;border:1px solid #ffffff0d}
+.vBar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7d8cff,#bdff46)}
+.vOwnBtns{display:flex;gap:6px;margin-top:auto}
+.vOwnBtns button{flex:1;border:0;border-radius:11px;padding:9px 6px;font-size:13px;font-weight:900;background:linear-gradient(180deg,#5af0b6,#28c98a);color:#05261a}
+.vOwnBtns .vSell{background:#22263a;color:#ffb0b0;border:1px solid #ff8a8a33}
+.vOwnBtns .vSell:hover{background:#2e2233}
+.vConfirm{margin-top:auto;display:flex;flex-direction:column;gap:8px;font-size:13px;color:#e8ecff;background:#0c0e18;border:1px solid #ffd24a44;border-radius:12px;padding:10px;animation:vPop .2s}
+.vConfirm b{color:#ffd24a}
+.vConfirm div{display:flex;gap:6px}.vConfirm button{flex:1;border:0;border-radius:10px;padding:8px;font-weight:900;background:#262b42;color:#fff}
+.vYes{background:linear-gradient(180deg,#d4ff6e,#9be61e)!important;color:#13260a!important;border:0;border-radius:12px;padding:10px 18px;font-weight:900}
+.vYes.red{background:linear-gradient(180deg,#ff9a9a,#e05555)!important;color:#2a0505!important}
+@keyframes vPop{from{transform:scale(.96);opacity:0}}
+.vEmpty{display:flex;flex-direction:column;align-items:center;gap:8px;color:#8f98c2;text-align:center;padding:34px 20px}
+.vEmpty .vIco.big{width:70px;height:70px;color:#3a4160}
+.vEmpty.big{border:1px dashed #2f3550;border-radius:20px;margin-top:10px;padding:46px 20px}.vEmpty h3{margin:4px 0 0;color:#fff;font-size:20px}.vEmpty p{margin:0;max-width:420px}
+
+/* Celebración de compra */
+.vWin{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:#05060cdd;backdrop-filter:blur(6px);animation:vFade .25s;border-radius:inherit;overflow:hidden}
+@keyframes vFade{from{opacity:0}}
+.vWinRays{position:absolute;inset:0;pointer-events:none}
+.vWinRays::before{content:'';position:absolute;left:50%;top:50%;width:1600px;height:1600px;margin:-800px;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--cc) 18%,transparent) 0 8deg,transparent 8deg 20deg);animation:vSpin 22s linear infinite;mask:radial-gradient(closest-side,#000 10%,transparent 70%);-webkit-mask:radial-gradient(closest-side,#000 10%,transparent 70%)}
+@keyframes vSpin{to{transform:rotate(360deg)}}
+.vWinRays i{position:absolute;top:-20px;left:var(--x);width:8px;height:14px;border-radius:2px;background:hsl(var(--h) 95% 62%);transform:rotate(var(--r));animation:vDrop 2.6s var(--d) cubic-bezier(.3,.6,.5,1) forwards;opacity:0}
+@keyframes vDrop{0%{opacity:1;transform:translateY(0) rotate(var(--r))}100%{opacity:0;transform:translateY(90vh) rotate(calc(var(--r) + 540deg))}}
+.vWinBox{position:relative;width:min(380px,88%);text-align:center;background:linear-gradient(180deg,#1d2136,#121524);border:1px solid color-mix(in srgb,var(--cc) 60%,transparent);border-radius:26px;padding:22px 22px 20px;box-shadow:0 0 80px color-mix(in srgb,var(--cc) 35%,transparent),0 30px 60px #000c;animation:vRise .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes vRise{from{transform:translateY(30px) scale(.85);opacity:0}}
+.vWinBox>small{color:var(--cc);font-weight:900;letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.vWinBox h2{margin:4px 0 12px;font-size:38px;font-weight:900;background:linear-gradient(180deg,#fff,#ffd24a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.vWinBox .vPic{border-radius:18px;border:1px solid #ffffff14}
+.vWinName{margin:14px 0 2px;font-size:19px;font-weight:900}.vWinName span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cc)}
+.vWinPrice{margin:0 0 16px;color:#ffd24a;font-weight:900;font-size:18px;display:flex;justify-content:center;align-items:center;gap:8px}
+.vWinPrice .vTier{position:static}
+.vWinBtns{display:flex;flex-direction:column;gap:8px}.vWinBtns button{border:0;border-radius:12px;padding:11px;font-weight:900;background:#262b42;color:#fff}
+
+/* Mi vida · portada */
+.vHero{position:relative;overflow:hidden;border-radius:24px;padding:20px 24px 22px;min-height:330px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border:1px solid #3a3560;margin-bottom:16px;
+ background:linear-gradient(180deg,#0b0a1f 0%,#2a1d5c 45%,#b4537a 82%,#f5a65b 100%)}
+.vHero.art{background:linear-gradient(90deg,#000b 0%,#0005 45%,#0000 70%),linear-gradient(180deg,#0006 0%,#0000 30%,#000a 72%,#000e 100%),var(--bg) center/cover}
+.vHero>.vSky{position:absolute;z-index:0;left:0;right:0;bottom:0;width:100%;height:78%;fill:#0d0c20;stroke:none;opacity:1}
+.vSky rect{stroke:none}
+.vSky .w{fill:#ffd98a;opacity:.7}
+.vHero::before{content:'';position:absolute;inset:0;background:radial-gradient(2px 2px at 12% 18%,#fff9,transparent),radial-gradient(1.5px 1.5px at 30% 8%,#fff8,transparent),radial-gradient(2px 2px at 64% 14%,#fffa,transparent),radial-gradient(1.5px 1.5px at 82% 24%,#fff7,transparent),radial-gradient(1.5px 1.5px at 48% 26%,#fff6,transparent),radial-gradient(90px 90px at 86% 22%,#ffe9c055,transparent);pointer-events:none}
+.vHero.art::before{display:none}
+.vHero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,#07080fcc,transparent);pointer-events:none}.vHero.art::after{height:55%;background:linear-gradient(0deg,#07080fee,transparent)}
+.vHero:not(.art){min-height:380px}
+.vHero>*{position:relative;z-index:1}
+.vHeroTop{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vWhere{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:#0008;border:1px solid #ffffff22;backdrop-filter:blur(8px);border-radius:999px;padding:6px 14px;font-size:13px;color:#e8ecff}
+.vWhere .vUi{width:15px;height:15px;color:#3ee0a1}
+.vBack{background:#0008;border:1px solid #ffffff22;color:#fff;border-radius:999px;padding:6px 14px;font-weight:800;backdrop-filter:blur(8px)}
+.vWho{display:flex;align-items:center;gap:18px}
+.vWhoTxt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0}
+.vWho h2{margin:0;font-size:34px;letter-spacing:-.5px;text-shadow:0 2px 14px #000c}
+.vStatus{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#ffd24a;background:#000a;border:1px solid #ffd24a55;border-radius:999px;padding:3px 10px 3px 7px}
+.vStatus .vUi{width:14px;height:14px}
+.vLvl{width:min(340px,60vw);margin-top:6px}.vLvl small{display:block;margin-top:5px;font-size:12px;color:#c9d0f0}.vLvl small b{color:#ffd24a}
+.vLvl .vBar{height:7px;background:#0009}.vLvl .vBar i{background:linear-gradient(90deg,#f0b323,#ffe07a);box-shadow:0 0 10px #ffd24a88}
+.vTopLvl{color:#ffd24a;font-weight:800}
+.vLink{margin-top:6px;background:none;border:0;color:#ffffffaa;padding:0;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+.vLink:hover{color:#fff}
+.vRen{display:flex;gap:6px;margin-top:8px}.vRen input{background:#000b;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px}.vRen .vYes{padding:8px 14px}
+.vAva{position:relative;display:grid;place-items:center;flex:0 0 auto;border-radius:50%;background:linear-gradient(135deg,#7d8cff,#c58cff);color:#fff;overflow:hidden;box-shadow:0 0 0 2px #0c0e16,0 0 0 4px #ffffff33}
+.vAva img{width:100%;height:100%;object-fit:cover}.vAva b{font-weight:900;text-shadow:0 1px 4px #0006}
+.vAva.s2,.vAva.s3{box-shadow:0 0 0 3px #0c0e16,0 0 0 6px #9fd6ff}
+.vAva.s4,.vAva.s5{box-shadow:0 0 0 3px #0c0e16,0 0 0 6px #ffd24a,0 0 24px #ffd24a66}
+.vAva.s6,.vAva.s7{box-shadow:0 0 0 3px #0c0e16,0 0 0 6px #ff4fa3,0 0 30px #ff4fa388}
+.vStats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.vStats div{position:relative;background:#0a0b14b8;border:1px solid #ffffff1a;border-radius:16px;padding:12px 14px 12px 46px;backdrop-filter:blur(10px)}
+.vStats .vUi{position:absolute;left:14px;top:50%;margin-top:-10px;width:20px;height:20px;color:#8f98c2}
+.vStats .hl{border-color:#ffd24a66;background:linear-gradient(135deg,#3a2c0acc,#0a0b14cc)}.vStats .hl .vUi{color:#ffd24a}
+.vStats small{display:block;color:#aab3d6;font-size:12px}.vStats b{display:block;font-size:19px;letter-spacing:-.3px;white-space:nowrap}
+.up{color:#7dff9a}.down{color:#ff8a8a}
+
+/* Vitrina de trofeos */
+.vShelf{background:linear-gradient(180deg,#191628,#120f1d);border:1px solid #3a3050;border-radius:20px;padding:4px 18px 16px;margin-bottom:6px}
+.vH{display:flex;align-items:center;gap:8px;margin:20px 0 12px;font-size:18px}
+.vH .vUi,.vH .vIco{width:22px;height:22px;color:var(--cc,#ffd24a)}
+.vH small{color:#8f98c2;font-weight:600;font-size:13px}
+.vShelf .vH{margin-top:14px}
+.vShelfEmpty{margin:0;color:#8f98c2;font-size:14px;padding:14px;border:1px dashed #3a3050;border-radius:14px;text-align:center}
+.vCups{display:flex;gap:12px;flex-wrap:wrap;padding-bottom:10px;border-bottom:6px solid #2a2240;border-radius:0 0 4px 4px;box-shadow:0 8px 14px -8px #000}
+.vCupBox{display:flex;flex-direction:column;align-items:center;gap:2px;width:118px;padding:12px 8px 10px;border-radius:16px;background:radial-gradient(circle at 50% 30%,#ffffff10,transparent 70%)}
+.vCupBox b{font-size:13px;margin-top:4px}.vCupBox small{color:#aab3d6;font-size:12px;text-transform:capitalize}.vCupBox em{font-style:normal;color:#7dff9a;font-size:12px;font-weight:800}
+.vCup{width:54px;height:62px;filter:drop-shadow(0 6px 10px #0009)}
+.vCup.c1{--c1:#b8860b;--c2:#ffe98a}.vCup.c2{--c1:#8a93a6;--c2:#f4f7ff}.vCup.c3{--c1:#8a4a1c;--c2:#ffc08a}
+.vCupBox.p1 .vCup{filter:drop-shadow(0 0 14px #ffd24a88) drop-shadow(0 6px 10px #0009)}
+.vSect{margin-top:8px}
+.vGrid.own{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+
+/* Top */
+.vTopGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start}
+.vSeason{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:end;background:radial-gradient(500px 200px at 0 0,#ffd24a22,transparent 70%),linear-gradient(120deg,#1d1a2e,#121420);border:1px solid #ffd24a44;border-radius:20px;padding:18px 20px}
+.vSeason small{color:#ffd24a;font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.vSeason h2{margin:2px 0 0;font-size:28px;text-transform:capitalize}
+.vSeasonEnd{text-align:right}.vSeasonEnd b{display:block;font-size:22px}.vSeasonEnd small{letter-spacing:0;text-transform:none;color:#aab3d6;font-weight:600;font-size:12px}
+.vSeason .vBar{grid-column:1/-1;height:8px}.vSeason .vBar i{background:linear-gradient(90deg,#f0b323,#ffe07a)}
+.vSeason p{grid-column:1/-1;margin:2px 0 0;color:#aab3d6;font-size:13px;line-height:1.45}
+.vPodium{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end;margin:22px 0 10px}
+.vPod{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:#fff;padding:0;min-width:0}
+.vPod>b{font-size:15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:6px}
+.vPod>em{font-style:normal;font-weight:900;font-size:14px}
+.vPod .vAva.pod{transition:transform .25s}.vPod:hover .vAva.pod{transform:translateY(-4px)}
+.vPod.p1 .vAva{box-shadow:0 0 0 3px #0c0e16,0 0 0 6px #ffd24a,0 0 30px #ffd24a77}
+.vPod.p2 .vAva{box-shadow:0 0 0 3px #0c0e16,0 0 0 5px #dfe5f2}
+.vPod.p3 .vAva{box-shadow:0 0 0 3px #0c0e16,0 0 0 5px #e0915a}
+.vPod.empty{opacity:.45}.vPod.empty .vAva{background:#262b42}
+.vCrown{position:absolute;top:-24px;color:#ffd24a;filter:drop-shadow(0 0 8px #ffd24a)}.vCrown .vUi{width:30px;height:30px;fill:#ffd24a}
+.vStep{width:100%;margin-top:8px;border-radius:14px 14px 4px 4px;display:grid;place-items:center;border:1px solid #ffffff1a;border-bottom:0}
+.vStep span{font:900 30px/1 'Arial Black',Arial,sans-serif;color:#0006}
+.vPod.p1 .vStep{height:96px;background:linear-gradient(180deg,#ffe07a,#c98a10)}
+.vPod.p2 .vStep{height:70px;background:linear-gradient(180deg,#f4f7ff,#8a93a6)}
+.vPod.p3 .vStep{height:54px;background:linear-gradient(180deg,#ffc08a,#8a4a1c)}
+.vPod.me>b{color:#bdff46}
+.vRank{display:flex;flex-direction:column;gap:6px}
+.vRow{position:relative;display:flex;align-items:center;gap:12px;background:#141827;border:1px solid #242940;color:#fff;border-radius:14px;padding:8px 14px;text-align:left;width:100%;overflow:hidden;transition:border-color .2s}
+.vRow:hover{border-color:#4a5280}.vRow.me{border-color:#bdff4688;background:linear-gradient(90deg,#bdff4612,#141827 50%)}
+.vRow i{font-style:normal;font-weight:900;width:20px;color:#8f98c2;text-align:center}
+.vRow.rich:nth-child(1) i{color:#ffd24a}.vRow.rich:nth-child(2) i{color:#dfe5f2}.vRow.rich:nth-child(3) i{color:#e0915a}
+.vRow .vRn{flex:1;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vRn small{display:block;color:#8f98c2;font-size:11px;font-weight:700}
+.vRow>b{font-weight:900}
+.vRichBar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#0006}.vRichBar i{display:block;width:auto;height:100%;background:linear-gradient(90deg,#f0b323,#ffe07a)}
+.vPast{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#141827;border:1px solid #242940;border-radius:14px;padding:10px 14px;margin-bottom:6px}
+.vPast>b{text-transform:capitalize;min-width:130px}
+.vPast>div{display:flex;flex-wrap:wrap;gap:12px}
+.vPast span{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}.vPast span em{font-style:normal;color:#7dff9a;font-weight:800}
+.vPast .vCup{width:22px;height:26px;filter:none}
+.vWall{position:sticky;top:66px;background:linear-gradient(180deg,#151829,#10121d);border:1px solid #262b42;border-radius:20px;padding:2px 14px 14px}
+.vWall .vH{margin-top:14px}.vWall .vH .vUi{color:#ff4fa3}
+.vFeed{display:flex;flex-direction:column;gap:8px;max-height:calc(94vh - 200px);overflow:auto;scrollbar-width:thin}
+.vPost{display:flex;align-items:center;gap:10px;background:#0f1220;border:1px solid #232840;border-radius:14px;padding:9px 10px;font-size:13px;line-height:1.35;animation:vPop .3s}
+.vPost>div:not(.vPostPic){flex:1;min-width:0}.vPost p{margin:0}.vPost small{color:#8f98c2;font-size:11px}
+.vPost.win{border-color:#ffd24a44;background:linear-gradient(90deg,#ffd24a10,#0f1220 60%)}
+.vPost.buy{border-color:#bdff4633}.vPost.sell{border-color:#ff8a8a33}
+.vPostPic{width:46px;flex:0 0 46px}.vPostPic .vPic{border-radius:10px}.vPostPic .vMark,.vPostPic .vModel,.vPostPic .vSpot{display:none}.vPostPic .vPic.ph .vIco{width:62%;height:62%}.vPostPic .vPh{gap:0}.vPostPic .vPic::after{display:none}
+.vNote{display:flex;gap:8px;color:#8f98c2;font-size:13px;margin-top:18px;padding:12px 14px;border:1px dashed #2f3550;border-radius:14px}
+
+@media(max-width:1000px){.vStats{grid-template-columns:repeat(2,1fr)}.vBanner{padding:16px 20px}.vBanner .vIco.big{width:60px;height:60px}.vBanner h2{font-size:24px}}
+@media(max-width:900px){.vFeed{max-height:none}.vTopGrid{grid-template-columns:1fr}.vWall{position:static}}
+@media(max-width:760px){
+ dialog.vida{padding:10px 10px 0;width:100%;height:100vh;max-height:100vh;border-radius:0}dialog.vida #body{height:calc(100vh - 60px)}
+ .vTabs button{font-size:13px;padding:9px 4px;gap:5px}.vTabs .vUi{width:16px;height:16px}
+ .vShopTop{flex-wrap:wrap}.vCash{flex:1;justify-content:center;padding:10px 14px}.vSearchBox{flex-basis:100%;order:4}.vTools{flex-basis:100%;order:3}.vTools .vPill{flex:1;padding:9px}.vBanner p{font-size:13px}
+ .vCats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -10px 12px;padding:0 10px 2px}.vCats button{flex:0 0 auto}
+ .vBanner{padding:16px}.vBanner .vIco.big{width:54px;height:54px}.vBanner h2{font-size:22px}
+ .vGrid,.vGrid.own{grid-template-columns:repeat(2,1fr);gap:10px}.vInfo{padding:10px}.vInfo b{font-size:13px}.vInfo em{font-size:15px}
+ .vHero{padding:14px;min-height:300px}.vWho{gap:12px}.vWho h2{font-size:24px}.vWho .vAva{width:62px!important;height:62px!important}
+ .vStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vStats div{padding:10px 10px}.vStats .vUi{display:none}.vStats b{font-size:15px}.vStats small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ header .bar small{display:none}}
+.vNavBtn.in{color:#bdff46}
+.vLoginBox{max-width:420px;margin:10px auto;display:flex;flex-direction:column;gap:10px;text-align:center;align-items:stretch}
+.vLoginBox .vAva{margin:0 auto}.vLoginBox h2{margin:0}.vLoginBox p{color:#c9d0f0}
+.vGoogle{background:#fff;color:#1d1d1d;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:15px}
+.vOr{color:#8f98c2;font-size:13px}
+#vGuest{background:#0e1120;border:1px solid #3a4160;color:#fff;border-radius:12px;padding:11px 14px;font-size:15px}
+.vGuestBtn{background:#2b2f4d;color:#fff;border:1px solid #4a5280;border-radius:12px;padding:11px;font-weight:800}
+.vGuestBtn.out{background:none;color:#ff8a8a;border-color:#ff8a8a55}
+.vLoginBox small{color:#8f98c2;line-height:1.4}
+
+.vPic.has{background:#0c0e18}.vPic.has::after{content:'';position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,#131624cc,transparent);pointer-events:none}
+.vCredit{margin:22px 0 4px;text-align:center;font-size:11px;color:#6c7499}.vCredit a{color:#8f98c2}
+.vWinBox .vPic{aspect-ratio:4/3}
+
+:root{--v57:url(arte/vertice/57.png);--v58:url(arte/vertice/58.png);--v59:url(arte/vertice/59.png);--v60:url(arte/vertice/60.png);--v61:url(arte/vertice/61.png);--v62:url(arte/vertice/62.png);--v63:url(arte/vertice/63.png);--v64:url(arte/vertice/64.png);--v65:url(arte/vertice/65.png);--v66:url(arte/vertice/66.png);--v67:url(arte/vertice/67.png);--v68:url(arte/vertice/68.png);--v69:url(arte/vertice/69.png);--v70:url(arte/vertice/70.png);--v71:url(arte/vertice/71.png);--v72:url(arte/vertice/72.png);--v73:url(arte/vertice/73.png);--v74:url(arte/vertice/74.png);--v75:url(arte/vertice/75.png);--v76:url(arte/vertice/76.png);--vcover0:url(arte/vertice/portada0.jpg);--vcover1:url(arte/vertice/portada1.jpg);--vcover2:url(arte/vertice/portada2.jpg);--vcover3:url(arte/vertice/portada3.jpg);--vbonus0:url(arte/vertice/bono0.jpg);--vbonus1:url(arte/vertice/bono1.jpg);--vland0:url(arte/vertice/escena0.jpg);--vland1:url(arte/vertice/escena1.jpg)}/*endcss*/</style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><small>Solo dinero ficticio</small><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
 <main><section class=hero><b class=tag>✦ BONO DIARIO</b><h1>$50.000 <span>CLP</span></h1><p>Saldo ficticio gratis cada 24 horas</p><button class=lime id=claim></button></section>
 <nav id=nav></nav><h2 id=heading></h2><section id=grid><p>Para ver las máquinas abre <a href="RasWin.html">RasWin.html</a>.</p></section><footer>RasWin · Simulador con pesos chilenos ficticios · Sin depósitos, compras ni retiros</footer></main>
@@ -798,10 +1099,10 @@ function wallet(){resetSessionView();stopMusic(); $('title').textContent='Mi bil
 $('wallet').onclick=wallet
 $('closeBtn').onclick=()=>$('modal').close();$('modal').addEventListener('close',()=>render());$('modal').oncancel=e=>{if(busy||hand)e.preventDefault()}
 const cats=['Todos','Tragamonedas','Mesa','Favoritos','Recientes','Nuevos']
-$('nav').innerHTML=cats.map((n,i)=>'<button onclick="cat='+i+';render()">'+icon(i===5?4:i)+' '+n+'</button>').join('')+'<select id=studio aria-label="Estudio" onchange="render()"><option>Estudios</option><option>Sol</option><option>Nova</option><option>Bruma</option><option>RasWin Mesa</option><option>Prisma</option><option>Expedición</option><option>RasWin Gold</option><option>Horizonte</option></select><input id=search placeholder="Juegos o bonos…" type=search>'
+$('nav').innerHTML=cats.map((n,i)=>'<button onclick="cat='+i+';render()">'+icon(i===5?4:i)+' '+n+'</button>').join('')+'<select id=studio aria-label="Estudio" onchange="render()"><option>Estudios</option><option>Sol</option><option>Nova</option><option>Bruma</option><option>RasWin Mesa</option><option>Prisma</option><option>Expedición</option><option>RasWin Gold</option><option>Horizonte</option><option>Vértice</option></select><input id=search placeholder="Juegos o bonos…" type=search>'
 $('search').oninput=render
 function render(){let norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=norm($('search').value.trim());document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===cat));$('heading').innerHTML=icon(4)+' '+(q?'Resultados':cat?cats[cat]:'Juegos destacados')
-$('grid').innerHTML=(cat===4?state.recent:[...hList(20).map(i=>37+i),35,36,32,33,34,29,30,31,21,22,23,24,25,26,27,28,20,16,17,18,19,0,1,2,3,12,13,4,5,6,7,14,15,8,9,10,11]).filter(i=>[true,!!games[i],!games[i],state.fav.includes(i),state.recent.includes(i),i>=21][cat]&&(!$('studio').selectedIndex||$('studio').selectedIndex===1+(i>=37?7:i>=29?6:i>=21?5:Math.min(4,Math.floor(i/4))))&&norm(names[i]+' '+(games[i]?games[i].slice(3,5).join(' '):'Mesa')).includes(q)).map(i=>'<article><button class=tile onclick="play('+i+')"><span data-g="'+i+'" class="art '+(i>=29?'newArt coverArt':i>=21?'newArt expeditionArt':i===20?'phoenix':i>=16?'newArt':'')+'" style="'+(i>=29?coverStyle(i,0):'background-position:'+((i>=21?i-21:i)%4*100/3)+'% '+((i>=21?(i>=25?200/3:0):i>=16?100:Math.floor(i/4)*100/3))+'%')+'">'+(i>=16&&i<20?'<i style="background-position:'+([0,0,1,2][i-16]*100/7)+'% '+((i-12)*100/7)+'%"></i>':'')+(state.free[i]?'<b class=freeTag>'+state.free[i].n+' gratis</b>':'')+'</span>'+names[i]+'</button><small>'+['Sol','Nova','Bruma','RasWin','Prisma','Expedición','RasWin Gold','Horizonte'][(i>=37?7:i>=29?6:i>=21?5:Math.min(4,Math.floor(i/4)))]+' · '+(games[i]?games[i][3]:'Mesa')+'</small><button aria-label="Favorito" class="heart '+(state.fav.includes(i)?'on':'')+'" onclick="fav('+i+')">'+icon(3)+'</button></article>').join('')||'<p>Sin juegos aquí todavía.</p>';applyCovers()}
+$('grid').innerHTML=(cat===4?state.recent:[...(games[57]?hList(20).map(i=>57+i):[]),...hList(20).map(i=>37+i),35,36,32,33,34,29,30,31,21,22,23,24,25,26,27,28,20,16,17,18,19,0,1,2,3,12,13,4,5,6,7,14,15,8,9,10,11]).filter(i=>[true,!!games[i],!games[i],state.fav.includes(i),state.recent.includes(i),i>=21][cat]&&(!$('studio').selectedIndex||$('studio').selectedIndex===1+(i>=57&&i<=76?8:i>=37?7:i>=29?6:i>=21?5:Math.min(4,Math.floor(i/4))))&&norm(names[i]+' '+(games[i]?games[i].slice(3,5).join(' '):'Mesa')).includes(q)).map(i=>'<article><button class=tile onclick="play('+i+')"><span data-g="'+i+'" class="art '+(i>=29?'newArt coverArt':i>=21?'newArt expeditionArt':i===20?'phoenix':i>=16?'newArt':'')+'" style="'+(i>=29?coverStyle(i,0):'background-position:'+((i>=21?i-21:i)%4*100/3)+'% '+((i>=21?(i>=25?200/3:0):i>=16?100:Math.floor(i/4)*100/3))+'%')+'">'+(i>=16&&i<20?'<i style="background-position:'+([0,0,1,2][i-16]*100/7)+'% '+((i-12)*100/7)+'%"></i>':'')+(state.free[i]?'<b class=freeTag>'+state.free[i].n+' gratis</b>':'')+'</span>'+names[i]+'</button><small>'+['Sol','Nova','Bruma','RasWin','Prisma','Expedición','RasWin Gold','Horizonte','Vértice'][(i>=57&&i<=76?8:i>=37?7:i>=29?6:i>=21?5:Math.min(4,Math.floor(i/4)))]+' · '+(games[i]?games[i][i>=57&&i<=76?4:3]:'Mesa')+'</small><button aria-label="Favorito" class="heart '+(state.fav.includes(i)?'on':'')+'" onclick="fav('+i+')">'+icon(3)+'</button></article>').join('')||'<p>Sin juegos aquí todavía.</p>';applyCovers()}
 function fav(i){state.fav=state.fav.includes(i)?state.fav.filter(x=>x!==i):[...state.fav,i];save();render()}
 const themes=['🦁👑💎🔥🌞🍀','🔮🪄🌙💜⚡💎','🦈⚓💰🐚💎🐟','🍬🍭🍩🍇🍓🍒','🐉🧧🏮💰🔥🎋','🐺🔺👁💎🐍🌞','🗿🌴🐍🍌🦜🌺','🐺❄🌙💎🌲🧊','7️⃣💎🍋🔔🍒🍇','🚀🪐🌙👽🌍⭐','🤠🌵💰🐎💎🪙','🍒🍊🍋🍇🔔🔥']
 const options=[['Rojo','Negro','Par','Impar','1–18','19–36',...Array.from({length:37},(_,i)=>'Número '+i)],['Menos de 7','Exactamente 7','Más de 7'],['Cara','Sello']]
@@ -1117,7 +1418,7 @@ async function runSlot(demo=false,buy=false){
  practice=demo||sandboxPlay;unit=demo?1000:bet;const forced=demo||buy
  $('preview').disabled=true;$('panel').style.display='flex'
  $('msg').textContent=demo?'Demostración · sin movimientos en tu saldo':buy?'Bono comprado':'Apuesta '+money(bet)
- shown=0;cancelAnimationFrame(rollFrame);$('payout').textContent='$0';$('payLabel').textContent=(demo||sandboxPlay)?'Simulación':'Premio';$('feed').replaceChildren();if(g>=37)return horizonRun(demo,buy);if(g>=29)return modernRound(demo,buy);if(g>=21)return expeditionRound(demo,buy);if(g===20)return phoenix(demo,buy);cue('spin');board=fresh();if(forced)sample()
+ shown=0;cancelAnimationFrame(rollFrame);$('payout').textContent='$0';$('payLabel').textContent=(demo||sandboxPlay)?'Simulación':'Premio';$('feed').replaceChildren();if(g>=57&&g<=76)return vRun(demo,buy);if(g>=37)return horizonRun(demo,buy);if(g>=29)return modernRound(demo,buy);if(g>=21)return expeditionRound(demo,buy);if(g===20)return phoenix(demo,buy);cue('spin');board=fresh();if(forced)sample()
  announce(games[g][3]);await animateBoard()
  const calc=()=>evaluateGrid(g,board),base=calc()
  let total=base.pay,bonus=base.trigger,detail=games[g][3],marks=base.lit
@@ -1368,7 +1669,7 @@ async function highlight(result,factor=1,prior=0){
  cells.forEach((c,i)=>c.classList.toggle('lit',ids.includes(i)))
  let pts=ids.map(i=>{let r=cells[i].getBoundingClientRect();return [r.left+r.width/2-bounds.left,r.top+r.height/2-bounds.top]})
  let layer=document.createElementNS('http://www.w3.org/2000/svg','svg');layer.setAttribute('class','rays')
- let line=[0,2,4,5,7,8,9,16,17,18,19].includes(g)&&ids.length<=5||g>=37&&![38,46,47,52].includes(g)&&(g-37)%3!==1
+ let line=(g>=57&&g<=76)||[0,2,4,5,7,8,9,16,17,18,19].includes(g)&&ids.length<=5||g>=37&&![38,46,47,52].includes(g)&&(g-37)%3!==1
  let shapes=line?'<polyline points="'+pts.map(p=>p.join(',')).join(' ')+'"/>':pts.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="'+bounds.width/games[g][0]*.42+'"/>').join('')
  layer.innerHTML=shapes;m.append(layer)
  for(let path of layer.children){let len=path.getTotalLength();path.style.strokeDasharray=len;path.animate([{strokeDashoffset:len},{strokeDashoffset:0}],235)}
@@ -1652,7 +1953,7 @@ MODERN.forEach((d,i)=>games[29+i]=d)
 const mSym=[['🏺','🔔','🪲','💎','👑','🪙','🌟'],['🎋','🏮','🐼','🍵','🧧','🌟','🎍'],['🧊','❄️','💧','🔷','💎','👑','🔮','🏆','💣','⚡']]
 // Carátulas y fondos: cuadrícula 4×4 en covers.webp (fila 1 = retratos, fila 2 = escenarios).
 const COVER=[[1,0,1,1],[0,0,0,1],[2,0,2,1]]
-function coverStyle(i,scene){if(i>=37)return hCover(i-37);const [px,py,sx,sy]=COVER[i-29],x=(scene?sx:px)*100/3,y=(scene?sy:py)*100/3;return 'background-image:var(--covers);background-size:400% 400%;background-position:'+x+'% '+y+'%'}
+function coverStyle(i,scene){if(i>=57&&i<=76)return vCover(i);if(i>=37)return hCover(i-37);const [px,py,sx,sy]=COVER[i-29],x=(scene?sx:px)*100/3,y=(scene?sy:py)*100/3;return 'background-image:var(--covers);background-size:400% 400%;background-position:'+x+'% '+y+'%'}
 const mCost=[95,29,30],MAXWIN=10000
 // Factores de calibración (los fija el simulador para acercarse a un RTP de ~95 %).
 const MK={k29:2.5,c29:2.5,k30:1.75,k31:.66}
@@ -1819,7 +2120,7 @@ function modernMount(){
  $('matrix').className='skin'+g
  $('event').textContent='Bono · '+bonus+''
  $('rules').textContent=rule+' Los pagos incluyen la apuesta y se redondean hacia abajo al final.'
- if(g>=37)hPaint(g-37,{a:hBase(g-37,true),lit:[],tags:{},motion:'score'})
+ if(g>=57&&g<=76)vMount();else if(g>=37)hPaint(g-37,{a:hBase(g-37,true),lit:[],tags:{},motion:'score'})
  else mShow(seq(w*h).map(()=>rnd(g===31?8:5)))
  $('rules').insertAdjacentHTML('afterend','<button id=preview>▷ Probar bono sin saldo</button>')
  $('preview').onclick=()=>runSlot(true)
@@ -2896,6 +3197,7 @@ const hRules=['Seis líneas, cuatro rectas y dos en V. Desde la izquierda, 3, 4 
 const hColors=['#ffac45','#74e6ff','#ffd664','#ff7496','#5eebc5','#d39cff']
 const hArt=[0,5,3,1,2,1,5,2,2,3,3,4,3,5,2,5,5,5,1,5]
 function hSymbol(k,v){
+ if(k>=20&&k<40)return vIcon(37+k,v)
  if(v<0)return ''
  if(v===7)return specialSymbol([19,18,0,31,25,11,9,5,2,28,27,16,3,17,24,6,22,26,29,20][k],[2,1,3,9,4,5,5,1,6,3,2,0,7,5,0,0,2,5,5,8][k])
  if(v===6)return '<span class="sprite specialArt sheet2" role="img" aria-label="WILD" style="background-position:'+((k%16)%4)*100/3+'% '+Math.floor(k%16/4)*100/3+'%"></span>'
@@ -3505,6 +3807,7 @@ const scoreTracks=[
 function soundtrack(){return g>=37?hMusic[g-37]:g>=20?scoreTracks[g-20]:track[themeId()]}
 const melodicModes=[[0,2,4,7,9,12,14,16],[0,1,5,7,8,12,13,17],[0,3,5,7,10,12,15,17],[0,4,6,7,11,12,16,18],[0,2,3,7,8,12,14,15]]
 function motif(){
+ if(g>=57&&g<=76)return vScores[g-57]
  const mode=melodicModes[g%5],step=1+Math.floor(g/5)
  return [0,2,4,1,3,5,4,2].map((v,i)=>mode[i===0?0:(v+step*(i%3))%8])
 }
@@ -4646,6 +4949,7 @@ render()
 {const m={100:'aviator',101:'gallina',102:'minas',103:'plinko',104:'crazytime'};for(const i in m){const d=window.CT_ARTDATA&&CT_ARTDATA['rapidos_'+m[i]];if(d)ARCADE[i].img=d}}
 render()
 
+const vManual=manualSpin;
 // RasWin · Rodillos reales para todas las tragamonedas.
 // Antes cada máquina dibujaba el tablero completo de golpe y cada símbolo "entraba" con un efecto (voltearse, deslizarse, aparecer).
 // Ahora, en cada giro nuevo, cada columna es un rodillo que baja con símbolos borrosos, frena con un pequeño rebote
@@ -5251,6 +5555,920 @@ function triesShow(n,max=3){
 }
 function triesHide(){const b=typeof document!=='undefined'&&$('triesBox');if(b){clearInterval(b._t);b.remove();removeEventListener('resize',triesPlace)}triesLast=null}
 if(typeof play==='function'){const p0=play;play=function(){triesHide();return p0.apply(this,arguments)}}
+
+// Vértice. La simulación no accede al DOM ni a la cartera.
+const VERT=[
+ ['Imperio del Inframundo','El rey de las almas','976cff',7,'Ataca con lanzas y llamas o consume un turno para duplicar el daño del siguiente golpe. A 12 y 24 de daño rompes una armadura y vences al rey.'],
+ ['El Tren del Último Oro','Atraco en marcha','ffae40',3,'Los lingotes se fijan. El bandido recauda los valores de su fila, la dinamita duplica los vecinos y el maquinista suma dos a toda la carga. Cada llegada repone tres intentos.'],
+ ['Los Tres Calderos','Poción triple','baff59',7,'Carga tres calderos con setas, varitas y libros. Al reunir cuatro ingredientes se activa su poder para el resto del bono. Combina comodines, duplicación y una repetición.'],
+ ['Laboratorio Mutante','Fusión celular','48ff98',7,'Cada muestra engendra un WILD fijo. Dos cultivos vecinos se fusionan en uno de nivel superior. Las líneas suman los niveles de sus WILD.'],
+ ['La Isla Perdida','Archipiélago','40e4d5',6,'Elige el dado corto o largo para avanzar por el mapa. Los puertos dan llaves, las islas pagan y los templos consumen llaves por tesoros.'],
+ ['Invasión Alienígena','Última colonia','a0ff41',7,'Defiende un flanco. Las naves conquistan parcelas y los astronautas las recuperan. Al final cada parcela humana paga y dominar el planeta da un extra.'],
+ ['El Circo Maldito','La carpa prohibida','ff547c',5,'Tres máscaras o un billete dorado abren un camerino dentro del giro. Elige el mago para revelar premios o la trapecista para encadenar saltos.'],
+ ['Reino de los Titanes','Impacto colosal','ffda8c',6,'Los martillos cargan el puño. Con cuatro cargas aparece un titán de 2×2. El siguiente impacto es de 3×3 y transforma las casillas en WILD.'],
+ ['Dimensión Paralela','Cruce de mundos','68edff',5,'Dos tableros pagan por separado. Elige el sentido del portal. Cada prisma de origen crea un WILD en la posición reflejada del otro mundo.'],
+ ['La Fábrica de Dulces','Cadena de montaje','ff87cb',8,'Elige el sentido de la cinta. Los dulces viajan al depósito. Dos del mismo nivel se funden en uno mayor. Cobra los que salen y la carga restante.'],
+ ['Asalto al Banco','Cuatro bóvedas','ff7061',3,'Cuatro cajas independientes. Una bolsa en la cerradura de cada caja abre la siguiente. Cada depósito reinicia los tres intentos compartidos. Se suman todos los valores al cerrar.'],
+ ['Dragones Elementales','Pacto ancestral','ffbc55',6,'Elige el elemento activo. Los dragones de su color cargan el pacto. Cada cuatro activan un poder permanente. Combina fuego, agua, tierra y viento.'],
+ ['Gravedad Cero','Órbita inversa','9e8aff',6,'Elige la gravedad. Los grupos de cuatro iguales conectados por lados explotan. Las piezas caen en esa dirección y la gravedad rota tras cada reacción, hasta seis.'],
+ ['El Coliseo','Arena de campeones','ff8656',6,'Elige al campeón de bronce o por el león. Los escudos abren duelos en cada columna. Empates para bronce. El vencedor aliado transforma el rodillo y aumenta el factor.'],
+ ['Ciudad Radiactiva','Zona de contagio','cbff30',6,'Elige contagio horizontal o vertical. La infección deja WILD fijos en casillas vecinas. Cada reactor adyacente desata un segundo contagio.'],
+ ['Expedición al Dorado','La ruta del jaguar','ffd463',7,'Elige selva o río. Reúne las reliquias de tu ruta y cruza tres regiones. Al completar la expedición se abre la cámara de oro.'],
+ ['Carnaval Cósmico','Lluvia de estrellas','ff80ef',5,'Elige un carril para la bola. Ocho rebotes deciden el casillero. Los premios extremos abren un segundo tablero con valores dobles.'],
+ ['El Alquimista','La gran transmutación','6dfcd0',7,'Guarda frascos, lavanda y sales. La poción cuesta dos de cada ingrediente y paga 4×. La piedra cuesta cinco de cada uno, paga 15× y convierte las piedras del giro en WILD. Los sobrantes también pagan.'],
+ ['Carrera Infernal','A toda máquina','ff5935',7,'Acelera o guarda nitro. Las ruedas impulsan tu coche, las banderas al rival. La gasolina carga el depósito. Cada adelantamiento y ganar la carrera dan premios.'],
+ ['La Torre del Destino','Piso celestial','89baff',7,'Escoge una mejora al ascender cada dos plantas. Suma WILD o multiplicador. En la azotea usa todas tus mejoras en un último giro doble.']
+]
+const vRange=n=>Array.from({length:n},(_,i)=>i),vSum=a=>a.reduce((x,y)=>x+y,0)
+const vPaths=[...vRange(4).map(y=>vRange(5).map(x=>5*y+x)),[0,6,12,8,4],[15,11,7,13,19]]
+const vCosts=[34,145,15,45,20,18,36,64,16,22,32,28,8,112,242,40,44,51,22,19]
+function vBase(r,force=false,k=0){
+ const a=vRange(20).map(()=>r(30)?r(6):6)
+ const cols=vRange(5)
+ const count=force||r(10000)<Math.round(6050/vCosts[k])?3:r(3)
+ for(let j=0;j<count;j++)a[cols.splice(r(cols.length),1)[0]+5*r(4)]=7
+ return a
+}
+function vLines(a,levels={}){
+ const groups=[]
+ for(const path of vPaths){
+  const sym=path.map(i=>a[i]).find(v=>v!==6),ids=[]
+  for(const i of path){if(a[i]===7||a[i]!==6&&a[i]!==sym)break;ids.push(i)}
+  if(ids.length>=3)groups.push({ids,n:[0,0,0,1,3,8][ids.length]*Math.max(1,vSum(ids.map(i=>levels[i]||0)))})
+ }
+ return {groups,lit:[...new Set(groups.flatMap(group=>group.ids))],pay:vSum(groups.map(g=>g.n))}
+}
+const vChoices=[
+ ['Táctica','Atacar','Cargar'],null,null,null,['Escoge un dado','1 – 3','1 – 6'],['Refuerzos','Oeste','Este'],null,null,['Portal de salida','Violeta → Azul','Azul → Violeta'],['Cinta','Izquierda','Derecha'],null,['Invocar','Fuego','Agua','Tierra','Viento'],['Gravedad','Abajo','Izquierda','Arriba','Derecha'],['Campeón','Bronce','León'],['Propagación','Horizontal','Vertical'],['Ruta','Selva','Río'],['Soltar bola','Izquierda','Centro','Derecha'],['Receta','Guardar','Poción','Piedra'],['Motor','Reservar','Usar nitro'],['Mejora','WILD','Factor']
+]
+function vStart(k){
+ return {k,t:0,left:VERT[k][3],power:1,n:0,m:0,z:0,counts:[0,0,0,0],fixed:{},belt:[1,0,2,0,1],zones:Array(20).fill(0),worlds:1}
+}
+function vAdjacent(i){return [i-5,i+5,...(i%5?[i-1]:[]),...(i%5<4?[i+1]:[])].filter(j=>j>=0&&j<20)}
+function vStep(s,c,r){
+ const k=s.k,frames=[],all=vRange(20),pick=a=>a[r(a.length)],roll=()=>all.map(()=>r(25)?r(6):6)
+ let a=roll(),boards=[a],pay=0,lit=[],tags={},msg='',track=[],factor=1,lines=true,levels={}
+ s.t++;s.left--
+ const ids=v=>all.filter(i=>a[i]===v),count=v=>ids(v).length,add=n=>pay+=n
+ const frame=(title,hot=[],rail=track,art=boards,labels=tags)=>frames.push({title,hot:[...hot],rail:[...rail],boards:art.map(b=>b.slice()),tags:{...labels},pay})
+ const wild=i=>{a[i]=6;lit.push(i)}
+ const randomWild=()=>wild(pick(all))
+ const fixed=()=>Object.keys(s.fixed).forEach(i=>{a[i]=6;tags[i]='×'+s.fixed[i]})
+ if(k===8)boards.push(roll())
+ if(k===1||k===10){
+  lines=false;boards=vRange(s.worlds).map(()=>Array(20).fill(-1));a=boards[0]
+  if(s.t===1){s.fixed[0]=2;s.fixed[6]=1;s.fixed[12]=3}
+  const sync=()=>{for(const [i,v] of Object.entries(s.fixed)){boards[Math.floor(i/20)][i%20]=k===1?4:2;tags[i]='×'+v}}
+  sync();frame('Intentos · '+(s.left+1))
+  const empty=vRange(20*s.worlds).filter(i=>!s.fixed[i])
+  let event='Sin depósito'
+  if(empty.length&&(s.t===1||r(100)<49)){
+   const i=k===10&&s.worlds<4&&!s.fixed[s.worlds*20-1]&&r(2)===0?s.worlds*20-1:pick(empty)
+   s.fixed[i]=1+r(5);s.left=3;lit.push(i);event='Depósito +'+s.fixed[i]+'×'
+   if(k===10&&i%20===19&&s.worlds<4){s.worlds++;boards.push(Array(20).fill(-1));event='Bóveda '+s.worlds+' abierta'}
+   if(k===1){
+    const job=r(3),near=job===0?all.filter(j=>Math.floor(j/5)===Math.floor(i/5)&&j!==i):job===1?vAdjacent(i):all
+    const hits=near.filter(j=>s.fixed[j]);lit.push(...hits)
+    event=['Bandido · suma la fila','Dinamita · vecinos ×2','Maquinista · carga +2'][job]
+    sync();a[i]=[1,2,0][job];frame(event,lit)
+    if(!job)s.fixed[i]+=vSum(hits.map(j=>s.fixed[j]))
+    else hits.forEach(j=>s.fixed[j]=job===1?s.fixed[j]*2:s.fixed[j]+2)
+   }
+  }
+  sync()
+  if(Object.keys(s.fixed).length===20*s.worlds)s.left=0
+  const bank=vSum(Object.values(s.fixed));if(!s.left)add(bank)
+  track=[k===1?'Tren':s.worlds+' bóvedas',bank+'×',s.left+' intentos'];msg=event
+ }else{
+  if(k===3||k===14){if(!Object.keys(s.fixed).length)s.fixed[12]=1;fixed()}
+  frame('Giro '+s.t+' · '+s.left+' restantes')
+  switch(k){
+   case 0:{
+    const hit=c&&s.left?0:(count(1)+count(4)+1)*s.power
+    s.power=hit?1:2;lit=ids(1).concat(ids(4));s.n+=hit
+    if(s.n>=12&&!s.m){s.m=1;add(5)}
+    if(s.n>=24){add(20+s.left*2);s.left=0}
+    msg=s.n>=24?'Rey vencido':hit?'Golpe −'+hit:'Ataque doble preparado'
+    track=['Armadura '+Math.max(0,12-s.n),'Vida '+Math.min(12,Math.max(0,24-s.n)),'Daño ×'+s.power];break}
+   case 2:{
+    for(let j=0;j<3;j++)s.counts[j]+=count(j)
+    const on=s.counts.map(n=>n>=4);track=['Setas','Varitas','Libros'].map((v,j)=>v+(on[j]?' ✓':' '+s.counts[j]+'/4'))
+    if(on[0])randomWild();if(on[1])factor=2
+    if(on[2]){let b=roll(),x=vLines(b);add(x.pay);frame('Hechizo extra · '+x.pay+'×',x.groups.flatMap(g=>g.ids),track,[b])}
+    msg=on.filter(Boolean).length+' poderes activos';break}
+   case 3:{
+    let i=pick(ids(3).length?ids(3):all.filter(j=>!s.fixed[j]));s.fixed[i]=1;wild(i)
+    for(const j of vAdjacent(i))if(s.fixed[j]){s.fixed[i]+=s.fixed[j];delete s.fixed[j];delete tags[j];a[j]=r(6);lit.push(j)}
+    levels=s.fixed;fixed();msg='Mutación de nivel '+s.fixed[i];track=['Cultivos '+Object.keys(s.fixed).length,'Potencia '+vSum(Object.values(s.fixed))];break}
+   case 4:{
+    let die=1+r(c?6:3);s.n+=die;let place=s.n%4
+    if(place===1)s.m++
+    const prize=place===0?3+s.m*4:place===1?0:place
+    if(!place)s.m=0;add(prize);track=['Dado '+die,'Casilla '+s.n,'Llaves '+s.m];msg=['Templo','Puerto','Isla','Oasis'][place]+' · '+prize+'×';break}
+   case 5:{
+    all.forEach(i=>{if(a[i]===0&&((i%5<2.5?0:1)!==c))s.zones[i]=-1;if(a[i]===1||a[i]===6)s.zones[i]=1;tags[i]=['OVNI','','Base'][s.zones[i]+1]})
+    lit=all.filter(i=>s.zones[i]===1);if(!s.left)add(lit.length+(lit.length===20?20:0))
+    track=['Colonia '+lit.length,'Invasión '+s.zones.filter(x=>x<0).length];msg='Sector '+(c?'este':'oeste')+' protegido';break}
+   case 6:{
+    if(count(2)>=3||count(5)){let prize=0
+     if(!c){for(let j=0;j<3;j++){const v=r(5);prize+=v;track.push(v+'×');frame('Truco '+(j+1),ids(5))}}
+     else{while(prize<16&&r(4)){prize=prize?prize*2:1;frame('Salto · '+prize+'×',ids(2),['Trapecio',prize+'×'])}}
+     add(prize);msg='Camerino · '+prize+'×'
+    }else msg='Carpa cerrada';break}
+   case 7:{
+    s.n+=count(1);if(s.n>=4){s.n-=4;let size=s.m?3:2;s.m=1;let start=r(6-size)+5*r(5-size)
+    for(let y=0;y<size;y++)for(let x=0;x<size;x++)wild(start+x+y*5);msg='Titán '+size+'×'+size}else msg='Carga del puño'
+    track=['Martillos '+s.n+'/4',s.m?'Coloso':'Titán'];break}
+   case 8:{
+    let n=0;boards[c].forEach((v,i)=>{if(v===3){boards[1-c][19-i]=6;lit.push(20*c+i,20*(1-c)+19-i);n++}})
+    track=['Violeta',c?'←':'→','Azul'];msg=n+' portales cruzados';break}
+   case 9:{
+    const exit=c?s.belt.pop():s.belt.shift();add(exit);const v=1+r(2);if(c)s.belt.unshift(v);else s.belt.push(v)
+    for(let j=0;j<4;j++)if(s.belt[j]&&s.belt[j]===s.belt[j+1]){s.belt[j+c]*=2;s.belt[j+1-c]=0}
+    if(!s.left)add(vSum(s.belt));track=s.belt.map(n=>n?n+'×':'·');msg='Salida '+exit+'×';break}
+   case 11:{
+    s.counts[c]+=count(c)+1
+    if(s.counts[0]>=4)factor=2
+    if(s.counts[1]>=4)randomWild()
+    if(s.counts[2]>=4)add(count(4))
+    if(s.counts[3]>=4)ids(5).forEach(wild)
+    track=['Fuego','Agua','Tierra','Viento'].map((n,j)=>n+(s.counts[j]>=4?' ✓':' '+s.counts[j]+'/4'))
+    msg='Fuego ×2 · Agua WILD · Tierra huevos · Viento escamas';break}
+   case 12:{
+    lines=false;let dir=c
+    for(let turn=1;turn<=6;turn++){
+     const seen=new Set(),hits=[]
+     for(const i of all)if(!seen.has(i)){
+      let cluster=[i];seen.add(i)
+      for(const j of cluster)for(const z of vAdjacent(j))if(!seen.has(z)&&a[z]===a[i]){cluster.push(z);seen.add(z)}
+      if(cluster.length>=4)hits.push(...cluster)
+     }
+     if(!hits.length)break
+     add((hits.length-3)*turn);frame('Reacción ×'+turn,hits,[['↓','←','↑','→'][dir]])
+     for(let j=0;j<(dir%2?4:5);j++){
+      const lane=dir%2?vRange(5).map(x=>j*5+x):vRange(4).map(y=>y*5+j)
+      if(dir===0||dir===3)lane.reverse()
+      const rest=lane.filter(i=>!hits.includes(i)).map(i=>a[i])
+      lane.forEach((i,x)=>a[i]=rest[x]??r(6))
+     }
+     dir=(dir+1)%4;frame('Cambio de gravedad',hits)
+    }
+    msg='En equilibrio';break}
+   case 13:{
+    let wins=0;for(const col of new Set(ids(3).map(i=>i%5))){
+     const left=1+r(6),right=1+r(6),ok=c?right>left:left>=right
+     const lane=vRange(4).map(i=>col+5*i)
+     if(ok){lane.forEach(wild);wins++}
+     frame('Columna '+(col+1)+' · '+(ok?'Victoria':'Derrota'),lane,['Bronce '+left,'León '+right])
+    }factor=1+wins;msg=wins+' duelos ganados';track=['×'+factor];break}
+   case 14:{
+    const origin=Object.keys(s.fixed).map(Number),spread=i=>{s.fixed[i]=1;wild(i)}
+    for(const i of origin)for(const j of vAdjacent(i)){
+     const reactor=a[j]===4
+     if(!s.fixed[j]&&((Math.abs(j-i)===1)!==!!c||reactor)){spread(j);if(reactor)vAdjacent(j).forEach(spread)}
+    }
+    fixed();tags={};track=[Object.keys(s.fixed).length+' / 20'];msg='Área contaminada';break}
+   case 15:{
+    lit=ids(c?4:1);s.n+=lit.length+(c?0:1)
+    if(s.n>=7&&s.m<3){s.n-=7;s.m++;add(s.m*3)}
+    if(s.m===3&&!s.z){s.z=1;add(15);all.filter(i=>i%5===2).forEach(wild)}
+    track=['Región '+s.m+'/3',s.m===3?'Cámara abierta':s.n+' / 7'];msg=c?'Río · guacamayos':'Selva · jaguares +1';break}
+   case 16:{
+    let lane=2+c*2
+    for(let level=1;level<=2;level++){
+     const route=[lane]
+     for(let j=0;j<8;j++){lane=lane===0?1:lane===8?7:lane+(r(2)?1:-1);route.push(lane)}
+     const prize=[12,6,3,2,1,2,3,6,12][lane]*level
+     add(prize);frame('Nivel '+level+' · '+prize+'×',[],[0,1,2,3,4,5,6,7,8].map(i=>i===lane?'●':'·'))
+     frames.at(-1).route=route
+     if(lane>1&&lane<7)break
+    }msg='Aterrizaje';break}
+   case 17:{
+    ;[1,3,4].forEach((v,j)=>s.counts[j]+=count(v))
+    const cost=[0,2,5][c]
+    if(c&&s.counts.slice(0,3).every(n=>n>=cost)){
+     for(let i=0;i<3;i++)s.counts[i]-=cost
+     add(c===1?4:15);if(c===2)ids(0).forEach(wild);msg=c===1?'Poción +4×':'Piedra +15×'
+    }else msg='Reserva de ingredientes'
+    if(!s.left)add(vSum(s.counts)*.25)
+    track=['Frascos','Flores','Sales'].map((n,i)=>n+' '+s.counts[i]);break}
+   case 18:{
+    const behind=s.n<=s.m;s.z+=count(4);s.n+=count(3)+1+(c?s.z:0);if(c)s.z=0;s.m+=count(2)+1+r(3)
+    if(behind&&s.n>s.m)add(3)
+    if(!s.left&&s.n>s.m)add(14)
+    track=['Tú '+s.n,'Rival '+s.m,'Nitro '+s.z];msg=s.n>s.m?'En cabeza':'A la caza';break}
+   case 19:{
+    if(s.t%2===1&&s.t>1)c?s.power++:s.n++
+    const pool=all.slice();for(let i=0;i<s.n+1;i++)wild(pool.splice(r(pool.length),1)[0])
+    factor=s.power*(s.left?1:2);track=['Piso '+s.t,'WILD '+(s.n+1),'×'+factor];msg=s.left?'Ascenso':'Azotea doble';break}
+  }
+ }
+ const wins=[]
+ if(lines)for(let j=0;j<boards.length;j++){
+  const score=vLines(boards[j],levels);add(score.pay*factor);wins.push(...score.groups.map(x=>({ids:x.ids.map(i=>i+j*20),n:x.n*factor})));lit.push(...score.groups.flatMap(x=>x.ids.map(i=>i+j*20)))
+ }
+ frame(msg,[...new Set(lit)])
+ frames.at(-1).wins=wins
+ return frames
+}
+
+
+// Vértice · adaptador del HUD. El saldo solo se liquida al cerrar la ronda.
+function vScene(k){return 'var(--vland'+Math.floor(k/10)+') '+k%2*100+'% '+Math.floor(k%10/2)*25+'%/202% 504%'}
+function vCover(id){const k=id-57;return 'background:var(--vcover'+Math.floor(k/5)+') '+k%5%3*50+'% '+Math.floor(k%5/3)*100+'%/300% 200%'}
+function vIcon(id,v){
+ if(v<0||v>8)return ''
+ return '<span class="sprite vIcon" role="img" aria-label="'+(['WILD','SCATTER','Personaje'][v-6]||'Símbolo '+(v+1))+'" style="background:var(--v'+id+') '+v%3*50+'% '+Math.floor(v/3)*50+'%/300% 300%"></span>'
+}
+const vBases=[98,123,196,207,247,116,155,82,220,330,130,165,185,110,147,262,294,174,92,233]
+VERT.forEach(([title,bonus,color,turns,detail],k)=>{
+ const id=k+57,win='Seis líneas de izquierda a derecha (cuatro filas y dos V). Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.'
+ const trig='Tres SCATTER en rodillos distintos activan el bono.'
+ const rule=turns+([1,10].includes(k)?' intentos iniciales. Solo pagan los depósitos en el bono. ':' giros gratis manuales. ')+(k===12?'Durante el bono se pagan grupos en lugar de líneas. ':'')+detail
+ names[id]=title;games[id]=[5,4,8,title,bonus,win+' '+trig+' '+rule,'#'+color]
+ INFO[id]={win,trig,bonus:rule};BUY[id]=vCosts[k]
+ hMusic[id-37]=[vBases[k],['triangle','sine','triangle','sine','triangle'][k%5],260+k*11]
+})
+function vMotif(k,phase){
+ const base=vBases[k],steps=[[0,3,7,12],[12,7,3,0],[0,7,14,19],[0,1,8,13],[0,4,9,16]][k%5]
+ steps.forEach((n,j)=>{const hz=base*2**((n+phase*3)/12)
+ note(hz,.12+k%4*.055,.032,['triangle','sine','square','triangle'][k%4],j*(.055+k*.004),hz*(k%2?1.03:.97))})
+}
+function vMount(){
+ const k=g-57,st=$('stage')
+ st.classList.add('vStage')
+ st.style.background='linear-gradient(#06041740,#0804198c),'+vScene(k)
+ st.style.setProperty('--vbonus',vScene(k).replace('--vland','--vbonus'))
+ st.style.setProperty('--vchar','var(--v'+g+')')
+ st.dataset.act=k
+ st.insertAdjacentHTML('afterbegin','<aside class="vCast" aria-hidden="true"></aside><aside id="vTrack"></aside>')
+ vPaint({boards:[vBase(rnd,false,k)],tags:{},hot:[],rail:[]})
+}
+function vPaint(f,spin=false){
+ const mx=$('matrix'),many=f.boards.length>1
+ const locked=i=>g===67&&i%20===19&&i===f.boards.length*20-1&&i<79&&f.boards.at(-1)[19]<0
+ const card=(v,i)=>'<div class="cell '+(v<0?'hEmpty ':'')+(f.hot.includes(i)?'lit vHit':'')+'">'+(locked(i)?'<i class="vLock" title="Cerradura">'+vIcon(g,0)+'</i>':vIcon(g,v))+(f.tags[i]?'<strong class="hValue">'+f.tags[i]+'</strong>':'')+'</div>'
+ mx.innerHTML=many?'<div class="hFleet vFleet">'+f.boards.map((b,j)=>'<section>'+b.map((v,i)=>card(v,i+20*j)).join('')+'</section>').join('')+'</div>':'<div class="hDeck" style="--cols:5">'+f.boards[0].map(card).join('')+'</div>'
+ if(many){
+  const strip=document.createElement('div');strip.className='vWorlds'
+  strip.innerHTML=f.boards.map((b,j)=>'<span>'+(g===65?['Mundo violeta','Mundo azul'][j]:'Bóveda '+(j+1)+' · '+vSum(b.map((_,i)=>parseInt((f.tags[20*j+i]||'×0').slice(1))))+'×')+'</span>').join('')
+  mx.append(strip)
+  if(f.boards.length===2){
+   const hint=document.createElement('div');hint.className='vHint'
+   hint.textContent=g===65?'Los prismas viajan al mundo opuesto':'Una bolsa en la caja fuerte abre otra bóveda'
+   mx.append(hint)
+  }
+ }
+ if(spin&&[58,67].includes(g)&&$('stage').classList.contains('vActive')){
+  mx.querySelectorAll('.hEmpty').forEach((e,j)=>e.animate([{background:'var(--glow)'},{background:'transparent'}],{duration:400,delay:450*(j/(20*f.boards.length))}))
+ }else if(spin){reelNew=true;reelAfterPaint('roll',many?null:f.boards[0])}
+ const track=$('vTrack')
+ if(f.rail.length)track.innerHTML=f.rail.map((v,i)=>'<span style="--vi:'+i+'">'+v+'</span>').join('')
+}
+function vDrama(k,s,f){
+ const track=$('vTrack'),stage=$('stage')
+ vTheatre(k,s,f)
+ stage.dataset.act=k
+ const meter=(label,n,d)=>'<small>'+label+'</small><progress max="'+d+'" value="'+n+'"></progress>'
+ const tokens=(a,ids)=>a.map((t,i)=>'<span>'+vIcon(g,ids[i])+t+'</span>').join('')
+ const rail=f.rail
+ if(k===0)track.innerHTML=meter('Rey · '+Math.max(0,24-s.n),Math.max(0,24-s.n),24)+'<span>Fuerza ×'+s.power+'</span>'
+ if(k===2||k===11||k===17)track.innerHTML=tokens(rail,k===17?[1,3,4]:[0,1,2,3])
+ if(k===4||k===15||k===19){
+  const n=k===4?s.n:k===15?s.m:s.t
+  track.innerHTML=rail.map(r=>'<span>'+r+'</span>').join('')+meter(['Ruta','Regiones','Torre'][[4,15,19].indexOf(k)],n,k===4?36:k===15?3:7)
+ }
+ if(k===9)track.innerHTML=tokens(rail,rail.map(x=>x==='·'? -1:Math.min(5,Math.log2(parseInt(x)))))
+ if(k===18)track.innerHTML=meter('Tú · '+s.n,s.n,Math.max(35,s.m,s.n))+meter('Rival · '+s.m,s.m,Math.max(35,s.m,s.n))+'<span>Nitro '+s.z+'</span>'
+ const cast=stage.querySelector('.vCast')
+ if(calm())return
+ const moves=['translateX(-12%) rotate(-8deg)','translateX(20%)','scale(1.2)','scaleX(.65)','translateY(-12%)','skew(-18deg)','rotateY(160deg)','translateY(20%)','scaleX(-1)','translateX(-28%)','rotate(-25deg)','scale(1.25)','rotate(120deg)','translateX(-25%)','skewY(-16deg)','translateY(-22%)','rotate(32deg)','scale(.6)','translateX(30%)','translateY(-35%)']
+ cast.animate([{transform:moves[k],filter:'brightness(2)'},{transform:'none'}],{duration:620,easing:'ease-out'})
+ for(const [j,el] of [...$('matrix').querySelectorAll('.vHit')].entries())el.animate([{transform:moves[k],filter:'brightness(1.9)'},{transform:'none'}],{duration:480,delay:Math.min(240,j*27)})
+}
+async function vPinball(f){
+ const field=document.createElement('div')
+ field.className='vPin'
+ field.innerHTML=vRange(8).map(y=>vRange(9).map(x=>'<i style="left:'+(6+x*11)+'%;top:'+(12+y*10)+'%"></i>').join('')).join('')+'<em>'+vIcon(g,2)+'</em>'
+ $('matrix').append(field)
+ const ball=field.querySelector('em')
+ for(const [j,x] of f.route.entries()){
+  ball.style.left=6+x*11+'%';ball.style.top=6+j*10+'%';note(370+x*38,.1,.025,'sine',0);await wait(145)
+ }
+ await wait(350);field.remove()
+}
+async function vRun(demo,buy){
+ const k=g-57,[,title]=VERT[k],a=vBase(rnd,demo||buy,k),result=vLines(a)
+ const hits=vRange(20).filter(i=>a[i]===7),st=$('stage')
+ let total=result.pay
+ $('vTrack').replaceChildren();st.classList.remove('vActive')
+ cue('spin');vPaint({boards:[a],hot:[],tags:{},rail:[]},true)
+ await wait(950);await highlight(result);counter(total)
+ if(hits.length>=3){
+  autoLeft=0;st.classList.add('vActive')
+  vPaint({boards:[a],hot:hits,tags:{},rail:[title]})
+  vMotif(k,0);await splash(title,practice?'PRÁCTICA':'BONO')
+  const s=vStart(k),hold=k===1||k===10
+  while(s.left){
+   const remain=s.left+(hold?' intentos':' giros')
+   announce(title+' · '+remain)
+   let opt=vChoices[k]
+   if(k===19&&(!s.t||s.t%2))opt=null
+   if(k===0&&s.left===1)opt=null
+   const pick=opt?await choose(opt[0]+' · '+remain,opt.slice(1)):0
+   await vManual(s.t+1)
+   const frames=vStep(s,pick,rnd)
+   for(const [i,f] of frames.entries()){
+    vPaint(f,i===0);announce(f.title+' · '+s.left+(hold?' intentos':' giros'))
+    if(i===0){await wait(940);continue}
+    vMotif(k,1);vDrama(k,s,f)
+    if(f.route)await vPinball(f)
+    if(f.wins?.length){
+     const pay=vSum(f.wins.map(w=>w.n))
+     await highlight({pay,groups:f.wins,lit:f.hot},1,total+f.pay-pay)
+    }
+    counter(total+f.pay)
+    if(f.pay&&i===frames.length-1&&!f.wins?.length){
+     const gain=document.createElement('b');gain.className='vGain';gain.textContent='+'+money(Math.floor(f.pay*unit))
+     $('matrix').append(gain)
+    }
+    await wait(i===frames.length-1?1060:710)
+    $('matrix').querySelector('.vGain')?.remove()
+   }
+   total+=frames.at(-1).pay
+  }
+  vMotif(k,2);await splash(title,practice?'SIMULACIÓN':'FIN DEL BONO',Math.floor(total*unit))
+ }
+ counter(total);fxBonusReset();st.classList.remove('vActive');$('vTrack').replaceChildren();announce('Fin de ronda · '+money(Math.floor(total*unit)))
+ if(demo){$('msg').textContent='Práctica terminada · saldo sin cambios';lock(false)}
+ else finish(total*unit,'Fin de ronda')
+ practice=false
+}
+
+// Motivos de ocho notas, intervalos en semitonos sobre vBases.
+const vScores=[
+ [0,7,3,1,0,-5,1,3],[0,4,7,9,12,7,4,2],[0,3,10,7,15,10,7,5],[0,1,6,7,13,6,1,-5],
+ [0,5,9,7,12,9,5,2],[0,6,1,8,12,6,1,7],[0,3,6,9,12,9,6,3],[0,0,7,3,12,7,5,3],
+ [0,12,2,14,5,17,2,14],[0,4,12,9,7,16,14,7],[0,3,5,6,7,3,10,7],[0,2,7,9,14,12,7,2],
+ [0,7,14,9,4,-3,4,9],[0,5,7,12,12,7,5,0],[0,1,0,-6,3,1,0,6],[0,3,5,7,10,12,10,5],
+ [0,7,11,14,19,14,11,7],[0,3,7,8,3,12,8,7],[0,0,3,5,0,7,10,12],[0,4,7,12,16,19,14,12]
+]
+
+// Acciones en coordenadas del tablero. Las animaciones no alteran el sorteo.
+function vTheatre(k,s,f){
+ const m=$('matrix'),box=m.getBoundingClientRect(),cells=m.querySelectorAll('.cell')
+ const xy=i=>{const b=cells[i].getBoundingClientRect();return [(b.left+b.width/2-box.left)*100/box.width,(b.top+b.height/2-box.top)*100/box.height]}
+ const tone=(from,to,d=.25,wave='sine',delay=0)=>note(from,d,.036,wave,delay,to)
+ const flight=(v,points,size=19,ms=680,delay=0)=>{
+  if(calm())return
+  const el=document.createElement('div')
+  el.className='vFlight';el.style.width=size+'%';el.innerHTML=vIcon(g,v);m.append(el)
+  const frames=points.map(([x,y,r=0,scale=1],j)=>({left:x+'%',top:y+'%',transform:'translate(-50%,-50%) rotate('+r+'deg) scale('+scale+')',opacity:j===0?0:1}))
+  const anim=el.animate([...frames,{...frames.at(-1),opacity:0}],{duration:ms,delay,fill:'both',easing:'ease-out'})
+  anim.onfinish=()=>el.remove()
+ }
+ const fire=(v,from,to,delay=0)=>flight(v,[from,[(from[0]+to[0])/2,Math.min(from[1],to[1])-6,20],to],16,580,delay)
+ const burst=(v,n=4)=>vRange(n).forEach(j=>fire(v,[50,50],[12+j*76/(n-1),j%2?81:22],j*38))
+ const cross=(a,b)=>{flight(a,[[0,40,-45],[42,50,12],[32,60,-14]],29);flight(b,[[100,40,35],[58,50,-14],[68,60,30]],29)}
+ switch(k){
+ case 0:
+  if(s.power===2){burst(4);tone(90,550)}else{f.hot.slice(0,4).forEach((i,j)=>fire(f.boards[0][i],xy(i),[93,35],j*63));tone(190,38,.38,'triangle')}
+  break
+ case 1:
+  if(f.hot.length){const target=xy(f.hot[0]);f.hot.slice(1).forEach(i=>fire(4,xy(i),target));tone(390,660);tone(550,780,.2,'triangle',.16)}
+  break
+ case 2:case 11:case 17:
+  for(const j of [0,1,2]){let v=k===17?[1,3,4][j]:j,i=f.boards[0].indexOf(v);if(i>=0)fire(v,xy(i),[8,25+j*25],j*80)}
+  tone(k===2?330:k===11?150:610,k===11?60:870,.3,'sine');break
+ case 3:
+  if(f.hot.length){const p=xy(f.hot[0]);f.hot.slice(1).forEach(i=>fire(3,xy(i),p));flight(6,[[...p,0,.3],[...p,360,1.6],[...p,360,1]],20);tone(150,920)}
+  break
+ case 4:case 15:case 19:{
+  const n=k===4?s.n%5:k===15?s.m:s.t
+  const x=k===19?50:12+17*n,y=k===19?90-n*10:40+20*(n%2)
+  flight(k===4?0:k===15?2:4,[[x-10,y+22,0,.4],[x,y-10,-10],[x,y,0,1.2]],25)
+  tone(210+n*35,440+n*60,.36,'triangle');break}
+ case 5:cross(0,1);tone(1180,120,.24,'sawtooth');break
+ case 6:flight(f.title.includes('Salto')?8:0,[[50,88,0,.4],[50,22,180],[50,45,360]],29);tone(330,1200,.21);break
+ case 7:{
+  const j=f.boards[0].findIndex((v,i)=>v===6&&f.hot.includes(i))
+  if(j>=0&&f.title.startsWith('Titán')){
+   const size=f.title.includes('3')?3:2,pts=f.hot.slice(0,size*size).map(xy)
+   const x=vSum(pts.map(a=>a[0]))/pts.length,y=vSum(pts.map(a=>a[1]))/pts.length
+   flight(0,[[x,0,0,.45],[x,y,0,1.08],[x,y]],size*20,950);tone(190,32,.55,'triangle')
+  }break}
+ case 8:
+  for(let j=0;j<f.hot.length-1;j+=2)fire(3,xy(f.hot[j]),xy(f.hot[j+1]),j*26)
+  tone(830,220);tone(220,830,.23,'triangle',.18);break
+ case 9:
+  s.belt.forEach((v,j)=>{if(v)flight(Math.log2(v),[[j*20,86],[10+j*20,80,180],[10+j*20,80,360]],16,540,j*41)})
+  tone(290,610,.11);break
+ case 10:
+  if(f.hot.length){fire(2,[50,0],xy(f.hot[0]));tone(240,105,.18,'square')}
+  if(f.title.includes('abierta'))burst(3);break
+ case 12:
+  if(f.title.includes('Reacción')){for(const i of f.hot)fire(f.boards[0][i],xy(i),[50,50]);tone(630,50,.4)}break
+ case 13:if(f.title.startsWith('Columna')){cross(0,1);tone(700,200,.16,'triangle');tone(1450,900,.23,'sine',.17)}break
+ case 14:for(const i of f.hot.slice(0,6))fire(4,[50,60],xy(i));tone(480,450,.14,'square');break
+ case 16:tone(800,1150,.13);break
+ case 18:{
+  const scale=75/Math.max(s.n,s.m,8)
+  for(let j=0;j<2;j++){let x=10+(j?s.m:s.n)*scale,y=35+30*j;flight(j?8:0,[[0,y],[x*.6,y],[x,y]],22,850)}
+  tone(70,330,.48,'sawtooth');break}
+ }
+}
+
+const TIENDA_ART=new Map([["296gtb","296gtb.jpg"],["750s","750s.jpg"],["911s","911s.jpg"],["africatwin","africatwin.jpg"],["airpods_pro2","airpods_pro2.jpg"],["alpaca","alpaca.jpg"],["antartica","antartica.jpg"],["ap_royaloak","ap_royaloak.jpg"],["arabe","arabe.jpg"],["atico_ny","atico_ny.jpg"],["azimut68","azimut68.jpg"],["balenciaga","balenciaga.jpg"],["bayliner","bayliner.jpg"],["bbj","bbj.jpg"],["beneteau","beneteau.jpg"],["benetti_oasis","benetti_oasis.jpg"],["bengali","bengali.jpg"],["bespoke","bespoke.jpg"],["birkin","birkin.jpg"],["blue_origin","blue_origin.jpg"],["bose_qc","bose_qc.jpg"],["botilleria","botilleria.jpg"],["breitling","breitling.jpg"],["bulldog","bulldog.jpg"],["bvlgari_serpenti","bvlgari_serpenti.jpg"],["byd_seal","byd_seal.jpg"],["cabana_prefab","cabana_prefab.jpg"],["cabana_pucon","cabana_pucon.jpg"],["cadena_oro","cadena_oro.jpg"],["canada_goose","canada_goose.jpg"],["cartier_love","cartier_love.jpg"],["cartier_santos","cartier_santos.jpg"],["casa_chicureo","casa_chicureo.jpg"],["casa_florida","casa_florida.jpg"],["casa_frutillar","casa_frutillar.jpg"],["casa_maipu","casa_maipu.jpg"],["casa_rodante","casa_rodante.jpg"],["casa_valdivia","casa_valdivia.jpg"],["casa_vina","casa_vina.jpg"],["casa_zapallar","casa_zapallar.jpg"],["catamaran","catamaran.jpg"],["cb500f","cb500f.jpg"],["cessna172","cessna172.jpg"],["cezanne","cezanne.jpg"],["chalet_aspen","chalet_aspen.jpg"],["champions","champions.jpg"],["chanel_flap","chanel_flap.jpg"],["chiron","chiron.jpg"],["club_a","club_a.jpg"],["club_b","club_b.jpg"],["completos","completos.jpg"],["container","container.jpg"],["continental","continental.jpg"],["converse","converse.jpg"],["corollacross","corollacross.jpg"],["corralero","corralero.jpg"],["corvette","corvette.jpg"],["crucero","crucero.jpg"],["cullinan","cullinan.jpg"],["db12","db12.jpg"],["depto_centro","depto_centro.jpg"],["depto_nunoa","depto_nunoa.jpg"],["depto_provi","depto_provi.jpg"],["depto_puente","depto_puente.jpg"],["disney","disney.jpg"],["duke390","duke390.jpg"],["dyson_v15","dyson_v15.jpg"],["enfield","enfield.jpg"],["f1_monaco","f1_monaco.jpg"],["f40","f40.jpg"],["foodtruck","foodtruck.jpg"],["g63","g63.jpg"],["g700","g700.jpg"],["gachet","gachet.jpg"],["galaxy_a56","galaxy_a56.jpg"],["gauguin","gauguin.jpg"],["global8000","global8000.jpg"],["golden","golden.jpg"],["golf_gti","golf_gti.jpg"],["gonzalez","gonzalez.jpg"],["gopro13","gopro13.jpg"],["graff","graff.jpg"],["groove","groove.jpg"],["gshock","gshock.jpg"],["gt3rs","gt3rs.jpg"],["gtr","gtr.jpg"],["guacamayo","guacamayo.jpg"],["gucci_cuero","gucci_cuero.jpg"],["h130","h130.jpg"],["h2r","h2r.jpg"],["halcon","halcon.jpg"],["hilux_gr","hilux_gr.jpg"],["hokusai","hokusai.jpg"],["hotel_boutique","hotel_boutique.jpg"],["hublot","hublot.jpg"],["husky","husky.jpg"],["imac","imac.jpg"],["ipadpro13","ipadpro13.jpg"],["iphone16","iphone16.jpg"],["iphone16pm","iphone16pm.jpg"],["iphone17pm","iphone17pm.jpg"],["isla_caribe","isla_caribe.jpg"],["isla_chiloe","isla_chiloe.jpg"],["iwc","iwc.jpg"],["jacob_astro","jacob_astro.jpg"],["jacuzzi","jacuzzi.jpg"],["japon","japon.jpg"],["jesko","jesko.jpg"],["jimny","jimny.jpg"],["jordan1","jordan1.jpg"],["kayak","kayak.jpg"],["kindle","kindle.jpg"],["kiosco","kiosco.jpg"],["kitchenaid","kitchenaid.jpg"],["klimt","klimt.jpg"],["labrador","labrador.jpg"],["lamarzocco","lamarzocco.jpg"],["lc300","lc300.jpg"],["lg_oled77","lg_oled77.jpg"],["lira","lira.jpg"],["lolla","lolla.jpg"],["longines","longines.jpg"],["lurssen","lurssen.jpg"],["lv_keepall","lv_keepall.jpg"],["m1000rr","m1000rr.jpg"],["m4","m4.jpg"],["mainecoon","mainecoon.jpg"],["mansion_bh","mansion_bh.jpg"],["mansion_dehesa","mansion_dehesa.jpg"],["mavic4","mavic4.jpg"],["maybach","maybach.jpg"],["mazda3","mazda3.jpg"],["mbp16","mbp16.jpg"],["mc20","mc20.jpg"],["mcdonalds","mcdonalds.jpg"],["mediagua","mediagua.jpg"],["mgzs","mgzs.jpg"],["moncler","moncler.jpg"],["monet","monet.jpg"],["montblanc","montblanc.jpg"],["morning","morning.jpg"],["moto_g85","moto_g85.jpg"],["mt09","mt09.jpg"],["mundial","mundial.jpg"],["mustang","mustang.jpg"],["neoqled85","neoqled85.jpg"],["nespresso","nespresso.jpg"],["nmax","nmax.jpg"],["nuptse","nuptse.jpg"],["omega_moon","omega_moon.jpg"],["outback","outback.jpg"],["pandora","pandora.jpg"],["panigale","panigale.jpg"],["paramotor","paramotor.jpg"],["parcela_pvaras","parcela_pvaras.jpg"],["pastor","pastor.jpg"],["patek_nautilus","patek_nautilus.jpg"],["pc12","pc12.jpg"],["peloton","peloton.jpg"],["peluqueria","peluqueria.jpg"],["ph_lascondes","ph_lascondes.jpg"],["ph_miami","ph_miami.jpg"],["phantom","phantom.jpg"],["phenom300","phenom300.jpg"],["pixel10pro","pixel10pro.jpg"],["prada_re","prada_re.jpg"],["ps5_pro","ps5_pro.jpg"],["purasangre","purasangre.jpg"],["purosangue","purosangue.jpg"],["quest3","quest3.jpg"],["r1300gs","r1300gs.jpg"],["r44","r44.jpg"],["rangerover","rangerover.jpg"],["rapanui","rapanui.jpg"],["raptor","raptor.jpg"],["rav4","rav4.jpg"],["rayban","rayban.jpg"],["rembrandt","rembrandt.jpg"],["revuelto","revuelto.jpg"],["rm1103","rm1103.jpg"],["rocket3","rocket3.jpg"],["rog_5090","rog_5090.jpg"],["rolex_daytona","rolex_daytona.jpg"],["rolex_gmt","rolex_gmt.jpg"],["rolex_sub","rolex_sub.jpg"],["roomba","roomba.jpg"],["rs6","rs6.jpg"],["rugendas","rugendas.jpg"],["s25ultra","s25ultra.jpg"],["salvator","salvator.jpg"],["seadoo","seadoo.jpg"],["seiko5","seiko5.jpg"],["sf50","sf50.jpg"],["sf90","sf90.jpg"],["sonos","sonos.jpg"],["sony_a1","sony_a1.jpg"],["steamdeck","steamdeck.jpg"],["streetglide","streetglide.jpg"],["sunseeker90","sunseeker90.jpg"],["swift","swift.jpg"],["switch2","switch2.jpg"],["tag_carrera","tag_carrera.jpg"],["taycan","taycan.jpg"],["temerario","temerario.jpg"],["tesla_3","tesla_3.jpg"],["tesla_y","tesla_y.jpg"],["thermomix","thermomix.jpg"],["tiffany_2ct","tiffany_2ct.jpg"],["tiffany_hw","tiffany_hw.jpg"],["tiggo2","tiggo2.jpg"],["tigre_blanco","tigre_blanco.jpg"],["tissot_prx","tissot_prx.jpg"],["torres","torres.jpg"],["urus","urus.jpg"],["utopia","utopia.jpg"],["valenzuela","valenzuela.jpg"],["vca_alhambra","vca_alhambra.jpg"],["vespa_gts","vespa_gts.jpg"],["villa_costaazul","villa_costaazul.jpg"],["villa_dubai","villa_dubai.jpg"],["vina_colchagua","vina_colchagua.jpg"],["visionpro","visionpro.jpg"],["watch11","watch11.jpg"],["watch_ultra2","watch_ultra2.jpg"],["wave","wave.jpg"],["weber","weber.jpg"],["wrangler","wrangler.jpg"],["xbox_x","xbox_x.jpg"],["xiaomi15u","xiaomi15u.jpg"],["yaris","yaris.jpg"],["ybr","ybr.jpg"],["yeezy","yeezy.jpg"],["zfold7","zfold7.jpg"],["zodiac","zodiac.jpg"],["zx10r","zx10r.jpg"]]);
+// RasWin · Catálogo de la tienda "Mi vida": marcas, modelos y precios reales aproximados en pesos chilenos (2026).
+// Cada fila: [id, marca o lugar, nombre, precio CLP]. Las fotos van en arte/tienda/<id>.(jpg|png) (ver CREDITOS_FOTOS.md).
+const TIENDA_CATS=[
+ ['tec','Tecnología',[
+  ['moto_g85','Motorola','Moto G85 5G',230000],
+  ['galaxy_a56','Samsung','Galaxy A56 5G',420000],
+  ['kindle','Amazon','Kindle Paperwhite',190000],
+  ['quest3','Meta','Quest 3',650000],
+  ['steamdeck','Valve','Steam Deck OLED',700000],
+  ['airpods_pro2','Apple','AirPods Pro 2',250000],
+  ['gopro13','GoPro','HERO13 Black',450000],
+  ['bose_qc','Bose','QuietComfort Ultra Headphones',420000],
+  ['switch2','Nintendo','Switch 2',550000],
+  ['xbox_x','Microsoft','Xbox Series X',600000],
+  ['ps5_pro','Sony','PlayStation 5 Pro',800000],
+  ['watch_ultra2','Apple','Watch Ultra 2',900000],
+  ['iphone16','Apple','iPhone 16 128 GB',1000000],
+  ['pixel10pro','Google','Pixel 10 Pro',1100000],
+  ['xiaomi15u','Xiaomi','15 Ultra',1200000],
+  ['s25ultra','Samsung','Galaxy S25 Ultra',1300000],
+  ['iphone16pm','Apple','iPhone 16 Pro Max 256 GB',1500000],
+  ['ipadpro13','Apple','iPad Pro 13" M4',1500000],
+  ['imac','Apple','iMac 24\' M4',1700000],
+  ['watch11','Apple','Watch Series 11',550000],
+  ['iphone17pm','Apple','iPhone 17 Pro Max 1 TB',2100000],
+  ['zfold7','Samsung','Galaxy Z Fold7',2000000],
+  ['mavic4','DJI','Mavic 4 Pro',2300000],
+  ['visionpro','Apple','Vision Pro',3900000],
+  ['lg_oled77','LG','OLED evo 77" C5',4000000],
+  ['mbp16','Apple','MacBook Pro 16" M4 Max',4200000],
+  ['rog_5090','ASUS','ROG PC gamer con RTX 5090',5500000],
+  ['sony_a1','Sony','Alpha 1 II',6500000],
+  ['neoqled85','Samsung','Neo QLED 8K 85"',9000000]]],
+ ['hogar','Hogar',[
+  ['dyson_v15','Dyson','V15 Detect',700000],
+  ['nespresso','Nespresso','Vertuo Pop',120000],
+  ['roomba','iRobot','Roomba Combo j9+',1300000],
+  ['kitchenaid','KitchenAid','Batidora Artisan',650000],
+  ['bespoke','Samsung','Refrigerador Bespoke 4 puertas',3500000],
+  ['sonos','Sonos','Arc Ultra',1300000],
+  ['thermomix','Vorwerk','Thermomix TM7',1700000],
+  ['weber','Weber','Parrilla Genesis E-435',1800000],
+  ['lamarzocco','La Marzocco','Linea Micra',3200000],
+  ['peloton','Peloton','Bike+',3000000],
+  ['jacuzzi','Jacuzzi','J-385 spa para 6 personas',18000000]]],
+ ['moda','Moda',[
+  ['rayban','Ray-Ban','Aviator Classic',180000],
+  ['converse','Converse','Chuck 70 High',90000],
+  ['nuptse','The North Face','Chaqueta 1996 Retro Nuptse',350000],
+  ['canada_goose','Canada Goose','Parka Expedition',1600000],
+  ['chanel_flap','Chanel','Classic Flap Bag mediana',11000000],
+  ['prada_re','Prada','Re-Edition 2005 Nylon',2100000],
+  ['jordan1','Nike','Air Jordan 1 Retro High OG',220000],
+  ['yeezy','Adidas','Yeezy Boost 350 V2',320000],
+  ['balenciaga','Balenciaga','Triple S',1000000],
+  ['montblanc','Montblanc','Meisterstück 149',1200000],
+  ['moncler','Moncler','Parka Maya',2000000],
+  ['lv_keepall','Louis Vuitton','Keepall 45',2600000],
+  ['gucci_cuero','Gucci','Chaqueta de cuero',4500000],
+  ['birkin','Hermès','Birkin 25',40000000]]],
+ ['joyas','Joyas',[
+  ['vca_alhambra','Van Cleef & Arpels','Collar Vintage Alhambra',4500000],
+  ['pandora','Pandora','Pulsera Moments de plata',90000],
+  ['bvlgari_serpenti','Bvlgari','Brazalete Serpenti Viper',6000000],
+  ['cadena_oro','Cadena de oro','Oro 18 k, 60 cm',3500000],
+  ['cartier_love','Cartier','Brazalete Love de oro',7000000],
+  ['tiffany_hw','Tiffany & Co.','Collar HardWear de oro',8000000],
+  ['tiffany_2ct','Tiffany & Co.','Anillo de compromiso diamante 2 ct',45000000],
+  ['graff','Graff','Collar de diamantes',350000000]]],
+ ['relojes','Relojes',[
+  ['gshock','Casio','G-Shock GA-2100',90000],
+  ['seiko5','Seiko','5 Sports',300000],
+  ['tissot_prx','Tissot','PRX Powermatic 80',650000],
+  ['longines','Longines','HydroConquest',2000000],
+  ['breitling','Breitling','Navitimer B01 43',9000000],
+  ['hublot','Hublot','Big Bang Unico',22000000],
+  ['iwc','IWC','Portugieser Chronograph',8500000],
+  ['tag_carrera','TAG Heuer','Carrera Chronograph',5000000],
+  ['omega_moon','Omega','Speedmaster Moonwatch',7500000],
+  ['cartier_santos','Cartier','Santos de Cartier',8500000],
+  ['rolex_sub','Rolex','Submariner Date',14000000],
+  ['rolex_gmt','Rolex','GMT-Master II "Pepsi"',22000000],
+  ['rolex_daytona','Rolex','Cosmograph Daytona de oro',55000000],
+  ['ap_royaloak','Audemars Piguet','Royal Oak',70000000],
+  ['patek_nautilus','Patek Philippe','Nautilus 5811',120000000],
+  ['rm1103','Richard Mille','RM 11-03',280000000],
+  ['jacob_astro','Jacob & Co.','Astronomia Tourbillon',600000000]]],
+ ['motos','Motos',[
+  ['nmax','Yamaha','NMAX 155',3300000],
+  ['wave','Honda','Wave 110',1300000],
+  ['ybr','Yamaha','YBR 125',1900000],
+  ['enfield','Royal Enfield','Classic 350',3900000],
+  ['mt09','Yamaha','MT-09',12000000],
+  ['africatwin','Honda','CRF1100L Africa Twin',18000000],
+  ['duke390','KTM','390 Duke',6000000],
+  ['cb500f','Honda','CB500 Hornet',6500000],
+  ['vespa_gts','Vespa','GTS 300',7500000],
+  ['zx10r','Kawasaki','Ninja ZX-10R',22000000],
+  ['rocket3','Triumph','Rocket 3 R',28000000],
+  ['r1300gs','BMW','R 1300 GS Adventure',30000000],
+  ['streetglide','Harley-Davidson','Street Glide',35000000],
+  ['panigale','Ducati','Panigale V4 S',42000000],
+  ['m1000rr','BMW','M 1000 RR',48000000],
+  ['h2r','Kawasaki','Ninja H2R',65000000]]],
+ ['autos','Autos',[
+  ['morning','Kia','Morning',10000000],
+  ['swift','Suzuki','Swift',12000000],
+  ['tiggo2','Chery','Tiggo 2 Pro',12500000],
+  ['mgzs','MG','ZS',14000000],
+  ['jimny','Suzuki','Jimny',21000000],
+  ['outback','Subaru','Outback',35000000],
+  ['lc300','Toyota','Land Cruiser 300',110000000],
+  ['taycan','Porsche','Taycan Turbo S',250000000],
+  ['purosangue','Ferrari','Purosangue',700000000],
+  ['f40','Ferrari','F40 (clásico de colección)',2800000000],
+  ['groove','Chevrolet','Groove',13000000],
+  ['yaris','Toyota','Yaris 0 km',14500000],
+  ['mazda3','Mazda','3 Sport',22000000],
+  ['corollacross','Toyota','Corolla Cross Hybrid',25000000],
+  ['rav4','Toyota','RAV4 Hybrid',32000000],
+  ['byd_seal','BYD','Seal',38000000],
+  ['golf_gti','Volkswagen','Golf GTI',40000000],
+  ['tesla_3','Tesla','Model 3',40000000],
+  ['tesla_y','Tesla','Model Y',45000000],
+  ['hilux_gr','Toyota','Hilux GR-Sport',42000000],
+  ['raptor','Ford','Ranger Raptor',60000000],
+  ['wrangler','Jeep','Wrangler Rubicon',65000000],
+  ['mustang','Ford','Mustang GT',75000000],
+  ['m4','BMW','M4 Competition',120000000],
+  ['gtr','Nissan','GT-R Nismo',140000000],
+  ['rs6','Audi','RS 6 Avant',150000000],
+  ['corvette','Chevrolet','Corvette Z06',150000000],
+  ['911s','Porsche','911 Carrera S',190000000],
+  ['rangerover','Land Rover','Range Rover SV',250000000],
+  ['maybach','Mercedes-Maybach','S 680',250000000],
+  ['mc20','Maserati','MC20',260000000],
+  ['g63','Mercedes-AMG','G 63',300000000],
+  ['db12','Aston Martin','DB12',300000000],
+  ['gt3rs','Porsche','911 GT3 RS',330000000],
+  ['continental','Bentley','Continental GT Speed',330000000],
+  ['urus','Lamborghini','Urus SE',350000000],
+  ['750s','McLaren','750S',380000000],
+  ['296gtb','Ferrari','296 GTB',400000000],
+  ['temerario','Lamborghini','Temerario',420000000],
+  ['cullinan','Rolls-Royce','Cullinan',500000000],
+  ['sf90','Ferrari','SF90 Stradale',600000000],
+  ['phantom','Rolls-Royce','Phantom',600000000],
+  ['revuelto','Lamborghini','Revuelto',650000000],
+  ['jesko','Koenigsegg','Jesko Absolut',3000000000],
+  ['utopia','Pagani','Utopia',3000000000],
+  ['chiron','Bugatti','Chiron Super Sport',3200000000]]],
+ ['casas','Propiedades',[
+  ['mediagua','Mediagua','Prefabricada de 3 × 6 m',1400000],
+  ['container','Casa container','Plegable de 20 pies',4000000],
+  ['casa_rodante','Sprite','Casa rodante Status usada',14500000],
+  ['cabana_prefab','Cabaña prefabricada','36 m² con terraza',9000000],
+  ['depto_puente','Puente Alto','Departamento de 2 dormitorios',55000000],
+  ['depto_centro','Santiago Centro','Departamento estudio',75000000],
+  ['casa_maipu','Maipú','Casa de 3 dormitorios',120000000],
+  ['depto_nunoa','Ñuñoa','Departamento de 2 dormitorios',140000000],
+  ['casa_florida','La Florida','Casa con patio',160000000],
+  ['cabana_pucon','Pucón','Cabaña frente al volcán',180000000],
+  ['casa_valdivia','Valdivia','Casa junto al río',190000000],
+  ['casa_frutillar','Frutillar','Casa alemana frente al lago',260000000],
+  ['depto_provi','Providencia','Departamento de 3 dormitorios',220000000],
+  ['parcela_pvaras','Puerto Varas','Parcela con vista al lago',300000000],
+  ['casa_vina','Viña del Mar','Casa con vista al mar',350000000],
+  ['casa_chicureo','Chicureo','Casa en condominio',450000000],
+  ['ph_lascondes','Las Condes','Penthouse con terraza',1200000000],
+  ['casa_zapallar','Zapallar','Casa frente al mar',1500000000],
+  ['mansion_dehesa','La Dehesa','Mansión con piscina',2800000000],
+  ['ph_miami','Miami Beach','Penthouse frente al mar',8000000000],
+  ['chalet_aspen','Aspen','Chalet de esquí',12000000000],
+  ['villa_dubai','Dubái','Villa en Palm Jumeirah',25000000000],
+  ['villa_costaazul','Costa Azul','Villa en Saint-Tropez',15000000000],
+  ['atico_ny','Nueva York','Ático en Manhattan',20000000000],
+  ['mansion_bh','Beverly Hills','Mansión de Hollywood',35000000000]]],
+ ['nautica','Náutica',[
+  ['seadoo','Sea-Doo','RXP-X 325',22000000],
+  ['kayak','Hobie','Kayak Mirage Outback',4500000],
+  ['zodiac','Zodiac','Bote inflable Pro 550',30000000],
+  ['catamaran','Lagoon','Catamarán 46',750000000],
+  ['bayliner','Bayliner','VR6 Bowrider',60000000],
+  ['beneteau','Beneteau','Oceanis 46.1',450000000],
+  ['azimut68','Azimut','68',2800000000],
+  ['sunseeker90','Sunseeker','90 Ocean',7000000000],
+  ['benetti_oasis','Benetti','Oasis 40M',28000000000],
+  ['lurssen','Lürssen','Megayate de 100 metros',300000000000]]],
+ ['aire','Aviación',[
+  ['cessna172','Cessna','172 Skyhawk',450000000],
+  ['paramotor','Parajet','Paramotor Maverick',12000000],
+  ['pc12','Pilatus','PC-12 NGX',5800000000],
+  ['bbj','Boeing','Business Jet 737 MAX',95000000000],
+  ['r44','Robinson','R44 Raven II',550000000],
+  ['h130','Airbus','H130',3000000000],
+  ['sf50','Cirrus','Vision Jet SF50',3000000000],
+  ['phenom300','Embraer','Phenom 300E',10000000000],
+  ['g700','Gulfstream','G700',75000000000],
+  ['global8000','Bombardier','Global 8000',78000000000]]],
+ ['arte','Arte',[
+  ['rembrandt','Rembrandt','Aguafuerte original',20000000],
+  ['gonzalez','Juan Francisco González','Óleo de flores',40000000],
+  ['valenzuela','Alberto Valenzuela Llanos','Paisaje de Lo Contador',60000000],
+  ['lira','Pedro Lira','Óleo de época',90000000],
+  ['rugendas','Johann Moritz Rugendas','El huaso y la lavandera',250000000],
+  ['hokusai','Katsushika Hokusai','La gran ola (impresión original)',2500000000],
+  ['monet','Claude Monet','Meules',105000000000],
+  ['klimt','Gustav Klimt','Retrato de Adele Bloch-Bauer II',140000000000],
+  ['gachet','Vincent van Gogh','Retrato del doctor Gachet',150000000000],
+  ['gauguin','Paul Gauguin','Nafea faa ipoipo',200000000000],
+  ['cezanne','Paul Cézanne','Los jugadores de cartas',240000000000],
+  ['salvator','Leonardo da Vinci','Salvator Mundi',430000000000]]],
+ ['mascotas','Mascotas',[
+  ['golden','Golden Retriever','Cachorro con pedigrí',1200000],
+  ['labrador','Labrador','Cachorro con pedigrí',900000],
+  ['husky','Husky siberiano','Cachorro con pedigrí',1100000],
+  ['pastor','Pastor alemán','Cachorro de línea de trabajo',1500000],
+  ['arabe','Caballo árabe','Ejemplar de exposición',60000000],
+  ['alpaca','Alpaca','Pareja de alpacas',4000000],
+  ['mainecoon','Maine Coon','Gatito con pedigrí',1500000],
+  ['bulldog','Bulldog francés','Cachorro con pedigrí',2000000],
+  ['bengali','Gato bengalí','Gatito con pedigrí',2500000],
+  ['guacamayo','Guacamayo azul','Ave con certificado',6000000],
+  ['halcon','Halcón peregrino','Ave de cetrería',8000000],
+  ['corralero','Caballo chileno','Corralero de rodeo',15000000],
+  ['purasangre','Pura sangre inglés','Caballo de carreras',80000000],
+  ['tigre_blanco','Tigre blanco','Con santuario privado',250000000]]],
+ ['exp','Experiencias',[
+  ['lolla','Lollapalooza Chile','Lolla Lounge 3 días',1500000],
+  ['torres','Torres del Paine','Circuito W con refugios',3000000],
+  ['rapanui','Rapa Nui','Una semana en Isla de Pascua',4500000],
+  ['japon','Japón','Viaje de 15 días',9000000],
+  ['mundial','FIFA','Final del Mundial',30000000],
+  ['antartica','Antártica','Expedición en barco',22000000],
+  ['crucero','Royal Caribbean','Crucero por el Caribe',8000000],
+  ['disney','Walt Disney World','Viaje familiar a Orlando',12000000],
+  ['f1_monaco','Fórmula 1','Gran Premio de Mónaco en el paddock',25000000],
+  ['champions','UEFA','Final de la Champions en palco VIP',60000000],
+  ['blue_origin','Blue Origin','Viaje al espacio en New Shepard',600000000]]],
+ ['negocios','Negocios',[
+  ['completos','Carrito de completos','En el centro',3000000],
+  ['kiosco','Kiosco','Diarios y confites',8000000],
+  ['peluqueria','Peluquería','Barbería de barrio',20000000],
+  ['hotel_boutique','Hotel boutique','En Valparaíso',2500000000],
+  ['foodtruck','Food truck','Hamburguesas gourmet',25000000],
+  ['botilleria','Botillería','Con patente de alcoholes',80000000],
+  ['mcdonalds','McDonald\'s','Franquicia en Santiago',1800000000],
+  ['vina_colchagua','Valle de Colchagua','Viña propia',4000000000],
+  ['isla_chiloe','Chiloé','Isla privada',3000000000],
+  ['club_b','Fútbol chileno','Club de Primera B',15000000000],
+  ['isla_caribe','Caribe','Isla privada con villa',60000000000],
+  ['club_a','Fútbol chileno','Club de Primera División',80000000000]]]
+]
+const TIENDA={};for(const [c,label,rows] of TIENDA_CATS)for(const [id,brand,name,price] of rows)TIENDA[id]={id,cat:c,catLabel:label,brand,name,price}
+// Las propiedades sirven de fondo en "Mi vida": se muestra la que el jugador elige (o la más cara).
+const TIENDA_HOME=new Set(TIENDA_CATS.find(c=>c[0]==='casas')[2].map(r=>r[0]))
+
+// RasWin · "Mi vida": tienda con marcas reales, perfil propio y de los amigos, top del mes y muro.
+// Funciona solo (modo local) y, si online.js conecta Firebase, con todos los jugadores.
+// Datos propios en state: items [{id,t,p}], home (id de propiedad de fondo), month {'AAAA-MM': ganancia neta}, feed local.
+// Las imágenes de los productos van en arte/tienda/<id>.png; mientras no existan se dibuja una ilustración de su categoría.
+state.items??=[];state.month??={};state.home??=null;state.name??='';state.best??=0
+const VIDA={online:false,uid:'local',others:[],feed:[],push:null}
+const vMonth=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']
+const vMonthName=k=>{const [y,m]=k.split('-');return MESES[+m-1]+' '+y}
+const vEsc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+function vShort(n){const a=Math.abs(n),s=n<0?'−':'',f=x=>(+x.toFixed(x<10?1:0)).toLocaleString('es-CL');if(a>=1e12)return s+'$'+f(a/1e12)+' billones';if(a>=1e9)return s+'$'+f(a/1e9)+' mil millones';if(a>=1e6)return s+'$'+f(a/1e6)+' millones';return s+money(Math.round(a))}
+
+// ── Ilustraciones, colores y textos por categoría ──
+const VCAT={
+ tec:{c:'#7d8cff',d:'Celulares, consolas, computadores y pantallas de última generación.',i:'<rect x="20" y="7" width="24" height="50" rx="6"/><path d="M28 12h8M29 51h6"/><path d="M24 18h16v26H24z" opacity=".35"/>'},
+ hogar:{c:'#7d8cff',d:'Lo mejor para la casa: café de barista, parrillas y spa.',i:'<path d="M13 26h31v11a13 13 0 0 1-13 13h-5a13 13 0 0 1-13-13z"/><path d="M44 30h4a6 6 0 0 1 0 12h-5"/><path d="M22 11c0 4 4 4 4 8M31 11c0 4 4 4 4 8"/><path d="M10 56h40"/>'},
+ moda:{c:'#ff8ad8',d:'Zapatillas, carteras y ropa de las marcas que todos miran.',i:'<path d="M12 26h40l-4 28H16z"/><path d="M23 26v-5a9 9 0 0 1 18 0v5"/><path d="M12 34h40" opacity=".4"/>'},
+ joyas:{c:'#ffd24a',d:'Diamantes, oro y las joyerías más famosas del mundo.',i:'<path d="M13 24l9-11h20l9 11-19 28z"/><path d="M13 24h38M22 13l10 39M42 13L32 52M25 24l7-11 7 11"/>'},
+ relojes:{c:'#ffd24a',d:'Desde un G-Shock hasta las piezas que valen más que una casa.',i:'<circle cx="32" cy="32" r="14"/><circle cx="32" cy="32" r="10" opacity=".4"/><path d="M25 19l2-11h10l2 11M25 45l2 11h10l2-11M32 25v7l5 4M46 30h3"/>'},
+ motos:{c:'#ff5d73',d:'Scooters para la ciudad y superbikes para la pista.',i:'<circle cx="15" cy="44" r="9"/><circle cx="49" cy="44" r="9"/><path d="M15 44l11-15h13l10 15M26 29l-4-7h-7M39 29l6-9h7M30 29l3 9h10"/>'},
+ autos:{c:'#ff5d73',d:'Del primer auto 0 km a los hiperdeportivos de colección.',i:'<path d="M5 41c0-3 2-5 5-5.5l8-1.6 8-7.4c2-1.7 4.5-2.5 7.5-2.5h10c3 0 5.5 1.2 7.4 3.4l5 5.6 3.2 1c2 .7 3 2.3 3 4.5V45H5z"/><circle cx="18" cy="45" r="5.5"/><circle cx="47" cy="45" r="5.5"/><path d="M25 34l6-6h10l6 6z" opacity=".5"/>'},
+ casas:{c:'#3ee0a1',d:'Departamentos, casas y mansiones. La que elijas será el fondo de tu vida.',i:'<path d="M7 31L32 12l25 19"/><path d="M14 26v28h36V26"/><path d="M27 54V40h10v14"/><path d="M19 32h6v6h-6zM39 32h6v6h-6z" opacity=".5"/>'},
+ nautica:{c:'#5ab8ff',d:'Motos de agua, veleros y yates para el verano infinito.',i:'<path d="M6 41h52l-7 10H13z"/><path d="M14 41l4-12h23l8 12M22 29l3-8h11l5 8"/><path d="M4 57c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2" opacity=".5"/>'},
+ aire:{c:'#5ab8ff',d:'Avionetas, helicópteros y jets privados.',i:'<path d="M32 6c3 0 4 4 4 8v12l20 12v6l-20-6v10l6 5v4l-10-3-10 3v-4l6-5V38L8 44v-6l20-12V14c0-4 1-8 4-8z"/>'},
+ arte:{c:'#c58cff',d:'Obras de artistas chilenos y de los grandes maestros.',i:'<rect x="9" y="11" width="46" height="42" rx="2"/><rect x="15" y="17" width="34" height="30" opacity=".4"/><path d="M15 43l11-12 8 8 6-6 9 10"/><circle cx="40" cy="25" r="3"/>'},
+ mascotas:{c:'#ffb35a',d:'Compañeros de vida, de un golden a un tigre blanco.',i:'<path d="M32 33c-8 0-15 8-15 14 0 4 4 6 8 4 4-2 10-2 14 0 4 2 8 0 8-4 0-6-7-14-15-14z"/><circle cx="17" cy="27" r="4.5"/><circle cx="26" cy="17" r="4.5"/><circle cx="38" cy="17" r="4.5"/><circle cx="47" cy="27" r="4.5"/>'},
+ exp:{c:'#c58cff',d:'Momentos que no se compran en ninguna otra parte.',i:'<path d="M7 20h50v8a4 4 0 0 0 0 8v8H7v-8a4 4 0 0 0 0-8z"/><path d="M41 21v22" stroke-dasharray="3 3"/><path d="M17 28h16M17 35h10" opacity=".5"/>'},
+ negocios:{c:'#9be15d',d:'Que la plata trabaje: desde un carrito de completos a un club de fútbol.',i:'<path d="M10 26l4-13h36l4 13"/><path d="M10 26c0 4 3 6 6.5 6S23 30 23 26c0 4 3 6 6.5 6S36 30 36 26c0 4 3 6 6.5 6S54 30 54 26"/><path d="M14 32v21h36V32M28 53V41h8v12"/>'}
+}
+const vdIcon=(cat,cls='')=>'<svg class="vIco '+cls+'" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(VCAT[cat]?.i||'')+'</svg>'
+const VUI={
+ shop:'<path d="M5 9h14l-1.5 11h-11z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>',
+ life:'<path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+ top:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/>',
+ cash:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>',
+ gem:'<path d="M6 8l3-4h6l3 4-6 12z"/><path d="M6 8h12"/>',
+ up:'<path d="M4 16l6-6 4 4 6-7"/><path d="M15 7h5v5"/>',
+ crown:'<path d="M4 18h16l1-11-5 4-4-6-4 6-5-4z"/>'
+}
+const vUi=(k,cls='')=>'<svg class="vUi '+cls+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+VUI[k]+'</svg>'
+
+// Niveles de precio y de estatus
+const VTIER=[['Esencial','t0'],['Premium','t1'],['Lujo','t2'],['Ultra lujo','t3'],['Leyenda','t4']]
+const VRANK={};for(const [,,rows] of TIENDA_CATS){const r=[...rows].sort((a,b)=>a[3]-b[3]);r.forEach((x,i)=>VRANK[x[0]]=i===r.length-1?4:Math.min(3,Math.floor(i/(r.length-1)*4)))}
+const vTier=it=>VTIER[VRANK[it.id]??0]
+const VSTATUS=[[0,'Recién llegado'],[5e6,'Trabajador'],[3e7,'Emprendedor'],[1.5e8,'Acomodado'],[1e9,'Millonario'],[1e10,'Magnate'],[1e11,'Multimillonario'],[1e12,'Leyenda viva']]
+function vStatus(w){let i=0;while(i+1<VSTATUS.length&&w>=VSTATUS[i+1][0])i++;const nx=VSTATUS[i+1];return {i,label:VSTATUS[i][1],next:nx,pct:nx?Math.max(0,Math.min(1,(w-VSTATUS[i][0])/(nx[0]-VSTATUS[i][0]))):1}}
+
+// ── Registro de la ganancia del mes: solo cuenta lo que se apuesta y se gana jugando ──
+{const c0=change;change=function(n,label){
+ if(!/^(Bono diario|Compra|Venta|Ajuste)/.test(label||'')){const k=vMonth();state.month[k]=(state.month[k]||0)+n}
+ return c0.apply(this,arguments)}}
+// Premios grandes al muro (×100 o más)
+{const f0=finish;finish=function(n,desc){const cost=paidCost,game=names[g];const r=f0.apply(this,arguments)
+ try{const x=cost?n/cost:0;if(!sandboxPlay&&cost&&x>=100){state.best=Math.max(state.best||0,Math.floor(n));save();vFeed('ganó '+money(Math.floor(n))+' (×'+Math.floor(x).toLocaleString('es-CL')+') en '+game,'win')}}catch(e){}
+ return r}}
+
+function vFeed(text,kind,extra={}){const e={uid:VIDA.uid,name:vMe().name,photo:state.photo||'',text,kind,ts:Date.now(),...extra}
+ if(VIDA.push)VIDA.push(e);else{state.feed=[e,...(state.feed||[])].slice(0,40);save()}}
+function vMe(){return {uid:VIDA.uid,name:state.name||'Tú',photo:state.photo||'',cash:state.cash,items:state.items,month:state.month,home:state.home,best:state.best||0,me:true}}
+function vPlayers(){return [vMe(),...VIDA.others.filter(p=>p.uid!==VIDA.uid)]}
+const vWorth=p=>(p.items||[]).reduce((a,it)=>a+(TIENDA[it.id]?.price||it.p||0),0)
+function vHomeOf(p){const own=(p.items||[]).filter(it=>TIENDA_HOME.has(it.id));if(!own.length)return null
+ if(p.home&&own.some(it=>it.id===p.home))return p.home;return own.reduce((a,b)=>TIENDA[b.id].price>TIENDA[a.id].price?b:a).id}
+const vArt=id=>typeof TIENDA_ART!=='undefined'&&TIENDA_ART.has(id)?'arte/tienda/'+TIENDA_ART.get(id):''
+function vPic(it,cls=''){const u=vArt(it.id),col=VCAT[it.cat]?.c||'#7d8cff'
+ if(u)return '<div class="vPic has '+cls+'" style="--cc:'+col+'"><img src="'+u+'" alt="'+vEsc(it.brand+' '+it.name)+'" loading=lazy></div>'
+ const b=it.brand.length>14?'sm':it.brand.length>9?'md':''
+ return '<div class="vPic ph r'+(VRANK[it.id]??0)+' '+cls+'" style="--cc:'+col+'"><i class=vSpot></i><div class=vPh>'+vdIcon(it.cat)+'<span class="vMark '+b+'">'+vEsc(it.brand)+'</span><span class=vModel>'+vEsc(it.name)+'</span></div></div>'}
+function vAvatar(p,size=44,ring=''){let h=0;for(const ch of String(p.uid||p.name||''))h=(h*31+ch.charCodeAt(0))%360
+ const s='width:'+size+'px;height:'+size+'px;background:linear-gradient(135deg,hsl('+h+' 75% 62%),hsl('+(h+50)%360+' 70% 45%))'
+ return '<span class="vAva '+ring+'" style="'+s+'">'+(p.photo?'<img src="'+vEsc(p.photo)+'" alt="" referrerpolicy=no-referrer>':'<b style="font-size:'+Math.round(size*.42)+'px">'+vEsc((p.name||'?').trim().charAt(0).toUpperCase())+'</b>')+'</span>'}
+const vTrophySvg=pos=>'<svg class="vCup c'+pos+'" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="cg'+pos+'" x1="0" x2="1"><stop offset="0" stop-color="var(--c1)"/><stop offset=".5" stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c1)"/></linearGradient></defs><path d="M12 4h24v12a12 12 0 0 1-24 0z" fill="url(#cg'+pos+')"/><path d="M12 8H5v4a8 8 0 0 0 8 8M36 8h7v4a8 8 0 0 1-8 8" fill="none" stroke="var(--c2)" stroke-width="3"/><path d="M21 28h6v9h-6z" fill="var(--c1)"/><path d="M13 44h22l2 8H11z" fill="url(#cg'+pos+')"/><path d="M16 38h16v6H16z" fill="var(--c1)"/><text x="24" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#2a1a00">'+pos+'</text></svg>'
+
+function vOpen(title,html,keep){resetSessionView();stopMusic();$('title').textContent=title;const b=$('body'),top=keep?b.scrollTop:0;b.innerHTML=html;$('modal').classList.add('vida');if(!$('modal').open)$('modal').showModal();b.scrollTop=top}
+$('modal').addEventListener('close',()=>{$('modal').classList.remove('vida');document.querySelector('.vWin')?.remove()})
+{const p0=play;play=function(){$('modal').classList.remove('vida');return p0.apply(this,arguments)}}
+{const w0=wallet;wallet=function(){$('modal').classList.remove('vida');return w0.apply(this,arguments)}}
+function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
+
+// ── Tienda ──
+let vCat='autos',vQ='',vSort='asc',vAfford=false
+function vShop(cat=vCat,keep){vCat=cat
+ const q=vQ.trim().toLowerCase(),all=Object.values(TIENDA)
+ let list=all.filter(it=>q?(it.brand+' '+it.name+' '+it.catLabel).toLowerCase().includes(q):it.cat===vCat)
+ if(vAfford)list=list.filter(it=>it.price<=state.cash)
+ list.sort((a,b)=>vSort==='asc'?a.price-b.price:b.price-a.price)
+ const own=id=>state.items.filter(x=>x.id===id).length
+ const catRows=all.filter(it=>it.cat===vCat),lbl=TIENDA_CATS.find(c=>c[0]===vCat)[1],col=VCAT[vCat].c
+ const banner=q?'<section class="vBanner" style="--cc:#7d8cff"><div><small>Búsqueda</small><h2>“'+vEsc(vQ.trim())+'”</h2><p>'+list.length+' resultado'+(list.length===1?'':'s')+' en toda la tienda</p></div></section>'
+  :'<section class="vBanner" style="--cc:'+col+'">'+vdIcon(vCat,'big')+'<div><small>Categoría</small><h2>'+lbl+'</h2><p>'+VCAT[vCat].d+'</p><span class=vRange>'+catRows.length+' productos · desde '+vShort(Math.min(...catRows.map(r=>r.price)))+' hasta '+vShort(Math.max(...catRows.map(r=>r.price)))+'</span></div></section>'
+ vOpen('Tienda',vTabs('tienda')
+  +'<div class=vShopTop><div class=vCash>'+vUi('cash')+'<span>Tu saldo</span><b>'+money(state.cash)+'</b></div>'
+  +'<label class=vSearchBox><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id=vSearch type=search placeholder="Busca una marca o modelo: Rolex, Porsche, iPhone…" value="'+vEsc(vQ)+'"></label>'
+  +'<div class=vTools><button class="vPill'+(vAfford?' on':'')+'" onclick="vAfford=!vAfford;vShop(vCat,1)">Me alcanza</button><button class=vPill onclick="vSort=vSort===\'asc\'?\'desc\':\'asc\';vShop(vCat,1)">Precio '+(vSort==='asc'?'↑':'↓')+'</button></div></div>'
+  +'<div class=vCats>'+TIENDA_CATS.map(([k,l,rows])=>'<button class="'+(k===vCat&&!q?'on':'')+'" style="--cc:'+VCAT[k].c+'" onclick="vQ=\'\';vShop(\''+k+'\')">'+vdIcon(k)+'<span>'+l+'</span></button>').join('')+'</div>'
+  +banner
+  +'<div class=vGrid>'+list.map(it=>{const n=own(it.id),can=state.cash>=it.price,t=vTier(it),pct=Math.min(99,Math.floor(state.cash/it.price*100))
+   return '<article class="vCard'+(can?' can':'')+'" id="vc_'+it.id+'" style="--cc:'+(VCAT[it.cat]?.c)+'">'+vPic(it)+'<span class="vTier '+t[1]+'">'+t[0]+'</span>'+(n?'<span class=vOwn>'+vUi('gem')+(n>1?n+' ':'')+'Tuyo</span>':'')
+    +'<div class=vInfo><small>'+vEsc(it.brand)+'</small><b>'+vEsc(it.name)+'</b><em>'+money(it.price)+'</em>'
+    +(can?'<button class=vBuy onclick="vAsk(\''+it.id+'\')">Comprar</button>'
+     :'<div class=vNeed><span>Te faltan <b>'+vShort(it.price-state.cash)+'</b></span><div class=vBar title="Llevas el '+pct+' %"><i style="width:'+Math.max(pct,1)+'%"></i></div></div>')
+    +'</div></article>'}).join('')+'</div>'
+  +'<p class=vCredit>Fotos reales de Wikimedia Commons, con licencias libres · <a href="creditos.html" target=_blank rel=noopener>autores y licencias</a></p>'
+  +(list.length?'':'<div class=vEmpty>'+vdIcon(q?'tec':vCat,'big')+'<p>'+(vAfford?'Con tu saldo actual todavía no te alcanza para nada de aquí. ¡A girar!':'Sin resultados para esa búsqueda.')+'</p></div>'),keep)
+ {const on=document.querySelector('.vCats .on'),bar=on?.parentElement;if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.clientWidth/2}
+ const s=$('vSearch');s.oninput=()=>{vQ=s.value;const pos=s.selectionStart;vShop(vCat,1);const t=$('vSearch');t.focus();t.setSelectionRange(pos,pos)}
+}
+function vAsk(id){const it=TIENDA[id],card=$('vc_'+id);if(!card||state.cash<it.price)return
+ card.querySelector('.vBuy').outerHTML='<div class=vConfirm><span>¿Lo compras por <b>'+money(it.price)+'</b>?</span><div><button class=vYes onclick="vBuy(\''+id+'\')">Sí, es mío</button><button onclick="vShop(vCat,1)">Cancelar</button></div></div>'}
+function vBuy(id){const it=TIENDA[id];if(!it||state.cash<it.price)return vShop(vCat,1)
+ state.items.push({id,t:Date.now(),p:it.price});const isHome=TIENDA_HOME.has(id);if(isHome)state.home=id
+ change(-it.price,'Compra · '+it.brand+' '+it.name);vFeed('se compró '+it.brand+' '+it.name,'buy',{item:id,price:it.price})
+ vShop(vCat,1);vCelebrate(it,isHome)}
+function vCelebrate(it,isHome){document.querySelector('.vWin')?.remove();const t=vTier(it)
+ const o=document.createElement('div');o.className='vWin';o.style.setProperty('--cc',VCAT[it.cat]?.c)
+ o.innerHTML='<div class=vWinRays></div><div class=vWinBox><small>'+(isHome?'¡Bienvenido a tu nuevo hogar!':'¡Felicitaciones!')+'</small><h2>¡Es tuyo!</h2>'+vPic(it,'win')
+  +'<p class=vWinName><span>'+vEsc(it.brand)+'</span>'+vEsc(it.name)+'</p><p class=vWinPrice>'+money(it.price)+' <i class="vTier '+t[1]+'">'+t[0]+'</i></p>'
+  +'<div class=vWinBtns><button class=vYes onclick="this.closest(\'.vWin\').remove();vLife()">Ver en Mi vida</button><button onclick="this.closest(\'.vWin\').remove()">Seguir comprando</button></div></div>'
+ const cf=o.querySelector('.vWinRays');for(let k=0;k<36;k++){const c=document.createElement('i');c.style.cssText='--x:'+(Math.random()*100).toFixed(1)+'%;--d:'+(Math.random()*.6).toFixed(2)+'s;--r:'+Math.floor(Math.random()*360)+'deg;--h:'+[48,90,200,320,0][k%5];cf.append(c)}
+ $('modal').append(o);[523,659,784,1047,1319].forEach((f,i)=>{note(f,.5,.05,'triangle',i*.08);note(f*1.5,.4,.015,'sine',i*.08+.02)})}
+
+// ── Mi vida (propia o de otro jugador) ──
+const VSECT=[['Propiedades',['casas'],'casas'],['Garage',['autos','motos'],'autos'],['Puerto y hangar',['nautica','aire'],'nautica'],['Vitrina',['relojes','joyas','moda'],'joyas'],['Colección de arte',['arte'],'arte'],['Mascotas',['mascotas'],'mascotas'],['Negocios',['negocios'],'negocios'],['Experiencias vividas',['exp'],'exp'],['Tecnología y hogar',['tec','hogar'],'tec']]
+function vSkyline(){let s='',x=0,seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280
+ while(x<1200){const w=30+r()*70,h=60+r()*180;s+='<rect x="'+x.toFixed(0)+'" y="'+(300-h).toFixed(0)+'" width="'+w.toFixed(0)+'" height="'+h.toFixed(0)+'"/>';for(let k=0;k<4;k++)if(r()>.55)s+='<rect class=w x="'+(x+6+r()*(w-14)).toFixed(0)+'" y="'+(300-h+10+r()*(h-30)).toFixed(0)+'" width="4" height="6"/>';x+=w+2}
+ return '<svg class=vSky viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+s+'</svg>'}
+function vLife(uid=VIDA.uid){const p=vPlayers().find(x=>x.uid===uid)||vMe(),mine=p.uid===VIDA.uid
+ const home=vHomeOf(p),worth=vWorth(p),total=p.cash+worth,k=vMonth(),net=(p.month||{})[k]||0,st=vStatus(total)
+ const items=(p.items||[]).map((x,i)=>({...TIENDA[x.id],t:x.t,i})).filter(x=>x.id)
+ const trophies=vTrophies().filter(t=>t.uid===p.uid),homeArt=home&&vArt(home)
+ const sect=VSECT.map(([l,cats,ic])=>[l,ic,items.filter(x=>cats.includes(x.cat)).sort((a,b)=>b.price-a.price)]).filter(s=>s[2].length)
+ vOpen(mine?'Mi vida':'La vida de '+(p.name||'jugador'),vTabs(mine?'vida':'')
+  +'<section class="vHero'+(homeArt?' art':'')+'"'+(homeArt?' style="--bg:url('+homeArt+')"':'')+'>'+(homeArt?'':vSkyline())
+  +'<div class=vHeroTop>'+(mine?'':'<button class=vBack onclick="vTop()">← Volver al top</button>')+'<span class=vWhere>'+vUi('life')+(home?vEsc(TIENDA[home].brand)+' · '+vEsc(TIENDA[home].name):'Sin casa propia todavía')+'</span></div>'
+  +'<div class=vWho>'+vAvatar(p,84,'s'+st.i)+'<div class=vWhoTxt><span class="vStatus s'+st.i+'">'+vUi('crown')+st.label+'</span><h2>'+vEsc(p.name||'Jugador')+'</h2>'
+  +(st.next?'<div class=vLvl><div class=vBar><i style="width:'+(st.pct*100).toFixed(1)+'%"></i></div><small>'+(mine?'Te faltan ':'Le faltan ')+vShort(st.next[0]-total)+' para <b>'+st.next[1]+'</b></small></div>':'<small class=vTopLvl>Nivel máximo alcanzado</small>')
+  +(mine?'<button class=vLink onclick="vRename()">Cambiar nombre</button>':'')+'</div></div>'
+  +'<div class=vStats><div class=hl>'+vUi('crown')+'<small>Patrimonio</small><b>'+vShort(total)+'</b></div><div>'+vUi('cash')+'<small>Saldo</small><b>'+vShort(p.cash)+'</b></div><div>'+vUi('gem')+'<small>En bienes · '+items.length+'</small><b>'+vShort(worth)+'</b></div><div>'+vUi('up')+'<small>Ganancia de '+MESES[new Date().getMonth()]+'</small><b class="'+(net>0?'up':net<0?'down':'')+'">'+(net>0?'+':'')+vShort(net)+'</b></div></div>'
+  +'</section>'
+  +'<section class=vShelf><h3 class=vH>'+vUi('top')+'Vitrina de trofeos <small>'+trophies.length+'</small></h3>'+(trophies.length?'<div class=vCups>'+trophies.map(t=>'<div class="vCupBox p'+t.pos+'">'+vTrophySvg(t.pos)+'<b>'+t.pos+'° lugar</b><small>'+vMonthName(t.month)+'</small><em>+'+vShort(t.net)+'</em></div>').join('')+'</div>'
+   :'<p class=vShelfEmpty>'+(mine?'Termina un mes entre los tres que más ganaron y tu primer trofeo aparecerá aquí.':'Todavía no gana ninguna temporada.')+'</p>')+'</section>'
+  +(sect.length?sect.map(([l,ic,list])=>'<section class=vSect><h3 class=vH style="--cc:'+VCAT[ic].c+'">'+vdIcon(ic)+l+' <small>'+list.length+' · '+vShort(list.reduce((a,b)=>a+b.price,0))+'</small></h3><div class="vGrid own">'+list.map(it=>'<article class="vCard mine'+(home===it.id?' home':'')+'" style="--cc:'+VCAT[it.cat].c+'">'+vPic(it)+(home===it.id?'<span class=vOwn>'+vUi('life')+'Vive aquí</span>':'')+'<div class=vInfo><small>'+vEsc(it.brand)+'</small><b>'+vEsc(it.name)+'</b><em>'+money(it.price)+'</em>'
+    +(mine?'<div class=vOwnBtns id="vo_'+it.i+'">'+(TIENDA_HOME.has(it.id)&&home!==it.id?'<button onclick="vSetHome(\''+it.id+'\')">Vivir aquí</button>':'')+'<button class=vSell onclick="vSellAsk('+it.i+')">Vender</button></div>':'')+'</div></article>').join('')+'</div></section>').join('')
+   :'<div class="vEmpty big">'+vdIcon('casas','big')+'<h3>'+(mine?'Tu vida está por empezar':'Todavía no tiene nada')+'</h3><p>'+(mine?'Gana en las máquinas y pasa por la tienda: autos, casas, relojes, yates y mucho más.':'Cuando compre algo, aparecerá aquí.')+'</p>'+(mine?'<button class=vYes onclick="vShop()">Ir a la tienda</button>':'')+'</div>'))
+}
+function vSetHome(id){state.home=id;save();vLife()}
+function vRename(){const b=document.querySelector('.vWho .vLink');if(!b)return;b.outerHTML='<span class=vRen><input id=vName maxlength=24 value="'+vEsc(state.name||'')+'" placeholder="Tu nombre"><button class=vYes onclick="vSaveName()">Guardar</button></span>';const i=$('vName');i.focus();i.select();i.onkeydown=e=>{if(e.key==='Enter')vSaveName()}}
+function vSaveName(){const n=($('vName')?.value||'').trim().slice(0,24);if(n){state.name=n;save();VIDA.rename?.(n)}vLife()}
+function vSellAsk(i){const x=state.items[i],box=$('vo_'+i);if(!x||!box)return;const v=Math.floor(TIENDA[x.id].price*.7)
+ box.outerHTML='<div class=vConfirm><span>¿Venderlo por <b>'+money(v)+'</b>? (70 % de su valor)</span><div><button class="vYes red" onclick="vSell('+i+')">Sí, vender</button><button onclick="vLife()">Cancelar</button></div></div>'}
+function vSell(i){const x=state.items[i];if(!x)return;const it=TIENDA[x.id],v=Math.floor(it.price*.7)
+ state.items.splice(i,1);if(state.home===x.id)state.home=null;change(v,'Venta · '+it.brand+' '+it.name);vFeed('vendió su '+it.brand+' '+it.name,'sell',{item:x.id});vLife()}
+
+// ── Top del mes, trofeos y muro ──
+function vTrophies(){const now=vMonth(),months=new Set(),out=[]
+ for(const p of vPlayers())for(const m in p.month||{})if(m<now)months.add(m)
+ for(const m of [...months].sort().reverse()){const rank=vPlayers().filter(p=>(p.month||{})[m]>0).sort((a,b)=>b.month[m]-a.month[m]).slice(0,3)
+  rank.forEach((p,i)=>out.push({month:m,pos:i+1,uid:p.uid,name:p.name,photo:p.photo,net:p.month[m]}))}
+ return out}
+function vTop(){const k=vMonth(),ps=vPlayers(),netOf=p=>(p.month||{})[k]||0,rank=[...ps].sort((a,b)=>netOf(b)-netOf(a))
+ const rich=[...ps].sort((a,b)=>(b.cash+vWorth(b))-(a.cash+vWorth(a))),maxRich=Math.max(1,...rich.map(p=>p.cash+vWorth(p))),tro=vTrophies(),past=[...new Set(tro.map(t=>t.month))]
+ const now=new Date(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=days-now.getDate(),pct=(now.getDate()-1+now.getHours()/24)/days*100
+ const feed=(VIDA.online?VIDA.feed:state.feed||[]).slice(0,30)
+ const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'recién':s<3600?'hace '+Math.floor(s/60)+' min':s<86400?'hace '+Math.floor(s/3600)+' h':'hace '+Math.floor(s/86400)+' d'}
+ const fmt=v=>(v>0?'+':'')+vShort(v),go=p=>'onclick="vLife(\''+vEsc(p.uid)+'\')"'
+ const pod=[rank[1],rank[0],rank[2]].map((p,j)=>{const pos=[2,1,3][j];return p?'<button class="vPod p'+pos+(p.uid===VIDA.uid?' me':'')+'" '+go(p)+'>'+(pos===1?'<span class=vCrown>'+vUi('crown')+'</span>':'')+vAvatar(p,pos===1?78:62,'pod')+'<b>'+vEsc(p.name||'Jugador')+'</b><em class="'+(netOf(p)>0?'up':netOf(p)<0?'down':'')+'">'+fmt(netOf(p))+'</em><div class=vStep><span>'+pos+'</span></div></button>':'<div class="vPod p'+pos+' empty"><span class="vAva pod" style="width:62px;height:62px"><b>?</b></span><b>Libre</b><em>—</em><div class=vStep><span>'+pos+'</span></div></div>'}).join('')
+ vOpen('Top del mes',vTabs('top')+'<div class=vTopGrid><div>'
+  +'<section class=vSeason><div><small>Temporada en curso</small><h2>'+vMonthName(k)+'</h2></div><div class=vSeasonEnd><b>'+(left?left+' día'+(left===1?'':'s'):'Último día')+'</b><small>'+(left?'para el cierre':'¡se cierra hoy!')+'</small></div><div class=vBar><i style="width:'+pct.toFixed(1)+'%"></i></div><p>Gana la temporada quien más plata gane jugando este mes. El bono diario y las compras no cuentan. Los tres primeros se llevan un trofeo para su vitrina.</p></section>'
+  +'<div class=vPodium>'+pod+'</div>'
+  +(rank.length>3?'<div class=vRank>'+rank.slice(3).map((p,i)=>'<button class="vRow'+(p.uid===VIDA.uid?' me':'')+'" '+go(p)+'><i>'+(i+4)+'</i>'+vAvatar(p,34)+'<span class=vRn>'+vEsc(p.name||'Jugador')+'</span><b class="'+(netOf(p)>0?'up':netOf(p)<0?'down':'')+'">'+fmt(netOf(p))+'</b></button>').join('')+'</div>':'')
+  +'<h3 class=vH>'+vUi('crown')+'Los más ricos <small>saldo + bienes</small></h3><div class=vRank>'+rich.map((p,i)=>{const w=p.cash+vWorth(p);return '<button class="vRow rich'+(p.uid===VIDA.uid?' me':'')+'" '+go(p)+'><i>'+(i+1)+'</i>'+vAvatar(p,34)+'<span class=vRn>'+vEsc(p.name||'Jugador')+'<small>'+vStatus(w).label+'</small></span><b>'+vShort(w)+'</b><div class=vRichBar><i style="width:'+(w/maxRich*100).toFixed(1)+'%"></i></div></button>'}).join('')+'</div>'
+  +(past.length?'<h3 class=vH>'+vUi('top')+'Temporadas anteriores</h3>'+past.map(m=>'<div class=vPast><b>'+vMonthName(m)+'</b><div>'+tro.filter(t=>t.month===m).map(t=>'<span class=p'+t.pos+'>'+vTrophySvg(t.pos)+vEsc(t.name||'Jugador')+' <em>+'+vShort(t.net)+'</em></span>').join('')+'</div></div>').join(''):'')
+  +(VIDA.online?'':'<p class=vNote>Modo local: por ahora solo apareces tú. Cuando la página se conecte al servidor, aquí verás a todos tus amigos.</p>')
+  +'</div><aside class=vWall><h3 class=vH>'+vUi('up')+'Muro <small>en vivo</small></h3><div class=vFeed>'+(feed.length?feed.map(e=>{const it=e.item&&TIENDA[e.item];return '<div class="vPost '+(e.kind||'')+'">'+vAvatar(e,34)+'<div><p><b>'+vEsc(e.name||'Alguien')+'</b> '+vEsc(e.text)+'</p><small>'+ago(e.ts)+(e.price?' · '+vShort(e.price):'')+'</small></div>'+(it?'<div class=vPostPic>'+vPic(it,'mini')+'</div>':'')+'</div>'}).join('')
+   :'<div class=vEmpty>'+vdIcon('exp','big')+'<p>Todavía no pasa nada. Las compras y los premios de ×100 o más aparecen aquí.</p></div>')+'</div></aside></div>')
+}
+
+// ── Botones en la cabecera ──
+{const bar=document.querySelector('header .bar'),w=$('wallet'),nav=document.createElement('nav');nav.className='vNav';nav.setAttribute('aria-label','Mi vida');bar.insertBefore(nav,w)
+ const mk=(id,label,ic,fn)=>{const b=document.createElement('button');b.id=id;b.className='vNavBtn';b.title=label;b.innerHTML=vUi(ic)+'<span>'+label+'</span>';b.onclick=fn;nav.append(b);return b}
+ mk('vShopBtn','Tienda','shop',()=>vShop());mk('vLifeBtn','Mi vida','life',()=>vLife());mk('vTopBtn','Top','top',()=>vTop())}
+
+// RasWin · Modo online con Firebase (inicio de sesión con Google o como invitado, saldo y bienes en la nube,
+// perfiles de los amigos y muro en vivo). Mientras FB_CONFIG sea null, la página funciona en modo local.
+// Para activarlo: pega aquí la configuración web de tu proyecto de Firebase (ver FIREBASE.md).
+const FB_CONFIG=null
+const FB_V='11.0.2'
+if(FB_CONFIG&&typeof document!=='undefined')(async()=>{
+ const base='https://www.gstatic.com/firebasejs/'+FB_V+'/'
+ const [{initializeApp},A,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')])
+ const app=initializeApp(FB_CONFIG),auth=A.getAuth(app),db=F.getFirestore(app)
+ const KEEP=['cash','last','items','month','home','name','photo','best','free','stakes','fav','recent']
+ let me=null,timer=null,unsubs=[],ready=false
+
+ // botón de sesión en la cabecera
+ const bar=document.querySelector('header .bar'),btn=document.createElement('button');btn.id='vLogin';btn.className='vNavBtn';document.querySelector('.vNav').append(btn)
+ const paint=()=>{btn.textContent=me?(state.name||'Mi cuenta'):'Entrar';btn.classList.toggle('in',!!me)}
+ btn.onclick=()=>me?account():login();paint()
+
+ function login(){vOpen('Entrar a RasWin','<div class=vLoginBox><p>Entra para guardar tu plata y tus cosas en el servidor, y competir con tus amigos en el top del mes.</p>'
+  +'<button class=vGoogle onclick="fbGoogle()">Entrar con Google</button><div class=vOr>o</div>'
+  +'<input id=vGuest maxlength=24 placeholder="Tu nombre"><button class=vGuestBtn onclick="fbGuest()">Entrar como invitado</button>'
+  +'<small>Como invitado tu cuenta queda solo en este navegador; con Google la recuperas en cualquier lado. Las cuentas nuevas parten de cero, con el bono diario disponible.</small><p id=vErr class=down></p></div>')}
+ function account(){vOpen('Mi cuenta','<div class=vLoginBox>'+vAvatar(vMe(),72)+'<h2>'+vEsc(state.name||'Jugador')+'</h2><p>'+(me.isAnonymous?'Cuenta de invitado (solo en este navegador).':'Cuenta de Google · '+vEsc(me.email||''))+'</p>'
+  +(me.isAnonymous?'<button class=vGoogle onclick="fbLink()">Pasar mi cuenta a Google</button>':'')
+  +'<button class=vGuestBtn onclick="vLife()">Ver mi vida</button><button class="vGuestBtn out" onclick="fbOut()">Cerrar sesión</button><p id=vErr class=down></p></div>')}
+ const err=e=>{const p=$('vErr');if(p)p.textContent='No se pudo: '+(e.code||e.message||e)}
+ window.fbGoogle=()=>A.signInWithPopup(auth,new A.GoogleAuthProvider()).then(()=>$('modal').close()).catch(err)
+ window.fbGuest=()=>{const n=($('vGuest')?.value||'').trim();if(!n){err({message:'escribe tu nombre'});return}state.name=n.slice(0,24);A.signInAnonymously(auth).then(()=>$('modal').close()).catch(err)}
+ window.fbLink=()=>A.linkWithPopup(me,new A.GoogleAuthProvider()).then(()=>{$('modal').close()}).catch(err)
+ window.fbOut=()=>A.signOut(auth).then(()=>location.reload())
+
+ // guardar en la nube (con pausa, para no escribir en cada giro)
+ function push(){if(!me||!ready||pendingRound)return;clearTimeout(timer);timer=setTimeout(()=>{const d={updated:Date.now()};for(const k of KEEP)if(state[k]!==undefined)d[k]=state[k]
+  F.setDoc(F.doc(db,'users',me.uid),JSON.parse(JSON.stringify(d)),{merge:true}).catch(e=>console.warn('RasWin sync',e))},1200)}
+ {const s0=save;save=function(){const r=s0.apply(this,arguments);push();return r}}
+ addEventListener('pagehide',()=>{if(timer){clearTimeout(timer);timer=null;ready&&me&&!pendingRound&&F.setDoc(F.doc(db,'users',me.uid),JSON.parse(JSON.stringify(Object.fromEntries(KEEP.filter(k=>state[k]!==undefined).map(k=>[k,state[k]])))),{merge:true})}})
+ VIDA.push=e=>F.addDoc(F.collection(db,'feed'),e).catch(()=>{})
+ VIDA.rename=()=>push()
+
+ A.onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];me=u;ready=false
+  if(!u){VIDA.online=false;VIDA.uid='local';paint();return}
+  const ref=F.doc(db,'users',u.uid),snap=await F.getDoc(ref)
+  if(snap.exists()){const d=snap.data();for(const k of KEEP)if(d[k]!==undefined)state[k]=d[k]}
+  else{Object.assign(state,{cash:0,last:0,items:[],month:{},home:null,best:0,free:{},log:[]});state.name=state.name||u.displayName||'Jugador';state.photo=u.photoURL||''
+   await F.setDoc(ref,JSON.parse(JSON.stringify({...Object.fromEntries(KEEP.filter(k=>state[k]!==undefined).map(k=>[k,state[k]])),created:Date.now()})))}
+  if(!state.photo&&u.photoURL)state.photo=u.photoURL
+  VIDA.online=true;VIDA.uid=u.uid;ready=true;save();paint();render()
+  unsubs.push(F.onSnapshot(F.collection(db,'users'),qs=>{VIDA.others=qs.docs.map(d=>({uid:d.id,...d.data()})).filter(p=>p.uid!==u.uid).map(p=>({...p,cash:p.cash||0,items:p.items||[],month:p.month||{}}))}))
+  unsubs.push(F.onSnapshot(F.query(F.collection(db,'feed'),F.orderBy('ts','desc'),F.limit(40)),qs=>{VIDA.feed=qs.docs.map(d=>d.data())}))
+ })
+})().catch(e=>console.warn('RasWin online no disponible',e))
 
 /*endjs*/
 render()
