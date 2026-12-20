@@ -7311,7 +7311,7 @@ function spinHud(cur,total,flash){
 {const r0=runSlot;runSlot=function(){window.__spinTotal=0;return r0.apply(this,arguments)}}
 {const f0=fxBonusReset;fxBonusReset=function(){triesHide();return f0.apply(this,arguments)}}
 // Vértice: visible pero marcado "Pronto" mientras se terminan los bonos (no se puede abrir)
-const VERT_SOON=i=>i>=57&&i<=76
+const VERT_SOON=i=>(i>=57&&i<=76)||i===12||i===15
 {const p0=play;play=function(i){if(VERT_SOON(i)){const m=$('msg')||document.body;try{const t=document.createElement('div');t.className='soonToast';t.textContent='Pronto · estamos terminando esta máquina';document.body.append(t);setTimeout(()=>t.remove(),2400)}catch(e){}return}return p0.apply(this,arguments)}}
 {const r0=render;render=function(){r0.apply(this,arguments);document.querySelectorAll('#grid article').forEach(c=>{const i=+c.querySelector('.art')?.dataset.g;if(VERT_SOON(i)&&!c.classList.contains('soon')){c.classList.add('soon');c.insertAdjacentHTML('beforeend','<span class=soonTag>PRONTO</span>')}});const g=$('grid');if(g)[...g.querySelectorAll('article.soon')].forEach(c=>g.append(c))}}
 
