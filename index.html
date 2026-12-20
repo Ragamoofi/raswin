@@ -862,6 +862,86 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 #hudMain #stage.vStage.vActive #event{visibility:visible;position:relative;left:auto;bottom:auto;transform:none;box-sizing:border-box;max-width:100%;width:100%;pointer-events:none}
 #hudMain:has(#stage.vStage.vActive) #msg{min-height:38px;display:grid;place-items:center;box-sizing:border-box;line-height:1.15}
 
+/* El plano de decisión está fuera del flujo de los rodillos. */
+#hudMain #stage.vStage.vActive #decide:empty{display:none;min-height:0}
+#stage.vStage .vCast{background:var(--portrait);mask-image:radial-gradient(ellipse closest-side,black 47%,transparent 99%);right:-2%;width:28%}
+.vStage .vPortrait,.vStage .vPicture{background:var(--portrait);aspect-ratio:1;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 2px var(--vTint),0 0 32px #0009}
+.vStage .vPortrait{width:min(32%,22vh);position:relative;z-index:2;margin-bottom:12px}
+#stage.vStage .vAsk{position:absolute;inset:0;display:grid;place-items:safe center;overflow:auto;z-index:220;background:radial-gradient(ellipse,#0c081895,#060512dd);backdrop-filter:blur(5px);padding:10px;box-sizing:border-box}
+.vPrompt,.vMoment section{
+ background:linear-gradient(135deg,color-mix(in srgb,var(--vTint) 16%,#111021),#0c0b1b 65%);
+ border:1px solid var(--vTint);border-radius:22px;box-shadow:0 14px 50px #0009,inset 0 0 25px #ffffff08;
+ text-align:center;color:white;box-sizing:border-box;font:600 15px/1.3 system-ui;animation:vOpen .32s ease-out both
+}
+.vPrompt{width:min(100%,560px);padding:clamp(12px,2vw,24px)}
+.vPrompt header{display:flex;justify-content:center;align-items:center;gap:18px;text-align:left}
+.vPicture{width:clamp(62px,10vw,102px)}
+.vPrompt small,.vPrompt footer,.vMoment small{font:650 clamp(12px,1.2vw,15px)/1.35 system-ui;color:#e6e5fc}
+.vPrompt strong,.vMoment strong{display:block;font:950 clamp(21px,2.7vw,34px)/1.15 system-ui;color:#fff;text-wrap:balance}
+.vPrompt p{margin:14px 0;color:#fff;text-wrap:balance}
+.vPrompt footer{display:block;margin-top:12px}
+.vOptions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.vOptions:has(>button:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+#stage.vStage .vOptions button{
+ padding:14px 10px;min-width:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;white-space:normal;
+ background:linear-gradient(160deg,color-mix(in srgb,var(--vTint) 24%,#161529),#100f22);
+ border-radius:15px;border:1px solid color-mix(in srgb,var(--vTint) 66%,#191926);color:white;opacity:1;
+ box-shadow:inset 0 2px 1px #fff2,0 4px 8px #0004;transition:transform .2s,filter .2s
+}
+.vOptions b{font:900 clamp(15px,1.65vw,21px)/1.12 system-ui;color:#fff}
+.vOptions span{font:550 clamp(12px,1.1vw,15px)/1.3 system-ui;text-wrap:balance;color:#eeedff}
+#stage.vStage .vOptions button:is(:hover,:focus-visible,.vPicked){filter:brightness(1.32);box-shadow:0 0 16px var(--vTint);transform:translateY(-3px)}
+#stage.vStage .vAsk[data-picked] button:not(.vPicked){opacity:.4}
+.vMoment{position:absolute;inset:0;pointer-events:none;z-index:15;display:grid;place-items:end center;padding:3%;box-sizing:border-box}
+.vMoment section{width:100%;padding:10px 8px;border-radius:15px;max-width:490px}
+.vMoment strong{font-size:clamp(16px,2vw,26px)}
+.vMoment small{display:block;margin-top:4px;text-wrap:balance}
+.vStage:is([data-act="6"],[data-act="18"],[data-act="13"]) .vMoment{place-items:center;background:#05041b85}
+.vAction,.vCards,.vBelt{display:flex;align-items:center;justify-content:center;gap:8px;margin:5px auto}
+.vMedal{display:grid;justify-items:center;flex:1}
+.vMedal .vIcon{width:clamp(40px,6vw,78px)}
+.vCards i,.vBelt i{display:grid;place-items:center;font:950 22px system-ui;border:1px solid #ffdb83;border-radius:9px;color:#ffe193;background:repeating-linear-gradient(45deg,#541031,#541031 6px,#761336 6px,#761336 8px);width:clamp(45px,5vw,72px);aspect-ratio: .78;box-shadow:0 3px 10px #0007}
+.vCards .reveal{animation:vTurn .54s ease-out both;background:linear-gradient(#fff7bf,#e7a647);color:#47122b}
+.vBelt i{background:#4c1b49;width:clamp(31px,3.6vw,52px);aspect-ratio:1;font-size:16px;border-radius:50%}
+.vRope{width:56px;transform-origin:50% -36px;animation:vSwing 1s ease-in-out}
+.vRace{width:95%}
+.vRace div{display:flex;align-items:center;gap:4px;margin:10px 0}
+.vRace b{min-width:72px;font:800 13px system-ui}
+.vRace span,.vHealth{width:100%;display:block;height:14px;border-radius:10px;background:#050517;overflow:hidden}
+.vRace i,.vHealth i{background:linear-gradient(90deg,#d7371e,#ffc848);display:block;border-radius:inherit;height:100%;width:var(--to);animation:vSpeed 1s ease-in-out both}
+.vRace div+div i{background:linear-gradient(90deg,#3453ef,#48efff)}
+.vHealth i{animation:none}
+@keyframes vSpeed{from{width:var(--from)}to{width:var(--to)}}
+@keyframes vSwing{0%{transform:rotate(-54deg)}60%{transform:rotate(40deg)}100%{transform:none}}
+@keyframes vOpen{from{transform:translateY(15px) scale(.93);opacity:0}to{transform:none;opacity:1}}
+@keyframes vTurn{from{transform:perspective(310px) rotateY(90deg)}to{transform:none}}
+@media(max-width:600px){
+ .vOptions:has(>button:nth-child(3):last-child){grid-template-columns:1fr}
+ #stage.vStage .vOptions button{padding:10px 6px}
+ .vPrompt{font-size:13px}
+ .vOptions{gap:7px}
+ .vStage .vPortrait{width:85px}
+}
+@media(prefers-reduced-motion:reduce){.vStage :is(.vPrompt,.vMoment *,.vPortrait){animation:none!important}}
+
+
+.vSteps{display:flex;justify-content:center;align-items:center;width:100%;gap:clamp(3px,1vw,9px)}
+.vSteps i,.vZone i{font:850 clamp(10px,1.05vw,14px) system-ui;color:#bdb7d1;padding:6px;border-radius:7px;background:#05051b;min-width:12px}
+.vSteps .on,.vZone .on{color:#fff;background:color-mix(in srgb,var(--vTint) 52%,#111024);box-shadow:inset 0 0 0 1px var(--vTint),0 0 10px color-mix(in srgb,var(--vTint) 32%,transparent)}
+.vZone{display:grid;grid-template-columns:repeat(5,14px);gap:3px}
+.vZone i{box-sizing:border-box;border-radius:2px}
+.vRace span,.vRace i{position:relative;overflow:visible}
+.vRace span{margin-right:16px}
+.vRace i .vIcon{position:absolute;right:-14px;top:-9px;width:31px;height:31px}
+.vRace div{margin:18px 0}
+.vStage[data-act="6"] .vMoment.vFinal .vCards i{background:linear-gradient(150deg,#fff4ca,#f9aa34);color:#671434}
+.vStage[data-act="6"] .vMoment:not(.vFinal) section{animation:none}
+#stage.vStage .vPrompt header{position:static;background:none;border:none;padding:0;height:auto;box-shadow:none}
+#stage.vStage .vPrompt footer{position:static;background:none;padding:0;color:#eeefff}
+#stage.vStage .vMoment section{position:relative;display:block}
+@media(max-height:650px){.vMoment .vAction{margin:2px auto}.vMoment section{padding:6px}.vCards i{width:34px}.vMoment .vMedal .vIcon{width:26px}}
+
+
 /* RasWin · Mi vida, tienda y top — diseño completo */
 .vIco,.vUi{display:inline-block;flex:0 0 auto}
 .vUi{width:18px;height:18px}
@@ -1110,6 +1190,32 @@ dialog.vida #body{height:calc(94vh - 74px);max-height:none;overflow:auto;padding
 .vPic.has{background:#0c0e18}.vPic.has::after{content:'';position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(0deg,#131624cc,transparent);pointer-events:none}
 .vCredit{margin:22px 0 4px;text-align:center;font-size:11px;color:#6c7499}.vCredit a{color:#8f98c2}
 .vWinBox .vPic{aspect-ratio:4/3}
+/* Salas */
+.vRoomsBar{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 10px;scrollbar-width:thin}
+.vRoomsBar button{flex:none;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:#171a2b;border:1px solid #2a2f4a;color:#d7dcf5;font-weight:800;font-size:13px;white-space:nowrap}
+.vRoomsBar button .vIco,.vRoomsBar button .vUi{width:18px;height:18px;color:var(--cc,#9aa6ff)}
+.vRoomsBar button b{background:var(--cc,#7d8cff);color:#10121e;border-radius:999px;padding:1px 7px;font-size:11px}
+.vRoomsBar button.on{background:color-mix(in srgb,var(--cc,#7d8cff) 28%,#171a2b);border-color:var(--cc,#7d8cff);color:#fff}
+.vRoomsBar button.lock{opacity:.5}
+.vRoom{position:relative;border-radius:22px;overflow:hidden;padding:22px;min-height:340px;background:radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--cc) 30%,#12142a),#0b0c18);border:1px solid color-mix(in srgb,var(--cc) 45%,#262b42);display:flex;flex-direction:column;gap:16px;justify-content:space-between}
+.vRoom.art::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0a0b14aa,#0a0b14dd),var(--bg) center/cover}
+.vRoom>*{position:relative}
+.vFeat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:22px;align-items:center}
+.vFeat .vPic{aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px #000b,0 0 0 2px color-mix(in srgb,var(--cc) 60%,transparent)}
+.vFeatInfo{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.vFeatInfo small{color:var(--cc);font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.vFeatInfo h3{margin:0;font-size:clamp(20px,3vw,30px);line-height:1.1}
+.vFeatInfo em{font-style:normal;font-size:20px;font-weight:900;color:#ffd24a}
+.vThumbs small{display:block;margin-bottom:8px;color:#9aa3c8}
+.vThumbs>div{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px}
+.vThumbs button{flex:none;width:112px;border-radius:12px;overflow:hidden;border:2px solid transparent;background:#0c0e18;padding:0;opacity:.7;transition:.2s}
+.vThumbs button:hover{opacity:1;transform:translateY(-3px)}
+.vThumbs button.on{border-color:var(--cc);opacity:1;box-shadow:0 0 18px color-mix(in srgb,var(--cc) 55%,transparent)}
+.vThumbs .vPic{aspect-ratio:4/3;border-radius:0}
+.vRoom.empty{align-items:center;justify-content:center;text-align:center;min-height:300px}
+.vRoom.empty .vRoomIco{width:84px;height:84px;color:var(--cc);opacity:.85}.vRoom.empty .vRoomIco svg,.vRoom.empty .vRoomIco img{width:100%;height:100%}
+.vRoom.empty h3{margin:6px 0 0;font-size:22px}.vRoom.empty p{margin:0;max-width:420px;color:#aab2d6}
+@media(max-width:700px){.vFeat{grid-template-columns:1fr}}
 
 /* RasWin · bonos: contador de giros arriba y pantalla estable (nada baja ni sube al aparecer textos o botones) */
 .bonusTag{display:flex;align-items:center;gap:12px;white-space:nowrap}
@@ -1195,7 +1301,7 @@ dialog.vida #body{height:calc(94vh - 74px);max-height:none;overflow:auto;padding
 @media(max-width:700px),(max-height:760px){#hudMain #stage:has(#decide button) #matrix{width:min(95%,calc(max(160px,100dvh - 425px)*var(--ratio,1)))}}
 .vArtImg{display:block;width:100%;height:100%;object-fit:contain}
 
-:root{--v57:url(arte/vertice/57.png);--v58:url(arte/vertice/58.png);--v59:url(arte/vertice/59.png);--v60:url(arte/vertice/60.png);--v61:url(arte/vertice/61.png);--v62:url(arte/vertice/62.png);--v63:url(arte/vertice/63.png);--v64:url(arte/vertice/64.png);--v65:url(arte/vertice/65.png);--v66:url(arte/vertice/66.png);--v67:url(arte/vertice/67.png);--v68:url(arte/vertice/68.png);--v69:url(arte/vertice/69.png);--v70:url(arte/vertice/70.png);--v71:url(arte/vertice/71.png);--v72:url(arte/vertice/72.png);--v73:url(arte/vertice/73.png);--v74:url(arte/vertice/74.png);--v75:url(arte/vertice/75.png);--v76:url(arte/vertice/76.png);--vcover0:url(arte/vertice/portada0.jpg);--vcover1:url(arte/vertice/portada1.jpg);--vcover2:url(arte/vertice/portada2.jpg);--vcover3:url(arte/vertice/portada3.jpg);--vbonus0:url(arte/vertice/bono0.jpg);--vbonus1:url(arte/vertice/bono1.jpg);--vland0:url(arte/vertice/escena0.jpg);--vland1:url(arte/vertice/escena1.jpg)}/*endcss*/</style>
+:root{--v57:url(arte/vertice/57.png);--v58:url(arte/vertice/58.png);--v59:url(arte/vertice/59.png);--v60:url(arte/vertice/60.png);--v61:url(arte/vertice/61.png);--v62:url(arte/vertice/62.png);--v63:url(arte/vertice/63.png);--v64:url(arte/vertice/64.png);--v65:url(arte/vertice/65.png);--v66:url(arte/vertice/66.png);--v67:url(arte/vertice/67.png);--v68:url(arte/vertice/68.png);--v69:url(arte/vertice/69.png);--v70:url(arte/vertice/70.png);--v71:url(arte/vertice/71.png);--v72:url(arte/vertice/72.png);--v73:url(arte/vertice/73.png);--v74:url(arte/vertice/74.png);--v75:url(arte/vertice/75.png);--v76:url(arte/vertice/76.png);--vcover0:url(arte/vertice/portada0.jpg);--vcover1:url(arte/vertice/portada1.jpg);--vcover2:url(arte/vertice/portada2.jpg);--vcover3:url(arte/vertice/portada3.jpg);--vact0:url(arte/vertice/acto0.jpg);--vact1:url(arte/vertice/acto1.jpg);--vact2:url(arte/vertice/acto2.jpg);--vact3:url(arte/vertice/acto3.jpg);--vact4:url(arte/vertice/acto4.jpg);--vbonus0:url(arte/vertice/bono0.jpg);--vbonus1:url(arte/vertice/bono1.jpg);--vland0:url(arte/vertice/escena0.jpg);--vland1:url(arte/vertice/escena1.jpg)}/*endcss*/</style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><small>Solo dinero ficticio</small><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
 <main><section class=hero><b class=tag>✦ BONO DIARIO</b><h1>$50.000 <span>CLP</span></h1><p>Saldo ficticio gratis cada 24 horas</p><button class=lime id=claim></button></section>
 <nav id=nav></nav><h2 id=heading></h2><section id=grid><p>Para ver las máquinas abre <a href="RasWin.html">RasWin.html</a>.</p></section><footer>RasWin · Simulador con pesos chilenos ficticios · Sin depósitos, compras ni retiros</footer></main>
@@ -3580,6 +3686,10 @@ async function fxBonusIntro(label,sub){
   if(!calm())o.querySelector('strong').animate([{transform:legMotion[g],opacity:0},{transform:'none',opacity:1}],{duration:570,easing:'ease-out'})
  }
  if(!o.querySelector('em')&&typeof INFO!=='undefined'&&INFO[g]?.bonus){const tip=document.createElement('em');tip.textContent=INFO[g].bonus;o.querySelector('.tap').before(tip)}
+ if(s.classList.contains('vStage')&&o.querySelector('em')){
+  o.querySelector('em').textContent=vGoals[g-57]
+  o.insertAdjacentHTML('afterbegin','<div class="vPortrait"></div>')
+ }
  const hasTip=!!o.querySelector('em')
  s.append(o);let done=false;o.onclick=()=>{done=true}
  const c=fxCanvas();if(c){fxCoins(46,c.width/2,c.height*.7,{power:700,spread:1.9,size:11});fxRain(2.2,14)}
@@ -5956,7 +6066,8 @@ function vStep(s,c,r,opening){
 
 // Vértice · adaptador del HUD. El saldo solo se liquida al cerrar la ronda.
 function vScene(k){return 'var(--vland'+Math.floor(k/10)+') '+k%2*100+'% '+Math.floor(k%10/2)*25+'%/202% 504%'}
-function vCover(id){const k=id-57;return 'background:var(--vcover'+Math.floor(k/5)+') '+k%5%3*50+'% '+Math.floor(k%5/3)*100+'%/300% 200%'}
+function vPortrait(k){return 'var(--vact'+Math.floor(k/4)+') '+(k%2?99:1)+'% '+(k%4>1?99:1)+'%/204% 204% no-repeat'}
+function vCover(id){return 'background:'+vPortrait(id-57)}
 function vIcon(id,v){
  if(v<0||v>8)return ''
  return '<span class="sprite vIcon" role="img" aria-label="'+(['WILD','SCATTER','Personaje'][v-6]||'Símbolo '+(v+1))+'" style="background:var(--v'+id+') '+v%3*50+'% '+Math.floor(v/3)*50+'%/300% 300%"></span>'
@@ -6003,6 +6114,7 @@ function vMount(){
  st.style.background='linear-gradient(#06041740,#0804198c),'+vScene(k)
  st.style.setProperty('--vbonus',vScene(k).replace('--vland','--vbonus'))
  st.style.setProperty('--vchar','var(--v'+g+')')
+ st.style.setProperty('--portrait',vPortrait(k))
  st.dataset.act=k
  st.style.setProperty('--vTint','#'+VERT[k][2])
  st.insertAdjacentHTML('afterbegin','<aside class="vCast" aria-hidden="true"></aside><aside id="vTrack"></aside>')
@@ -6084,7 +6196,7 @@ async function vRun(demo,buy){
    let opt=k===6?null:vChoices[k]
    if(k===19&&(!s.t||s.t%2))opt=null
    if(k===0&&s.left===1)opt=null
-   const decision=opt?choose(opt[0]+' · '+remain,opt.slice(1)):null
+   const decision=opt?vDecision(s,opt,remain):null
    if(decision&&!s.t)announce(vGoals[k])
    let pick=decision?await decision:0
    if(opt)announce(opt[pick+1]+' · '+remain)
@@ -6099,7 +6211,7 @@ async function vRun(demo,buy){
     await wait(940)
     if(opening.includes(5)||opening.filter(v=>v===2).length>=3){
      vPaint({boards:[opening],hot,tags:{},rail:['Camerino abierto']})
-     vMotif(k,0);pick=await choose('Camerino abierto · elige tu acto',vChoices[k].slice(1))
+     vMotif(k,0);pick=await vDecision(s,vChoices[k],'Camerino abierto')
     }
    }
    const frames=vStep(s,pick,rnd,opening)
@@ -6114,15 +6226,19 @@ async function vRun(demo,buy){
      await highlight({pay,groups:f.wins,lit:f.hot},1,total+f.pay-pay)
     }
     counter(total+f.pay)
-    if(f.pay&&i===frames.length-1&&!f.wins?.length){
+    if(i===frames.length-1&&k!==6)await wait(660)
+    const show=vMoment(s,f,i===frames.length-1)
+    if(!show&&f.pay&&i===frames.length-1&&!f.wins?.length){
      const gain=document.createElement('b');gain.className='vGain';gain.textContent='+'+money(Math.floor(f.pay*unit))
      $('matrix').append(gain)
     }
-    await wait(i===frames.length-1?1060:710)
+    await wait(show?show.ms:i===frames.length-1?1060:710)
+    if(!(k===6&&i===frames.length-1&&s.left))show?.el.remove()
     $('matrix').querySelector('.vGain')?.remove()
    }
    const outcome=frames.at(-1)
    total+=outcome.pay
+   s.last=outcome.title+' · '+(outcome.pay?'+'+money(Math.floor(outcome.pay*unit)):'Sin premio')
    s.summary=outcome.title+' · '+(outcome.pay?'+'+money(Math.floor(outcome.pay*unit)):'Sin premio')+' · '+s.left+(hold?' intentos':' giros')
    if(s.left)$('msg').textContent=s.summary
   }
@@ -6142,6 +6258,139 @@ const vScores=[
  [0,7,14,9,4,-3,4,9],[0,5,7,12,12,7,5,0],[0,1,0,-6,3,1,0,6],[0,3,5,7,10,12,10,5],
  [0,7,11,14,19,14,11,7],[0,3,7,8,3,12,8,7],[0,0,3,5,0,7,10,12],[0,4,7,12,16,19,14,12]
 ]
+
+// Las decisiones se superponen al escenario y nunca participan en su altura.
+function vDecision(s,opt,remain){
+ const k=s.k
+ const descriptions={
+  0:['Lanzas y llamas causan daño ahora.','Usas este turno para duplicar el próximo golpe.'],
+  4:['Avanza de una a tres casillas.','Avanza de una a seis casillas.'],
+  5:['Protege las tres columnas de la izquierda.','Protege las dos columnas de la derecha.'],
+  6:['Revela tres cartas de 0× a 4×. Se suman las tres.','Cada salto dobla el premio. Si caes conservas lo ganado.'],
+  8:['Los prismas violetas crean WILD azules.','Los prismas azules crean WILD violetas.'],
+  9:['Cobra el dulce del extremo izquierdo.','Cobra el del extremo derecho.'],
+  11:['Duplica las líneas.','Añade un WILD por giro.','Cada huevo paga 1×.','Convierte escamas en WILD.'],
+  12:['↓ Caen al fondo.','← Van a la izquierda.','↑ Suben al techo.','→ Van a la derecha.'],
+  13:['Vences con empate o un valor mayor.','Vences con un valor mayor. El empate favorece a Bronce.'],
+  14:['Expande a izquierda y derecha.','Expande hacia arriba y abajo.'],
+  15:['Cada jaguar suma uno. Recibes un paso extra.','Cada guacamayo suma uno.'],
+  16:['Sale desde la zona izquierda.','Sale desde el centro.','Sale desde la zona derecha.'],
+  17:['Acumula los ingredientes de la tirada.','Gasta 2 de cada tipo y recibe 4×.','Gasta 5 de cada tipo y recibe 15× y WILD.'],
+  18:['Guarda toda la gasolina para más tarde.','Gasta el depósito y lo que salga en este giro para avanzar.'],
+  19:['Un comodín extra por giro hasta el final.','Sube el multiplicador en uno hasta el final.']
+ }
+ const stats={
+  0:'Vida del rey '+Math.max(0,24-s.n)+' · Golpe ×'+s.power,
+  4:'Casilla '+s.n+' · '+s.m+' llaves · Templo cada 4 pasos',
+  5:'Bases '+s.zones.filter(x=>x===1).length+' de 20',
+  6:'Elige un acto. El resultado se añade a tus líneas.',
+  9:s.belt.map(x=>x+'×').join('   •   '),
+  11:'Cada elección suma una carga más los dragones de su color.',
+  12:'Elige la primera caída. Después cambia de dirección.',
+  13:'Cada victoria convierte una columna en WILD.',
+  14:Object.keys(s.fixed).length+' casillas infectadas · Los reactores propagan en cruz',
+  15:'Regiones '+s.m+'/3 · Reliquias '+s.n+'/7',
+  16:'Los extremos dan otra bola con premios dobles.',
+  17:'Frascos '+s.counts[0]+' · Flores '+s.counts[1]+' · Sales '+s.counts[2],
+  18:'Tú '+s.n+' · Rival '+s.m+' · Nitro '+s.z,
+  19:'Piso '+(s.t+1)+' · '+(s.n+1)+' WILD · Factor ×'+s.power
+ }
+ const root=document.createElement('section')
+ root.className='vAsk';root.setAttribute('role','group');root.setAttribute('aria-label',opt[0])
+ root.innerHTML='<div class="vPrompt"><header><div class="vPicture"></div><div><small>'+remain+'</small><strong>'+opt[0]+'</strong></div></header><p>'+(stats[k]||vGoals[k])+'</p><div class="vOptions"></div>'+(s.last&&k!==6?'<footer>Anterior · '+s.last+'</footer>':'')+'</div>'
+ const choices=root.querySelector('.vOptions')
+ return new Promise(resolve=>{
+  opt.slice(1).forEach((label,j)=>{
+   const btn=document.createElement('button')
+   btn.type='button'
+   const charge=k===11?' · '+(s.counts[j]>=4?'Activo':s.counts[j]+'/4'):''
+   btn.innerHTML='<b>'+label+charge+'</b><span>'+descriptions[k][j]+'</span>'
+   btn.onclick=()=>{
+    if(root.dataset.picked)return
+    root.dataset.picked='1';cue('choice',j)
+    btn.classList.add('vPicked')
+    for(const button of choices.children)button.disabled=true
+    setTimeout(()=>{root.remove();resolve(j)},calm()?0:270)
+   }
+   choices.append(btn)
+  })
+  $('stage').append(root)
+  choices.firstChild.focus({preventScroll:true})
+ })
+}
+function vMoment(s,f,end){
+ const k=s.k
+ const el=document.createElement('div')
+ el.className='vMoment'+(end?' vFinal':'');el.setAttribute('role','status')
+ let ms=end?1500:1040
+ const badge=(n,x)=>'<div class="vMedal">'+vIcon(g,n)+'<b>'+x+'</b></div>'
+ let title=f.title,inside='',detail=f.rail.join(' · ')
+ if(k===6){
+  if(title.startsWith('Truco')){
+   inside='<div class="vCards">'+vRange(3).map(j=>'<i class="'+(j===f.rail.length-1?'reveal':'')+'">'+(f.rail[j]||'✦')+'</i>').join('')+'</div>'
+   title='Mago · carta '+f.rail.length+' de 3'
+   detail='Suma parcial · '+vSum(f.rail.map(x=>parseInt(x)))+'×';ms=1200
+  }else if(title.startsWith('Salto')){
+   inside='<div class="vRope">'+vIcon(g,8)+'</div>';detail='Si se detiene, conservas '+f.rail[1];ms=1120
+  }else if(title.startsWith('Trapecio'))detail=title.includes('16×')?'Último salto completado':'Fin de los saltos'
+  else if(title.startsWith('Mago')){
+   inside='<div class="vCards">'+f.rail.map(x=>'<i>'+x+'</i>').join('')+'</div>'
+   detail=f.rail.join(' + ');ms=2600
+  }
+  else detail='Necesitas tres máscaras o un billete.'
+ }else if(k===18){
+  const d=Math.max(12,s.m,s.n)
+  inside='<div class="vRace">'+[s.n,s.m].map((n,i)=>'<div><b>'+(i?'Rival':'Tú')+' '+n+'</b><span><i style="--from:'+Math.min(100,(s.previous?.[i]||0)*100/d)+'%;--to:'+n*100/d+'%">'+vIcon(g,i?8:0)+'</i></span></div>').join('')+'</div>'
+  detail='Avanzaste '+(s.n-(s.previous?.[0]||0))+' · Rival +'+(s.m-(s.previous?.[1]||0))+' · Nitro '+s.z
+  s.previous=[s.n,s.m];ms=2050
+ }else if(k===13&&!end){
+  inside=badge(0,f.rail[0])+badge(1,f.rail[1]);detail='El empate favorece a Bronce'
+ }else if(k===2&&end){
+  detail=['WILD','Doble','Giro extra'].map((v,i)=>v+' '+(s.counts[i]>=4?'✓':s.counts[i]+'/4')).join(' · ')
+ }else if(k===11){
+  detail=f.rail.join(' · ');title=['Fuego','Agua','Tierra','Viento'][f.choice]+' · '+(s.counts[f.choice]>=4?'Poder activo':'Cargando')
+ }else if(k===0){
+  inside='<div class="vHealth"><i style="width:'+Math.max(0,100-100*s.n/24)+'%"></i></div>'
+  detail='Vida '+Math.max(0,24-s.n)+'/24 · Próximo ataque ×'+s.power
+ }else if(k===9){
+  inside='<div class="vBelt">'+f.rail.map(n=>'<i>'+n+'</i>').join('')+'</div>';detail='La cinta avanza a la '+(f.choice?'derecha':'izquierda')
+ }else if(k===1||k===10){
+  if(!end)return
+  detail='Acumulado '+f.rail[1]+' · '+(s.left?s.left+' intentos':'Cobro final')
+ }else if(k===8)detail=f.choice?'Azul → Violeta':'Violeta → Azul'
+ else if(k===16&&end)detail='Bolas y líneas'
+ else if(k===12&&end)detail='Se necesitan cuatro símbolos conectados'
+ else if(!end)return
+ if(end&&!inside){
+  const items=(arr,cls='')=>'<div class="vSteps '+cls+'">'+arr.join('')+'</div>'
+  const pip=(txt,on=true)=>'<i class="'+(on?'on':'')+'">'+txt+'</i>'
+  const path=(n,at,labels)=>items(vRange(n).map(j=>pip(labels?.[j]??(j+1),j<at)))
+  switch(k){
+   case 1:inside=items([badge(4,f.rail[1]),path(3,s.left,['◆','◆','◆'])]);break
+   case 2:case 11:case 17:{
+    const icons=k===17?[1,3,4]:k===11?[0,1,2,3]:[0,1,2]
+    inside=items(icons.map(i=>badge(i,k===17?s.counts[icons.indexOf(i)]:s.counts[i]>=4?'✓':s.counts[i]+'/4')))
+    break}
+   case 3:inside=badge(3,'Nivel '+Math.max(...Object.values(s.fixed)));break
+   case 4:inside=items(['Templo','Puerto','Isla','Oasis'].map((x,j)=>pip(x,s.n%4===j)));break
+   case 5:inside=items([badge(1,'Bases '+s.zones.filter(x=>x===1).length),badge(0,'OVNI '+s.zones.filter(x=>x<0).length)]);break
+   case 6:if(title.startsWith('Trapecio'))inside=path(5,Math.log2(parseInt(title.split(' · ')[1])||.5)+1,['1×','2×','4×','8×','16×']);break
+   case 7:inside=path(4,Math.min(4,s.n),['◆','◆','◆','◆']);break
+   case 8:inside=items([pip('Violeta',!f.choice),pip(f.choice?'←':'→'),pip('Azul',!!f.choice)]);break
+   case 10:inside=path(4,s.worlds,['I','II','III','IV']);break
+   case 12:inside=items(['↓','←','↑','→'].map((x,j)=>pip(x,f.choice===j)));break
+   case 13:inside=badge(f.choice,detail);detail='Factor del giro';break
+   case 14:inside='<div class="vZone">'+s.zones.map((_,j)=>pip('',!!s.fixed[j])).join('')+'</div>';break
+   case 15:inside=path(3,s.m,['Selva','Ruinas','Cámara']);break
+   case 16:inside=badge(2,'★');break
+   case 19:inside=path(7,s.t);break
+  }
+ }
+ if(end&&f.pay>0)detail+=(detail?' · ':'')+'+'+money(Math.floor(f.pay*unit))
+ el.innerHTML='<section><strong>'+title+'</strong>'+(inside?'<div class="vAction">'+inside+'</div>':'')+'<small>'+detail+'</small></section>'
+ $('matrix').append(el)
+ return {el,ms}
+}
 
 // Acciones en coordenadas del tablero. Las animaciones no alteran el sorteo.
 function vTheatre(k,s,f){
@@ -6687,7 +6936,7 @@ function vSkyline(){let s='',x=0,seed=7;const r=()=>(seed=(seed*9301+49297)%2332
 function vLife(uid=VIDA.uid){const p=vPlayers().find(x=>x.uid===uid)||vMe(),mine=p.uid===VIDA.uid
  const home=vHomeOf(p),worth=vWorth(p),total=p.cash+worth,k=vMonth(),net=(p.month||{})[k]||0,st=vStatus(total)
  const items=(p.items||[]).map((x,i)=>({...TIENDA[x.id],t:x.t,i})).filter(x=>x.id)
- const trophies=vTrophies().filter(t=>t.uid===p.uid),homeArt=home&&vArt(home)
+ const trophies=vTrophies().filter(t=>t.uid===p.uid),homeArt=(home&&vArt(home))||(typeof VIDA_ART!=='undefined'&&VIDA_ART.has('fondo-vida.jpg')?'arte/vida/fondo-vida.jpg':'')
  const sect=VSECT.map(([l,cats,ic])=>[l,ic,items.filter(x=>cats.includes(x.cat)).sort((a,b)=>b.price-a.price)]).filter(s=>s[2].length)
  vOpen(mine?'Mi vida':'La vida de '+(p.name||'jugador'),vTabs(mine?'vida':'')
   +'<section class="vHero'+(homeArt?' art':'')+'"'+(homeArt?' style="--bg:url('+homeArt+')"':'')+'>'+(homeArt?'':vSkyline())
@@ -6701,7 +6950,37 @@ function vLife(uid=VIDA.uid){const p=vPlayers().find(x=>x.uid===uid)||vMe(),mine
    :'<p class=vShelfEmpty>'+(mine?'Termina un mes entre los tres que más ganaron y tu primer trofeo aparecerá aquí.':'Todavía no gana ninguna temporada.')+'</p>')+'</section>'
   +(sect.length?sect.map(([l,ic,list])=>'<section class=vSect><h3 class=vH style="--cc:'+VCAT[ic].c+'">'+vdIcon(ic)+l+' <small>'+list.length+' · '+vShort(list.reduce((a,b)=>a+b.price,0))+'</small></h3><div class="vGrid own">'+list.map(it=>'<article class="vCard mine'+(home===it.id?' home':'')+'" style="--cc:'+VCAT[it.cat].c+'">'+vPic(it)+(home===it.id?'<span class=vOwn>'+vUi('life')+'Vive aquí</span>':'')+'<div class=vInfo><small>'+vEsc(it.brand)+'</small><b>'+vEsc(it.name)+'</b><em>'+money(it.price)+'</em>'
     +(mine?'<div class=vOwnBtns id="vo_'+it.i+'">'+(TIENDA_HOME.has(it.id)&&home!==it.id?'<button onclick="vSetHome(\''+it.id+'\')">Vivir aquí</button>':'')+'<button class=vSell onclick="vSellAsk('+it.i+')">Vender</button></div>':'')+'</div></article>').join('')+'</div></section>').join('')
-   :'<div class="vEmpty big">'+vdIcon('casas','big')+'<h3>'+(mine?'Tu vida está por empezar':'Todavía no tiene nada')+'</h3><p>'+(mine?'Gana en las máquinas y pasa por la tienda: autos, casas, relojes, yates y mucho más.':'Cuando compre algo, aparecerá aquí.')+'</p>'+(mine?'<button class=vYes onclick="vShop()">Ir a la tienda</button>':'')+'</div>'))
+   :'<div class="vEmpty big">'+vdIcon('casas','big')+'<h3>'+(mine?'Tu vida está por empezar':'Todavía no tiene nada')+'</h3><p>'+(mine?'Gana en las máquinas y pasa por la tienda: autos, casas, relojes, yates y mucho más.':'Cuando compre algo, aparecerá aquí.')+'</p>'+(mine?'<button class=vYes onclick="vShop()">Ir a la tienda</button>':'')+'</div>'));vRoomsEnhance(p,mine,items,home,sect)
+}
+// ── Salas de la casa: pestañas (Garage, Puerto y hangar, Vitrina…) con el objeto protagonista a lo grande ──
+let vRoom='todo'
+const vRoomKey=s=>s[1]
+function vRoomsEnhance(p,mine,items,home,sect){
+ const shelf=document.querySelector('#body .vShelf');if(!shelf)return
+ const rooms=VSECT.map(([l,cats,ic])=>({label:l,key:ic,cats,list:items.filter(x=>cats.includes(x.cat)).sort((a,b)=>(b.t||0)-(a.t||0)),c:VCAT[ic].c}))
+ const bar=document.createElement('nav');bar.className='vRoomsBar'
+ bar.innerHTML='<button data-r=todo class="'+(vRoom==='todo'?'on':'')+'">'+vUi('life')+'Todo</button>'+rooms.map(r=>'<button data-r="'+r.key+'" style="--cc:'+r.c+'" class="'+(vRoom===r.key?'on ':'')+(r.list.length?'':'lock')+'">'+vdIcon(r.key)+r.label+(r.list.length?'<b>'+r.list.length+'</b>':'')+'</button>').join('')
+ const stage=document.createElement('section');stage.className='vRoomStage'
+ shelf.after(bar);bar.after(stage)
+ const sects=[...document.querySelectorAll('#body .vSect')],byKey={};sect.forEach((s,i)=>{if(sects[i])byKey[s[1]]=sects[i]})
+ const paint=()=>{
+  bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.r===vRoom))
+  sects.forEach(s=>s.style.display=vRoom==='todo'?'':'none')
+  const e=document.querySelector('#body .vEmpty.big');if(e)e.style.display=vRoom==='todo'?'':'none'
+  if(vRoom==='todo'){stage.style.display='none';return}
+  stage.style.display='';const r=rooms.find(x=>x.key===vRoom)
+  const bg=typeof VIDA_ART!=='undefined'&&(VIDA_ART.has('sala-'+r.key+'.jpg')?'sala-'+r.key+'.jpg':VIDA_ART.has('sala-'+r.key+'.png')?'sala-'+r.key+'.png':'')
+  const style='--cc:'+r.c+(bg?';--bg:url(arte/vida/'+bg+')':'')
+  if(!r.list.length){stage.innerHTML='<div class="vRoom empty'+(bg?' art':'')+'" style="'+style+'"><div class=vRoomIco>'+vdIcon(r.key)+'</div><h3>'+(mine?'Tu sala está vacía':'Aún no tiene nada aquí')+'</h3><p>'+(mine?'Aquí se verá lo que compres en '+r.label.toLowerCase()+'. Lo más nuevo siempre queda al frente.':'')+'</p>'+(mine?'<button class=vYes onclick="vShop(\''+r.cats[0]+'\')">Ir a comprar</button>':'')+'</div>';return}
+  const fid=mine&&state.feat&&state.feat[r.key],pick=r.list.find(x=>x.i===fid)||(r.key==='casas'&&r.list.find(x=>x.id===home))||r.list[0]
+  stage.innerHTML='<div class="vRoom'+(bg?' art':'')+'" style="'+style+'"><div class=vFeat>'+vPic(pick,'big')+'<div class=vFeatInfo><small>'+vEsc(pick.brand)+'</small><h3>'+vEsc(pick.name)+'</h3><em>'+money(pick.price)+'</em>'
+   +(home===pick.id?'<span class=vOwn>'+vUi('life')+'Vive aquí</span>':'')
+   +(mine?'<div class=vOwnBtns id="vo_'+pick.i+'">'+(TIENDA_HOME.has(pick.id)&&home!==pick.id?'<button onclick="vSetHome(\''+pick.id+'\')">Vivir aquí</button>':'')+'<button class=vSell onclick="vSellAsk('+pick.i+')">Vender</button></div>':'')+'</div></div>'
+   +(r.list.length>1?'<div class=vThumbs><small>'+(mine?'Toca uno para ponerlo al frente':'Más de su colección')+'</small><div>'+r.list.map(x=>'<button class="'+(x.i===pick.i?'on':'')+'" data-i="'+x.i+'" title="'+vEsc(x.brand+' '+x.name)+'">'+vPic(x)+'</button>').join('')+'</div></div>':'')+'</div>'
+  stage.querySelectorAll('.vThumbs button').forEach(b=>b.onclick=()=>{if(mine){state.feat=state.feat||{};state.feat[r.key]=+b.dataset.i;save()}else{const it=r.list.find(x=>x.i===+b.dataset.i);r.list.splice(r.list.indexOf(it),1);r.list.unshift(it)}paint()})
+ }
+ bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;vRoom=b.dataset.r;paint()}
+ paint()
 }
 function vSetHome(id){state.home=id;save();vLife()}
 function vRename(){const b=document.querySelector('.vWho .vLink');if(!b)return;b.outerHTML='<span class=vRen><input id=vName maxlength=24 value="'+vEsc(state.name||'')+'" placeholder="Tu nombre"><button class=vYes onclick="vSaveName()">Guardar</button></span>';const i=$('vName');i.focus();i.select();i.onkeydown=e=>{if(e.key==='Enter')vSaveName()}}
@@ -6777,8 +7056,8 @@ if(FB_CONFIG&&typeof document!=='undefined')(async()=>{
  const base='https://www.gstatic.com/firebasejs/'+FB_V+'/'
  const [{initializeApp},A,D]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-database.js')])
  const app=initializeApp(FB_CONFIG),auth=A.getAuth(app),db=D.getDatabase(app)
- const KEEP=['cash','last','items','month','home','name','photo','best']
- const DEF={cash:0,last:0,items:[],month:{},home:null,best:0,photo:''}
+ const KEEP=['cash','last','items','month','home','name','photo','best','feat']
+ const DEF={cash:0,last:0,items:[],month:{},home:null,best:0,photo:'',feat:{}}
  let me=null,timer=null,unsubs=[],ready=false
  const bar=document.querySelector('header .bar'),btn=document.createElement('button');btn.id='vLogin';btn.className='vNavBtn';document.querySelector('.vNav').append(btn)
  const paint=()=>{btn.innerHTML=vUi('user')+'<span>'+vEsc(me?(state.name||'Mi cuenta'):'Entrar')+'</span>';btn.classList.toggle('in',!!me)}
