@@ -237,6 +237,7 @@ body.rareFlash #modal{animation:rareFlash .5s 5}
 .wVal.w3{background:#2a0028e6;box-shadow:0 0 0 1px #ff7cf099,0 0 16px #ff3df088}
 @keyframes wPop{0%{transform:translateX(-50%) scale(2.2);opacity:0}60%{transform:translateX(-50%) scale(.9);opacity:1}100%{transform:translateX(-50%) scale(1)}}
 @keyframes wBeat{50%{transform:translateX(-50%) scale(1.12)}}
+body.maxWin #modal{animation:rareFlash .5s 5}
 
 /* ───── HUD de casino (pantalla grande) ───── */
 dialog:has(#hud){width:min(1480px,99vw);max-width:99vw;height:98dvh;max-height:98dvh;padding:10px;background:#0a0c16;display:flex;flex-direction:column;overflow:hidden}
@@ -870,7 +871,7 @@ function scScale(id,r){const f=SC_FACTOR[id]||1;if(f===1||!r)return r;r.pay*=f;(
 const RARE_GAMES=new Set([0,20,26,29,31,37,42,43,45,48,55,56])
 const RARE_P=[[1000,1/100000],[500,1/25000],[100,1/5000]]
 const RARE_KEEP=(1-RARE_P.reduce((a,[m,p])=>a+m*p,0))/(1-RARE_P.reduce((a,[,p])=>a+p,0))
-const RARE_CAP=25000
+const RARE_CAP=10000
 let rareHit=0
 async function rareAdj(gain){
  rareHit=0
@@ -923,6 +924,24 @@ function wolfVals(vals,fresh=[]){
  const cells=[...$('matrix').querySelectorAll('.cell')]
  cells.forEach((c,i)=>{c.querySelector('.wVal')?.remove();const v=vals[i];if(!v)return
   const b=document.createElement('b');b.className='wVal'+(v>=50?' w3':v>=20?' w2':v>=10?' w1':'')+(fresh.includes(i)?' wNew':'');b.textContent='×'+v;c.append(b)})
+}
+
+// Multiplicador de bono variable: en los bonos de techo bajo, el multiplicador de bono se sortea
+// alrededor de su valor normal (BM). Promedio igual al de antes (0,765·0,85+1,5·0,10+3·0,04+8·0,01 = 1,0).
+const BM_BOOST=new Set([2,5,6,8,10,11,16,17,18,19,23,26,27]),BM_V=[.765,1.5,3,8],BM_P=[.85,.10,.04,.01]
+function bmRoll(id){
+ const b=BM[id]||1;if(!BM_BOOST.has(id)||b<=1)return b
+ let r=Math.random();for(let i=0;i<BM_V.length;i++){r-=BM_P[i];if(r<0)return Math.round(b*BM_V[i]*10)/10}return b
+}
+
+// Tope de ganancia común (MAX WIN): ningún giro ni bono paga más de 10.000× la apuesta.
+const MAX_WIN=10000
+async function maxCap(t){
+ if(!(t>MAX_WIN))return t
+ // La pantalla de premio que viene a continuación se titula "MAX WIN" (ver fxTier en extras-late.js)
+ if(typeof document!=='undefined'){window.__maxWin=true;document.body.classList.add('maxWin');setTimeout(()=>{window.__maxWin=false;document.body.classList.remove('maxWin')},15000)
+  announce('MAX WIN · tope de '+MAX_WIN.toLocaleString('es-CL')+'× alcanzado')}
+ return MAX_WIN
 }
 
 const games=[
@@ -1211,7 +1230,8 @@ async function runSlot(demo=false,buy=false){
  }break
  case 11:if(bonus)total+=await wildBonus(11);break
  }
- if(bonus){total=Math.max(total,base.pay);let inc=total-base.pay;lastBonusInc=inc;if(BM[g]>1&&inc>0){total=base.pay+inc*BM[g];announce('Multiplicador de bono ×'+BM[g]+' · '+(+inc.toFixed(2))+'× → '+(+(inc*BM[g]).toFixed(2))+'×');await splash('Bono ×'+BM[g],demo?'PRÁCTICA':'MULTIPLICADOR')}if(total>base.pay)total=base.pay+await rareAdj(total-base.pay)}
+ if(bonus){total=Math.max(total,base.pay);let inc=total-base.pay;lastBonusInc=inc;const bm=bmRoll(g);if(bm>1&&inc>0){total=base.pay+inc*bm;announce('Multiplicador de bono ×'+bm+' · '+(+inc.toFixed(2))+'× → '+(+(inc*bm).toFixed(2))+'×');await splash('Bono ×'+bm,demo?'PRÁCTICA':(bm>BM[g]*2?'¡MULTIPLICADOR GIGANTE!':bm>BM[g]?'¡MULTIPLICADOR MAYOR!':'MULTIPLICADOR'))}if(total>base.pay)total=base.pay+await rareAdj(total-base.pay)}
+ total=await maxCap(total)
  announce(detail+' · '+(+total.toFixed(2))+'×')
  counter(total);if(total>0){if(total>=2)await splash(total>=8?'¡Gran premio!':'¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit));else {cue('win');await wait(480)}}
  $('preview').disabled=false
@@ -1433,7 +1453,7 @@ async function phoenix(demo,buy=false){
  counter(total)
  let remaining=freeBank()[20]
  announce(demo?'Renacimiento · premio simulado '+money(Math.floor(total*unit)):remaining?'Giros disponibles '+remaining.n+' · energía '+remaining.charge+'×':'Total '+money(Math.floor(total*unit)))
- total=await rareAdj(total)
+ total=await maxCap(await rareAdj(total))
  if(total)await splash('Fénix de Obsidiana',(demo||sandboxPlay)?'SIMULACIÓN':'PREMIO',Math.floor(total*unit))
  $('preview').disabled=false
  if(demo){$('msg').textContent='Práctica terminada · saldo sin cambios';lock(false)}
@@ -1594,9 +1614,9 @@ if(bonus){t0=total}
  }break}
  }
  }
- if(bonus){let inc=total-t0+extra;lastBonusInc=inc;if(BM[g]>1&&inc>0){total=t0;extra=inc*BM[g];announce('Multiplicador de bono ×'+BM[g]+' · '+(+inc.toFixed(2))+'× → '+(+extra.toFixed(2))+'×');await splash('Bono ×'+BM[g],demo?'PRÁCTICA':'MULTIPLICADOR')}{const i2=total-t0+extra;if(i2>0)extra+=await rareAdj(i2)-i2}}
+ if(bonus){let inc=total-t0+extra;lastBonusInc=inc;const bm=bmRoll(g);if(bm>1&&inc>0){total=t0;extra=inc*bm;announce('Multiplicador de bono ×'+bm+' · '+(+inc.toFixed(2))+'× → '+(+extra.toFixed(2))+'×');await splash('Bono ×'+bm,demo?'PRÁCTICA':(bm>BM[g]*2?'¡MULTIPLICADOR GIGANTE!':bm>BM[g]?'¡MULTIPLICADOR MAYOR!':'MULTIPLICADOR'))}{const i2=total-t0+extra;if(i2>0)extra+=await rareAdj(i2)-i2}}
  if(extra)journal('Bono',extra*unit)
- total+=extra;counter(total)
+ total+=extra;total=await maxCap(total);counter(total)
  announce((bonus?games[g][4]:games[g][3])+' · '+total+'×')
  if(total>=2)await splash('¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit))
  else if(total){cue('win');await wait(490)}
@@ -1634,7 +1654,7 @@ const mSym=[['🏺','🔔','🪲','💎','👑','🪙','🌟'],['🎋','🏮','�
 // Carátulas y fondos: cuadrícula 4×4 en covers.webp (fila 1 = retratos, fila 2 = escenarios).
 const COVER=[[1,0,1,1],[0,0,0,1],[2,0,2,1]]
 function coverStyle(i,scene){if(i>=37)return hCover(i-37);const [px,py,sx,sy]=COVER[i-29],x=(scene?sx:px)*100/3,y=(scene?sy:py)*100/3;return 'background-image:var(--covers);background-size:400% 400%;background-position:'+x+'% '+y+'%'}
-const mCost=[95,29,30],MAXWIN=5000
+const mCost=[95,29,30],MAXWIN=10000
 // Factores de calibración (los fija el simulador para acercarse a un RTP de ~95 %).
 const MK={k29:2.5,c29:2.5,k30:1.75,k31:.66}
 const M_LINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]]
@@ -1875,7 +1895,7 @@ async function modernRound(demo,buy=false){
   }
  }
  if(res.feature>0){const nf=await rareAdj(res.feature);res.total+=nf-res.feature}
- const total=Math.min(rareHit?RARE_CAP:MAXWIN,res.total)
+ const total=await maxCap(Math.min(rareHit?RARE_CAP:MAXWIN,res.total))
  running=total;counter(total)
  announce(games[g][3]+' · '+(+total.toFixed(2))+'×')
  if(total>=2)await splash(total>=20?'¡Gran premio!':'¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit))
@@ -2145,7 +2165,7 @@ modernSpin.push(spin32,spin33,spin34)
    }
   }
   if(res.feature>0){const nf=await rareAdj(res.feature);res.total+=nf-res.feature}
-  const total=Math.min(rareHit?RARE_CAP:MAXWIN,res.total)
+  const total=await maxCap(Math.min(rareHit?RARE_CAP:MAXWIN,res.total))
   running=total;counter(total)
   announce(games[g][3]+' · '+(+total.toFixed(2))+'×')
   if(total>=2)await splash(total>=20?'¡Gran premio!':'¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit))
@@ -2302,7 +2322,7 @@ modernSpin.push(spin35,spin36)
    }
   }
   if(res.feature>0){const nf=await rareAdj(res.feature);res.total+=nf-res.feature}
-  const total=Math.min(rareHit?RARE_CAP:MAXWIN,res.total)
+  const total=await maxCap(Math.min(rareHit?RARE_CAP:MAXWIN,res.total))
   running=total;counter(total)
   announce(games[g][3]+' · '+(+total.toFixed(2))+'×')
   if(total>=2)await splash(total>=20?'¡Gran premio!':'¡Premio!',(demo||sandboxPlay)?'SIMULACIÓN':'GANANCIA',Math.floor(total*unit))
@@ -2985,7 +3005,7 @@ async function horizonRun(demo,buy){
   }
  }
  triesHide()
- total=await rareAdj(total)
+ total=await maxCap(await rareAdj(total))
  announce(total?'Total '+(+total.toFixed(2))+'×':'Ronda sin premio');counter(total)
  if(total)await splash(horizons[k][0],practice?'SIMULACIÓN':'PREMIO',Math.floor(total*unit))
  fxBonusReset()
@@ -5110,6 +5130,15 @@ if(axUrl('escenas/29_casilla')&&typeof document!=='undefined'){const st=document
 // Lobo Boreal: texto del bono con huellas de valor propio
 if(typeof INFO!=='undefined'&&INFO[7])INFO[7].bonus='Las huellas se congelan y tienes 3 intentos. Cada huella nueva reinicia los intentos y cae con su propio multiplicador: casi siempre ×1, ×2 o ×3, a veces ×5 o ×10, y muy rara vez ×20, ×50 o ×100. Al final se suman todas las huellas, y si llenas las 20 casillas ganas 200× extra.'
 
+// Balance de bonos (diciembre 2026): precio de compra ≈ pago promedio del bono / 0,94,
+// medido con bonus-sim.cjs (5.000–8.000 bonos por máquina). Así comprar el bono tiene la misma
+// ventaja de la casa que jugar normal, ni regalado ni abusivo.
+Object.assign(BUY,{0:37,5:43,7:44,8:11,9:28,10:31,11:36,17:41,18:22,19:26,20:67,22:44,23:17,25:43,26:26,27:40,28:37,31:28,35:85})
+
+// MAX WIN: la pantalla de gran premio se titula "MAX WIN" cuando se alcanzó el tope
+if(typeof fxTier==='function'){const ft=fxTier;fxTier=function(r){return window.__maxWin?[0,'MAX WIN',4,'#ffd24a']:ft(r)}}
+if(typeof finish==='function'){const f0=finish;finish=function(){const r=f0.apply(this,arguments);window.__maxWin=false;document.body.classList.remove('maxWin');return r}}
+
 // RasWin · Ventana "Reglas y pagos" en dos columnas.
 // Izquierda: cómo se juega y datos. Derecha: símbolos especiales (WILD / SCATTER con su imagen) y tabla de pagos
 // de mayor a menor con el mismo arte que se ve en el tablero. Queda por encima del tablero, sin mover nada de la pantalla.
@@ -5167,11 +5196,12 @@ showInfo=function(){
   +row('Retorno estimado',st.rtp?st.rtp+' %':'')
   +row('Bono natural',st.one?'1 de cada ~'+st.one+' giros':'')
   +row('Giros con premio',st.hit?'~'+st.hit+' %':'')
-  +row('Multiplicador de bono',st.bm>1?'×'+st.bm+' sobre lo ganado en el bono':'')
+  +row('Multiplicador de bono',(typeof BM!=='undefined'&&g in BM?BM[g]:st.bm)>1?(typeof BM_BOOST!=='undefined'&&BM_BOOST.has(g)?'se sortea al final del bono: normalmente ×'+ +(BM[g]*.765).toFixed(1)+', a veces ×'+ +(BM[g]*1.5).toFixed(1)+' o ×'+ +(BM[g]*3).toFixed(1)+' y muy rara vez ×'+ +(BM[g]*8).toFixed(1):'×'+(g in BM?BM[g]:st.bm)+' sobre lo ganado en el bono'):'')
   +row('Scatter extra',typeof SC_FACTOR!=='undefined'&&SC_FACTOR[g]?'+2 giros gratis por cada SCATTER sobre el mínimo':'')
   +row('Multiplicador legendario',typeof RARE_GAMES!=='undefined'&&RARE_GAMES.has(g)?'muy rara vez el bono termina ×100, ×500 o ×1000':'')
   +row('Mayor premio simulado',st.max?'hasta '+st.max+'× tu apuesta':'')
   +row('Comprar bono',BUY[g]?BUY[g]+'× tu apuesta':'')
+  +row('Tope de ganancia',typeof MAX_WIN!=='undefined'?'MAX WIN de '+MAX_WIN.toLocaleString('es-CL')+'× tu apuesta':'')
   +'</div><p class=fine>Los pagos se expresan en múltiplos de la apuesta total. Las estadísticas son referencias de simulación, no garantías. Es dinero ficticio.</p>'
   +'</section><aside class=infoPay>'
   +(sp.wild||sp.scat?'<h4>Símbolos especiales</h4>'
