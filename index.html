@@ -194,6 +194,9 @@ body.rareFlash #modal{animation:rareFlash .5s 5}
 .info.info2{animation:infoIn .18s ease-out}@keyframes infoIn{from{opacity:0}to{opacity:1}}
 .info2 .pgrid{display:grid;grid-template-columns:repeat(3,72px);gap:10px;justify-content:start}.info2 .pgrid .pi{width:72px;height:72px;padding:4px;box-sizing:border-box}
 
+/* Símbolos de Horizonte: recorta un margen fino para que no se cuelen pedazos de la fila vecina de la hoja */
+.hIcon{clip-path:inset(4% 4% 7% 4% round 14%)}
+
 /* ───── HUD de casino (pantalla grande) ───── */
 dialog:has(#hud){width:min(1480px,99vw);max-width:99vw;height:98dvh;max-height:98dvh;padding:10px;background:#0a0c16;display:flex;flex-direction:column;overflow:hidden}
 dialog:has(#hud)[open]{display:flex}
