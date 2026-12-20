@@ -1,4 +1,4 @@
-<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Rayo · Casino virtual</title>
+<!doctype html><html lang=es><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Casino virtual</title>
 <style>
 *{box-sizing:border-box}body{background:#0c0e16;color:white;font:15px Arial,sans-serif;margin:0}header{background:#131620;border-bottom:1px solid #232735}main,.bar{width:min(1200px,92%);margin:auto}.bar,.row,nav,.controls{display:flex;align-items:center;gap:10px}.bar{height:76px}b.logo{font:italic 1000 30px Arial;letter-spacing:-2px;margin-right:auto}.logo i{display:inline-block;background:#bcff38;width:25px;height:30px;clip-path:polygon(45% 0,100% 0,60% 40%,95% 40%,12% 100%,36% 55%,0 55%);vertical-align:middle}
 button,input,select{font:inherit;color:white;background:#212533;border:0;border-radius:11px;padding:12px 16px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.22)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:default}.lime,.active{background:#bbfb42;color:#121806}small,p,footer{color:#adb3c7}#wallet{color:#c3ff56}#wallet:before{content:'◉ ';color:#ffd64d}svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -693,9 +693,9 @@ dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #1
 }
 
 /*endcss*/</style>
-<header><div class=bar><b class=logo><i></i> RAYO</b><small>Solo dinero ficticio</small><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
+<header><div class=bar><b class=logo><i></i> RasWin</b><small>Solo dinero ficticio</small><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
 <main><section class=hero><b class=tag>✦ BONO DIARIO</b><h1>$50.000 <span>CLP</span></h1><p>Saldo ficticio gratis cada 24 horas</p><button class=lime id=claim></button></section>
-<nav id=nav></nav><h2 id=heading></h2><section id=grid><p>Para ver las máquinas abre <a href="Rayo.html">Rayo.html</a>.</p></section><footer>RAYO · Simulador con pesos chilenos ficticios · Sin depósitos, compras ni retiros</footer></main>
+<nav id=nav></nav><h2 id=heading></h2><section id=grid><p>Para ver las máquinas abre <a href="RasWin.html">RasWin.html</a>.</p></section><footer>RasWin · Simulador con pesos chilenos ficticios · Sin depósitos, compras ni retiros</footer></main>
 <dialog id=modal><div class=row><strong id=title></strong><b id=balance></b><button id=closeBtn aria-label=Cerrar>✕</button></div><div id=body></div></dialog>
 <script>
 let turbo=false
@@ -718,10 +718,10 @@ function wallet(){resetSessionView();stopMusic(); $('title').textContent='Mi bil
 $('wallet').onclick=wallet
 $('closeBtn').onclick=()=>$('modal').close();$('modal').addEventListener('close',()=>render());$('modal').oncancel=e=>{if(busy||hand)e.preventDefault()}
 const cats=['Todos','Tragamonedas','Mesa','Favoritos','Recientes','Nuevos']
-$('nav').innerHTML=cats.map((n,i)=>'<button onclick="cat='+i+';render()">'+icon(i===5?4:i)+' '+n+'</button>').join('')+'<select id=studio aria-label="Estudio" onchange="render()"><option>Estudios</option><option>Sol</option><option>Nova</option><option>Bruma</option><option>Rayo Mesa</option><option>Prisma</option><option>Expedición</option><option>Rayo Gold</option><option>Horizonte</option></select><input id=search placeholder="Juegos o bonos…" type=search>'
+$('nav').innerHTML=cats.map((n,i)=>'<button onclick="cat='+i+';render()">'+icon(i===5?4:i)+' '+n+'</button>').join('')+'<select id=studio aria-label="Estudio" onchange="render()"><option>Estudios</option><option>Sol</option><option>Nova</option><option>Bruma</option><option>RasWin Mesa</option><option>Prisma</option><option>Expedición</option><option>RasWin Gold</option><option>Horizonte</option></select><input id=search placeholder="Juegos o bonos…" type=search>'
 $('search').oninput=render
 function render(){let norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''),q=norm($('search').value.trim());document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===cat));$('heading').innerHTML=icon(4)+' '+(q?'Resultados':cat?cats[cat]:'Juegos destacados')
-$('grid').innerHTML=(cat===4?state.recent:[...hList(20).map(i=>37+i),35,36,32,33,34,29,30,31,21,22,23,24,25,26,27,28,20,16,17,18,19,0,1,2,3,12,13,4,5,6,7,14,15,8,9,10,11]).filter(i=>[true,!!games[i],!games[i],state.fav.includes(i),state.recent.includes(i),i>=21][cat]&&(!$('studio').selectedIndex||$('studio').selectedIndex===1+(i>=37?7:i>=29?6:i>=21?5:Math.min(4,Math.floor(i/4))))&&norm(names[i]+' '+(games[i]?games[i].slice(3,5).join(' '):'Mesa')).includes(q)).map(i=>'<article><button class=tile onclick="play('+i+')"><span data-g="'+i+'" class="art '+(i>=29?'newArt coverArt':i>=21?'newArt expeditionArt':i===20?'phoenix':i>=16?'newArt':'')+'" style="'+(i>=29?coverStyle(i,0):'background-position:'+((i>=21?i-21:i)%4*100/3)+'% '+((i>=21?(i>=25?200/3:0):i>=16?100:Math.floor(i/4)*100/3))+'%')+'">'+(i>=16&&i<20?'<i style="background-position:'+([0,0,1,2][i-16]*100/7)+'% '+((i-12)*100/7)+'%"></i>':'')+(state.free[i]?'<b class=freeTag>'+state.free[i].n+' gratis</b>':'')+'</span>'+names[i]+'</button><small>'+['Sol','Nova','Bruma','Rayo','Prisma','Expedición','Rayo Gold','Horizonte'][(i>=37?7:i>=29?6:i>=21?5:Math.min(4,Math.floor(i/4)))]+' · '+(games[i]?games[i][3]:'Mesa')+'</small><button aria-label="Favorito" class="heart '+(state.fav.includes(i)?'on':'')+'" onclick="fav('+i+')">'+icon(3)+'</button></article>').join('')||'<p>Sin juegos aquí todavía.</p>';applyCovers()}
+$('grid').innerHTML=(cat===4?state.recent:[...hList(20).map(i=>37+i),35,36,32,33,34,29,30,31,21,22,23,24,25,26,27,28,20,16,17,18,19,0,1,2,3,12,13,4,5,6,7,14,15,8,9,10,11]).filter(i=>[true,!!games[i],!games[i],state.fav.includes(i),state.recent.includes(i),i>=21][cat]&&(!$('studio').selectedIndex||$('studio').selectedIndex===1+(i>=37?7:i>=29?6:i>=21?5:Math.min(4,Math.floor(i/4))))&&norm(names[i]+' '+(games[i]?games[i].slice(3,5).join(' '):'Mesa')).includes(q)).map(i=>'<article><button class=tile onclick="play('+i+')"><span data-g="'+i+'" class="art '+(i>=29?'newArt coverArt':i>=21?'newArt expeditionArt':i===20?'phoenix':i>=16?'newArt':'')+'" style="'+(i>=29?coverStyle(i,0):'background-position:'+((i>=21?i-21:i)%4*100/3)+'% '+((i>=21?(i>=25?200/3:0):i>=16?100:Math.floor(i/4)*100/3))+'%')+'">'+(i>=16&&i<20?'<i style="background-position:'+([0,0,1,2][i-16]*100/7)+'% '+((i-12)*100/7)+'%"></i>':'')+(state.free[i]?'<b class=freeTag>'+state.free[i].n+' gratis</b>':'')+'</span>'+names[i]+'</button><small>'+['Sol','Nova','Bruma','RasWin','Prisma','Expedición','RasWin Gold','Horizonte'][(i>=37?7:i>=29?6:i>=21?5:Math.min(4,Math.floor(i/4)))]+' · '+(games[i]?games[i][3]:'Mesa')+'</small><button aria-label="Favorito" class="heart '+(state.fav.includes(i)?'on':'')+'" onclick="fav('+i+')">'+icon(3)+'</button></article>').join('')||'<p>Sin juegos aquí todavía.</p>';applyCovers()}
 function fav(i){state.fav=state.fav.includes(i)?state.fav.filter(x=>x!==i):[...state.fav,i];save();render()}
 const themes=['🦁👑💎🔥🌞🍀','🔮🪄🌙💜⚡💎','🦈⚓💰🐚💎🐟','🍬🍭🍩🍇🍓🍒','🐉🧧🏮💰🔥🎋','🐺🔺👁💎🐍🌞','🗿🌴🐍🍌🦜🌺','🐺❄🌙💎🌲🧊','7️⃣💎🍋🔔🍒🍇','🚀🪐🌙👽🌍⭐','🤠🌵💰🐎💎🪙','🍒🍊🍋🍇🔔🔥']
 const options=[['Rojo','Negro','Par','Impar','1–18','19–36',...Array.from({length:37},(_,i)=>'Número '+i)],['Menos de 7','Exactamente 7','Más de 7'],['Cara','Sello']]
@@ -1462,7 +1462,7 @@ function controls(){
 }
 function setChip(n){if(!busy&&!freeBank()[g]){$('stake').value=n;hudBuyLabel()}}
 
-// Rayo Gold · motor de máquinas modernas. La matemática (spin29/30/31) es pura y simulable;
+// RasWin Gold · motor de máquinas modernas. La matemática (spin29/30/31) es pura y simulable;
 // la interfaz solo reproduce el resultado que devuelve el motor.
 const MODERN=[
  [5,3,7,'Gata Faraona','Hold & Win','10 líneas, de izquierda a derecha, 3 o más iguales. 6 monedas o más activan Hold & Win: las monedas quedan fijas, tienes 3 respins y cada moneda nueva los reinicia. Cada moneda paga su valor, con Mini 10×, Minor 25× y Major 100×. Llenar las 15 casillas suma un Grand de 500×.','#ffcf4a'],
@@ -1724,7 +1724,7 @@ async function modernRound(demo,buy=false){
  practice=false
 }
 
-// Rayo Gold II · tres máquinas de otro estilo (dinero que se recoge, reels variables con cascadas y racimos con casillas que multiplican).
+// RasWin Gold II · tres máquinas de otro estilo (dinero que se recoge, reels variables con cascadas y racimos con casillas que multiplican).
 // Igual que modern.js: la matemática (spin32/33/34) es pura y simulable; la interfaz solo reproduce lo que devuelve.
 const MODERN2=[
  [5,3,8,'Pato Pescador','Pesca de monedas','10 líneas de izquierda a derecha, 3 o más iguales. Los peces 🐟 llevan un premio en dinero; cuando cae el pescador 🧑‍🌾 recoge los valores de todos los peces a la vista. 3 botes 🛶 dan giros gratis: en ellos caen más peces, y cada 4 pescadores recogidos suben el multiplicador de los peces (×2, ×3 y ×10) y regalan +10 giros.','#4fd8c4'],
@@ -1994,7 +1994,7 @@ modernSpin.push(spin32,spin33,spin34)
  }
 }
 
-// Rayo Gold III · dos máquinas con bonos de otro estilo: bono que depende de cuántos scatters caen (35) y rueda de la fortuna con cofres y giros (36).
+// RasWin Gold III · dos máquinas con bonos de otro estilo: bono que depende de cuántos scatters caen (35) y rueda de la fortuna con cofres y giros (36).
 const MODERN3=[
  [5,3,8,'Duelo al Amanecer','Tres bonos en uno','10 líneas de izquierda a derecha, 3 o más iguales; 🃏 es comodín en los rodillos 2, 3 y 4. Los scatters ⭐ activan el bono según cuántos caigan: 3 = Cofres pegajosos (los comodines se quedan fijos), 4 = Carretes expandidos (cada comodín llena su rodillo con multiplicador ×2, ×3 o ×5), 5 = Duelo al amanecer (los comodines se acumulan y en el duelo final cada uno multiplica).','#e8a33d'],
  [5,3,8,'Rueda del Dragón','Rueda de la fortuna','10 líneas de izquierda a derecha, 3 o más iguales; es comodín en los rodillos 2, 3 y 4. Los símbolos 🎡 activan la rueda: 3 dan 1 giro de rueda, 4 dan 2 y 5 dan 3. La rueda paga multiplicadores, abre cofres para elegir o regala giros gratis con comodines ×2.','#e8453d']
@@ -2150,7 +2150,7 @@ modernSpin.push(spin35,spin36)
  }
 }
 
-// Rayo · funciones comunes a todas las tragamonedas: compra de bono, turbo, giro automático,
+// RasWin · funciones comunes a todas las tragamonedas: compra de bono, turbo, giro automático,
 // panel de información (como el ⓘ de los sitios reales) y ganchos para tus imágenes.
 
 // ───────── Imágenes propias ─────────
@@ -2827,7 +2827,7 @@ const hAsk={1:'¿Desde dónde cae el alud?',3:'Elige una defensa · con 6 de com
 // (generado) símbolos por juego ordenados de mayor a menor valor: [índice, nombre, rol, valor]
 const PAYT={"0":[[0,"león","",11.41],[1,"corona","",5.91],[2,"diamante","",5.7],[3,"sol","activa bono",3.6],[5,"gema verde","",2.91],[4,"cáliz","",2.85],[7,"gema morada","",2.41],[6,"gema roja","",2.15]],"1":[[6,"sombrero","",2.62],[5,"libro","",2.14],[4,"rayo","",1.69],[0,"orbe","",1.34],[3,"luna","",1.1],[2,"vara","",0.89],[1,"poción","activa bono",0.6]],"2":[[2,"cofre/tesoro","",0.79],[1,"ancla","",0.56],[4,"barco","",0.52],[0,"calavera pirata","comodín",0.49],[3,"concha con perla","",0.29],[5,"brújula","",0.25],[7,"pez","",0.19],[6,"llave","activa bono",0]],"3":[[7,"chocolate","activa bono",2.74],[5,"cupcake","",2.34],[2,"dona","",1.8],[4,"fresa","",1.46],[3,"uvas","",1.16],[1,"paleta","",0.93],[6,"caramelo verde","",0.76],[0,"caramelo rojo","",0.69]],"4":[[2,"lingote","",3.08],[3,"jade","",2.46],[0,"dragón","activa bono; comodín en el bono",2.4],[1,"farol","",1.93],[6,"yin-yang","",1.88],[7,"abanico","",1.06],[4,"loto","",1.03],[5,"bambú","",0.86]],"5":[[6,"faraón","",12],[0,"Anubis","",9.5],[3,"anj","",7.5],[2,"ojo","",6],[5,"cobra","",4.75],[4,"escarabajo","",3.75],[1,"pirámide","activa bono",3],[7,"moneda","",2.5]],"6":[[6,"tigre","",0.84],[0,"tótem","el bloque 2×2 activa bono",0.66],[2,"tucán","",0.53],[4,"loro","",0.42],[5,"orquídea","",0.33],[3,"bananas","",0.26],[1,"palmera","",0.21]],"7":[[6,"águila","",0.94],[2,"luna","",0.57],[4,"cristal","",0.53],[0,"lobo","comodín",0.51],[3,"pino","",0.45],[7,"montaña","",0.4],[1,"copo de nieve","",0.15],[5,"huella","activa bono",0]],"8":[[0,"siete","activa bono",7],[1,"diamante","",2],[2,"limón","",2],[3,"campana","",2],[4,"cereza","",2],[5,"uvas","",2]],"9":[[2,"luna","paga en los rayos",4],[0,"cohete","",0],[1,"planeta","",0],[3,"alien","",0],[4,"tierra","",0],[5,"estrella","activa bono",0]],"10":[[4,"diamante","",2.03],[0,"sombrero","",1.23],[5,"moneda","",1],[3,"caballo","",0.79],[1,"cactus","",0.55],[2,"bolsa de oro","activa bono",0]],"11":[[4,"campana","",1.41],[3,"uvas","",0.86],[2,"limón","",0.52],[1,"naranja","",0.38],[0,"cereza","",0.28],[5,"llama","activa bono, no paga",0]],"16":[[7,"tridente","",1.53],[6,"cofre","",1.27],[2,"tiburón","",1.13],[1,"perla/concha","",0.87],[5,"tortuga","",0.73],[3,"cangrejo","",0.6],[0,"pulpo","activa bono",0],[4,"pez","",0]],"17":[[7,"lobo","",1.03],[0,"casco","",0.91],[6,"cuerno","",0.63],[3,"barco vikingo","",0.58],[2,"escudo","",0.44],[4,"cuervo","",0.38],[1,"hacha","",0.33],[5,"runa","activa bono",0]],"18":[[3,"rubí","",1.2],[4,"cristal","",0.95],[7,"tren","",0.75],[6,"sombrero de copa","",0.6],[2,"llave","",0.47],[5,"gafas","",0.38],[0,"engranaje","",0.3],[1,"reloj","activa bono",0.25]],"19":[[6,"robot","",2.8],[7,"estrella","",2.2],[0,"rayo","",2.05],[4,"corazón","",1.82],[3,"batería","",0.88],[5,"chip","",0.83],[1,"audífonos","",0.59],[2,"mando","activa bono",0]],"20":[[0,"diamante","",0],[1,"gema verde","",-1],[2,"gema roja","",-2],[3,"gema morada","",-3],[4,"orbe","",-4],[5,"luna","",-5],[6,"libro","",-6],[7,"","",-7]],"21":[[1,"corona","",5.14],[5,"joya","",4.08],[0,"cobra","poder del bono",3.22],[4,"copa","",2.61],[2,"ojo","",2.11],[3,"huevo","",1.67],[7,"colmillo","",1.35],[6,"manzana","",1.12]],"22":[[0,"","",2.58],[1,"","",2.27],[3,"","",1.39],[4,"","",0.93],[6,"","",0.76],[7,"","",0.49],[5,"","",0.4],[2,"","",0.13]],"23":[[2,"","",0.5],[0,"","",0],[1,"","",0],[3,"","",0],[4,"imán","activa bono",0],[5,"","",0],[6,"","",0],[7,"","",0]],"24":[[1,"pluma","",2],[0,"cuervo","activa bono",0],[2,"","",0],[3,"libro","",0],[4,"","",0],[5,"","",0],[6,"","",0],[7,"","",0]],"25":[[3,"faro","",1],[0,"barco","",0],[1,"","",0],[2,"ancla","",0],[4,"brújula","activa bono",0],[5,"","",0],[6,"","",0],[7,"","",0]],"26":[[3,"martillo","",1],[0,"","",0],[1,"","",0],[2,"","",0],[4,"","",0],[5,"lingote","activa bono",0],[6,"","",0],[7,"","",0]],"27":[[0,"","",0.25],[1,"","",0.25],[2,"","",0.25],[3,"","",0.25],[4,"","",0.25],[5,"","",0.25],[6,"","",0.25],[7,"","",0.25]],"28":[[0,"abeja","",1],[1,"","",0],[2,"","",0],[3,"panal","activa bono",0],[4,"","",0],[5,"","",0],[6,"","",0],[7,"","",0]],"29":[[0,"pirámide","",0],[1,"anj","",-1],[2,"escarabajo","",-2],[3,"faraón","",-3],[4,"Anubis","",-4],[5,"moneda","Hold & Win",-5],[6,"","",-6]],"30":[[4,"sobre rojo","",100],[3,"té","",40],[2,"panda","",20],[1,"farol","",12],[0,"bambú","",8],[5,"comodín","especial",0],[6,"scatter","activa bono",0]],"31":[[7,"cristal","",50],[6,"lobo","",20],[5,"águila","",12],[4,"luna","",8],[3,"copo","",4],[2,"montaña","",3],[1,"huella","",2.5],[0,"pino","",2],[8,"bomba","con multiplicador",0],[9,"rayo","scatter",0]],"32":[[4,"pez de colores","",20],[3,"caja de pesca","",8],[2,"caña","",5],[1,"botas","",3],[0,"anzuelo","",2],[5,"pez con premio","lleva su valor encima",0],[6,"pescador","comodín que recoge peces",0],[7,"bote","activa bono",0]],"33":[[5,"diamante","",12],[4,"corona","",6],[3,"moneda","",3],[2,"pico","",1.8],[1,"linterna","",1.3],[0,"piedra","",1],[6,"dinamita","comodín",0],[7,"máscara","activa bono",0]],"34":[[5,"kiwi","",25],[4,"sandía","",12],[3,"cereza","",8],[2,"durazno","",5],[1,"uva","",4],[0,"fresa","",3],[6,"luna","comodín",0],[7,"estrella fugaz","activa bono",0]],"35":[[5,"saco de oro","",20],[4,"sheriff","",10],[3,"revólver","",5],[2,"whisky","",3],[1,"caballo","",2],[0,"cactus","",1.5],[6,"comodín","rodillos 2-4",0],[7,"estrella","activa bono",0]],"36":[[5,"dragón","",20],[4,"sobre rojo","",10],[3,"bambú","",5],[2,"pez koi","",3],[1,"farol","",2],[0,"abanico","",1.5],[6,"comodín","rodillos 2-4",0],[7,"rueda","activa bono",0]]}
 
-// Rayo · efectos de casino ("juice"): monedas, explosiones de símbolos, pantallas de gran premio, temblor,
+// RasWin · efectos de casino ("juice"): monedas, explosiones de símbolos, pantallas de gran premio, temblor,
 // anticipación cuando falta un símbolo para el bono y recuentos de ganancia. Todo es visual y sonoro:
 // no cambia ni un número del juego (los resultados siguen saliendo del motor y sus probabilidades).
 const FX={parts:[],raf:0,canvas:null,last:0,installed:false}
@@ -3003,7 +3003,7 @@ function sndPlay(name){
  musicOn=function(){const f=SND.music[g];if(f&&!state.mute){off();if(!sndMusicEl||sndMusicEl.dataset.f!==f){sndMusicEl?.pause();sndMusicEl=new Audio(f);sndMusicEl.dataset.f=f;sndMusicEl.loop=true}sndMusicEl.volume=SND.musicVolume;sndMusicEl.play().catch(()=>{});return}return on()}
  stopMusic=function(){sndMusicEl?.pause();return off()}}
 
-// Rayo · mejoras de la página: estadísticas de sesión, giro automático con paradas y lobby con etiqueta de compra de bono.
+// RasWin · mejoras de la página: estadísticas de sesión, giro automático con paradas y lobby con etiqueta de compra de bono.
 state.stats??={bet:0,won:0,rounds:0,best:0};state.auto??={n:25,win:0,loss:0}
 const sess={t0:Date.now(),bet:0,won:0,rounds:0,best:0,remindAt:Date.now()}
 const netS=()=>sess.won-sess.bet
@@ -3022,7 +3022,7 @@ const netS=()=>sess.won-sess.bet
   d.innerHTML='<h3>Esta sesión · '+min+' min</h3><div class=pgGrid><div><small>Apostado</small><b>'+money(sess.bet)+'</b></div><div><small>Ganado</small><b>'+money(sess.won)+'</b></div><div><small>Resultado</small><b class="'+(netS()>=0?'up':'dn')+'">'+net(netS())+'</b></div><div><small>Retorno real</small><b>'+rtp(sess)+'</b></div><div><small>Rondas</small><b>'+sess.rounds+'</b></div><div><small>Mejor premio</small><b>'+money(sess.best)+'</b></div></div>'
    +'<h3>Desde siempre</h3><div class=pgGrid><div><small>Apostado</small><b>'+money(s.bet)+'</b></div><div><small>Ganado</small><b>'+money(s.won)+'</b></div><div><small>Retorno real</small><b>'+rtp(s)+'</b></div></div>'
    +'<p class=fine>El retorno real de pocas rondas varía mucho; solo se acerca al teórico (~95 %) tras miles de giros.</p>'
-   +'<p class=fine>⏱ Llevas '+min+' min jugando en esta sesión. Rayo usa dinero ficticio: juega solo el tiempo que quieras.</p>'
+   +'<p class=fine>⏱ Llevas '+min+' min jugando en esta sesión. RasWin usa dinero ficticio: juega solo el tiempo que quieras.</p>'
   const h=body.querySelector('h3');h?body.insertBefore(d,h):body.append(d)
  }
  $('wallet').onclick=wallet
@@ -3075,7 +3075,7 @@ autoplay=async function(){
 }
 render()
 
-// Rayo · HUD de casino para todas las tragamonedas.
+// RasWin · HUD de casino para todas las tragamonedas.
 // Disposición igual a la de los sitios reales a pantalla completa:
 //   izquierda: panel lateral (Comprar bono con su precio, reglas/pagos, datos del juego, últimos premios)
 //   centro:    el juego
@@ -3785,7 +3785,7 @@ function arcFrame(i,root){
  root.prepend(panel)
 }
 
-// Rayo · Juegos rápidos (no son tragamonedas): Aviator, Gallina, Minas y Plinko. Dinero ficticio.
+// RasWin · Juegos rápidos (no son tragamonedas): Aviator, Gallina, Minas y Plinko. Dinero ficticio.
 // Cada juego decide su resultado con números aleatorios del navegador (crypto) y calcula sus multiplicadores con la fórmula
 // publicada de estos juegos: pago = ventaja_de_la_casa / probabilidad_de_llegar_hasta_ahí. Las imágenes son provisorias (emojis y CSS).
 const ARCADE={
@@ -4072,7 +4072,7 @@ function arcCards(q){
 render()
 
 window.CT_ARTDATA={"rapidos_aviator":"arte/rapidos/aviator.png","rapidos_crazytime":"arte/rapidos/crazytime.png","rapidos_gallina":"arte/rapidos/gallina.png","rapidos_minas":"arte/rapidos/minas.png","rapidos_plinko":"arte/rapidos/plinko.png"}
-// Rayo · Crazy Time: ruleta en vivo de 54 casillas con Top Slot y cuatro bonos (Coin Flip, Cash Hunt, Pachinko y Crazy Time).
+// RasWin · Crazy Time: ruleta en vivo de 54 casillas con Top Slot y cuatro bonos (Coin Flip, Cash Hunt, Pachinko y Crazy Time).
 // Es una simulación: la "presentadora" es un personaje y las rondas se repiten solas, como en la mesa real. Dinero ficticio.
 // Reglas basadas en la mesa de Evolution: pagan 1:1, 2:1, 5:1 y 10:1 (más tu apuesta); los bonos pagan su multiplicador (más tu apuesta).
 const CT_SPOTS=[
@@ -4444,7 +4444,7 @@ render()
 {const m={100:'aviator',101:'gallina',102:'minas',103:'plinko',104:'crazytime'};for(const i in m){const d=window.CT_ARTDATA&&CT_ARTDATA['rapidos_'+m[i]];if(d)ARCADE[i].img=d}}
 render()
 
-// Rayo · Rodillos reales para todas las tragamonedas.
+// RasWin · Rodillos reales para todas las tragamonedas.
 // Antes cada máquina dibujaba el tablero completo de golpe y cada símbolo "entraba" con un efecto (voltearse, deslizarse, aparecer).
 // Ahora, en cada giro nuevo, cada columna es un rodillo que baja con símbolos borrosos, frena con un pequeño rebote
 // y se detiene de izquierda a derecha, con su "tic". En las avalanchas (cascadas) no se gira todo de nuevo:
@@ -4600,7 +4600,7 @@ function holdSpin(spin,lastLife){
  return new Promise(res=>setTimeout(res,end+120))
 }
 
-// Rayo · Bonos de suerte. Antes 4 bonos dependían de la habilidad del jugador (detener una aguja, memorizar luces,
+// RasWin · Bonos de suerte. Antes 4 bonos dependían de la habilidad del jugador (detener una aguja, memorizar luces,
 // forjar en el punto exacto y marcar el ritmo); quien tuviera buenos reflejos los ganaba siempre.
 // Ahora cada resultado lo decide el azar, con probabilidades fijas que mantienen la ventaja de la casa,
 // y la animación solo muestra ese resultado. Todo corre solo, sin botones.
@@ -4709,7 +4709,7 @@ function autoPick(t,labels){
 }}
 
 const WB_ART={"0":"arte/simbolos/0_wild.png","11":"arte/simbolos/11_wild.png","17":"arte/simbolos/17_wild.png"};ART.symbols[8]=Object.assign(ART.symbols[8]||[],[null,"arte/simbolos/8_1.png","arte/simbolos/8_2.png","arte/simbolos/8_3.png","arte/simbolos/8_4.png","arte/simbolos/8_5.png"]);ART.symbols[20]=Object.assign(ART.symbols[20]||[],["arte/simbolos/20_0.png","arte/simbolos/20_1.png","arte/simbolos/20_2.png","arte/simbolos/20_3.png"]);ART.symbols[25]=Object.assign(ART.symbols[25]||[],["arte/simbolos/25_0.png",null,"arte/simbolos/25_2.png","arte/simbolos/25_3.png",null,null,"arte/simbolos/25_6.png"]);ART.symbols[29]=Object.assign(ART.symbols[29]||[],["arte/simbolos/29_0.png","arte/simbolos/29_1.png","arte/simbolos/29_2.png","arte/simbolos/29_3.png","arte/simbolos/29_4.png","arte/simbolos/29_5.png"]);ART.symbols[31]=Object.assign(ART.symbols[31]||[],["arte/simbolos/31_0.png","arte/simbolos/31_1.png","arte/simbolos/31_2.png","arte/simbolos/31_3.png","arte/simbolos/31_4.png","arte/simbolos/31_5.png","arte/simbolos/31_6.png","arte/simbolos/31_7.png"]);ART.symbols[35]=Object.assign(ART.symbols[35]||[],["arte/simbolos/35_0.png","arte/simbolos/35_1.png","arte/simbolos/35_2.png","arte/simbolos/35_3.png","arte/simbolos/35_4.png","arte/simbolos/35_5.png"]);ART.symbols[36]=Object.assign(ART.symbols[36]||[],["arte/simbolos/36_0.png","arte/simbolos/36_1.png","arte/simbolos/36_2.png","arte/simbolos/36_3.png","arte/simbolos/36_4.png","arte/simbolos/36_5.png"]);
-// Rayo · Bonos de comodines (giros gratis automáticos, al estilo de las tragamonedas actuales).
+// RasWin · Bonos de comodines (giros gratis automáticos, al estilo de las tragamonedas actuales).
 //  0 Rey Solar ......... Soles pegajosos: cada comodín que cae en los rodillos 2-4 se queda hasta el final con ×2 o ×3; en una línea los multiplicadores se suman.
 //  4 Dragón Imperial ... Columnas de jade: un dragón que cae en los rodillos 2-4 convierte su columna entera en comodín y se queda hasta el final.
 // 11 Cerezas de Fuego .. Línea de fuego: una fila comodín baja un paso por giro y después una columna comodín cruza el tablero.
@@ -4819,7 +4819,7 @@ async function wildBonus(id){
  return total
 }
 
-// Rayo · Scatters como en las máquinas reales: nunca dos en el mismo rodillo.
+// RasWin · Scatters como en las máquinas reales: nunca dos en el mismo rodillo.
 // Si un tablero trae dos o más en una columna, el sobrante cambia de lugar con un símbolo de otra columna
 // que no tenga scatter. Así la cantidad total no cambia (el bono sale con la misma frecuencia y el RTP se mantiene).
 // Solo si ya hay uno en cada columna, el sobrante se cambia por otro símbolo.
@@ -4867,7 +4867,7 @@ function scCols(cols,s,redraw){
 {const a0=artSymbol;artSymbol=function(id,v){const p=id<37&&ART.symbols[id]?.[v];if(p&&/^(data:|arte\/)/.test(String(p)))return '<img class=artSym src="'+p+'" alt="">';return a0.apply(this,arguments)}}
 
 const ARTX={"escenas/10_oro":"arte/escenas/10_oro.png","escenas/10_roca":"arte/escenas/10_roca.png","escenas/10_tunel":"arte/escenas/10_tunel.png","escenas/16_burbuja":"arte/escenas/16_burbuja.png","escenas/16_perla":"arte/escenas/16_perla.png","escenas/18_aguja":"arte/escenas/18_aguja.png","escenas/18_esfera":"arte/escenas/18_esfera.png","escenas/19_corte":"arte/escenas/19_corte.png","escenas/19_panel_azul":"arte/escenas/19_panel_azul.png","escenas/19_panel_oro":"arte/escenas/19_panel_oro.png","escenas/19_panel_rosa":"arte/escenas/19_panel_rosa.png","escenas/19_panel_verde":"arte/escenas/19_panel_verde.png","escenas/26_barra":"arte/escenas/26_barra.png","escenas/26_yunque":"arte/escenas/26_yunque.png","escenas/27_vinilo":"arte/escenas/27_vinilo.png","escenas/29_casilla":"arte/escenas/29_casilla.png","escenas/2_cofre_abierto":"arte/escenas/2_cofre_abierto.png","escenas/2_cofre_calavera":"arte/escenas/2_cofre_calavera.png","escenas/6_oro":"arte/escenas/6_oro.png","escenas/6_tierra":"arte/escenas/6_tierra.png","mesas/blackjack_mesa":"arte/mesas/blackjack_mesa.png","mesas/carta_frente":"arte/mesas/carta_frente.png","mesas/carta_j":"arte/mesas/carta_j.png","mesas/carta_k":"arte/mesas/carta_k.png","mesas/carta_q":"arte/mesas/carta_q.png","mesas/carta_reverso":"arte/mesas/carta_reverso.png","mesas/dados_mesa":"arte/mesas/dados_mesa.png","mesas/moneda_sello":"arte/mesas/moneda_sello.png","mesas/ruleta_aro":"arte/mesas/ruleta_aro.png","mesas/ruleta_centro":"arte/mesas/ruleta_centro.png","mesas/ruleta_mesa":"arte/mesas/ruleta_mesa.png","portadas/fenix":"arte/portadas/fenix.png"};
-// Rayo · Arte de la tanda completa (ARTE_GPT_TANDA_COMPLETA.md): escenas de bono, mesas y portadas.
+// RasWin · Arte de la tanda completa (ARTE_GPT_TANDA_COMPLETA.md): escenas de bono, mesas y portadas.
 // build.cjs define ARTX = { 'escenas/6_oro': url, 'mesas/carta_reverso': url, … } con lo que exista en arte/.
 // Todo tiene respaldo: si una imagen falta, se sigue viendo lo de antes.
 // axUrl y axImg están en features.js (las usan también slots.js y effects.js)

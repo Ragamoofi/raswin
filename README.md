@@ -1,4 +1,4 @@
-# Rayo · Casino virtual
+# RasWin · Casino virtual
 
 Casino de juego con **dinero ficticio**: no se apuesta ni se gana dinero real.
 
