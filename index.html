@@ -4164,7 +4164,7 @@ function arcOpen(i){
 $('modal').addEventListener('close',()=>{if($('modal').open)return;if(arcStop){arcStop();arcStop=null}if(ARCADE[g]){busy=false;arcBusy(false)}})
 function arcCards(q){
  const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
- return Object.entries(ARCADE).filter(([i,a])=>norm(a.name+' '+a.tag+' juegos rapidos').includes(q)).map(([i,a])=>'<article><button class=tile onclick="play('+i+')">' + (a.cover?'<span class="art arcCover '+a.cover+'">':'<span class="art arcArt" style="background:'+a.bg+'">'+(a.img?'<img class=arcImg src="'+a.img+'" alt="">':'<em>'+a.ico+'</em>'))+'<b class=freeTag>Rápido</b></span>'+a.name+'</button><small>Juegos rápidos · '+a.tag+'</small></article>').join('')
+ return Object.entries(ARCADE).filter(([i,a])=>norm(a.name+' '+a.tag+' juegos rapidos').includes(q)).map(([i,a])=>'<article><button class=tile onclick="play('+i+')">' + (a.cover?'<span class="art arcCover '+a.cover+'">':'<span class="art arcArt" style="background:'+a.bg+'">'+(a.img?'<img class=arcImg src="'+a.img+'" alt="">':'<em>'+a.ico+'</em>'))+'</span>'+a.name+'</button><small>Juegos rápidos · '+a.tag+'</small></article>').join('')
 }
 {const r=render
  render=function(){
