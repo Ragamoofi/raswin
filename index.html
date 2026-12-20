@@ -1231,6 +1231,16 @@ dialog.vida #body{height:calc(94vh - 74px);max-height:none;overflow:auto;padding
 .vRoom.empty .vRoomIco{width:84px;height:84px;color:var(--cc);opacity:.85}.vRoom.empty .vRoomIco svg,.vRoom.empty .vRoomIco img{width:100%;height:100%}
 .vRoom.empty h3{margin:6px 0 0;font-size:22px}.vRoom.empty p{margin:0;max-width:420px;color:#aab2d6}
 @media(max-width:700px){.vFeat{grid-template-columns:1fr}}
+img.vIco.vArtImg{width:22px;height:22px;object-fit:contain;filter:none!important;stroke:none}
+.vCats button img.vIco{width:24px;height:24px}
+.vRoomsBar button img.vIco{width:24px;height:24px}
+.vH img.vIco{width:28px;height:28px}
+.vBanner img.vIco.big{width:96px;height:96px}
+.vEmpty img.vIco.big{width:84px;height:84px;opacity:.9}
+.vPic.ph img.vIco{width:46%;height:46%;filter:drop-shadow(0 8px 16px #000c)!important}
+.vRoom.empty img.vIco{width:100%;height:100%}
+img.vCup.vArtImg{width:64px;height:64px;object-fit:contain}
+.vCrown img.vUi{width:34px;height:34px;object-fit:contain}
 
 /* RasWin · bonos: contador de giros arriba y pantalla estable (nada baja ni sube al aparecer textos o botones) */
 .bonusTag{display:flex;align-items:center;gap:12px;white-space:nowrap}
@@ -6865,8 +6875,8 @@ const VCAT={
  exp:{c:'#c58cff',d:'Momentos que no se compran en ninguna otra parte.',i:'<path d="M7 20h50v8a4 4 0 0 0 0 8v8H7v-8a4 4 0 0 0 0-8z"/><path d="M41 21v22" stroke-dasharray="3 3"/><path d="M17 28h16M17 35h10" opacity=".5"/>'},
  negocios:{c:'#9be15d',d:'Que la plata trabaje: desde un carrito de completos a un club de fútbol.',i:'<path d="M10 26l4-13h36l4 13"/><path d="M10 26c0 4 3 6 6.5 6S23 30 23 26c0 4 3 6 6.5 6S36 30 36 26c0 4 3 6 6.5 6S54 30 54 26"/><path d="M14 32v21h36V32M28 53V41h8v12"/>'}
 }
-const vImgOf=n=>typeof VIDA_ART!=='undefined'&&VIDA_ART.has(n+'.png')?'<img class="vArtImg" alt="" src="arte/vida/'+n+'.png">':''
-const vdIcon=(cat,cls='')=>vImgOf('cat-'+cat)||'<svg class="vIco '+cls+'" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(VCAT[cat]?.i||'')+'</svg>'
+const vImgOf=(n,cls='')=>typeof VIDA_ART!=='undefined'&&VIDA_ART.has(n+'.png')?'<img class="vArtImg '+cls+'" alt="" src="arte/vida/'+n+'.png">':''
+const vdIcon=(cat,cls='')=>vImgOf('cat-'+cat,'vIco '+cls)||'<svg class="vIco '+cls+'" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(VCAT[cat]?.i||'')+'</svg>'
 const VUI={
  shop:'<path d="M5 9h14l-1.5 11h-11z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>',
  life:'<path d="M3 11l9-7 9 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
@@ -6910,7 +6920,7 @@ function vPic(it,cls=''){const u=vArt(it.id),col=VCAT[it.cat]?.c||'#7d8cff'
 function vAvatar(p,size=44,ring=''){let h=0;for(const ch of String(p.uid||p.name||''))h=(h*31+ch.charCodeAt(0))%360
  const s='width:'+size+'px;height:'+size+'px;background:linear-gradient(135deg,hsl('+h+' 75% 62%),hsl('+(h+50)%360+' 70% 45%))'
  return '<span class="vAva '+ring+'" style="'+s+'">'+(p.photo?'<img src="'+vEsc(p.photo)+'" alt="" referrerpolicy=no-referrer>':'<b style="font-size:'+Math.round(size*.42)+'px">'+vEsc((p.name||'?').trim().charAt(0).toUpperCase())+'</b>')+'</span>'}
-const vTrophySvg=pos=>vImgOf('copa-'+pos)||'<svg class="vCup c'+pos+'" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="cg'+pos+'" x1="0" x2="1"><stop offset="0" stop-color="var(--c1)"/><stop offset=".5" stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c1)"/></linearGradient></defs><path d="M12 4h24v12a12 12 0 0 1-24 0z" fill="url(#cg'+pos+')"/><path d="M12 8H5v4a8 8 0 0 0 8 8M36 8h7v4a8 8 0 0 1-8 8" fill="none" stroke="var(--c2)" stroke-width="3"/><path d="M21 28h6v9h-6z" fill="var(--c1)"/><path d="M13 44h22l2 8H11z" fill="url(#cg'+pos+')"/><path d="M16 38h16v6H16z" fill="var(--c1)"/><text x="24" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#2a1a00">'+pos+'</text></svg>'
+const vTrophySvg=pos=>vImgOf('copa-'+pos,'vCup c'+pos)||'<svg class="vCup c'+pos+'" viewBox="0 0 48 56" aria-hidden="true"><defs><linearGradient id="cg'+pos+'" x1="0" x2="1"><stop offset="0" stop-color="var(--c1)"/><stop offset=".5" stop-color="var(--c2)"/><stop offset="1" stop-color="var(--c1)"/></linearGradient></defs><path d="M12 4h24v12a12 12 0 0 1-24 0z" fill="url(#cg'+pos+')"/><path d="M12 8H5v4a8 8 0 0 0 8 8M36 8h7v4a8 8 0 0 1-8 8" fill="none" stroke="var(--c2)" stroke-width="3"/><path d="M21 28h6v9h-6z" fill="var(--c1)"/><path d="M13 44h22l2 8H11z" fill="url(#cg'+pos+')"/><path d="M16 38h16v6H16z" fill="var(--c1)"/><text x="24" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#2a1a00">'+pos+'</text></svg>'
 
 function vOpen(title,html,keep){resetSessionView();stopMusic();$('title').textContent=title;const b=$('body'),top=keep?b.scrollTop:0;b.innerHTML=html;$('modal').classList.add('vida');if(!$('modal').open)$('modal').showModal();b.scrollTop=top}
 $('modal').addEventListener('close',()=>{$('modal').classList.remove('vida');document.querySelector('.vWin')?.remove()})
@@ -7034,7 +7044,7 @@ function vTop(){const k=vMonth(),ps=vPlayers(),netOf=p=>(p.month||{})[k]||0,rank
  const feed=(VIDA.online?VIDA.feed:state.feed||[]).slice(0,30)
  const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'recién':s<3600?'hace '+Math.floor(s/60)+' min':s<86400?'hace '+Math.floor(s/3600)+' h':'hace '+Math.floor(s/86400)+' d'}
  const fmt=v=>(v>0?'+':'')+vShort(v),go=p=>'onclick="vLife(\''+vEsc(p.uid)+'\')"'
- const pod=[rank[1],rank[0],rank[2]].map((p,j)=>{const pos=[2,1,3][j];return p?'<button class="vPod p'+pos+(p.uid===VIDA.uid?' me':'')+'" '+go(p)+'>'+(pos===1?'<span class=vCrown>'+(vImgOf('corona')||vUi('crown'))+'</span>':'')+vAvatar(p,pos===1?78:62,'pod')+'<b>'+vEsc(p.name||'Jugador')+'</b><em class="'+(netOf(p)>0?'up':netOf(p)<0?'down':'')+'">'+fmt(netOf(p))+'</em><div class=vStep><span>'+pos+'</span></div></button>':'<div class="vPod p'+pos+' empty"><span class="vAva pod" style="width:62px;height:62px"><b>?</b></span><b>Libre</b><em>—</em><div class=vStep><span>'+pos+'</span></div></div>'}).join('')
+ const pod=[rank[1],rank[0],rank[2]].map((p,j)=>{const pos=[2,1,3][j];return p?'<button class="vPod p'+pos+(p.uid===VIDA.uid?' me':'')+'" '+go(p)+'>'+(pos===1?'<span class=vCrown>'+(vImgOf('corona','vUi')||vUi('crown'))+'</span>':'')+vAvatar(p,pos===1?78:62,'pod')+'<b>'+vEsc(p.name||'Jugador')+'</b><em class="'+(netOf(p)>0?'up':netOf(p)<0?'down':'')+'">'+fmt(netOf(p))+'</em><div class=vStep><span>'+pos+'</span></div></button>':'<div class="vPod p'+pos+' empty"><span class="vAva pod" style="width:62px;height:62px"><b>?</b></span><b>Libre</b><em>—</em><div class=vStep><span>'+pos+'</span></div></div>'}).join('')
  vOpen('Top del mes',vTabs('top')+'<div class=vTopGrid><div>'
   +'<section class=vSeason><div><small>Temporada en curso</small><h2>'+vMonthName(k)+'</h2></div><div class=vSeasonEnd><b>'+(left?left+' día'+(left===1?'':'s'):'Último día')+'</b><small>'+(left?'para el cierre':'¡se cierra hoy!')+'</small></div><div class=vBar><i style="width:'+pct.toFixed(1)+'%"></i></div><p>Gana la temporada quien más plata gane jugando este mes. El bono diario y las compras no cuentan. Los tres primeros se llevan un trofeo para su vitrina.</p></section>'
   +'<div class=vPodium>'+pod+'</div>'
