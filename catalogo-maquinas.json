@@ -1,0 +1,2735 @@
+[
+  {
+    "id": 0,
+    "name": "Rey Solar",
+    "label": "Corona solar",
+    "bonus": "Soles pegajosos",
+    "grid": "5×3",
+    "goal": "Junta soles pegajosos con multiplicador",
+    "win": "Tablero de 5×3 con 10 líneas fijas (las tres filas, las dos V y cinco zigzag). Se paga con 3, 4 o 5 símbolos iguales seguidos desde el primer rodillo: 0,9×, 2,4× o 5,4× tu apuesta, ajustado según el símbolo. El WILD sustituye a cualquier símbolo. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "3 o más soles ☀ en cualquier lugar del tablero.",
+    "procedure": "Soles pegajosos: 8 giros gratis automáticos. En los rodillos 2, 3 y 4 caen comodines WILD con ×2 o ×3 que se quedan fijos hasta el final del bono. Si varios WILD están en la misma línea, sus multiplicadores se suman. Al terminar, lo ganado se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 40,
+    "factor": 1,
+    "theme": "amanecer",
+    "movement": "translateY(42%) scale(.6)",
+    "audio": [
+      146,
+      "triangle",
+      360
+    ],
+    "symbols": [
+      "león",
+      "corona",
+      "diamante",
+      "sol",
+      "gema verde",
+      "cáliz",
+      "gema morada",
+      "gema roja"
+    ],
+    "tier": {
+      "0": 2.4,
+      "1": 1.9,
+      "2": 1.5,
+      "3": 1.2,
+      "4": 0.95,
+      "5": 0.75,
+      "6": 0.6,
+      "7": 0.5
+    },
+    "test": "Comprobar que los comodines se quedan o se mueven como dice el bono y que los giros corren solos.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 1,
+    "name": "Hechizo Violeta",
+    "label": "Alquimia",
+    "bonus": "Poción de transmutación",
+    "grid": "5×5",
+    "goal": "Combina ingredientes y provoca una reacción",
+    "win": "Tablero de 5×5. Los grupos de 4 o más símbolos iguales unidos por sus lados pagan 0,25× por cada pieza del grupo. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "4 o más pociones en cualquier lugar.",
+    "procedure": "Elige un ingrediente. Sus copias se convierten en pociones. Conservas el premio inicial y se suma solo la mejora. Si se forma un grupo de al menos seis pociones se vacían los grupos premiados y se evalúa una segunda caída una sola vez.",
+    "notes": "",
+    "cost": 30,
+    "factor": 83,
+    "theme": "vórtice",
+    "movement": "rotate(145deg) scale(.25)",
+    "audio": [
+      196,
+      "sine",
+      470
+    ],
+    "symbols": [
+      "sombrero",
+      "libro",
+      "rayo",
+      "orbe",
+      "luna",
+      "vara",
+      "poción"
+    ],
+    "tier": {
+      "0": 1.2,
+      "1": 0.6,
+      "2": 0.75,
+      "3": 0.95,
+      "4": 1.5,
+      "5": 1.9,
+      "6": 2.4
+    },
+    "test": "Crear un grupo de seis y verificar que la segunda caída no se repite.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 2,
+    "name": "Pirata del Caribe",
+    "label": "Isla del botín",
+    "bonus": "Llaves del capitán",
+    "grid": "4×4",
+    "goal": "Dos llaves y una calavera oculta",
+    "win": "Tablero de 4×4 con 6 líneas (las 4 filas y las 2 diagonales) que pagan desde ambos lados: 3 o 4 símbolos iguales seguidos, empezando por la izquierda o por la derecha. La calavera es comodín (no sustituye a la llave). El cofre es el símbolo que más paga.",
+    "trigger": "3 o más llaves en cualquier lugar.",
+    "procedure": "Abre hasta dos de cinco cofres con valores 0, 1, 2, 3 y 5 sin reemplazo. La calavera termina la búsqueda y conserva el botín previo. Los valores ya están colocados al elegir.",
+    "notes": "",
+    "cost": 45,
+    "factor": 11,
+    "theme": "oleaje",
+    "movement": "perspective(300px) rotateX(-75deg)",
+    "audio": [
+      165,
+      "triangle",
+      300
+    ],
+    "symbols": [
+      "cofre/tesoro",
+      "ancla",
+      "barco",
+      "calavera pirata",
+      "concha con perla",
+      "brújula",
+      "pez",
+      "llave"
+    ],
+    "tier": null,
+    "test": "Abrir una calavera en la segunda elección y conservar el primer cofre.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 3,
+    "name": "Dulce Explosión",
+    "label": "Lluvia de azúcar",
+    "bonus": "Bomba de chocolate",
+    "grid": "6×5",
+    "goal": "Encadena explosiones de chocolate",
+    "win": "Tablero de 6×5. 8 o más símbolos iguales en cualquier posición pagan 1× más 0,5× por cada pieza extra. Las piezas ganadoras desaparecen y caen nuevas, hasta 8 tandas por giro. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "6 o más bombas de chocolate al inicio del giro.",
+    "procedure": "Primero se liquida la cascada de entrada sin multiplicador. Después hay ocho giros manuales. Las tandas de cada giro pagan desde ×2 hasta ×9 y vuelven a ×2 al iniciar otro giro. Máximo ocho tandas por giro.",
+    "notes": "",
+    "cost": 45,
+    "factor": 3.4,
+    "theme": "estallido",
+    "movement": "scale(1.35)",
+    "audio": [
+      261,
+      "sine",
+      220
+    ],
+    "symbols": [
+      "chocolate",
+      "cupcake",
+      "dona",
+      "fresa",
+      "uvas",
+      "paleta",
+      "caramelo verde",
+      "caramelo rojo"
+    ],
+    "tier": {
+      "0": 0.5,
+      "1": 0.75,
+      "2": 1.5,
+      "3": 0.95,
+      "4": 1.2,
+      "5": 1.9,
+      "6": 0.6,
+      "7": 2.4
+    },
+    "test": "Contar ocho pulsaciones después de la cascada de entrada.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 4,
+    "name": "Dragón Imperial",
+    "label": "Ruta de jade",
+    "bonus": "Columnas de jade",
+    "grid": "5×4",
+    "goal": "Despierta columnas de jade que se quedan",
+    "win": "Tablero de 5×4. Se unen símbolos iguales avanzando una columna por vez, en recto o en diagonal, empezando en la primera columna. Una ruta de 4 columnas paga 1× y una de 5 columnas paga 3×. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "4 o más dragones en cualquier lugar.",
+    "procedure": "Columnas de jade: 6 giros gratis automáticos. El primer giro trae una columna entera de comodín en los rodillos 2, 3 o 4, y en cada giro otro dragón puede despertar y convertir su columna en comodín. Las columnas de jade se quedan hasta el final. Lo ganado se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 45,
+    "factor": 1.2,
+    "theme": "llamarada",
+    "movement": "skewY(-25deg) translateX(-65%)",
+    "audio": [
+      110,
+      "triangle",
+      240
+    ],
+    "symbols": [
+      "lingote",
+      "jade",
+      "dragón",
+      "farol",
+      "yin-yang",
+      "abanico",
+      "loto",
+      "bambú"
+    ],
+    "tier": {
+      "0": 2.4,
+      "1": 1.2,
+      "2": 1.9,
+      "3": 1.5,
+      "4": 0.75,
+      "5": 0.6,
+      "6": 0.95,
+      "7": 0.5
+    },
+    "test": "Comprobar que los comodines se quedan o se mueven como dice el bono y que los giros corren solos.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 5,
+    "name": "Oro de Anubis",
+    "label": "Templo expansivo",
+    "bonus": "Despertar de Anubis",
+    "grid": "5×3",
+    "goal": "Selecciona una reliquia del templo",
+    "win": "Tablero de 5×3. Tres símbolos iguales apilados en una misma columna pagan 5×. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "3 o más pirámides en cualquier lugar.",
+    "procedure": "Elige una reliquia. Cada columna donde aparece se rellena de ese símbolo. Cada columna completa paga 5× antes del ajuste por símbolo. Solo se bonifica la diferencia positiva frente al tablero inicial.",
+    "notes": "",
+    "cost": 45,
+    "factor": 3.6,
+    "theme": "obelisco",
+    "movement": "scaleY(.08)",
+    "audio": [
+      147,
+      "sine",
+      385
+    ],
+    "symbols": [
+      "faraón",
+      "Anubis",
+      "anj",
+      "ojo",
+      "cobra",
+      "escarabajo",
+      "pirámide",
+      "moneda"
+    ],
+    "tier": {
+      "0": 1.9,
+      "1": 0.6,
+      "2": 1.2,
+      "3": 1.5,
+      "4": 0.75,
+      "5": 0.95,
+      "6": 2.4,
+      "7": 0.5
+    },
+    "test": "Elegir una reliquia presente en varias columnas y comprobar cada expansión.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 6,
+    "name": "Selva Sagrada",
+    "label": "Ruinas ocultas",
+    "bonus": "Terremoto",
+    "grid": "6×6",
+    "goal": "Cruza dos fallas para encontrar oro",
+    "win": "Tablero de 6×6. Cada bloque de 2×2 con al menos tres símbolos iguales paga 0,35×. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "Un bloque de 2×2 completo de tótems.",
+    "procedure": "Elige una fila y una columna. Se excava primero la fila y luego las otras cinco posiciones de la columna. Cada una de las once casillas tiene una posibilidad entre tres de añadir 1×.",
+    "notes": "",
+    "cost": 30,
+    "factor": 7.4,
+    "theme": "fractura",
+    "movement": "translateY(-28%) rotate(-9deg)",
+    "audio": [
+      131,
+      "triangle",
+      270
+    ],
+    "symbols": [
+      "tigre",
+      "tótem",
+      "tucán",
+      "loro",
+      "orquídea",
+      "bananas",
+      "palmera"
+    ],
+    "tier": {
+      "0": 1.9,
+      "1": 0.6,
+      "2": 1.5,
+      "3": 0.75,
+      "4": 1.2,
+      "5": 0.95,
+      "6": 2.4
+    },
+    "test": "Comprobar que la intersección se abre una sola vez.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 7,
+    "name": "Lobo Boreal",
+    "label": "Manada helada",
+    "bonus": "Huellas persistentes",
+    "grid": "5×4",
+    "goal": "Completa la manada antes de perder el hielo",
+    "win": "Tablero de 5×4 con 1.024 formas de ganar: se paga con 3, 4 o 5 símbolos iguales en rodillos contiguos desde el rodillo izquierdo, en cualquier fila. Se multiplican las formas (cada copia del símbolo en un rodillo cuenta). El lobo es comodín; la huella no paga, activa el bono.",
+    "trigger": "4 o más huellas en cualquier lugar.",
+    "procedure": "Las huellas quedan fijas. Cada hueco tiene probabilidad 1/26 de sumar otra por intento manual. Una aparición reinicia tres intentos. Se paga al final 0,5× por huella y 20× adicionales si se llenan las veinte posiciones.",
+    "notes": "",
+    "cost": 40,
+    "factor": 1,
+    "theme": "escarcha",
+    "movement": "scale(.42) rotate(45deg)",
+    "audio": [
+      185,
+      "sine",
+      520
+    ],
+    "symbols": [
+      "águila",
+      "luna",
+      "cristal",
+      "lobo",
+      "pino",
+      "montaña",
+      "copo de nieve",
+      "huella"
+    ],
+    "tier": null,
+    "test": "Comprobar que solo los huecos cambian y que tres fallos consecutivos cierran el bono.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 8,
+    "name": "Siete Neón",
+    "label": "Palanca neón",
+    "bonus": "Último empujón",
+    "grid": "3×3",
+    "goal": "Baja un rodillo o conserva la combinación",
+    "win": "Máquina clásica de 3×3 con 5 líneas: las 3 filas y las 2 diagonales. Tres símbolos iguales pagan 2× y tres sietes pagan 7×.",
+    "trigger": "2 o más sietes 7 en cualquier lugar.",
+    "procedure": "Elige uno de los tres rodillos y desplázalo una posición hacia abajo con retorno circular, o conserva el tablero. Se protege la ganancia inicial y se premia la mejora de líneas.",
+    "notes": "",
+    "cost": 25,
+    "factor": 47,
+    "theme": "neón",
+    "movement": "translateY(-75%)",
+    "audio": [
+      220,
+      "square",
+      190
+    ],
+    "symbols": [
+      "siete",
+      "diamante",
+      "limón",
+      "campana",
+      "cereza",
+      "uvas"
+    ],
+    "tier": null,
+    "test": "Desplazar una columna ganadora y comprobar que el resultado no disminuye.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 9,
+    "name": "Órbita Lunar",
+    "label": "Anillos orbitales",
+    "bonus": "Alineación lunar",
+    "grid": "5×5",
+    "goal": "Alinea las lunas en ocho direcciones",
+    "win": "Tablero de 5×5. Desde el centro salen 8 rayos (4 rectos y 4 diagonales). Cada rayo de tres lunas desde el centro hacia el borde paga 4×.",
+    "trigger": "5 o más estrellas en cualquier lugar.",
+    "procedure": "El centro se convierte en luna. Rota el anillo interior 45° o 90° en ambos sentidos o mantenlo. Cada nuevo rayo válido aporta 4× al cálculo. Solo se premia la mejora neta.",
+    "notes": "",
+    "cost": 25,
+    "factor": 18,
+    "theme": "órbita",
+    "movement": "rotate(-90deg)",
+    "audio": [
+      123,
+      "sine",
+      430
+    ],
+    "symbols": [
+      "luna",
+      "cohete",
+      "planeta",
+      "alien",
+      "tierra",
+      "estrella"
+    ],
+    "tier": null,
+    "test": "Rotar 90° y comprobar el desplazamiento de dos casillas del anillo.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 10,
+    "name": "Fiebre del Oeste",
+    "label": "Mina del oeste",
+    "bonus": "Galería secreta",
+    "grid": "5×4",
+    "goal": "Elige un túnel o retira el oro",
+    "win": "Tablero de 5×4 donde los pagos son por cantidad, sin importar la posición: 7 o más símbolos iguales en cualquier parte del tablero pagan, y cada símbolo extra suma más. La bolsa de oro no paga, activa la galería.",
+    "trigger": "5 o más bolsas de oro 💰 en cualquier lugar.",
+    "procedure": "Comienzas con 1×. En cada nivel hay una roca entre tres túneles. Retirarte conserva el extra. Un acierto lo duplica hasta 8× en tres niveles. Una roca borra solo el extra.",
+    "notes": "",
+    "cost": 45,
+    "factor": 17,
+    "theme": "derrumbre",
+    "movement": "translateY(45%) rotate(12deg)",
+    "audio": [
+      164,
+      "triangle",
+      280
+    ],
+    "symbols": [
+      "diamante",
+      "sombrero",
+      "moneda",
+      "caballo",
+      "cactus",
+      "bolsa de oro"
+    ],
+    "tier": null,
+    "test": "Retirarse en el primer nivel y comprobar que se cobra 1× adicional antes del factor.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 11,
+    "name": "Cerezas de Fuego",
+    "label": "Fruta encendida",
+    "bonus": "Línea de fuego",
+    "grid": "4×4",
+    "goal": "Sigue la línea de fuego por el tablero",
+    "win": "Tablero de 4×4. Pagan las rachas de 3 o 4 frutas iguales seguidas, en horizontal o en vertical. Una misma fila o columna puede tener más de una racha. La llama no paga, activa la línea de fuego.",
+    "trigger": "4 llamas, una en cada rodillo.",
+    "procedure": "Línea de fuego: 8 giros gratis automáticos. Una fila completa de comodín baja un paso en cada giro, de arriba hacia abajo, y después una columna completa de comodín cruza el tablero de izquierda a derecha. Lo ganado se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 45,
+    "factor": 2.8,
+    "theme": "brasa",
+    "movement": "rotate(90deg) scale(.35)",
+    "audio": [
+      247,
+      "triangle",
+      210
+    ],
+    "symbols": [
+      "campana",
+      "uvas",
+      "limón",
+      "naranja",
+      "cereza",
+      "llama"
+    ],
+    "tier": null,
+    "test": "Comprobar que los comodines se quedan o se mueven como dice el bono y que los giros corren solos.",
+    "engine": "slots.js · runSlot"
+  },
+  {
+    "id": 16,
+    "name": "Abismo de Perlas",
+    "label": "Inmersión",
+    "bonus": "El arrecife",
+    "grid": "5×5",
+    "goal": "Administra el aire durante la inmersión",
+    "win": "Tablero de 5×5 con dos anillos: el exterior (16 casillas) paga con 4 o más símbolos iguales seguidos, y el interior (8 casillas) con 3 o más. Los tramos pueden dar la vuelta al anillo. El pulpo no paga, activa la inmersión.",
+    "trigger": "4 o más pulpos en cualquier lugar.",
+    "procedure": "Inmersión de hasta 5 profundidades con 3 burbujas de aire. Cada inmersión consume una y eliges entre 3 conchas: pueden dar 0,5×, 1×, 2× o una burbuja que repone aire. Se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 45,
+    "factor": 12,
+    "theme": "burbuja",
+    "movement": "translateY(55%) scale(.5)",
+    "audio": [
+      165,
+      "sine",
+      480
+    ],
+    "symbols": [
+      "tridente",
+      "cofre",
+      "tiburón",
+      "perla/concha",
+      "tortuga",
+      "cangrejo",
+      "pulpo",
+      "pez"
+    ],
+    "tier": null,
+    "test": "Agotar tres burbujas o llegar a cinco niveles. Revisar que el aire recuperado solo compensa la inmersión actual.",
+    "engine": "effects.js · extraGame"
+  },
+  {
+    "id": 17,
+    "name": "Furia del Fiordo",
+    "label": "Batalla nórdica",
+    "bonus": "Lobos errantes",
+    "grid": "5×4",
+    "goal": "Sigue a los lobos errantes",
+    "win": "Tablero de 5×4. Pagan los grupos de 3 o más símbolos iguales que se tocan solo por las esquinas (en diagonal). Cuanto más grande el grupo, más paga. La runa no paga, activa los lobos errantes.",
+    "trigger": "4 o más runas en cualquier lugar.",
+    "procedure": "Lobos errantes: 8 giros gratis automáticos. Los lobos WILD entran por la última columna y avanzan una columna a la izquierda en cada giro hasta salir del tablero. El primer giro trae un lobo seguro. Lo ganado se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 45,
+    "factor": 4.2,
+    "theme": "acero",
+    "movement": "translateX(-40%) rotate(-25deg)",
+    "audio": [
+      98,
+      "triangle",
+      370
+    ],
+    "symbols": [
+      "lobo",
+      "casco",
+      "cuerno",
+      "barco vikingo",
+      "escudo",
+      "cuervo",
+      "hacha",
+      "runa"
+    ],
+    "tier": null,
+    "test": "Comprobar que los comodines se quedan o se mueven como dice el bono y que los giros corren solos.",
+    "engine": "effects.js · extraGame"
+  },
+  {
+    "id": 18,
+    "name": "La Hora Dorada",
+    "label": "Reloj de precisión",
+    "bonus": "La hora exacta",
+    "grid": "4×4",
+    "goal": "La aguja gira y frena sola al azar",
+    "win": "Tablero de 4×4. Cada pareja de símbolos iguales en posiciones opuestas respecto al centro paga 0,5×. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "3 o más relojes en cualquier lugar.",
+    "procedure": "La aguja gira 3 veces y frena sola al azar. La zona dorada paga 2× y la turquesa 1×. Se multiplica por el multiplicador de bono.",
+    "notes": "Es un bono de pura suerte: corre solo y no depende de tu habilidad.",
+    "cost": 35,
+    "factor": 10,
+    "theme": "péndulo",
+    "movement": "rotate(-60deg)",
+    "audio": [
+      196,
+      "triangle",
+      250
+    ],
+    "symbols": [
+      "rubí",
+      "cristal",
+      "tren",
+      "sombrero de copa",
+      "llave",
+      "gafas",
+      "engranaje",
+      "reloj"
+    ],
+    "tier": {
+      "0": 0.6,
+      "1": 0.5,
+      "2": 0.95,
+      "3": 2.4,
+      "4": 1.9,
+      "5": 0.75,
+      "6": 1.2,
+      "7": 1.5
+    },
+    "test": "Verificar los límites de la zona dorada de 55° a menos de 105° y turquesa de 25° a menos de 135° fuera del dorado.",
+    "engine": "effects.js · extraGame"
+  },
+  {
+    "id": 19,
+    "name": "Pulso Arcade",
+    "label": "Circuito eléctrico",
+    "bonus": "Circuito de neón",
+    "grid": "4×4",
+    "goal": "La luz recorre cuatro paneles y frena al azar",
+    "win": "Tablero de 4×4. Paga una cadena del mismo símbolo, unida por los lados, que conecte la columna izquierda con la derecha. El rayo es comodín. Cuanto más larga la cadena, más paga. El mando no paga, activa el circuito.",
+    "trigger": "3 o más mandos en cualquier lugar.",
+    "procedure": "Circuito de neón: en cada ronda la luz recorre los cuatro paneles y se detiene al azar. Si no cae en CORTE, las rondas pagan 1×, 2× y 4×; si cae en CORTE, conservas lo ganado. Se multiplica por el multiplicador de bono.",
+    "notes": "Es un bono de pura suerte: corre solo y no depende de tu habilidad.",
+    "cost": 40,
+    "factor": 7.1,
+    "theme": "pulso",
+    "movement": "scale(.6)",
+    "audio": [
+      220,
+      "square",
+      165
+    ],
+    "symbols": [
+      "robot",
+      "estrella",
+      "rayo",
+      "corazón",
+      "batería",
+      "chip",
+      "audífonos",
+      "mando"
+    ],
+    "tier": null,
+    "test": "Ganar las tres rondas suma 7×. Fallar durante la segunda conserva 1×.",
+    "engine": "effects.js · extraGame"
+  },
+  {
+    "id": 20,
+    "name": "Fénix de Obsidiana",
+    "label": "Fénix de Obsidiana",
+    "bonus": "Renacimiento",
+    "grid": "6×5",
+    "goal": "Acumula brasas entre renacimientos",
+    "win": "Tablero de 6×5. 7, 9 u 11 o más símbolos iguales en cualquier posición pagan: gemas 0,5× / 1× / 2× y el resto 1× / 2× / 4×. Las piezas ganadoras desaparecen y caen nuevas, hasta 8 caídas.",
+    "trigger": "3 o más sellos solares ✺ al final del giro base.",
+    "procedure": "Seis giros manuales. Solo se recogen las brasas del tablero final si hubo premio. Se suman a la energía y multiplican el subtotal desde ese mismo giro. La energía se conserva durante el bono. En la partida natural los giros restantes se guardan en la cartera local.",
+    "notes": "",
+    "cost": 60,
+    "factor": 1,
+    "theme": "ceniza",
+    "movement": "translateY(40%) skewX(17deg)",
+    "audio": [
+      174,
+      "sine",
+      420
+    ],
+    "symbols": [
+      "diamante",
+      "gema verde",
+      "gema roja",
+      "gema morada",
+      "orbe",
+      "luna",
+      "libro"
+    ],
+    "tier": null,
+    "test": "Obtener brasas en una caída sin pago y verificar que la energía no cambia.",
+    "engine": "effects.js · phoenixRound"
+  },
+  {
+    "id": 21,
+    "name": "Reina de Jade",
+    "label": "Cámara de jade",
+    "bonus": "Cambio de piel",
+    "grid": "5×5",
+    "goal": "Elige veneno o ruptura",
+    "win": "Tablero de 5×5. Los grupos de 4 o más símbolos unidos por los lados pagan 0,5× por pieza y se reemplazan por piezas nuevas, hasta 5 caídas. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "Eliminar 13 o más piezas entre todas las caídas del giro.",
+    "procedure": "La máquina sortea el veneno de la reina: transformar un símbolo en cobras o romper una cruz del tablero (0,5× por cobra en la cruz). Después el tablero se evalúa una última vez. Se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 35,
+    "factor": 25,
+    "theme": "veneno",
+    "movement": "perspective(260px) rotateY(105deg)",
+    "audio": [
+      207,
+      "triangle",
+      335
+    ],
+    "symbols": [
+      "corona",
+      "joya",
+      "cobra",
+      "copa",
+      "ojo",
+      "huevo",
+      "colmillo",
+      "manzana"
+    ],
+    "tier": {
+      "0": 1.5,
+      "1": 2.4,
+      "2": 0.95,
+      "3": 0.75,
+      "4": 1.2,
+      "5": 1.9,
+      "6": 0.5,
+      "7": 0.6
+    },
+    "test": "Probar los dos poderes tras retirar trece piezas. La cruz incluye su centro una sola vez.",
+    "engine": "expedition.js · expeditionRound"
+  },
+  {
+    "id": 22,
+    "name": "Garras de Bengala",
+    "label": "Caza en llamas",
+    "bonus": "Garra doble",
+    "grid": "5×3",
+    "goal": "Duplica las vías de un rodillo",
+    "win": "Tablero de 5×3 con rutas. Desde el primer rodillo se cuentan todas las formas de unir el mismo símbolo en rodillos consecutivos, sin importar la altura. Cada ruta de 3, 4 o 5 rodillos paga 0,25× / 0,5× / 1,5×. Los valores base se ajustan según el símbolo ganador.",
+    "trigger": "2 o más garras en cualquier lugar.",
+    "procedure": "La máquina sortea un rodillo y sus símbolos se duplican, lo que suma más rutas posibles. Lo que paga el tablero duplicado se multiplica por el multiplicador de bono. Si no hay rutas ganadoras se bloquea el rodillo elegido. Pulsa Girar para volver a sortear los otros cuatro una sola vez, sin costo.",
+    "notes": "",
+    "cost": 17,
+    "factor": 33,
+    "theme": "garra",
+    "movement": "skewX(-35deg)",
+    "audio": [
+      146,
+      "triangle",
+      255
+    ],
+    "symbols": [],
+    "tier": {
+      "0": 2.4,
+      "1": 1.9,
+      "2": 0.5,
+      "3": 1.5,
+      "4": 1.2,
+      "5": 0.95,
+      "6": 0.75,
+      "7": 0.6
+    },
+    "test": "Elegir una columna cruzada por una ruta. Si ninguna paga, verificar que el segundo giro conserva las tres piezas duplicadas sin permitir otro intento.",
+    "engine": "expedition.js · expeditionRound"
+  },
+  {
+    "id": 23,
+    "name": "Magnetrón",
+    "label": "Taller magnético",
+    "bonus": "Polaridad",
+    "grid": "5×4",
+    "goal": "Cambia la polaridad del campo",
+    "win": "Tablero de 5×4. Cada batería con un imán en su misma fila o columna paga 0,5×.",
+    "trigger": "3 o más imanes en cualquier lugar.",
+    "procedure": "La máquina sortea la polaridad (horizontal o vertical) y las baterías se acercan a los imanes. Cada batería desplazada que quede tocando un imán suma 0,5×. Se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 14,
+    "factor": 36,
+    "theme": "inducción",
+    "movement": "translateX(35%) scale(.65)",
+    "audio": [
+      246,
+      "sine",
+      390
+    ],
+    "symbols": [
+      "imán"
+    ],
+    "tier": null,
+    "test": "Probar dos baterías alineadas. Solo cuentan las que se movieron y quedaron junto a un imán.",
+    "engine": "expedition.js · expeditionRound"
+  },
+  {
+    "id": 24,
+    "name": "Cuervo Astral",
+    "label": "Vuelo nocturno",
+    "bonus": "El cuervo errante",
+    "grid": "5×5",
+    "goal": "Traza un vuelo entre libros y lunas",
+    "win": "Tablero de 5×5. Tres plumas o más sobre una diagonal principal pagan 2× por diagonal.",
+    "trigger": "3 o más cuervos en cualquier lugar.",
+    "procedure": "El cuervo que elijas vuela 4 pasos por una ruta sorteada (fila, columna o diagonal). Cada libro que descubre suma 1× y cada luna duplica el valor de los libros siguientes. Se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 30,
+    "factor": 35,
+    "theme": "pluma",
+    "movement": "translate(-55%,40%) rotate(-15deg)",
+    "audio": [
+      164,
+      "triangle",
+      290
+    ],
+    "symbols": [
+      "pluma",
+      "cuervo",
+      "libro"
+    ],
+    "tier": null,
+    "test": "Cruzar el borde y comprobar que una luna duplica únicamente los libros posteriores.",
+    "engine": "expedition.js · expeditionRound"
+  },
+  {
+    "id": 25,
+    "name": "Faro de Tormentas",
+    "label": "A toda vela",
+    "bonus": "Mareas",
+    "grid": "5×4",
+    "goal": "Navega entre olas y faros",
+    "win": "Tablero de 5×4. Cada faro con un barco en su misma columna paga 1×.",
+    "trigger": "3 o más brújulas en cualquier lugar.",
+    "procedure": "Conduces un barco desde el borde izquierdo y en cada etapa se sortea una de las filas vecinas. Un ancla suma 1×, el faro 2× y la ola resta 1× (sin dejar el viaje en negativo). Se multiplica por el multiplicador de bono.",
+    "notes": "",
+    "cost": 40,
+    "factor": 52,
+    "theme": "marea",
+    "movement": "rotate(-20deg) translateY(35%)",
+    "audio": [
+      110,
+      "triangle",
+      310
+    ],
+    "symbols": [
+      "faro",
+      "barco",
+      "ancla",
+      "brújula"
+    ],
+    "tier": null,
+    "test": "Comprobar que el barco no salta filas y que una ola no deja el acumulado en negativo.",
+    "engine": "expedition.js · expeditionRound"
+  },
+  {
+    "id": 26,
+    "name": "Toro de Acero",
+    "label": "Metal al rojo",
+    "bonus": "La fundición",
+    "grid": "4×4",
+    "goal": "Tres golpes de forja decididos por el azar",
+    "win": "Cada pareja de martillo y yunque que se toca por un lado suma 1×.",
+    "trigger": "3 o más lingotes en cualquier lugar.",
+    "procedure": "Tres golpes de forja: el martillo cae solo y el azar decide si acierta el centro. Cada acierto suma 1× y tres aciertos dan 3× extra. Se multiplica por el multiplicador de bono.",
+    "notes": "Es un bono de pura suerte: corre solo y no depende de tu habilidad.",
+    "cost": 40,
+    "factor": 13,
+    "theme": "forja",
+    "movement": "scaleY(.4)",
+    "audio": [
+      220,
+      "sine",
+      245
+    ],
+    "symbols": [
+      "martillo",
+      "lingote"
+    ],
+    "tier": null,
+    "test": "Acertar tres golpes paga 6× y dos pagan 2× antes del factor.",
+    "engine": "expedition.js · expeditionRound"
+  },
+  {
+    "id": 27,
+    "name": "Disco Rosa",
+    "label": "Ritmo disco",
+    "bonus": "Mezcla perfecta",
+    "grid": "4×4",
+    "goal": "Cinco compases decididos por el azar",
+    "win": "Tablero de 4×4. Cada fila con cuatro símbolos distintos paga 0,25×.",
+    "trigger": "3 o más discos de vinilo en cualquier lugar.",
+    "procedure": "Cinco compases: el anillo se ajusta solo y el azar decide si coincide. Cada acierto da 0,5× y acertar los cinco suma 3×.",
+    "notes": "Es un bono de pura suerte: corre solo y no depende de tu habilidad.",
+    "cost": 55,
+    "factor": 24,
+    "theme": "vinilo",
+    "movement": "scale(.35) rotate(180deg)",
+    "audio": [
+      196,
+      "triangle",
+      445
+    ],
+    "symbols": [],
+    "tier": null,
+    "test": "Cinco pulsaciones con error máximo del 14 % del ciclo desde el punto medio pagan 5,5× antes del factor.",
+    "engine": "expedition.js · expeditionRound"
+  },
+  {
+    "id": 28,
+    "name": "Reino de Miel",
+    "label": "Jardín de miel",
+    "bonus": "Polinización",
+    "grid": "5×5",
+    "goal": "Busca flores que aún tengan néctar",
+    "win": "Tablero de 5×5. Cada abeja que toca dos o más flores por los lados paga 1×.",
+    "trigger": "5 o más panales en cualquier lugar.",
+    "procedure": "Hasta tres vuelos. Si no hay abejas aparece una en el centro. Elige una distinta en cada turno. Cada flor vecina ortogonal sin recoger añade 0,5×, se consume y no se vuelve a contar. Termina al agotar abejas o vuelos.",
+    "notes": "",
+    "cost": 35,
+    "factor": 46,
+    "theme": "polen",
+    "movement": "translateY(-30%) rotate(30deg)",
+    "audio": [
+      164,
+      "triangle",
+      345
+    ],
+    "symbols": [
+      "abeja",
+      "panal"
+    ],
+    "tier": null,
+    "test": "Elegir dos abejas junto a una misma flor y verificar un solo cobro.",
+    "engine": "expedition.js · expeditionRound"
+  },
+  {
+    "id": 29,
+    "name": "Gata Faraona",
+    "label": "Gata Faraona",
+    "bonus": "Hold & Win",
+    "grid": "5×3",
+    "goal": "Fija monedas y reúne el tesoro",
+    "paytable": {
+      "levels": "3 / 4 / 5 piezas por línea",
+      "rows": [
+        {
+          "symbol": 4,
+          "values": [
+            2.5,
+            7.5,
+            30
+          ]
+        },
+        {
+          "symbol": 3,
+          "values": [
+            1.5,
+            3.75,
+            12.5
+          ]
+        },
+        {
+          "symbol": 2,
+          "values": [
+            1,
+            2.5,
+            7.5
+          ]
+        },
+        {
+          "symbol": 1,
+          "values": [
+            0.75,
+            2,
+            5
+          ]
+        },
+        {
+          "symbol": 0,
+          "values": [
+            0.5,
+            1.25,
+            3
+          ]
+        }
+      ]
+    },
+    "win": "Tablero de 5×3 con 10 líneas fijas que se pagan de izquierda a derecha con 3, 4 o 5 símbolos iguales seguidos. No hay comodines.",
+    "trigger": "6 o más monedas 🪙 en cualquier lugar del tablero.",
+    "procedure": "Las monedas iniciales se revelan sin gastar un intento. Cada hueco tiene un 8,8 % de probabilidad de recibir otra moneda por giro. Una moneda nueva restablece tres intentos. Al final se cobra la suma. Valores posibles de 1,25× a 250×, con Mini 25×, Minor 62,5× y Major 250×. Llenar las 15 posiciones suma 500×.",
+    "notes": " Tope de la ronda completa de 5.000×.",
+    "cost": 95,
+    "factor": 1,
+    "theme": "moneda",
+    "movement": "rotateY(115deg)",
+    "audio": [
+      123,
+      "sine",
+      280
+    ],
+    "symbols": [
+      "pirámide",
+      "anj",
+      "escarabajo",
+      "faraón",
+      "Anubis",
+      "moneda"
+    ],
+    "tier": null,
+    "test": "Comprobar que cada moneda nueva reinicia los intentos y que llenar el tablero paga el premio adicional una vez.",
+    "engine": "modern.js · spin29"
+  },
+  {
+    "id": 30,
+    "name": "Panda Rojo",
+    "label": "Panda Rojo",
+    "bonus": "Bambú encantado",
+    "grid": "5×3",
+    "goal": "Haz crecer el multiplicador de bambú",
+    "paytable": {
+      "levels": "3 / 4 / 5 piezas por línea",
+      "rows": [
+        {
+          "symbol": 4,
+          "values": [
+            1.4,
+            4.375,
+            17.5
+          ]
+        },
+        {
+          "symbol": 3,
+          "values": [
+            0.875,
+            2.1,
+            7
+          ]
+        },
+        {
+          "symbol": 2,
+          "values": [
+            0.525,
+            1.4,
+            3.5
+          ]
+        },
+        {
+          "symbol": 1,
+          "values": [
+            0.35,
+            0.875,
+            2.1
+          ]
+        },
+        {
+          "symbol": 0,
+          "values": [
+            0.175,
+            0.525,
+            1.4
+          ]
+        }
+      ]
+    },
+    "win": "Tablero de 5×3 con 10 líneas fijas, de izquierda a derecha. El comodín aparece en los rodillos 2, 3 y 4, sustituye a todo menos a las pagodas y multiplica la línea en la que participa por su valor.",
+    "trigger": "3 o más pagodas en cualquier lugar.",
+    "procedure": "8 giros gratis (12 con 4 pagodas y 16 con 5). Cada comodín que aparece suma +1 a un multiplicador que se mantiene hasta el final y multiplica todas las ganancias. 3 pagodas durante el bono suman 5 giros más.",
+    "notes": " Hasta 60 giros del bono. Tope de la ronda completa de 5.000×.",
+    "cost": 29,
+    "factor": 1,
+    "theme": "bambú",
+    "movement": "scaleY(.2)",
+    "audio": [
+      185,
+      "sine",
+      372
+    ],
+    "symbols": [
+      "sobre rojo",
+      "té",
+      "panda",
+      "farol",
+      "bambú",
+      "comodín",
+      "scatter"
+    ],
+    "tier": null,
+    "test": "Comprobar que cada WILD eleva el multiplicador y las pagodas conceden cinco giros extra.",
+    "engine": "modern.js · spin30"
+  },
+  {
+    "id": 31,
+    "name": "Rey de Cristal",
+    "label": "Rey de Cristal",
+    "bonus": "Bombas de hielo",
+    "grid": "6×5",
+    "goal": "Combina bombas después de la cascada",
+    "paytable": {
+      "levels": "8 / 10 / 12 o más piezas",
+      "rows": [
+        {
+          "symbol": 7,
+          "values": [
+            1.65,
+            6.6,
+            33
+          ]
+        },
+        {
+          "symbol": 6,
+          "values": [
+            0.99,
+            3.96,
+            13.2
+          ]
+        },
+        {
+          "symbol": 5,
+          "values": [
+            0.66,
+            2.64,
+            7.92
+          ]
+        },
+        {
+          "symbol": 4,
+          "values": [
+            0.528,
+            1.65,
+            5.28
+          ]
+        },
+        {
+          "symbol": 3,
+          "values": [
+            0.33,
+            0.99,
+            2.64
+          ]
+        },
+        {
+          "symbol": 2,
+          "values": [
+            0.264,
+            0.66,
+            1.98
+          ]
+        },
+        {
+          "symbol": 1,
+          "values": [
+            0.198,
+            0.594,
+            1.65
+          ]
+        },
+        {
+          "symbol": 0,
+          "values": [
+            0.165,
+            0.495,
+            1.32
+          ]
+        }
+      ]
+    },
+    "win": "Tablero de 6×5. 8 o más símbolos iguales en cualquier posición pagan. Desaparecen, caen símbolos nuevos y se repite hasta agotar los premios o completar 15 caídas.",
+    "trigger": "4 o más rayos ⚡ en el giro inicial.",
+    "procedure": "10 giros gratis (12 con 5 rayos, 15 con 6). Las bombas 💣 que quedan al terminar una cadena ganadora se suman a un multiplicador permanente que multiplica el giro actual y los siguientes. 3 rayos durante el bono suman 5 giros.",
+    "notes": " Hasta 40 giros del bono. Tope de la ronda completa de 5.000×.",
+    "cost": 30,
+    "factor": 1,
+    "theme": "cristal",
+    "movement": "rotate(-30deg) scale(1.25)",
+    "audio": [
+      138,
+      "triangle",
+      270
+    ],
+    "symbols": [
+      "cristal",
+      "lobo",
+      "águila",
+      "luna",
+      "copo",
+      "montaña",
+      "huella",
+      "pino",
+      "bomba",
+      "rayo"
+    ],
+    "tier": null,
+    "test": "Terminar una cadena con bombas y comprobar el multiplicador en el siguiente giro.",
+    "engine": "modern.js · spin31"
+  },
+  {
+    "id": 32,
+    "name": "Pato Pescador",
+    "label": "Pato Pescador",
+    "bonus": "Pesca de monedas",
+    "grid": "5×3",
+    "goal": "Lanza la red cuando aparezca el pescador",
+    "paytable": {
+      "levels": "3 / 4 / 5 piezas por línea",
+      "rows": [
+        {
+          "symbol": 4,
+          "values": [
+            0.69,
+            3.45,
+            13.8
+          ]
+        },
+        {
+          "symbol": 3,
+          "values": [
+            0.414,
+            1.725,
+            5.52
+          ]
+        },
+        {
+          "symbol": 2,
+          "values": [
+            0.276,
+            1.035,
+            3.45
+          ]
+        },
+        {
+          "symbol": 1,
+          "values": [
+            0.207,
+            0.69,
+            2.07
+          ]
+        },
+        {
+          "symbol": 0,
+          "values": [
+            0.138,
+            0.552,
+            1.38
+          ]
+        }
+      ]
+    },
+    "win": "Tablero de 5×3 con 10 líneas fijas, de izquierda a derecha, con 3, 4 o 5 símbolos iguales seguidos. El pescador 🧑‍🌾 es comodín y solo cae en el último rodillo. Los peces 🐟 no forman líneas: cada uno lleva un premio en dinero (de 3,45× a 345× la apuesta) que cobra el pescador.",
+    "trigger": "Con 3 botes 🛶 (en cualquier lugar) se ganan 10 giros gratis; 4 botes dan 15 y 5 botes dan 20.",
+    "procedure": "En los giros gratis caen muchos más peces y el pescador aparece más seguido. Cada pescador recoge el valor de todos los peces a la vista. Cada 4 pescadores recogidos en el bono suben el multiplicador de los peces (×2, ×3 y finalmente ×10) y regalan +10 giros. Otros 3 botes en un giro gratis suman +5 giros. El nivel nuevo se aplica desde el giro siguiente.",
+    "notes": "También en el juego normal: si el pescador cae junto a peces, los recoge al instante. Hasta 80 giros del bono. Tope de la ronda completa de 5.000×.",
+    "cost": 45,
+    "factor": 1,
+    "theme": "red",
+    "movement": "translate(-45%,35%)",
+    "audio": [
+      233,
+      "triangle",
+      240
+    ],
+    "symbols": [
+      "pez de colores",
+      "caja de pesca",
+      "caña",
+      "botas",
+      "anzuelo",
+      "pez con premio",
+      "pescador",
+      "bote"
+    ],
+    "tier": null,
+    "test": "Al cuarto pescador verificar el aumento de nivel y diez giros nuevos. Sin pescador los peces no se cobran.",
+    "engine": "modern2.js · spin32"
+  },
+  {
+    "id": 33,
+    "name": "Megatemplo",
+    "label": "Megatemplo",
+    "bonus": "Cascadas del templo",
+    "grid": "6×7",
+    "goal": "Conecta rodillos de altura variable",
+    "paytable": {
+      "levels": "3 / 4 / 5 / 6 columnas por vía",
+      "rows": [
+        {
+          "symbol": 5,
+          "values": [
+            0.007,
+            0.028,
+            0.112,
+            0.336
+          ]
+        },
+        {
+          "symbol": 4,
+          "values": [
+            0.00392,
+            0.014,
+            0.056,
+            0.168
+          ]
+        },
+        {
+          "symbol": 3,
+          "values": [
+            0.00252,
+            0.0084,
+            0.028,
+            0.084
+          ]
+        },
+        {
+          "symbol": 2,
+          "values": [
+            0.00168,
+            0.0056,
+            0.0196,
+            0.0504
+          ]
+        },
+        {
+          "symbol": 1,
+          "values": [
+            0.0014,
+            0.0042,
+            0.014,
+            0.0364
+          ]
+        },
+        {
+          "symbol": 0,
+          "values": [
+            0.00112,
+            0.00336,
+            0.0112,
+            0.028
+          ]
+        }
+      ]
+    },
+    "win": "Tablero de 6 rodillos donde cada rodillo muestra entre 2 y 7 símbolos distintos en cada giro: hasta 117.649 formas de ganar. Pagan 3 o más rodillos seguidos desde el izquierdo con el mismo símbolo; el número de formas se multiplica por cada copia en cada rodillo. El 🧨 es comodín (rodillos 2 a 6).",
+    "trigger": "4 máscaras 🗿 en cualquier lugar dan 8 giros gratis (+2 por cada máscara extra).",
+    "procedure": "Los símbolos que pagan desaparecen y caen otros (cascada). En los giros gratis cada cascada sube un multiplicador (×1, ×2, ×3…) que NO se reinicia entre giros y llega hasta ×20. Con 3 máscaras en un giro gratis ganas +4 giros. Límite de 14 caídas por giro.",
+    "notes": "En el juego normal las cascadas pagan sin multiplicador. Hasta 40 giros del bono. Tope de la ronda completa de 5.000×.",
+    "cost": 70,
+    "factor": 1,
+    "theme": "templo",
+    "movement": "scale(.75) translateY(-35%)",
+    "audio": [
+      130,
+      "sine",
+      455
+    ],
+    "symbols": [
+      "diamante",
+      "corona",
+      "moneda",
+      "pico",
+      "linterna",
+      "piedra",
+      "dinamita",
+      "máscara"
+    ],
+    "tier": null,
+    "test": "Verificar alturas de dos a siete y que el multiplicador de cascada no supera ×20.",
+    "engine": "modern2.js · spin33"
+  },
+  {
+    "id": 34,
+    "name": "Luna Golosa",
+    "label": "Luna Golosa",
+    "bonus": "Frascos de luna",
+    "grid": "6×6",
+    "goal": "Vuelve a ganar sobre casillas marcadas",
+    "paytable": {
+      "levels": "5 / 7 / 10 / 15 o más piezas por grupo",
+      "rows": [
+        {
+          "symbol": 5,
+          "values": [
+            1.04,
+            3.25,
+            9.1,
+            32.5
+          ]
+        },
+        {
+          "symbol": 4,
+          "values": [
+            0.65,
+            1.95,
+            5.2,
+            15.6
+          ]
+        },
+        {
+          "symbol": 3,
+          "values": [
+            0.455,
+            1.3,
+            3.25,
+            10.4
+          ]
+        },
+        {
+          "symbol": 2,
+          "values": [
+            0.325,
+            0.91,
+            2.21,
+            6.5
+          ]
+        },
+        {
+          "symbol": 1,
+          "values": [
+            0.26,
+            0.65,
+            1.69,
+            5.2
+          ]
+        },
+        {
+          "symbol": 0,
+          "values": [
+            0.195,
+            0.52,
+            1.3,
+            3.9
+          ]
+        }
+      ]
+    },
+    "win": "Tablero de 6×6. Pagan los racimos de 5 o más frutas iguales unidas por los lados (el 🌙 es comodín). Cada casilla que paga queda marcada; cuando una casilla marcada vuelve a pagar, su marca se duplica (×2, ×4, ×8… hasta ×128) y el racimo se multiplica por la suma de las marcas que toca.",
+    "trigger": "3 estrellas 🌠 en el primer tablero dan 8 giros gratis (4 dan 10 y 5 dan 12).",
+    "procedure": "En los giros gratis las marcas NO se borran entre giros, así que los multiplicadores se acumulan en todo el bono. Más comodines caen en los giros gratis y 3 estrellas más dan +4 giros. Límite de 20 caídas por giro.",
+    "notes": "En el juego normal las marcas duran solo ese giro. Hasta 40 giros del bono. Tope de la ronda completa de 5.000×.",
+    "cost": 45,
+    "factor": 1,
+    "theme": "luna",
+    "movement": "scale(.32)",
+    "audio": [
+      155,
+      "triangle",
+      320
+    ],
+    "symbols": [
+      "kiwi",
+      "sandía",
+      "cereza",
+      "durazno",
+      "uva",
+      "fresa",
+      "luna",
+      "estrella fugaz"
+    ],
+    "tier": null,
+    "test": "Ganar dos veces en una posición y comprobar que su marca se duplica y persiste.",
+    "engine": "modern2.js · spin34"
+  },
+  {
+    "id": 35,
+    "name": "Duelo al Amanecer",
+    "label": "Duelo al Amanecer",
+    "bonus": "Tres bonos en uno",
+    "grid": "5×3",
+    "goal": "Elige qué duelo ensayar en práctica",
+    "paytable": {
+      "levels": "3 / 4 / 5 piezas por línea",
+      "rows": [
+        {
+          "symbol": 5,
+          "values": [
+            3,
+            15,
+            60
+          ]
+        },
+        {
+          "symbol": 4,
+          "values": [
+            2.1,
+            9,
+            30
+          ]
+        },
+        {
+          "symbol": 3,
+          "values": [
+            1.35,
+            5.4,
+            15
+          ]
+        },
+        {
+          "symbol": 2,
+          "values": [
+            0.9,
+            3,
+            9
+          ]
+        },
+        {
+          "symbol": 1,
+          "values": [
+            0.6,
+            2.1,
+            6
+          ]
+        },
+        {
+          "symbol": 0,
+          "values": [
+            0.45,
+            1.5,
+            4.5
+          ]
+        }
+      ]
+    },
+    "win": "Tablero de 5×3 con 10 líneas fijas, de izquierda a derecha, con 3, 4 o 5 símbolos iguales seguidos. El WILD es comodín y sustituye a todos menos al scatter, pero solo cae en los rodillos 2, 3 y 4.",
+    "trigger": "3, 4 o 5 o más estrellas ⭐ en cualquier lugar. Cuántas caigan decide qué bono juegas: 3 = Cofres pegajosos, 4 = Carretes expandidos, 5 = Duelo al amanecer.",
+    "procedure": "3 estrellas · COFRES PEGAJOSOS: 8 giros donde cada comodín que cae se queda fijo hasta el final y sigue pagando. 4 estrellas · CARRETES EXPANDIDOS: 8 giros donde cada comodín llena todo su rodillo y le pone un multiplicador ×2, ×3 o ×5; si una línea usa varios, se multiplican entre sí. 5 estrellas · DUELO AL AMANECER: 6 giros en los que los comodines se acumulan y 3 giros de duelo final en los que cada comodín fijo lanza su propio multiplicador ×2, ×3 o ×5.",
+    "notes": "Al comprar el bono el número de estrellas se sortea: lo más común es 3, pero puede salir 4 o 5. En Probar bono puedes elegir una variante sin afectar el sorteo normal. Tope de la ronda completa de 5.000×.",
+    "cost": 60,
+    "factor": 1,
+    "theme": "duelo",
+    "movement": "scaleX(.05)",
+    "audio": [
+      116,
+      "triangle",
+      400
+    ],
+    "symbols": [
+      "saco de oro",
+      "sheriff",
+      "revólver",
+      "whisky",
+      "caballo",
+      "cactus",
+      "comodín",
+      "estrella"
+    ],
+    "tier": null,
+    "test": "Probar los tres modos. En el tercero revisar seis giros de acumulación y tres de duelo final.",
+    "engine": "modern3.js · spin35"
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "label": "Rueda del Dragón",
+    "bonus": "Rueda de la fortuna",
+    "grid": "5×3",
+    "goal": "Prueba la rueda, los cofres o los giros",
+    "paytable": {
+      "levels": "3 / 4 / 5 piezas por línea",
+      "rows": [
+        {
+          "symbol": 5,
+          "values": [
+            3.1,
+            15.5,
+            62
+          ]
+        },
+        {
+          "symbol": 4,
+          "values": [
+            2.17,
+            9.3,
+            31
+          ]
+        },
+        {
+          "symbol": 3,
+          "values": [
+            1.395,
+            5.58,
+            15.5
+          ]
+        },
+        {
+          "symbol": 2,
+          "values": [
+            0.93,
+            3.1,
+            9.3
+          ]
+        },
+        {
+          "symbol": 1,
+          "values": [
+            0.62,
+            2.17,
+            6.2
+          ]
+        },
+        {
+          "symbol": 0,
+          "values": [
+            0.465,
+            1.55,
+            4.65
+          ]
+        }
+      ]
+    },
+    "win": "Tablero de 5×3 con 10 líneas fijas, de izquierda a derecha, con 3, 4 o 5 símbolos iguales seguidos. El WILD es comodín y sustituye a todos menos a la rueda, pero solo cae en los rodillos 2, 3 y 4.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "procedure": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "notes": "En los cofres tú eliges cuáles abrir; el resultado de la ronda ya está decidido, igual que en los casinos reales. En Probar bono puedes elegir una variante sin afectar el sorteo normal. Tope de la ronda completa de 5.000×.",
+    "cost": 35,
+    "factor": 1,
+    "theme": "rueda",
+    "movement": "rotate(-65deg) scale(.6)",
+    "audio": [
+      207,
+      "sine",
+      260
+    ],
+    "symbols": [
+      "dragón",
+      "sobre rojo",
+      "bambú",
+      "pez koi",
+      "farol",
+      "abanico",
+      "comodín",
+      "rueda"
+    ],
+    "tier": null,
+    "test": "Comprobar los tres desenlaces. Las tres elecciones de cofre revelan los importes ya sorteados.",
+    "engine": "modern3.js · spin36"
+  },
+  {
+    "id": 37,
+    "name": "Distorsión",
+    "bonus": "Bis eléctrico",
+    "grid": "5×4",
+    "goal": "Bis eléctrico",
+    "win": "Seis líneas, cuatro rectas y dos en V. Desde la izquierda, 3, 4 o 5 iguales pagan 2×, 5× o 12× por línea. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "6 giros iniciales. Cada cuatro guitarras elevan el amplificador hasta ×5. Al subir, hasta dos guitarras son WILD. Si hay premio de líneas, las piezas ganadoras salvo esos WILD vuelven a sortearse una vez a ×1.",
+    "cost": 37,
+    "controls": [],
+    "audio": [
+      110,
+      "sawtooth",
+      282
+    ],
+    "movement": "skewX(-26deg) scaleY(.3)",
+    "engine": "horizon-engine.js · hStep · case 0",
+    "test": "Cruzar cuatro guitarras y comprobar que solo hay bis si el acorde paga.",
+    "difference": "Se sustituye la división de símbolos y las monedas por una repetición de acordes."
+  },
+  {
+    "id": 38,
+    "name": "Cumbre Yeti",
+    "bonus": "Alud",
+    "grid": "5×4",
+    "goal": "Alud",
+    "win": "Vías desde la izquierda. El producto de coincidencias por columna en 3, 4 o 5 columnas paga 0,25×, 0,5× o 1× por vía. Se requiere un símbolo natural. Los WILD sustituyen piezas normales.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "6 giros iniciales. Elige un borde. Una fila al azar recibe de dos a cinco símbolos de hielo desde ese lado. Se pagan vías. Una victoria o cinco hielos en el tablero aumentan un nivel para el giro siguiente, hasta nivel 4.",
+    "cost": 40,
+    "controls": [
+      "Izquierda",
+      "Derecha"
+    ],
+    "audio": [
+      247,
+      "sine",
+      465
+    ],
+    "movement": "translateY(-85%) rotate(22deg)",
+    "engine": "horizon-engine.js · hStep · case 1",
+    "test": "Elegir ambos lados y verificar que un ascenso ensancha la siguiente fila.",
+    "difference": "Evolución con vías, sin héroe ni rodillos de altura variable."
+  },
+  {
+    "id": 39,
+    "name": "Águila del Alba",
+    "bonus": "Corriente térmica",
+    "grid": "5×4",
+    "goal": "Corriente térmica",
+    "win": "En cada columna, tres iguales consecutivos pagan 2×. Cuatro pagan 12× en lugar de los tríos. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "7 giros iniciales. Siete o más iguales en cualquier posición. Sin anclas se coloca un WILD central. Solo los WILD ganadores se fijan. En su segunda victoria se extienden una casilla hacia arriba si está libre. Un crecimiento añade un giro por ronda de crecimiento, hasta diez giros totales.",
+    "cost": 74,
+    "controls": [],
+    "audio": [
+      196,
+      "triangle",
+      380
+    ],
+    "movement": "translateY(80%) scale(.6)",
+    "engine": "horizon-engine.js · hStep · case 2",
+    "test": "Verificar que una pluma perdedora nueva no queda fijada y una ganadora sí.",
+    "difference": "Crecimiento por victorias, sin selección inicial de columnas de giros."
+  },
+  {
+    "id": 40,
+    "name": "Órbita Cero",
+    "bonus": "Defensa orbital",
+    "grid": "5×4",
+    "goal": "Defensa orbital",
+    "win": "Seis líneas, cuatro rectas y dos en V. Desde la izquierda, 3, 4 o 5 iguales pagan 2×, 5× o 12× por línea. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "6 giros iniciales. La primera elección fija una columna WILD. Los cohetes externos pagan 0,5× y dan combustible. Con seis unidades, elegir un sector nuevo lo fija hasta el final. Máximo tres columnas. Se pagan líneas.",
+    "cost": 59,
+    "controls": [
+      "Sector 1",
+      "Sector 3",
+      "Sector 5"
+    ],
+    "audio": [
+      82,
+      "square",
+      213
+    ],
+    "movement": "scaleX(.03)",
+    "engine": "horizon-engine.js · hStep · case 3",
+    "test": "Acumular seis y escoger un sector distinto. La primera defensa debe seguir activa.",
+    "difference": "Escudos persistentes en lugar de personajes y paquetes de ataque."
+  },
+  {
+    "id": 41,
+    "name": "Arena Roja",
+    "bonus": "Caravana",
+    "grid": "5×4",
+    "goal": "Caravana",
+    "win": "En cualquier lugar, 7 iguales pagan 1× y cada pieza adicional suma 0,5×. El comodín cuenta para cada tipo. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "5 giros iniciales. Elige la V o la V invertida. Sus brújulas pagan 1× y se vuelven WILD. Cada brújula acertada y cada grupo premiado de siete o más añaden un cofre. Al cerrar se abren hasta veinte de 1× a 4× cada uno.",
+    "cost": 31,
+    "controls": [
+      "Ruta norte",
+      "Ruta sur"
+    ],
+    "audio": [
+      147,
+      "triangle",
+      342
+    ],
+    "movement": "translateX(-80%) rotate(-35deg)",
+    "engine": "horizon-engine.js · hStep · case 4",
+    "test": "Reunir cofres y comprobar que la apertura solo paga en el último giro.",
+    "difference": "Colección y apertura final, sin apuesta de continuación."
+  },
+  {
+    "id": 42,
+    "name": "Magma Vivo",
+    "bonus": "Fractura",
+    "grid": "5×4",
+    "goal": "Fractura",
+    "win": "En cada columna, tres iguales consecutivos pagan 2×. Cuatro pagan 12× en lugar de los tríos. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "7 giros iniciales. Empiezas con dos filas abiertas. Cada tres cristales rojos descubren una fila adicional, máximo una por giro. Hasta dos cristales se vuelven WILD y cada uno añade un nivel al multiplicador de líneas de ese giro, hasta ×3.",
+    "cost": 37,
+    "controls": [],
+    "audio": [
+      98,
+      "triangle",
+      258
+    ],
+    "movement": "translateY(45%) scaleY(.1)",
+    "engine": "horizon-engine.js · hStep · case 5",
+    "test": "Las rocas no deben pagar. Abrir las dos galerías y comprobar que permanecen abiertas.",
+    "difference": "Excavación y fractura, sin mitades de símbolo ni carreta."
+  },
+  {
+    "id": 43,
+    "name": "Velo Lunar",
+    "bonus": "Espejo",
+    "grid": "5×4",
+    "goal": "Espejo",
+    "win": "Seis líneas, cuatro rectas y dos en V. Desde la izquierda, 3, 4 o 5 iguales pagan 2×, 5× o 12× por línea. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "5 giros iniciales. Refleja la mitad elegida. La prensa recorre una fila por giro desde arriba. Si tres o más casillas de esa fila coinciden con su centro se vuelven WILD y el multiplicador de líneas sube un nivel hasta ×4 durante el bono.",
+    "cost": 80,
+    "controls": [
+      "Reflejar izquierda",
+      "Reflejar derecha"
+    ],
+    "audio": [
+      294,
+      "sine",
+      515
+    ],
+    "movement": "perspective(300px) rotateY(100deg)",
+    "engine": "horizon-engine.js · hStep · case 6",
+    "test": "Probar los dos reflejos y comprobar que el multiplicador sobrevive al cambio de fila.",
+    "difference": "Una prensa y espejo, sin los tres modos de la referencia."
+  },
+  {
+    "id": 44,
+    "name": "Esfinge de Ámbar",
+    "bonus": "Sello real",
+    "grid": "5×4",
+    "goal": "Sello real",
+    "win": "En cualquier lugar, 7 iguales pagan 1× y cada pieza adicional suma 0,5×. El comodín cuenta para cada tipo. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "6 giros iniciales. Cada escarabajo guarda una unidad en su columna. Tras cargarlas todas, las coronas descargan una vez cada columna afectada y pagan 1× por unidad. Luego se pagan grupos de siete iguales en cualquier posición. Las cargas sobrantes expiran.",
+    "cost": 21,
+    "controls": [],
+    "audio": [
+      165,
+      "triangle",
+      410
+    ],
+    "movement": "rotate(90deg) scale(.1)",
+    "engine": "horizon-engine.js · hStep · case 7",
+    "test": "Dos coronas en una columna no deben cobrar dos veces.",
+    "difference": "Bancos por columna. Sin un segundo modo independiente de bloques."
+  },
+  {
+    "id": 45,
+    "name": "Capitana Coral",
+    "bonus": "Abordaje",
+    "grid": "5×4",
+    "goal": "Abordaje",
+    "win": "En cada columna, tres iguales consecutivos pagan 2×. Cuatro pagan 12× en lugar de los tríos. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "5 giros iniciales. Elige babor o estribor antes de lanzar dos dados por lado. Si ganas se expande la columna exterior de tu lado en WILD y las líneas pagan entre ×2 y ×4. Empate añade 1×. Si pierdes se evalúan las líneas normales.",
+    "cost": 18,
+    "controls": [
+      "Babor",
+      "Estribor"
+    ],
+    "audio": [
+      123,
+      "square",
+      308
+    ],
+    "movement": "translateX(70%) rotate(175deg)",
+    "engine": "horizon-engine.js · hStep · case 8",
+    "test": "Probar victoria, empate y derrota. Solo la victoria expande una columna.",
+    "difference": "Un duelo de tripulaciones, sin los otros modos de Wanted."
+  },
+  {
+    "id": 46,
+    "name": "Charca Esmeralda",
+    "bonus": "Salto largo",
+    "grid": "6×5",
+    "goal": "Salto largo",
+    "win": "Tablero 6×5. Ocho o más iguales en cualquier lugar pagan su cantidad menos seis en múltiplos de apuesta.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "Tablero 6×5. Elige Laguna con seis giros o Tormenta con cuatro. Ocho iguales en cualquier posición desaparecen y pagan su cantidad menos seis en múltiplos de apuesta. En Tormenta se multiplica por el número de caída más uno. Máximo seis oleadas por giro.",
+    "cost": 98,
+    "controls": [
+      "Laguna",
+      "Tormenta"
+    ],
+    "audio": [
+      330,
+      "sine",
+      360
+    ],
+    "movement": "translateY(-55%) scale(.4,1.4)",
+    "engine": "horizon-engine.js · hStep · case 9",
+    "test": "Hacer caer dos colores a la vez y verificar que se rellenan sus columnas.",
+    "difference": "Dos rutas de cascada propias, sin las tres cacerías."
+  },
+  {
+    "id": 47,
+    "name": "Piña Eléctrica",
+    "bonus": "Pista de baile",
+    "grid": "7×6",
+    "goal": "Pista de baile",
+    "win": "Tablero 7×6. Cada grupo conectado por lados de al menos cinco piezas iguales paga su tamaño menos cuatro en múltiplos de apuesta.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "6 giros iniciales. Tablero 7×6. Grupos de cinco o más del mismo color conectados por lados pagan tamaño menos cuatro. Dos amplificadores empiezan en ×2. Se suman los adyacentes y multiplican el grupo. Al ganar saltan a huecos vecinos y crecen hasta ×9. Persisten entre giros. Hasta ocho caídas por giro.",
+    "cost": 18,
+    "controls": [],
+    "audio": [
+      220,
+      "triangle",
+      195
+    ],
+    "movement": "rotate(-38deg) scale(.35)",
+    "engine": "horizon-engine.js · hStep · case 10",
+    "test": "Una diagonal sola no paga. Un grupo junto a ambos amplificadores usa la suma y cada uno se mueve como máximo una vez por caída.",
+    "difference": "No incluye discos, premios instantáneos ni personaje gigante. Los amplificadores son vecinos y no sustituyen colores."
+  },
+  {
+    "id": 48,
+    "name": "Fosa Azul",
+    "bonus": "Perlas ocultas",
+    "grid": "5×4",
+    "goal": "Perlas ocultas",
+    "win": "En cada columna, tres iguales consecutivos pagan 2×. Cuatro pagan 12× en lugar de los tríos. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "6 giros iniciales. Cada concha revela el mismo símbolo sorteado entre cinco y deja otra concha una fila más abajo para el giro siguiente. Las heredadas elevan el multiplicador de columnas hasta ×4. Sin herencia vuelve a ×1. Cada perla revelada añade 2× sin multiplicar.",
+    "cost": 99,
+    "controls": [],
+    "audio": [
+      262,
+      "sine",
+      488
+    ],
+    "movement": "perspective(300px) rotateX(-95deg)",
+    "engine": "horizon-engine.js · hStep · case 11",
+    "test": "Seguir una concha hasta la última fila y comprobar que sale del tablero.",
+    "difference": "Desplazamiento y revelación conjunta, sin rodada de monedas."
+  },
+  {
+    "id": 49,
+    "name": "Dino Brote",
+    "bonus": "Estirón",
+    "grid": "5×4",
+    "goal": "Estirón",
+    "win": "Seis líneas, cuatro rectas y dos en V. Desde la izquierda, 3, 4 o 5 iguales pagan 2×, 5× o 12× por línea. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "7 giros iniciales. Cada seis mieles agrandan el nido de 1×1 a 2×2 y luego a 3×3. Cubre el centro inferior con WILD persistentes. Se pagan líneas.",
+    "cost": 150,
+    "controls": [],
+    "audio": [
+      131,
+      "triangle",
+      335
+    ],
+    "movement": "scale(.05)",
+    "engine": "horizon-engine.js · hStep · case 12",
+    "test": "Comprobar tamaños al sumar seis y doce mieles.",
+    "difference": "Crecimiento cuadrado propio, sin mecánica de caza."
+  },
+  {
+    "id": 50,
+    "name": "Búho Polar",
+    "bonus": "Entrega nocturna",
+    "grid": "5×4",
+    "goal": "Entrega nocturna",
+    "win": "En cualquier lugar, 7 iguales pagan 1× y cada pieza adicional suma 0,5×. El comodín cuenta para cada tipo. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "6 giros iniciales. Elige una columna. Cada cristal de hielo o diamante paga 1×. Cada tres recogidos aumenta la altura del ala WILD de uno a cuatro. Se pagan grupos de siete o más. Al crecer o en el giro final se entrega un regalo de una a tres veces la altura.",
+    "cost": 40,
+    "controls": [
+      "Columna 1",
+      "Columna 2",
+      "Columna 3",
+      "Columna 4",
+      "Columna 5"
+    ],
+    "audio": [
+      392,
+      "sine",
+      425
+    ],
+    "movement": "translateY(-60%) rotate(-80deg)",
+    "engine": "horizon-engine.js · hStep · case 13",
+    "test": "Cambiar de columna y verificar que la altura se conserva y el regalo final aparece una vez.",
+    "difference": "Crecimiento por columna y regalos, sin reparto por chimeneas."
+  },
+  {
+    "id": 51,
+    "name": "Neón Ronin",
+    "bonus": "Corte doble",
+    "grid": "5×4",
+    "goal": "Corte doble",
+    "win": "En cada columna, tres iguales consecutivos pagan 2×. Cuatro pagan 12× en lugar de los tríos. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "5 giros iniciales. Elige una diagonal. Cada espada cruzada transforma su fila y paga 1×. Cada tres cortes acumulados se lanza un contraataque en una columna interior WILD, máximo uno por giro. Dos cortes en el mismo giro duplican los premios verticales.",
+    "cost": 28,
+    "controls": [
+      "Descendente",
+      "Ascendente"
+    ],
+    "audio": [
+      185,
+      "sawtooth",
+      225
+    ],
+    "movement": "skew(-55deg) translateX(50%)",
+    "engine": "horizon-engine.js · hStep · case 14",
+    "test": "Comprobar que el tercer corte activa el contraataque y conserva el excedente.",
+    "difference": "Adaptación libre de combate. El bono externo no se verificó completo."
+  },
+  {
+    "id": 52,
+    "name": "Fortaleza Espectral",
+    "bonus": "Muralla",
+    "grid": "5×4",
+    "goal": "Muralla",
+    "win": "Vías desde la izquierda. El producto de coincidencias por columna en 3, 4 o 5 columnas paga 0,25×, 0,5× o 1× por vía. Se requiere un símbolo natural. Los WILD sustituyen piezas normales.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "7 giros iniciales. Arranca con la fila superior bloqueada. Cada columna con escudo abre permanentemente su reja y recibe un WILD al abrirse. Se evalúan vías y abrir las cinco duplica su valor desde ese giro.",
+    "cost": 34,
+    "controls": [],
+    "audio": [
+      87,
+      "square",
+      440
+    ],
+    "movement": "translateY(-95%) scaleY(1.3)",
+    "engine": "horizon-engine.js · hStep · case 15",
+    "test": "Verificar que no se cuentan casillas cerradas ni se regala otro WILD por reabrir.",
+    "difference": "Vías y rejas, sin reproducir la estructura de la prisión."
+  },
+  {
+    "id": 53,
+    "name": "Michi Grafiti",
+    "bonus": "Pintura fresca",
+    "grid": "5×4",
+    "goal": "Pintura fresca",
+    "win": "En cualquier lugar, 7 iguales pagan 1× y cada pieza adicional suma 0,5×. El comodín cuenta para cada tipo. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "Tres vidas. Arranca con cinco aerosoles de 1× a 4×. Cada intento posterior tiene 40 % de añadir uno o dos. Si entra pintura vuelves a tres vidas. Si no, pierdes una. Al agotarlas o llenar el mural se paga la suma de las cinco columnas una sola vez.",
+    "cost": 28,
+    "controls": [],
+    "audio": [
+      233,
+      "triangle",
+      208
+    ],
+    "movement": "rotate(130deg) scale(.04)",
+    "engine": "horizon-engine.js · hStep · case 16",
+    "test": "Comprobar que los valores visibles no se abonan antes del final.",
+    "difference": "Acumulación por columnas con vidas, sin personajes ni funciones especiales externas."
+  },
+  {
+    "id": 54,
+    "name": "Motor del Tiempo",
+    "bonus": "Generador",
+    "grid": "5×4",
+    "goal": "Generador",
+    "win": "En cada columna, tres iguales consecutivos pagan 2×. Cuatro pagan 12× en lugar de los tríos. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "Tres vidas. Empiezas con diez espacios y tres fichas de 1× a 4×. Cada cuatro fichas se habilita otra fila al próximo giro, hasta veinte espacios. Probabilidad de entrada 48 % para una o dos fichas. En giros pares la primera nueva copia la suma de su columna excluyéndose y la añade a su valor. En impares posteriores aumenta en dos las demás de su columna. Una entrada reinicia tres vidas. Al llenarse o agotar vidas se cobra una vez.",
+    "cost": 47,
+    "controls": [],
+    "audio": [
+      156,
+      "square",
+      300
+    ],
+    "movement": "rotate(-240deg) scale(.65)",
+    "engine": "horizon-engine.js · hStep · case 17",
+    "test": "Comprobar apertura en cuatro y ocho fichas y alternancia de recolector y mejora.",
+    "difference": "Recolección, mejoras y apertura de filas. Sin el catálogo completo de modificadores externos."
+  },
+  {
+    "id": 55,
+    "name": "Cosmocan",
+    "bonus": "Satélites",
+    "grid": "5×4",
+    "goal": "Satélites",
+    "win": "Seis líneas, cuatro rectas y dos en V. Desde la izquierda, 3, 4 o 5 iguales pagan 2×, 5× o 12× por línea. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "7 giros iniciales. Empiezas con un WILD central garantizado. Cada cinco planetas sumados entre las órbitas desbloquean otro tablero para el siguiente giro, hasta cuatro. Máximo una apertura por giro. Copia los WILD de la primera órbita. Cada tablero gira y paga líneas por separado. Los WILD quedan fijos con ×2 o ×3 y sus valores se suman en cada línea ganadora.",
+    "cost": 233,
+    "controls": [],
+    "audio": [
+      277,
+      "sine",
+      395
+    ],
+    "movement": "translate(45%,-50%) rotate(135deg)",
+    "engine": "horizon-engine.js · hStep · case 18",
+    "test": "Comprobar que la nueva órbita hereda las posiciones y no paga antes de abrirse.",
+    "difference": "Se usan planetas y seis líneas en tableros 5×4. Las órbitas tienen sus propios sorteos."
+  },
+  {
+    "id": 56,
+    "name": "Cóndor Austral",
+    "bonus": "Ruta de los Andes",
+    "grid": "5×4",
+    "goal": "Ruta de los Andes",
+    "win": "En cualquier lugar, 7 iguales pagan 1× y cada pieza adicional suma 0,5×. El comodín cuenta para cada tipo. WILD sustituye cualquier símbolo salvo SCATTER.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "procedure": "6 giros iniciales. Elige un paso en V o V invertida. Los cristales de la ruta se acumulan. La suma más el índice del giro determina la columna. El ascenso cubre de una a cuatro casillas WILD desde abajo según el resto de dividir la suma por cuatro, más uno. Al cubrir cuatro, la suma vuelve a cero y sube el multiplicador permanente hasta ×4. Se pagan grupos de siete o más.",
+    "cost": 25,
+    "controls": [
+      "Paso alto",
+      "Paso bajo"
+    ],
+    "audio": [
+      175,
+      "triangle",
+      454
+    ],
+    "movement": "translate(-60%,70%) rotate(-15deg)",
+    "engine": "horizon-engine.js · hStep · case 19",
+    "test": "Seguir el avance casilla por casilla y comprobar el reinicio al ocupar cuatro.",
+    "difference": "Ascenso gradual en lugar de los modos políticos del original."
+  },
+  {
+    "id": 57,
+    "name": "Imperio del Inframundo",
+    "bonus": "El rey de las almas",
+    "grid": "5×4",
+    "goal": "Rompe la armadura a 12 de daño y vence al rey a 24.",
+    "presentation": "La barra roja mide la vida restante del rey. La carga modifica el próximo golpe.",
+    "portrait": "arte/vertice/acto0.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–2–3–2–1 y 4–3–2–3–4. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "7 giros gratis manuales. Ataca con lanzas y llamas o consume un turno para duplicar el daño del siguiente golpe. A 12 y 24 de daño rompes una armadura y vences al rey.",
+    "cost": 34,
+    "controls": [
+      "Atacar",
+      "Cargar"
+    ],
+    "test": "Acumular 12 de daño y cruzar 24. La segunda fase cierra la ronda y añade dos por turno sobrante.",
+    "engine": "vertice-engine.js · vStep · 0",
+    "audio": [
+      98,
+      "triangle",
+      260
+    ],
+    "melody": [
+      0,
+      7,
+      3,
+      1,
+      0,
+      -5,
+      1,
+      3
+    ],
+    "theme": "976cff",
+    "art": "arte/vertice/57.png"
+  },
+  {
+    "id": 58,
+    "name": "El Tren del Último Oro",
+    "bonus": "Atraco en marcha",
+    "grid": "5×4",
+    "goal": "Fija lingotes. Cada llegada restablece los tres intentos.",
+    "presentation": "El lingote muestra el importe retenido. Los tres indicadores representan intentos disponibles.",
+    "portrait": "arte/vertice/acto0.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–1–2–3–3 y 4–4–3–2–2. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "3 intentos iniciales. Solo pagan los depósitos en el bono. Los lingotes se fijan. El bandido recauda los valores de su fila, la dinamita duplica los vecinos y el maquinista suma dos a toda la carga. Cada llegada repone tres intentos.",
+    "cost": 145,
+    "controls": [],
+    "test": "Comprobar la suma horizontal, la duplicación solo en cruz y el aumento de toda la carga. Sin cobro parcial.",
+    "engine": "vertice-engine.js · vStep · 1",
+    "audio": [
+      123,
+      "sine",
+      271
+    ],
+    "melody": [
+      0,
+      4,
+      7,
+      9,
+      12,
+      7,
+      4,
+      2
+    ],
+    "theme": "ffae40",
+    "art": "arte/vertice/58.png"
+  },
+  {
+    "id": 59,
+    "name": "Los Tres Calderos",
+    "bonus": "Poción triple",
+    "grid": "5×4",
+    "goal": "Reúne cuatro de cada ingrediente para activar su poder.",
+    "presentation": "Los tres ingredientes muestran su carga y cada marca confirma un poder activo.",
+    "portrait": "arte/vertice/acto0.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 2–1–2–1–2 y 3–4–3–4–3. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "7 giros gratis manuales. Carga tres calderos con setas, varitas y libros. Al reunir cuatro ingredientes se activa su poder para el resto del bono. Combina comodines, duplicación y una repetición.",
+    "cost": 15,
+    "controls": [],
+    "test": "Juntar cuatro de cada tipo y combinar los tres efectos en el mismo giro.",
+    "engine": "vertice-engine.js · vStep · 2",
+    "audio": [
+      196,
+      "triangle",
+      282
+    ],
+    "melody": [
+      0,
+      3,
+      10,
+      7,
+      15,
+      10,
+      7,
+      5
+    ],
+    "theme": "baff59",
+    "art": "arte/vertice/59.png"
+  },
+  {
+    "id": 60,
+    "name": "Laboratorio Mutante",
+    "bonus": "Fusión celular",
+    "grid": "5×4",
+    "goal": "Fusiona cultivos vecinos para multiplicar sus líneas.",
+    "presentation": "El cultivo central indica el nivel más alto. El tablero conserva la posición de las fusiones.",
+    "portrait": "arte/vertice/acto0.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–2–2–2–1 y 4–3–3–3–4. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "7 giros gratis manuales. Cada muestra engendra un WILD fijo. Dos cultivos vecinos se fusionan en uno de nivel superior. Las líneas suman los niveles de sus WILD.",
+    "cost": 45,
+    "controls": [],
+    "test": "Fusionar dos vecinos y verificar que solo el superviviente retiene el nivel acumulado.",
+    "engine": "vertice-engine.js · vStep · 3",
+    "audio": [
+      207,
+      "sine",
+      293
+    ],
+    "melody": [
+      0,
+      1,
+      6,
+      7,
+      13,
+      6,
+      1,
+      -5
+    ],
+    "theme": "48ff98",
+    "art": "arte/vertice/60.png"
+  },
+  {
+    "id": 61,
+    "name": "La Isla Perdida",
+    "bonus": "Archipiélago",
+    "grid": "5×4",
+    "goal": "Recoge llaves en el puerto y úsalas en el templo.",
+    "presentation": "Se ilumina el destino de la tirada junto al dado, la casilla y las llaves.",
+    "portrait": "arte/vertice/acto1.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–2–3–4–4 y 4–3–2–1–1. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "6 giros gratis manuales. Elige el dado corto o largo para avanzar por el mapa. Los puertos dan llaves, las islas pagan y los templos consumen llaves por tesoros.",
+    "cost": 20,
+    "controls": [
+      "1 – 3",
+      "1 – 6"
+    ],
+    "test": "Pisar puerto y templo. El templo debe consumir todas las llaves guardadas.",
+    "engine": "vertice-engine.js · vStep · 4",
+    "audio": [
+      247,
+      "triangle",
+      304
+    ],
+    "melody": [
+      0,
+      5,
+      9,
+      7,
+      12,
+      9,
+      5,
+      2
+    ],
+    "theme": "40e4d5",
+    "art": "arte/vertice/61.png"
+  },
+  {
+    "id": 62,
+    "name": "Invasión Alienígena",
+    "bonus": "Última colonia",
+    "grid": "5×4",
+    "goal": "Recupera parcelas. Las bases que conserves pagan al final.",
+    "presentation": "Las dos insignias cuentan las parcelas en manos de astronautas y visitantes.",
+    "portrait": "arte/vertice/acto1.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–1–1–2–2 y 4–4–4–3–3. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "7 giros gratis manuales. Defiende un flanco. Las naves conquistan parcelas y los astronautas las recuperan. Al final cada parcela humana paga y dominar el planeta da un extra.",
+    "cost": 18,
+    "controls": [
+      "Oeste",
+      "Este"
+    ],
+    "test": "Alternar defensa y comprobar que cada parcela conserva dueño entre turnos.",
+    "engine": "vertice-engine.js · vStep · 5",
+    "audio": [
+      116,
+      "triangle",
+      315
+    ],
+    "melody": [
+      0,
+      6,
+      1,
+      8,
+      12,
+      6,
+      1,
+      7
+    ],
+    "theme": "a0ff41",
+    "art": "arte/vertice/62.png"
+  },
+  {
+    "id": 63,
+    "name": "El Circo Maldito",
+    "bonus": "La carpa prohibida",
+    "grid": "5×4",
+    "goal": "Tres máscaras o un billete abren el camerino.",
+    "presentation": "El billete o las máscaras abren la elección después del giro. Se revelan tres cartas con suma parcial o una cadena de saltos. El resultado permanece hasta volver a girar salvo en el cierre.",
+    "portrait": "arte/vertice/acto1.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–2–1–2–1 y 4–3–4–3–4. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "5 giros gratis manuales. Tres máscaras o un billete dorado abren un camerino dentro del giro. Elige el mago para revelar premios o la trapecista para encadenar saltos.",
+    "cost": 36,
+    "controls": [
+      "Mago · 3 premios",
+      "Trapecista · hasta 16×"
+    ],
+    "test": "Probar ambos camerinos. Los saltos se detienen al fallar o llegar a 16.",
+    "engine": "vertice-engine.js · vStep · 6",
+    "audio": [
+      155,
+      "sine",
+      326
+    ],
+    "melody": [
+      0,
+      3,
+      6,
+      9,
+      12,
+      9,
+      6,
+      3
+    ],
+    "theme": "ff547c",
+    "art": "arte/vertice/63.png"
+  },
+  {
+    "id": 64,
+    "name": "Reino de los Titanes",
+    "bonus": "Impacto colosal",
+    "grid": "5×4",
+    "goal": "Cuatro martillos crean un WILD gigante. El segundo crece.",
+    "presentation": "Cada marca representa un martillo pendiente. El impacto convierte el área en comodines.",
+    "portrait": "arte/vertice/acto1.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 2–2–1–2–2 y 3–3–4–3–3. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "6 giros gratis manuales. Los martillos cargan el puño. Con cuatro cargas aparece un titán de 2×2. El siguiente impacto es de 3×3 y transforma las casillas en WILD.",
+    "cost": 64,
+    "controls": [],
+    "test": "Generar dos impactos. El primer cuadrado ocupa cuatro posiciones y el siguiente nueve.",
+    "engine": "vertice-engine.js · vStep · 7",
+    "audio": [
+      82,
+      "triangle",
+      337
+    ],
+    "melody": [
+      0,
+      0,
+      7,
+      3,
+      12,
+      7,
+      5,
+      3
+    ],
+    "theme": "ffda8c",
+    "art": "arte/vertice/64.png"
+  },
+  {
+    "id": 65,
+    "name": "Dimensión Paralela",
+    "bonus": "Cruce de mundos",
+    "grid": "5×4",
+    "goal": "Cada prisma crea un WILD al otro lado del portal.",
+    "presentation": "Una flecha muestra el sentido del cruce. Los prismas viajan a sus destinos en el otro tablero.",
+    "portrait": "arte/vertice/acto2.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–2–3–4–3 y 4–3–2–1–2. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "5 giros gratis manuales. Dos tableros pagan por separado. Elige el sentido del portal. Cada prisma de origen crea un WILD en la posición reflejada del otro mundo.",
+    "cost": 16,
+    "controls": [
+      "Violeta → Azul",
+      "Azul → Violeta"
+    ],
+    "test": "Enviar un prisma desde la posición i al índice 19 menos i del otro mundo. Cobrar ambos por separado.",
+    "engine": "vertice-engine.js · vStep · 8",
+    "audio": [
+      220,
+      "sine",
+      348
+    ],
+    "melody": [
+      0,
+      12,
+      2,
+      14,
+      5,
+      17,
+      2,
+      14
+    ],
+    "theme": "68edff",
+    "art": "arte/vertice/65.png"
+  },
+  {
+    "id": 66,
+    "name": "La Fábrica de Dulces",
+    "bonus": "Cadena de montaje",
+    "grid": "5×4",
+    "goal": "Fusiona dulces iguales y cobra los que salgan de la cinta.",
+    "presentation": "Los cinco valores se desplazan según la dirección elegida y el premio incluye la salida.",
+    "portrait": "arte/vertice/acto2.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–1–2–1–1 y 4–4–3–4–4. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "8 giros gratis manuales. Elige el sentido de la cinta. Los dulces viajan al depósito. Dos del mismo nivel se funden en uno mayor. Cobra los que salen y la carga restante.",
+    "cost": 22,
+    "controls": [
+      "Izquierda",
+      "Derecha"
+    ],
+    "test": "Cambiar de sentido, verificar fusiones y liquidar lo restante al cerrar.",
+    "engine": "vertice-engine.js · vStep · 9",
+    "audio": [
+      330,
+      "triangle",
+      359
+    ],
+    "melody": [
+      0,
+      4,
+      12,
+      9,
+      7,
+      16,
+      14,
+      7
+    ],
+    "theme": "ff87cb",
+    "art": "arte/vertice/66.png"
+  },
+  {
+    "id": 67,
+    "name": "Asalto al Banco",
+    "bonus": "Cuatro bóvedas",
+    "grid": "5×4",
+    "goal": "Acierta en la cerradura para abrir otra bóveda.",
+    "presentation": "Los números romanos indican las bóvedas abiertas. Los depósitos permanecen hasta la liquidación.",
+    "portrait": "arte/vertice/acto2.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–2–2–3–3 y 4–3–3–2–2. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "3 intentos iniciales. Solo pagan los depósitos en el bono. Cuatro cajas independientes. Una bolsa en la cerradura de cada caja abre la siguiente. Cada depósito reinicia los tres intentos compartidos. Se suman todos los valores al cerrar.",
+    "cost": 32,
+    "controls": [],
+    "test": "Llegar a las cuatro bóvedas. El índice 19 de la última abre otra si hay menos de cuatro. Las tres vidas se comparten.",
+    "engine": "vertice-engine.js · vStep · 10",
+    "audio": [
+      130,
+      "triangle",
+      370
+    ],
+    "melody": [
+      0,
+      3,
+      5,
+      6,
+      7,
+      3,
+      10,
+      7
+    ],
+    "theme": "ff7061",
+    "art": "arte/vertice/67.png"
+  },
+  {
+    "id": 68,
+    "name": "Dragones Elementales",
+    "bonus": "Pacto ancestral",
+    "grid": "5×4",
+    "goal": "Carga cada elemento hasta cuatro para conservar su poder.",
+    "presentation": "Cada dragón muestra su carga. El panel de elección identifica los poderes activos.",
+    "portrait": "arte/vertice/acto2.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 2–1–2–3–2 y 3–4–3–2–3. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "6 giros gratis manuales. Elige el elemento activo. Los dragones de su color cargan el pacto. Cada cuatro activan un poder permanente. Combina fuego, agua, tierra y viento.",
+    "cost": 28,
+    "controls": [
+      "Fuego",
+      "Agua",
+      "Tierra",
+      "Viento"
+    ],
+    "test": "Activar cada dragón y comprobar que el efecto persiste al invocar otro.",
+    "engine": "vertice-engine.js · vStep · 11",
+    "audio": [
+      165,
+      "sine",
+      381
+    ],
+    "melody": [
+      0,
+      2,
+      7,
+      9,
+      14,
+      12,
+      7,
+      2
+    ],
+    "theme": "ffbc55",
+    "art": "arte/vertice/68.png"
+  },
+  {
+    "id": 69,
+    "name": "Gravedad Cero",
+    "bonus": "Órbita inversa",
+    "grid": "5×4",
+    "goal": "Junta cuatro iguales por los lados. La caída gira en cada cadena.",
+    "presentation": "Las piezas caen en la dirección de la reacción. Las flechas del resumen marcan la dirección inicial.",
+    "portrait": "arte/vertice/acto3.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–2–3–4–1 y 4–3–2–1–4. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "6 giros gratis manuales. Durante el bono se pagan grupos en lugar de líneas. Elige la gravedad. Los grupos de cuatro iguales conectados por lados explotan. Las piezas caen en esa dirección y la gravedad rota tras cada reacción, hasta seis.",
+    "cost": 8,
+    "controls": [
+      "Abajo",
+      "Izquierda",
+      "Arriba",
+      "Derecha"
+    ],
+    "test": "Verificar grupos ortogonales, rotación y un máximo de seis reacciones por giro.",
+    "engine": "vertice-engine.js · vStep · 12",
+    "audio": [
+      185,
+      "triangle",
+      392
+    ],
+    "melody": [
+      0,
+      7,
+      14,
+      9,
+      4,
+      -3,
+      4,
+      9
+    ],
+    "theme": "9e8aff",
+    "art": "arte/vertice/69.png"
+  },
+  {
+    "id": 70,
+    "name": "El Coliseo",
+    "bonus": "Arena de campeones",
+    "grid": "5×4",
+    "goal": "Gana duelos para convertir columnas en WILD. Bronce gana empates.",
+    "presentation": "En cada duelo se comparan los dos valores y el resultado señala el factor obtenido.",
+    "portrait": "arte/vertice/acto3.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 2–1–1–1–2 y 3–4–4–4–3. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "6 giros gratis manuales. Elige al campeón de bronce o por el león. Los escudos abren duelos en cada columna. Empates para bronce. El vencedor aliado transforma el rodillo y aumenta el factor.",
+    "cost": 112,
+    "controls": [
+      "Bronce",
+      "León"
+    ],
+    "test": "Forzar empate y comprobar que favorece al bronce. Cada victoria añade un punto al multiplicador del giro.",
+    "engine": "vertice-engine.js · vStep · 13",
+    "audio": [
+      110,
+      "sine",
+      403
+    ],
+    "melody": [
+      0,
+      5,
+      7,
+      12,
+      12,
+      7,
+      5,
+      0
+    ],
+    "theme": "ff8656",
+    "art": "arte/vertice/70.png"
+  },
+  {
+    "id": 71,
+    "name": "Ciudad Radiactiva",
+    "bonus": "Zona de contagio",
+    "grid": "5×4",
+    "goal": "Expande los WILD. Los reactores contagian también a sus vecinos.",
+    "presentation": "El mapa de veinte celdas reproduce el área infectada tras la propagación.",
+    "portrait": "arte/vertice/acto3.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 1–1–2–3–4 y 4–4–3–2–1. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "6 giros gratis manuales. Elige contagio horizontal o vertical. La infección deja WILD fijos en casillas vecinas. Cada reactor adyacente desata un segundo contagio.",
+    "cost": 242,
+    "controls": [
+      "Horizontal",
+      "Vertical"
+    ],
+    "test": "Activar un reactor y comprobar propagación adicional en cruz y persistencia.",
+    "engine": "vertice-engine.js · vStep · 14",
+    "audio": [
+      147,
+      "triangle",
+      414
+    ],
+    "melody": [
+      0,
+      1,
+      0,
+      -6,
+      3,
+      1,
+      0,
+      6
+    ],
+    "theme": "cbff30",
+    "art": "arte/vertice/71.png"
+  },
+  {
+    "id": 72,
+    "name": "Expedición al Dorado",
+    "bonus": "La ruta del jaguar",
+    "grid": "5×4",
+    "goal": "Reúne siete reliquias por región para abrir la cámara.",
+    "presentation": "La ruta muestra regiones superadas y la carga hacia la siguiente.",
+    "portrait": "arte/vertice/acto3.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 2–3–2–1–2 y 3–2–3–4–3. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "7 giros gratis manuales. Elige selva o río. Reúne las reliquias de tu ruta y cruza tres regiones. Al completar la expedición se abre la cámara de oro.",
+    "cost": 40,
+    "controls": [
+      "Selva",
+      "Río"
+    ],
+    "test": "Cruzar tres regiones con siete reliquias cada una. La cámara se paga una sola vez.",
+    "engine": "vertice-engine.js · vStep · 15",
+    "audio": [
+      262,
+      "triangle",
+      425
+    ],
+    "melody": [
+      0,
+      3,
+      5,
+      7,
+      10,
+      12,
+      10,
+      5
+    ],
+    "theme": "ffd463",
+    "art": "arte/vertice/72.png"
+  },
+  {
+    "id": 73,
+    "name": "Carnaval Cósmico",
+    "bonus": "Lluvia de estrellas",
+    "grid": "5×4",
+    "goal": "Los dos extremos de cada lado activan una segunda bola al doble.",
+    "presentation": "La bola recorre ocho desvíos. Se ilumina la casilla de pago de cada nivel.",
+    "portrait": "arte/vertice/acto4.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 3–2–1–2–3 y 2–3–4–3–2. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "5 giros gratis manuales. Elige un carril para la bola. La bola sale de uno de los tres puntos del carril. Ocho rebotes deciden el casillero. Los premios extremos abren un segundo tablero con valores dobles.",
+    "cost": 44,
+    "controls": [
+      "Izquierda",
+      "Centro",
+      "Derecha"
+    ],
+    "test": "Llegar a un extremo del primer tablero y comprobar que el segundo duplica el valor de llegada.",
+    "engine": "vertice-engine.js · vStep · 16",
+    "audio": [
+      294,
+      "sine",
+      436
+    ],
+    "melody": [
+      0,
+      7,
+      11,
+      14,
+      19,
+      14,
+      11,
+      7
+    ],
+    "theme": "ff80ef",
+    "art": "arte/vertice/73.png"
+  },
+  {
+    "id": 74,
+    "name": "El Alquimista",
+    "bonus": "La gran transmutación",
+    "grid": "5×4",
+    "goal": "Usa dos de cada ingrediente para 4× o cinco para 15× y WILD.",
+    "presentation": "El inventario muestra los tres ingredientes después de aplicar la receta.",
+    "portrait": "arte/vertice/acto4.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 2–3–3–3–2 y 3–2–2–2–3. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "7 giros gratis manuales. Guarda frascos, lavanda y sales. La poción cuesta dos de cada ingrediente y paga 4×. La piedra cuesta cinco de cada uno, paga 15× y convierte las piedras del giro en WILD. Los sobrantes también pagan.",
+    "cost": 51,
+    "controls": [
+      "Guardar",
+      "Poción",
+      "Piedra"
+    ],
+    "test": "Comprobar que una receta incompleta no consume ingredientes. Cada sobrante vale 0,25 veces la apuesta.",
+    "engine": "vertice-engine.js · vStep · 17",
+    "audio": [
+      174,
+      "triangle",
+      447
+    ],
+    "melody": [
+      0,
+      3,
+      7,
+      8,
+      3,
+      12,
+      8,
+      7
+    ],
+    "theme": "6dfcd0",
+    "art": "arte/vertice/74.png"
+  },
+  {
+    "id": 75,
+    "name": "Carrera Infernal",
+    "bonus": "A toda máquina",
+    "grid": "5×4",
+    "goal": "Adelantar paga 3×. Cruza la meta en cabeza para sumar 14×.",
+    "presentation": "Dos carriles muestran el avance desde la posición anterior. Las distancias del turno y el nitro aparecen debajo.",
+    "portrait": "arte/vertice/acto4.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 2–2–2–1–1 y 3–3–3–4–4. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "7 giros gratis manuales. Acelera o guarda nitro. Las ruedas impulsan tu coche, las banderas al rival. La gasolina carga el depósito. Cada adelantamiento y ganar la carrera dan premios.",
+    "cost": 22,
+    "controls": [
+      "Reservar",
+      "Usar nitro"
+    ],
+    "test": "Guardar y gastar nitro, adelantar y comparar distancias finales.",
+    "engine": "vertice-engine.js · vStep · 18",
+    "audio": [
+      92,
+      "sine",
+      458
+    ],
+    "melody": [
+      0,
+      0,
+      3,
+      5,
+      0,
+      7,
+      10,
+      12
+    ],
+    "theme": "ff5935",
+    "art": "arte/vertice/75.png"
+  },
+  {
+    "id": 76,
+    "name": "La Torre del Destino",
+    "bonus": "Piso celestial",
+    "grid": "5×4",
+    "goal": "Mejora tus WILD o el factor. El último piso paga el doble.",
+    "presentation": "La escalera indica las plantas superadas. Los controles de mejora aparecen antes de los pisos impares desde el tercero.",
+    "portrait": "arte/vertice/acto4.jpg",
+    "win": "Seis líneas de izquierda a derecha (cuatro filas y dos recorridos en espejo). Filas de cada recorrido, desde arriba: 4–3–3–2–1 y 1–2–2–3–4. Tres, cuatro o cinco iguales pagan 1×, 3× u 8×. WILD sustituye todo salvo SCATTER.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "procedure": "7 giros gratis manuales. Escoge una mejora al ascender cada dos plantas. Suma WILD o multiplicador. En la azotea usa todas tus mejoras en un último giro doble.",
+    "cost": 19,
+    "controls": [
+      "WILD",
+      "Factor"
+    ],
+    "test": "Elegir mejoras en los pisos tres, cinco y siete. El último duplica el factor ya mejorado.",
+    "engine": "vertice-engine.js · vStep · 19",
+    "audio": [
+      233,
+      "triangle",
+      469
+    ],
+    "melody": [
+      0,
+      4,
+      7,
+      12,
+      16,
+      19,
+      14,
+      12
+    ],
+    "theme": "89baff",
+    "art": "arte/vertice/76.png"
+  }
+]

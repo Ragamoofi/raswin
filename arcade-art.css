@@ -1,0 +1,89 @@
+:root{--arcCovers:url(arcade-covers.jpg);--arcPlaces:url(arcade-scenes.jpg);--arcPieces:url(arcade-sprites.png)}
+.arcCover,.art.arcCover{display:block;background-image:var(--arcCovers);background-size:201% 201%;background-repeat:no-repeat;box-shadow:inset 0 0 0 1px #ffffff23}
+.cover100{background-position:0 0}.cover101{background-position:100% 0}.cover102{background-position:0 100%}.cover103{background-position:100% 100%}
+.art.arcCover .freeTag{background:#090d20dc;color:white;top:auto;bottom:7px;left:7px;right:auto;letter-spacing:1px;text-transform:uppercase;border:1px solid #ffffff30}
+dialog:has(.arc:is(.a100,.a101,.a102,.a103)){width:min(966px,97vw);max-width:98vw;max-height:97dvh;background:#0c1020;padding:16px;overflow:auto;scrollbar-width:thin}
+.arc.a100{--ink:#ff9d71;--light:#ffe1b5}.arc.a101{--ink:#91ea45;--light:#dcff88}.arc.a102{--ink:#47dbf3;--light:#c4fff9}.arc.a103{--ink:#ff74c3;--light:#ffbadd}
+.arc:is(.a100,.a101,.a102,.a103){min-height:0;font-variant-numeric:tabular-nums;isolation:isolate}
+.arcIdentity{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.arcIdentity i{height:48px;width:48px;border-radius:14px}
+.arcIdentity strong,.arcIdentity small{display:block}
+.arcIdentity strong{font-size:23px;letter-spacing:-.7px}
+.arcIdentity small{color:var(--ink);text-transform:uppercase;letter-spacing:1.7px;font-size:10px;font-weight:800}
+.arcIdentity button{margin-left:auto;padding:10px;display:grid;place-items:center;border-radius:12px;background:#ffffff0e}
+.arcIdentity svg{width:19px;height:19px}
+:is(.a100,.a101,.a102,.a103) :is(.mnSide,.plSide,.avBet,.chCtl){background:linear-gradient(135deg,#1d243c,#11172a);border:1px solid #303850;border-radius:17px;padding:15px;box-shadow:0 8px 28px #0002}
+:is(.a100,.a101,.a102,.a103) .arcChips button{flex:1;padding:8px 5px;background:#303950;color:#e2ebfc;white-space:nowrap}
+:is(.a100,.a101,.a102,.a103) input{background:#0a1021;border:1px solid #38405b;border-radius:10px;color:white;accent-color:var(--ink)}
+:is(.a100,.a101,.a102,.a103) .arcLbl{color:#c8d3eb;font-size:12px;gap:6px}
+:is(.a100,.a101,.a102,.a103) .arcChips{margin-top:6px}
+:is(.a100,.a101,.a102,.a103) :is(.arcChips button.on,.chip.on,.arcMain:not(.ghost,.ok,.lost,.cancel,.go)){background:linear-gradient(var(--light),var(--ink));color:#071126;box-shadow:inset 0 1px #fff6,0 3px 0 color-mix(in srgb,var(--ink),black 46%)}
+:is(.a100,.a101,.a102,.a103) button:focus-visible{outline:3px solid white;outline-offset:2px}
+:is(.a100,.a101,.a102,.a103) .arcBanner{pointer-events:none;min-width:min(290px,85vw)}
+:is(.a100,.a101,.a102,.a103) .arcInfo{font-size:13px;line-height:1.55}
+.avStage{background:var(--arcPlaces) 0 10%/201% 356%;border-color:#5f5c87}
+.avStage::before{display:none}.avStage canvas{background:linear-gradient(#10133538,#06173510 62%,#08091ebe)}
+.avHist{align-items:center;white-space:nowrap}.avHist:empty{display:none}.avHist i{line-height:1.2}
+.avWrap{max-width:min(100%,max(645px,calc((100dvh - 460px)*2.15)));margin:auto}
+.avBig{font-size:clamp(37px,7vw,77px);font-weight:950;letter-spacing:-2px;text-shadow:0 3px 0 #2a224d,0 4px 24px #12062c;top:-18%}
+.avBig.wait{top:0;color:white;letter-spacing:-.5px;font-size:clamp(16px,3vw,28px);padding-top:3%}
+.avBig.crash{color:#ffbdaf}
+.avSub{color:#fff;letter-spacing:.2px;bottom:5%;text-shadow:0 2px 6px black;font-size:clamp(11px,2.6vw,16px)}
+.avBet{grid-template-columns:1fr 1fr;gap:10px;align-items:start;min-width:0}
+.avBet .avTitle,.avBet .avBtn{grid-column:1/-1}.avTitle{color:var(--ink);text-transform:uppercase;letter-spacing:1.6px;font-size:11px}
+.avBet .avStk{display:contents}.avBet .arcChips{grid-column:1/-1;grid-row:3}.avBet input{min-width:0}.avBet .arcLbl{min-width:0}
+dialog:has(.arcIdentity),.chRoad{scrollbar-width:thin;scrollbar-color:#66708b #161b2a}
+.chRoad{height:clamp(240px,38dvh,410px);background:#273141;box-shadow:inset 0 0 28px #070910}
+.chDiff{flex-wrap:wrap}.chDiff button{flex:auto}
+.chStartZone,.chEnd{background:var(--arcPlaces) 100% 0/auto 202%;border-right:4px solid #edcf82}
+.chEnd{border-left:10px solid transparent;border-image:repeating-linear-gradient(#fff 0 12px,#17192d 12px 24px) 10}
+.chLanes{flex:none;width:max-content}
+.chLane.crossing .chCar{visibility:hidden}
+.chLane{width:78px;background:linear-gradient(90deg,#272d3d,#414656 54%,#292f40);border-right:2px dashed #bdc6d080}
+.chLane.done .chCar,.chLane.boom .chCar{display:none}
+.chLane .chMan{border:2px solid #a9b3c7;background:radial-gradient(#394058,#171a28);box-shadow:0 0 0 3px #181f2e,0 3px 6px #0008;color:#fff;font-size:11px}
+.chLane.upNext .chMan{border-color:#ffcf72;color:#ffdc87;box-shadow:0 0 0 3px #34291a,0 0 22px #f3a311ab}
+.chLane.done .chMan{background:#a2f060;border-color:white}
+.chCar,.chHit,.chHen,.mnTile span{background-image:var(--arcPieces);background-repeat:no-repeat;background-size:300% 300%;filter:drop-shadow(0 4px 3px #0008)}
+.chCar,.chHit{display:block;width:82px;height:88px;top:-92px;opacity:1;transform:translateX(-50%) rotate(180deg);animation-name:roadPass;background-position:0 100%;background-size:300% 283%}
+.chLane:nth-child(even) .chCar{transform:translateX(-50%)}
+.chCar.car1{background-position:50% 100%}.chCar.car2{background-position:100% 100%}
+.chHit{animation:roadHit .51s ease-in forwards}
+@keyframes roadPass{from{top:-94px}to{top:105%}}
+@keyframes roadHit{to{top:calc(50% - 48px)}}
+.chHen{width:68px;height:65px;left:1px;margin-top:-34px;background-position:50% 0;background-size:300% 322%;pointer-events:none}
+.chHen.dead{background-position:100% 0;animation:roadShock .55s both}
+@keyframes roadShock{45%{transform:translateY(-36px) rotate(-15deg)}100%{transform:rotate(9deg)}}
+.chBtns{align-content:center}.chBtns button{min-height:44px}
+.mnWrap,.plWrap{grid-template-columns:minmax(240px,29%) minmax(0,1fr);align-items:center;gap:16px;min-width:0}
+.mnSide,.plSide{min-width:0;gap:12px}
+.mnSide small{font-size:10px}.mnStat b{font-size:12px;overflow-wrap:anywhere}
+.mnBoard{background:var(--arcPlaces) 0 100%/201% 201%;padding:8% 9% 7%;gap:clamp(4px,.6vw,8px);border-radius:20px;justify-self:center;width:min(100%,max(400px,70dvh));align-self:center;box-sizing:border-box}
+.mnTile:disabled{opacity:1}
+.mnTile{border:1px solid #958aec70;box-shadow:inset 0 2px 2px #c6adff5e,0 4px 0 #141027;background:linear-gradient(145deg,#544786,#312a5a 55%,#272046);position:relative;min-width:0;min-height:0}
+.mnTile span{display:block;width:93%;height:93%;background-position:96.8% 47.4%;background-size:332% 355%;transition:transform .17s}
+.mnTile:hover:not(:disabled) span{transform:scale(1.08) rotate(-4deg)}
+.mnTile.rev span,.mnTile.found span{background-position:1.5% 47.4%}
+.mnTile.found{background:radial-gradient(#0b7896,#091d38);border-color:#58e3ff;box-shadow:inset 0 0 12px #21dfff65,0 0 12px #21dfff55}
+.mnTile.found span,.mnTile.rev span{animation:chestTurn .38s ease-out both}
+.mnTile.rev:not(.boom){opacity:.68}.mnTile.mine span{background-position:50% 46%;background-size:315% 303%}
+.mnTile.boom{border-color:#ffb197;box-shadow:0 0 20px #ff463b}
+@keyframes chestTurn{from{transform:scaleX(0) translateY(14%)}65%{transform:scale(1.09)}}
+.plC{background:var(--arcPlaces) 100% 100%/201% 201%;border-color:#7357b2;display:block;max-width:min(100%,max(410px,74dvh));justify-self:center}
+.plHist:empty{display:none}.plHist i{font-variant-numeric:tabular-nums}
+@media(max-width:760px){
+ dialog:has(.arc:is(.a100,.a101,.a102,.a103)){padding:10px}
+ .mnWrap,.plWrap{grid-template-columns:minmax(0,1fr);gap:10px}
+ .mnBoard,.plC{grid-row:1;width:min(100%,51dvh);max-width:100%}
+ .mnBoard{padding:7% 8%;gap:5px}.mnTile{border-radius:10px}
+ .arcIdentity{margin:0 0 8px}.arcIdentity i{width:35px;height:35px}.arcIdentity strong{font-size:18px}
+ .arcIdentity small{font-size:9px}
+ .arc:is(.a102,.a103) :is(.mnSide,.plSide){grid-template-columns:1fr 1fr;gap:9px;padding:10px}
+ #mnStk,#plStk,.mnStat,.plHist,#mnGo,#plRisk{grid-column:1/-1}
+ .plSide>.arcLbl{grid-column:1/-1}.mnStat{grid-row:1}
+ .mnSide .arcMain,.plSide .arcMain{font-size:14px;padding:10px 3px}
+ .chTop{gap:6px}.chDiff{flex-basis:100%}.chBox{flex:1}
+ .chCtl{gap:9px}.chBtns{grid-template-columns:1fr 1fr}
+ .chBtns button{font-size:13px;padding:9px 4px}
+ .avBets{grid-template-columns:1fr}.avBet{gap:6px}
+}

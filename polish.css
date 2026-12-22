@@ -1,0 +1,146 @@
+dialog:not([open]){display:none!important}
+[hidden]{display:none!important}
+:root{--goldSheet:url(gold.jpg);--prizeSheet:url(prizes.jpg)}
+.sprite{display:inline-block;aspect-ratio:1;width:100%;vertical-align:middle;background-repeat:no-repeat;mix-blend-mode:screen;pointer-events:none}
+.goldGem{background-image:var(--goldSheet);background-size:806% 806%}
+.prize{background-image:var(--prizeSheet);background-size:406% 406%}
+.cell>.sprite{width:94%;height:auto;filter:drop-shadow(0 3px 3px #0007)}
+.cell.lit .sprite{animation:glint .56s infinite alternate}
+#stage .cell .mv{font-size:clamp(10px,.22em,22px);background:linear-gradient(90deg,transparent,#120819f2 18% 82%,transparent);color:#fff8c5;margin:0;bottom:4%;line-height:1.18;padding:2px;text-shadow:0 1px 3px #000}
+#stage .goldGem{border-radius:8%}
+#stage .cell.void{opacity:0}
+#hudMain .info{z-index:22}
+#hudMain .info .pg .sprite{width:42px}
+#hudMain .info .pg .mv{display:none}
+#hudMain #matrix .cell.marked{box-shadow:inset 0 0 20px #de981c,inset 0 0 0 2px #ffcf57}
+#hudMain #feed>div{display:flex;justify-content:center;gap:5px;align-items:center;font-size:12px;flex-wrap:wrap}
+#feed .sprite,#feed .gem,#feed .artSym{width:25px;height:25px;flex:0 0 25px}
+#feed span:not(.gem,.sprite){font-size:11px;color:#d2d7e7}
+#hudMain #feed b{font-variant-numeric:tabular-nums}
+#hud #previewHolder{display:flex;justify-content:center;gap:6px;margin:0}
+#hud #previewHolder button{font-size:12px;padding:8px 14px;border:1px solid #303653;background:#191e33;color:#ced4ef}
+#hud #practiceMode[aria-pressed=true]{background:#86efff;color:#041d2e}
+.isPractice #msg{color:#86efff}
+#netWin{font-variant-numeric:tabular-nums;color:#b6bed5;font-size:12px}
+#netWin.plus{color:#baff63}#netWin.minus{color:#ffad9c}
+#hud .bar2 .win>b{color:#fafaff}
+#hud .bar2 .win>b.on{color:#ffd361}
+#hud .bar2 #go{width:82px;height:82px;flex:none;padding:3px!important}
+#hud .bar2 #go:disabled:before{content:'◌';animation:spinRays 1s infinite linear}
+#hud .bar2 .bal,#hud .bar2 .win{min-width:94px}
+#hud .bar2 #chips{gap:4px}
+#hudMain #stage #matrix{width:min(var(--side),96%)}
+#stage .portrait{position:absolute;right:1.5%;top:35%;width:15%;aspect-ratio:1;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 30px var(--glow);animation:hoverGem 4s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+#stage:has(.portrait){background-blend-mode:normal}
+#stage .wheelOv{pointer-events:none}
+#stage .wheelOv .wPtr{position:absolute;top:calc(50% - 161px);left:calc(50% - 14px);margin:0}
+#matrix .vault{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:min(39vh,400px);gap:6px}
+.vault button{position:relative;min-height:0;padding:0;background:radial-gradient(#583325,#190c24);box-shadow:inset 0 0 0 1px #ffbc6066}
+.vault button .sprite{height:90%;width:auto;max-width:100%}
+.vault b{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);border-radius:8px;background:#180a24df;padding:3px 9px;color:#ffe278}
+.vault button[data-used]{opacity:1;box-shadow:inset 0 0 18px gold}
+.coin .sprite{width:34px}.duel span .prize{width:1.6em}.arena h3 .prize{width:1.1em}
+#decide button .prize{width:26px;margin-right:6px}
+.big>.sprite{width:145px}
+.die{display:inline-grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:1.15em;aspect-ratio:1;gap:.06em;margin:0 .12em;padding:.16em;border-radius:.2em;background:linear-gradient(140deg,#ff6862,#a30629);box-shadow:inset 1px 3px 4px #ffaaaaaa,0 .09em #61041a,0 .12em .24em #0008}
+.die .pip{border-radius:100%;background:white;box-shadow:inset 0 2px 4px #544254}
+#stage #decide{position:relative;z-index:10}
+#stage:has(#decide button) #matrix{max-height:none}
+#hudMain #stage{container-type:inline-size}
+@container (max-width:920px){
+ #stage .portrait,.expEdition:after{display:none}
+ #hudMain #stage #feed{position:static;padding:3px 8px;width:auto;margin:3px auto 0;display:flex;align-items:center;gap:8px}
+ #hudMain #stage #feed:empty,#hudMain #stage #feed div:not(:first-child){display:none}
+ 
+}
+@media(max-width:1000px){
+ #hud{grid-template-rows:minmax(0,1fr) auto}
+ #hud #rail{justify-content:center;gap:8px;padding:5px}
+ #hudMain #stage #matrix{width:min(95%,calc((100dvh - 390px)*var(--ratio,1)))}
+ #hudMain #stage #feed{display:none}
+ #hudMain #stage #feature{font-size:13px;min-height:35px}
+ #panel.bar2{gap:6px}
+}
+@media(max-width:760px){
+ #hud #panel.bar2{display:grid!important;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:6px 9px}
+ #hud .bar2 .bal,#hud .bar2 .win{min-width:0;grid-row:1}
+ #hud .bar2 .win{grid-column:3}
+ #hud .bar2 .bk>b{font-size:15px}
+ #hud .bar2 .bet{grid-row:2;grid-column:1/3;align-items:flex-start}
+ #hud .bar2 #chips{display:none}
+ #hud .bar2 #go{grid-column:2;grid-row:1;justify-self:center;margin:0;width:62px;height:62px;font-size:11px!important}
+ #hud .bar2 .tools{grid-column:3;grid-row:2;justify-self:end;gap:4px}
+ #hud .tools button{font-size:11px;padding:9px 7px;white-space:nowrap}
+ #hud .stepper button{height:28px;width:28px}
+ #hud .stepper #stake{width:84px}
+ #hud #rail #buy,#hud #railInfo{font-size:11px;padding:8px}
+ #hud #rail #buy b{font-size:14px}
+ #hud #rail #buy small{letter-spacing:0}
+ #hudMain #msg,#hudMain #event{font-size:12px}
+ #hudMain #stage #matrix{width:min(95%,calc(max(160px,100dvh - 425px)*var(--ratio,1)))}
+ #hudMain #stage:has(#decide button) #matrix{width:min(95%,calc(max(138px,100dvh - 485px)*var(--ratio,1)))}
+ #hudMain #stage{overflow:auto;justify-content:safe center}
+ #hudMain #stage #feature{max-width:100%;padding:4px 36px}
+ #decide button{padding:7px;font-size:12px}
+ #hud .bar2 .win span{font-size:10px}
+}
+@media(max-height:650px){#hud{overflow:auto}#hudMain{min-height:540px}#hudMain #stage{overflow:auto;justify-content:safe center}}
+#hudMain #stage>*{flex:none}
+dialog #hudMain #stage #matrix{width:min(96%,var(--fit,42vh))!important;margin:0 auto}
+dialog #hudMain #stage #matrix:has(.vault,.arena,.disc){width:min(96%,var(--room,40vh))!important}
+#matrix .vault,#matrix .arena,#matrix .disc{max-height:var(--room,40vh)}
+#matrix .tapTarget{cursor:pointer;touch-action:manipulation}
+.tapTarget:hover{filter:brightness(1.3) drop-shadow(0 0 5px var(--accent))}
+#matrix .arena{width:100%;overflow:hidden;position:relative}
+.platter{width:68%;aspect-ratio:1;border-radius:50%;position:relative;background:repeating-radial-gradient(#1b0f32 0 3%,#39214e 3.5% 4%);box-shadow:0 0 22px #ff56d670}
+.platter:before,.platter b,.platter i{content:"";position:absolute;inset:0;border-radius:50%}
+.platter:before{background:conic-gradient(transparent,#ff9bdf55,transparent 26%,transparent 52%,#81caff66,transparent 80%);animation:spinDisc 3s linear infinite}
+.platter b{inset:22.5%;border:4px solid #ff83de;box-shadow:0 0 12px #f48aba,inset 0 0 14px #f494d8;background:radial-gradient(#111 8%,#ff66bd 10% 36%,transparent 38%)}
+.platter i{border:6px solid #77ffff;box-shadow:0 0 12px cyan;z-index:2}
+@keyframes spinDisc{to{transform:rotate(360deg)}}
+.smith{display:flex;justify-content:center;align-items:end;width:72%;height:100%}
+.smith>*{width:42%!important;height:auto!important;aspect-ratio:1}
+.smith>*:first-child{transform-origin:20% 95%;transform:rotate(-15deg);position:relative;z-index:1}
+.smith>*:last-child{filter:drop-shadow(0 0 12px #ff7124)}
+.beat:has(.smith){grid-template-rows:18% 35% 25% 22%;background:radial-gradient(ellipse at bottom,#aa400c,#251017 75%)}
+.beat:has(.platter){grid-template-rows:14% 72% 14%}
+#matrix .beat .rail{height:32%}
+#stage[data-game="16"] .arena{background:linear-gradient(#066487,#03142f)}
+#stage[data-game="16"] .duel>*{animation:floatShell 2.1s ease-in-out infinite alternate}
+#stage[data-game="16"] .duel>*:nth-child(2){animation-delay:-1.1s}
+@keyframes floatShell{to{transform:translateY(-14%)}}
+#stage[data-game="17"] .duel>*{animation:clashLeft .45s ease-out}
+#stage[data-game="17"] .duel>*:last-child{animation-name:clashRight}
+@keyframes clashLeft{from{transform:translateX(-130%)}65%{transform:translateX(36%) rotate(22deg)}}
+@keyframes clashRight{from{transform:translateX(130%)}65%{transform:translateX(-36%) rotate(-22deg)}}
+#stage[data-game="10"] .duel>span{animation:mineReveal .5s both}
+@keyframes mineReveal{from{opacity:0;transform:scale(.3) rotateY(120deg)}}
+.pads b{box-shadow:inset 0 0 22px currentColor;text-shadow:0 0 7px currentColor}
+#matrix .duel>.sprite,#matrix .duel>.artSym{width:28%;height:auto;aspect-ratio:1}
+#stage:has(.bonusTag) #feature{min-height:36px;font-size:0;color:transparent;text-shadow:none}
+#stage:has(.bonusTag) #feature button{font-size:16px;color:white}
+#stage .bonusTag{top:50%;max-width:calc(100% - 140px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none}
+#stage #feature{position:relative}
+#stage #feature .bonusTag{transform:translate(-50%,-50%);color:#361700;font-size:clamp(10px,1.4vw,14px);text-shadow:none}
+#matrix .cell.tapTarget:hover{outline:2px solid var(--accent);outline-offset:-3px}
+#stage[data-game="28"] .numbered{animation:beeNudge 1.2s ease-in-out infinite alternate}
+@keyframes beeNudge{to{translate:0 -4px}}
+/* Keep win details outside the board layout, including on tall displays. */
+#hudMain #stage #feed{position:absolute;left:1%;top:48%;width:16%;margin:0;padding:8px;display:grid;gap:6px}
+#hudMain #stage #feed:empty{display:none}
+@container (max-width:920px){#hudMain #stage #feed{display:none}}
+@media(max-width:1000px){#hudMain #stage #feed{display:none}}
+.sheet0{background-image:url(special0.jpg)}
+.sheet1{background-image:url(special1.jpg)}
+.sheet2{background-image:url(special2.jpg)}
+.specialArt{background-size:402% 402%;border-radius:10%;mix-blend-mode:screen}
+#matrix .cell>.specialArt{width:98%;height:auto;aspect-ratio:1}
+#stage .cell .specialArt+.mv{bottom:auto;top:1%;font-size:clamp(10px,.19em,18px);line-height:1}
+#go.nextSpin{box-shadow:0 0 16px #caff61a6;cursor:pointer}
+:root{--hArt:url(series0.jpg);--hSymbols:url(series1.jpg)}
+.hIcon{background-image:var(--hSymbols);background-size:605% 605%;border-radius:14%}
+.liveDisco .beatLights{display:flex;gap:9px;justify-content:center}
+.liveDisco .beatLights i{width:clamp(12px,4cqw,24px);aspect-ratio:1;background:#391c50;border:2px solid #a877e6;border-radius:50%}
+.liveDisco .beatLights .caught{background:#bffffa;box-shadow:0 0 12px #00ecc8;border-color:#27ffdc}
+.liveDisco .platter{cursor:pointer;touch-action:manipulation}
+.liveDisco strong{font-size:clamp(13px,4.2cqw,24px)}

@@ -1,0 +1,86 @@
+/* RasWin · bonos: contador de giros arriba y pantalla estable (nada baja ni sube al aparecer textos o botones) */
+.bonusTag{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.bonusTag .spinCt{display:inline-flex;align-items:baseline;gap:5px;padding-left:12px;border-left:2px solid #2b170066;font-size:14px}
+.bonusTag .spinCt u{text-decoration:none;font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}
+.bonusTag .spinCt b{font-size:20px;line-height:1}.bonusTag .spinCt s{text-decoration:none;opacity:.6}
+.spinCt.tick b{animation:spinTick .45s cubic-bezier(.2,1.6,.4,1)}
+.spinCt .spinPlus{font-style:normal;margin-left:6px;background:#2b1700;color:#ffe07a;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:900;animation:spinTick .6s}
+@keyframes spinTick{from{transform:scale(1.9);opacity:.4}}
+#event{min-height:2.4em;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#event:empty{visibility:hidden}
+#decide{min-height:56px;align-content:flex-start}
+#msg{min-height:1.4em}
+/* Fiebre del Oeste: los túneles y el botón de cobrar van dentro del tablero */
+.westGal{grid-template-rows:auto auto 1fr auto;gap:6px;padding:10px;align-content:stretch}
+.westGal h3{margin:0;font-size:clamp(14px,2.4vw,20px)}.westGal h3 b{color:#ffd24a}
+.wHint{margin:0;font-size:clamp(11px,1.6vw,13px);color:#fff;text-align:center;max-width:92%;opacity:.85;line-height:1.3}
+.westGal .duel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;align-self:stretch}
+.wTun{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:#0009;border:2px solid #ffffff33;border-radius:12px;padding:6px;color:#fff;font-weight:900;transition:transform .2s,border-color .2s,box-shadow .2s;min-height:0}
+.wTun:not(:disabled):hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 0 18px var(--glow)}
+.wTun img,.wTun .prize,.wTun .sprite{max-height:68%;max-width:80%;object-fit:contain}
+.wTun em{font-style:normal;font-size:clamp(11px,1.7vw,14px)}
+.wTun.wPick{border-color:#ffd24a;box-shadow:0 0 22px #ffd24a;animation:wPulse .5s 2}
+.wTun.wGold{border-color:#63ffc7;background:#063a2ccc}.wTun.wRock{border-color:#ff506c;background:#3a0612cc;animation:wShake .45s}
+@keyframes wPulse{50%{transform:scale(1.07)}}@keyframes wShake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.wCash{background:linear-gradient(#d4ff6e,#9be61e);color:#13260a;border:0;border-radius:12px;padding:9px 22px;font-weight:900;font-size:clamp(12px,1.8vw,15px)}
+.wCash:disabled,.wTun:disabled{cursor:default}
+.wRes{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 22px;border-radius:14px;font-weight:900;font-size:clamp(16px,3.4vw,28px);white-space:nowrap;animation:wRes .5s cubic-bezier(.2,1.5,.4,1)}
+.wRes.ok{background:#063a2cf0;color:#63ffc7;border:2px solid #63ffc7}.wRes.bad{background:#3a0612f0;color:#ff7088;border:2px solid #ff506c}
+@keyframes wRes{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
+.westGal{position:relative}
+.westGal .wRes{top:auto;bottom:8px;transform:translateX(-50%);font-size:clamp(12px,2.3vw,17px);padding:8px 16px;max-width:92%;white-space:normal;text-align:center;animation:wRes2 .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes wRes2{from{transform:translateX(-50%) scale(.3);opacity:0}}
+.westGal:has(.wRes) .wCash{visibility:hidden}
+/* Premios multiplicadores flotantes (Cerezas de Fuego) */
+.cell{position:relative}
+.mulFloat{position:absolute;right:-4%;top:-6%;z-index:6;min-width:2.1em;padding:.18em .45em;border-radius:999px;font-style:normal;font-weight:900;font-size:clamp(13px,2.6vw,22px);line-height:1;text-align:center;color:#2b0a00;background:radial-gradient(circle at 30% 25%,#fff6c0,#ffc93c 55%,#e27d00);border:2px solid #fff3b0;box-shadow:0 0 14px #ffb82f,0 3px 6px #0008;animation:mulIn .5s cubic-bezier(.2,1.6,.4,1) var(--d,0s) backwards,mulBob 1.6s ease-in-out var(--d,0s) infinite}
+.mulFloat.t1{background:radial-gradient(circle at 30% 25%,#e4ffd2,#5de35a 55%,#139a2a);color:#032a0a;border-color:#d5ffc8;box-shadow:0 0 16px #55ff70,0 3px 6px #0008}
+.mulFloat.t2{background:radial-gradient(circle at 30% 25%,#ffe0ff,#d95cff 55%,#7a14b8);color:#fff;border-color:#ffd3ff;box-shadow:0 0 18px #e070ff,0 3px 6px #0008}
+.mulFloat.t3{background:radial-gradient(circle at 30% 25%,#fff,#ff6a6a 50%,#c20f2f);color:#fff;border-color:#fff;box-shadow:0 0 24px #ff3050,0 3px 6px #0008;font-size:clamp(15px,3.2vw,26px)}
+@keyframes mulIn{from{transform:translateY(-300%) scale(.3);opacity:0}}
+@keyframes mulBob{50%{transform:translateY(-12%) rotate(-4deg)}}
+/* Lobo Boreal: multiplicadores como orbes flotantes y suma acumulada a la derecha */
+.cell .wVal{left:auto;right:3%;top:3%;bottom:auto;transform:none;min-width:2.1em;padding:.2em .42em;border-radius:999px;font:900 clamp(12px,2vw,19px)/1 'Arial Black',Impact,sans-serif;color:#05243a;background:radial-gradient(circle at 30% 25%,#fff,#9fe8ff 55%,#2aa9d8);border:2px solid #e6faff;box-shadow:0 0 12px #5ad8ff,0 3px 5px #0008;text-shadow:none;animation:mulBob 2s ease-in-out infinite}
+.cell .wVal.w1{background:radial-gradient(circle at 30% 25%,#f2ffd8,#7ff06a 55%,#1b9c3a);color:#04290c;border-color:#e6ffd5;box-shadow:0 0 14px #6dff7a,0 3px 5px #0008}
+.cell .wVal.w2{background:radial-gradient(circle at 30% 25%,#fff6c0,#ffc93c 55%,#e27d00);color:#2b0a00;border-color:#fff3b0;box-shadow:0 0 16px #ffb82f,0 3px 5px #0008}
+.cell .wVal.w3{background:radial-gradient(circle at 30% 25%,#ffe0ff,#e05cff 55%,#8a14c8);color:#fff;border-color:#ffd3ff;box-shadow:0 0 22px #ff3df0,0 3px 5px #0008}
+.cell .wVal.wNew{animation:mulIn .55s cubic-bezier(.2,1.6,.4,1),mulBob 2s ease-in-out .55s infinite}
+#triesBox .tSum{margin-top:10px;padding-top:8px;border-top:1px solid #ffffff2a}
+#triesBox .tSum strong{display:block;margin-top:4px;font:900 30px/1 'Arial Black',Impact,sans-serif;color:#ffd24a;text-shadow:0 0 12px #ffb82f,0 2px 0 #0006}
+#triesBox .tSum.bump strong{animation:spinTick .45s cubic-bezier(.2,1.6,.4,1)}
+.cell.veiled{background:linear-gradient(145deg,#1a1840,#0a0a22);box-shadow:inset 0 0 0 2px #9e9bff66;animation:veil 1.6s ease-in-out infinite}
+.cell.veiled .vq{display:grid;place-items:center;width:100%;height:100%;font:900 clamp(18px,4vw,34px)/1 'Arial Black',sans-serif;color:#cfcdff;text-shadow:0 0 12px #9e9bff}
+@keyframes veil{50%{box-shadow:inset 0 0 0 2px #cfcdffcc,0 0 14px #9e9bff88}}
+/* números multiplicadores: solo la cifra, sin botón ni etiqueta */
+.cell .wVal,.mulFloat{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-width:0!important;border-radius:0!important}
+.cell .wVal{left:auto;right:0;top:0;bottom:auto;transform:none;animation:mulBob 2s ease-in-out infinite}
+.cell .wVal.wNew,.mulFloat{animation:mulIn .55s cubic-bezier(.2,1.6,.4,1),mulBob 2s ease-in-out .55s infinite}
+.mulFloat{right:-6%;top:-10%}
+.mulNum{display:block;height:clamp(22px,4.6vw,40px);width:auto;pointer-events:none}
+/* nada de mensajitos abajo durante el bono: solo se ven las preguntas cuando hay botones para elegir */
+#hudMain:has(#stage.inBonus) #msg{visibility:hidden}
+#stage.inBonus #event{visibility:hidden}
+#stage.inBonus:has(#decide button) #event{visibility:visible}
+#triesBox.spinMode em{display:block;margin-top:6px;font:700 11px/1.2 'Segoe UI',sans-serif;color:#cfe9ff;font-style:normal}
+#triesBox.spinMode b{font-size:52px}
+#triesBox .spinPlus{font-style:normal;display:block;margin-top:4px;color:#ffd24a;font-weight:900;font-size:15px}
+/* en el bono el tablero aprovecha todo el alto: el texto y los botones de elegir no ocupan espacio fijo abajo */
+#stage.inBonus #event{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);margin:0;z-index:12;max-width:92%;text-align:center}
+#stage.inBonus #decide{min-height:0}
+#stage.inBonus #decide:empty{display:none}
+/* Decisiones: nunca abajo y nunca achican el tablero. A un lado del tablero (pantallas anchas) o por delante en el centro (angostas) */
+#stage #decide{position:absolute;z-index:14;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px;min-height:0;max-width:92%;padding:10px;border-radius:16px;background:#070716e6;border:2px solid var(--accent);box-shadow:0 10px 36px #000c,0 0 26px var(--glow);backdrop-filter:blur(4px)}
+#stage #decide:empty{display:none}
+#stage #decide button{padding:11px 16px;font-size:clamp(13px,1.9vw,16px);font-weight:800;border-radius:11px}
+#stage #event{position:absolute;left:50%;transform:translateX(-50%);z-index:12;max-width:92%;margin:0;top:46px;bottom:auto;text-align:center;font-size:clamp(11px,1.5vw,14px)}
+#stage:not(:has(#decide button)).inBonus #event{visibility:hidden}
+@container (min-width:760px){
+ #stage #decide{left:12px;top:50%;transform:translateY(-50%);flex-direction:column;flex-wrap:nowrap;max-width:150px;align-items:stretch}
+}
+/* el tablero mantiene siempre su tamaño aunque haya botones de decisión */
+#hudMain #stage:has(#decide button) #matrix{max-height:none}
+@media(max-width:700px),(max-height:760px){#hudMain #stage:has(#decide button) #matrix{width:min(95%,calc(max(160px,100dvh - 425px)*var(--ratio,1)))}}
+.vArtImg{display:block;width:100%;height:100%;object-fit:contain}
+#grid article.soon{opacity:.62;filter:saturate(.55);position:relative}
+#grid article.soon .soonTag{position:absolute;top:10px;right:10px;z-index:5;background:linear-gradient(#ffd54a,#e79a0a);color:#2b1700;font:900 11px/1 'Segoe UI',sans-serif;letter-spacing:.14em;padding:6px 10px;border-radius:999px;box-shadow:0 4px 12px #0008}
+.soonToast{position:fixed;left:50%;bottom:36px;transform:translateX(-50%);z-index:99999;background:#14172a;color:#fff;border:2px solid #ffd54a;border-radius:14px;padding:12px 22px;font-weight:800;box-shadow:0 12px 40px #000c}

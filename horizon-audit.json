@@ -1,0 +1,202 @@
+[
+  {
+    "id": 37,
+    "name": "Distorsión",
+    "bonus": "Bis eléctrico",
+    "theme": 0,
+    "was": "Cada guitarra carga el amplificador. Cada tres guitarras sube el multiplicador hasta ×5. Al subir de nivel una guitarra se vuelve WILD.",
+    "now": "Cada cuatro guitarras elevan el amplificador hasta ×5. Al subir, hasta dos guitarras son WILD. Si hay premio de líneas, las piezas ganadoras salvo esos WILD vuelven a sortearse una vez a ×1.",
+    "difference": "Se sustituye la división de símbolos y las monedas por una repetición de acordes.",
+    "test": "Cruzar cuatro guitarras y comprobar que solo hay bis si el acorde paga."
+  },
+  {
+    "id": 38,
+    "name": "Cumbre Yeti",
+    "bonus": "Alud",
+    "theme": 5,
+    "was": "Elige el lado del alud. La nieve convierte una fila cada vez más larga en símbolos iguales.",
+    "now": "Elige un borde. Una fila al azar recibe de dos a cinco símbolos de hielo desde ese lado. Se pagan vías. Una victoria o cinco hielos en el tablero aumentan un nivel para el giro siguiente, hasta nivel 4.",
+    "difference": "Evolución con vías, sin héroe ni rodillos de altura variable.",
+    "test": "Elegir ambos lados y verificar que un ascenso ensancha la siguiente fila."
+  },
+  {
+    "id": 39,
+    "name": "Águila del Alba",
+    "bonus": "Corriente térmica",
+    "theme": 3,
+    "was": "Un comodín asciende por una columna. Las posiciones que atraviesa permanecen activas. En el último giro abre las alas y suma dos comodines.",
+    "now": "Siete o más iguales en cualquier posición. Sin anclas se coloca un WILD central. Solo los WILD ganadores se fijan. En su segunda victoria se extienden una casilla hacia arriba si está libre. Un crecimiento añade un giro por ronda de crecimiento, hasta diez giros totales.",
+    "difference": "Crecimiento por victorias, sin selección inicial de columnas de giros.",
+    "test": "Verificar que una pluma perdedora nueva no queda fijada y una ganadora sí."
+  },
+  {
+    "id": 40,
+    "name": "Órbita Cero",
+    "bonus": "Defensa orbital",
+    "theme": 1,
+    "was": "Elige un escudo. Cada cohete fuera del escudo suma 0,5× y la columna protegida se llena de comodines.",
+    "now": "La primera elección fija una columna WILD. Los cohetes externos pagan 0,5× y dan combustible. Con seis unidades, elegir un sector nuevo lo fija hasta el final. Máximo tres columnas. Se pagan líneas.",
+    "difference": "Escudos persistentes en lugar de personajes y paquetes de ataque.",
+    "test": "Acumular seis y escoger un sector distinto. La primera defensa debe seguir activa."
+  },
+  {
+    "id": 41,
+    "name": "Arena Roja",
+    "bonus": "Caravana",
+    "theme": 2,
+    "was": "Elige una ruta. Las brújulas del camino se vuelven comodines y cada una paga 2×. Cada tres brújulas la caravana entrega 3× extra.",
+    "now": "Elige la V o la V invertida. Sus brújulas pagan 1× y se vuelven WILD. Cada brújula acertada y cada grupo premiado de siete o más añaden un cofre. Al cerrar se abren hasta veinte de 1× a 4× cada uno.",
+    "difference": "Colección y apertura final, sin apuesta de continuación.",
+    "test": "Reunir cofres y comprobar que la apertura solo paga en el último giro."
+  },
+  {
+    "id": 42,
+    "name": "Magma Vivo",
+    "bonus": "Fractura",
+    "theme": 1,
+    "was": "Una grieta avanza una columna por giro. Siempre surge al menos un cristal rojo. Cada cristal rojo de esa columna se extiende a sus vecinos.",
+    "now": "Empiezas con dos filas abiertas. Cada tres cristales rojos descubren una fila adicional, máximo una por giro. Hasta dos cristales se vuelven WILD y cada uno añade un nivel al multiplicador de líneas de ese giro, hasta ×3.",
+    "difference": "Excavación y fractura, sin mitades de símbolo ni carreta.",
+    "test": "Las rocas no deben pagar. Abrir las dos galerías y comprobar que permanecen abiertas."
+  },
+  {
+    "id": 43,
+    "name": "Velo Lunar",
+    "bonus": "Espejo",
+    "theme": 5,
+    "was": "Elige una mitad del tablero para reflejarla en la otra. El centro queda intacto.",
+    "now": "Refleja la mitad elegida. La prensa recorre una fila por giro desde arriba. Si tres o más casillas de esa fila coinciden con su centro se vuelven WILD y el multiplicador de líneas sube un nivel hasta ×4 durante el bono.",
+    "difference": "Una prensa y espejo, sin los tres modos de la referencia.",
+    "test": "Probar los dos reflejos y comprobar que el multiplicador sobrevive al cambio de fila."
+  },
+  {
+    "id": 44,
+    "name": "Esfinge de Ámbar",
+    "bonus": "Sello real",
+    "theme": 2,
+    "was": "Cada escarabajo guarda una carga en su columna. Las coronas liberan las cargas de su columna a 1× cada una.",
+    "now": "Cada escarabajo guarda una unidad en su columna. Tras cargarlas todas, las coronas descargan una vez cada columna afectada y pagan 1× por unidad. Luego se pagan grupos de siete iguales en cualquier posición. Las cargas sobrantes expiran.",
+    "difference": "Bancos por columna. Sin un segundo modo independiente de bloques.",
+    "test": "Dos coronas en una columna no deben cobrar dos veces."
+  },
+  {
+    "id": 45,
+    "name": "Capitana Coral",
+    "bonus": "Abordaje",
+    "theme": 2,
+    "was": "Dos tripulaciones se enfrentan. Acierta cuál sacará más puntos con dos dados para triplicar el giro y convertir las dos casillas centrales de tu lado en WILD. Empate paga 1× extra.",
+    "now": "Elige babor o estribor antes de lanzar dos dados por lado. Si ganas se expande la columna exterior de tu lado en WILD y las líneas pagan entre ×2 y ×4. Empate añade 1×. Si pierdes se evalúan las líneas normales.",
+    "difference": "Un duelo de tripulaciones, sin los otros modos de Wanted.",
+    "test": "Probar victoria, empate y derrota. Solo la victoria expande una columna."
+  },
+  {
+    "id": 46,
+    "name": "Charca Esmeralda",
+    "bonus": "Salto largo",
+    "theme": 3,
+    "was": "Elige dónde saltar. Una rana paga 4× y una fruta roja paga 2×. La casilla elegida se vuelve comodín.",
+    "now": "Tablero 6×5. Elige Laguna con seis giros o Tormenta con cuatro. Ocho iguales en cualquier posición desaparecen y pagan su cantidad menos seis en múltiplos de apuesta. En Tormenta se multiplica por el número de caída más uno. Máximo seis oleadas por giro.",
+    "difference": "Dos rutas de cascada propias, sin las tres cacerías.",
+    "test": "Hacer caer dos colores a la vez y verificar que se rellenan sus columnas."
+  },
+  {
+    "id": 47,
+    "name": "Piña Eléctrica",
+    "bonus": "Pista de baile",
+    "theme": 3,
+    "was": "Un comodín baila en zigzag. Si participa en un premio sube un nivel para el próximo giro, hasta ×5.",
+    "now": "Tablero 7×6. Grupos de cinco o más del mismo color conectados por lados pagan tamaño menos cuatro. Dos amplificadores empiezan en ×2. Se suman los adyacentes y multiplican el grupo. Al ganar saltan a huecos vecinos y crecen hasta ×9. Persisten entre giros. Hasta ocho caídas por giro.",
+    "difference": "No incluye discos, premios instantáneos ni personaje gigante. Los amplificadores son vecinos y no sustituyen colores.",
+    "test": "Una diagonal sola no paga. Un grupo junto a ambos amplificadores usa la suma y cada uno se mueve como máximo una vez por caída."
+  },
+  {
+    "id": 48,
+    "name": "Fosa Azul",
+    "bonus": "Perlas ocultas",
+    "theme": 4,
+    "was": "Las conchas se abren juntas y revelan un mismo símbolo. Cada perla revelada suma 2×.",
+    "now": "Cada concha revela el mismo símbolo sorteado entre cinco y deja otra concha una fila más abajo para el giro siguiente. Las heredadas elevan el multiplicador de columnas hasta ×4. Sin herencia vuelve a ×1. Cada perla revelada añade 2× sin multiplicar.",
+    "difference": "Desplazamiento y revelación conjunta, sin rodada de monedas.",
+    "test": "Seguir una concha hasta la última fila y comprobar que sale del tablero."
+  },
+  {
+    "id": 49,
+    "name": "Dino Brote",
+    "bonus": "Estirón",
+    "theme": 3,
+    "was": "Cada dos tarros de miel aumenta el tamaño del nido. Las casillas del nido se vuelven comodines hasta un máximo de cuatro.",
+    "now": "Cada seis mieles agrandan el nido de 1×1 a 2×2 y luego a 3×3. Cubre el centro inferior con WILD persistentes. Se pagan líneas.",
+    "difference": "Crecimiento cuadrado propio, sin mecánica de caza.",
+    "test": "Comprobar tamaños al sumar seis y doce mieles."
+  },
+  {
+    "id": 50,
+    "name": "Búho Polar",
+    "bonus": "Entrega nocturna",
+    "theme": 5,
+    "was": "Elige una columna. Sus cristales de hielo se convierten en diamantes y cada diamante de esa columna suma 1×. Por cada cinco diamantes se abre un regalo de 2× a 5×.",
+    "now": "Elige una columna. Cada cristal de hielo o diamante paga 1×. Cada tres recogidos aumenta la altura del ala WILD de uno a cuatro. Se pagan grupos de siete o más. Al crecer o en el giro final se entrega un regalo de una a tres veces la altura.",
+    "difference": "Crecimiento por columna y regalos, sin reparto por chimeneas.",
+    "test": "Cambiar de columna y verificar que la altura se conserva y el regalo final aparece una vez."
+  },
+  {
+    "id": 51,
+    "name": "Neón Ronin",
+    "bonus": "Corte doble",
+    "theme": 2,
+    "was": "Elige una diagonal. Las espadas de la diagonal cortan su fila y la vuelven de espadas. Cada corte paga 1×. Dos o más duplican los premios de columna.",
+    "now": "Elige una diagonal. Cada espada cruzada transforma su fila y paga 1×. Cada tres cortes acumulados se lanza un contraataque en una columna interior WILD, máximo uno por giro. Dos cortes en el mismo giro duplican los premios verticales.",
+    "difference": "Adaptación libre de combate. El bono externo no se verificó completo.",
+    "test": "Comprobar que el tercer corte activa el contraataque y conserva el excedente."
+  },
+  {
+    "id": 52,
+    "name": "Fortaleza Espectral",
+    "bonus": "Muralla",
+    "theme": 5,
+    "was": "Cada escudo de la fila inferior bloquea su casilla como comodín para el resto de la ronda.",
+    "now": "Arranca con la fila superior bloqueada. Cada columna con escudo abre permanentemente su reja y recibe un WILD al abrirse. Se evalúan vías y abrir las cinco duplica su valor desde ese giro.",
+    "difference": "Vías y rejas, sin reproducir la estructura de la prisión.",
+    "test": "Verificar que no se cuentan casillas cerradas ni se regala otro WILD por reabrir."
+  },
+  {
+    "id": 53,
+    "name": "Michi Grafiti",
+    "bonus": "Pintura fresca",
+    "theme": 5,
+    "was": "Cada aerosol pinta sus vecinos de un tono elegido al azar por giro. Cuatro o más aerosoles añaden un giro, hasta tres giros extra.",
+    "now": "Arranca con cinco aerosoles de 1× a 4×. Cada intento posterior tiene 40 % de añadir uno o dos. Si entra pintura vuelves a tres vidas. Si no, pierdes una. Al agotarlas o llenar el mural se paga la suma de las cinco columnas una sola vez.",
+    "difference": "Acumulación por columnas con vidas, sin personajes ni funciones especiales externas.",
+    "test": "Comprobar que los valores visibles no se abonan antes del final."
+  },
+  {
+    "id": 54,
+    "name": "Motor del Tiempo",
+    "bonus": "Generador",
+    "theme": 5,
+    "was": "Los engranajes cargan la reserva. Elige si duplicar y cobrar la reserva o guardarla con un 50 % de probabilidad de triplicarla y un 50 % de perderla antes del próximo giro. Al final se cobra lo guardado a valor simple.",
+    "now": "Empiezas con diez espacios y tres fichas de 1× a 4×. Cada cuatro fichas se habilita otra fila al próximo giro, hasta veinte espacios. Probabilidad de entrada 48 % para una o dos fichas. En giros pares la primera nueva copia la suma de su columna excluyéndose y la añade a su valor. En impares posteriores aumenta en dos las demás de su columna. Una entrada reinicia tres vidas. Al llenarse o agotar vidas se cobra una vez.",
+    "difference": "Recolección, mejoras y apertura de filas. Sin el catálogo completo de modificadores externos.",
+    "test": "Comprobar apertura en cuatro y ocho fichas y alternancia de recolector y mejora."
+  },
+  {
+    "id": 55,
+    "name": "Cosmocan",
+    "bonus": "Satélites",
+    "theme": 1,
+    "was": "Cada planeta crea un satélite en su posición. El siguiente giro recibe esos comodines. Con cuatro planetas se abre una segunda órbita que paga cada giro con los mismos comodines heredados.",
+    "now": "Empiezas con un WILD central garantizado. Cada cinco planetas sumados entre las órbitas desbloquean otro tablero para el siguiente giro, hasta cuatro. Máximo una apertura por giro. Copia los WILD de la primera órbita. Cada tablero gira y paga líneas por separado. Los WILD quedan fijos con ×2 o ×3 y sus valores se suman en cada línea ganadora.",
+    "difference": "Se usan planetas y seis líneas en tableros 5×4. Las órbitas tienen sus propios sorteos.",
+    "test": "Comprobar que la nueva órbita hereda las posiciones y no paga antes de abrirse."
+  },
+  {
+    "id": 56,
+    "name": "Cóndor Austral",
+    "bonus": "Ruta de los Andes",
+    "theme": 5,
+    "was": "Elige un paso entre dos alturas. Cada cristal del camino eleva el multiplicador. Si encuentras tres o más, conservas un nivel adicional para el resto del vuelo.",
+    "now": "Elige un paso en V o V invertida. Los cristales de la ruta se acumulan. La suma más el índice del giro determina la columna. El ascenso cubre de una a cuatro casillas WILD desde abajo según el resto de dividir la suma por cuatro, más uno. Al cubrir cuatro, la suma vuelve a cero y sube el multiplicador permanente hasta ×4. Se pagan grupos de siete o más.",
+    "difference": "Ascenso gradual en lugar de los modos políticos del original.",
+    "test": "Seguir el avance casilla por casilla y comprobar el reinicio al ocupar cuatro."
+  }
+]

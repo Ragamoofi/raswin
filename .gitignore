@@ -1,0 +1,10 @@
+/web/
+/index.html
+/RasWin.html
+/RasWin-Vertice.html
+/.vertice-qa-*/
+/.claude/
+/Rayo-previo-*.zip
+node_modules/
+.env
+.env.*

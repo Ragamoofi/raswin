@@ -1,0 +1,233 @@
+[
+  {
+    "id": 0,
+    "goal": "Junta soles pegajosos con multiplicador",
+    "bonus": "Soles pegajosos: 8 giros gratis automáticos. En los rodillos 2, 3 y 4 caen comodines WILD con ×2 o ×3 que se quedan fijos hasta el final del bono. Si varios WILD están en la misma línea, sus multiplicadores se suman. Al terminar, lo ganado se multiplica por el multiplicador de bono.",
+    "test": "Comprobar que los comodines se quedan o se mueven como dice el bono y que los giros corren solos.",
+    "theme": "amanecer"
+  },
+  {
+    "id": 1,
+    "goal": "Combina ingredientes y provoca una reacción",
+    "bonus": "Elige un ingrediente. Sus copias se convierten en pociones. Conservas el premio inicial y se suma solo la mejora. Si se forma un grupo de al menos seis pociones se vacían los grupos premiados y se evalúa una segunda caída una sola vez.",
+    "test": "Crear un grupo de seis y verificar que la segunda caída no se repite.",
+    "theme": "vórtice"
+  },
+  {
+    "id": 2,
+    "goal": "Dos llaves y una calavera oculta",
+    "bonus": "Abre hasta dos de cinco cofres con valores 0, 1, 2, 3 y 5 sin reemplazo. La calavera termina la búsqueda y conserva el botín previo. Los valores ya están colocados al elegir.",
+    "test": "Abrir una calavera en la segunda elección y conservar el primer cofre.",
+    "theme": "oleaje"
+  },
+  {
+    "id": 3,
+    "goal": "Encadena explosiones de chocolate",
+    "bonus": "Primero se liquida la cascada de entrada sin multiplicador. Después hay ocho giros manuales. Las tandas de cada giro pagan desde ×2 hasta ×9 y vuelven a ×2 al iniciar otro giro. Máximo ocho tandas por giro.",
+    "test": "Contar ocho pulsaciones después de la cascada de entrada.",
+    "theme": "estallido"
+  },
+  {
+    "id": 4,
+    "goal": "Despierta columnas de jade que se quedan",
+    "bonus": "Columnas de jade: 6 giros gratis automáticos. El primer giro trae una columna entera de comodín en los rodillos 2, 3 o 4, y en cada giro otro dragón puede despertar y convertir su columna en comodín. Las columnas de jade se quedan hasta el final. Lo ganado se multiplica por el multiplicador de bono.",
+    "test": "Comprobar que los comodines se quedan o se mueven como dice el bono y que los giros corren solos.",
+    "theme": "llamarada"
+  },
+  {
+    "id": 5,
+    "goal": "Selecciona una reliquia del templo",
+    "bonus": "Elige una reliquia. Cada columna donde aparece se rellena de ese símbolo. Cada columna completa paga 5× antes del ajuste por símbolo. Solo se bonifica la diferencia positiva frente al tablero inicial.",
+    "test": "Elegir una reliquia presente en varias columnas y comprobar cada expansión.",
+    "theme": "obelisco"
+  },
+  {
+    "id": 6,
+    "goal": "Cruza dos fallas para encontrar oro",
+    "bonus": "Elige una fila y una columna. Se excava primero la fila y luego las otras cinco posiciones de la columna. Cada una de las once casillas tiene una posibilidad entre tres de añadir 1×.",
+    "test": "Comprobar que la intersección se abre una sola vez.",
+    "theme": "fractura"
+  },
+  {
+    "id": 7,
+    "goal": "Completa la manada antes de perder el hielo",
+    "bonus": "Las huellas quedan fijas. Cada hueco tiene probabilidad 1/26 de sumar otra por intento manual. Una aparición reinicia tres intentos. Se paga al final 0,5× por huella y 20× adicionales si se llenan las veinte posiciones.",
+    "test": "Comprobar que solo los huecos cambian y que tres fallos consecutivos cierran el bono.",
+    "theme": "escarcha"
+  },
+  {
+    "id": 8,
+    "goal": "Baja un rodillo o conserva la combinación",
+    "bonus": "Elige uno de los tres rodillos y desplázalo una posición hacia abajo con retorno circular, o conserva el tablero. Se protege la ganancia inicial y se premia la mejora de líneas.",
+    "test": "Desplazar una columna ganadora y comprobar que el resultado no disminuye.",
+    "theme": "neón"
+  },
+  {
+    "id": 9,
+    "goal": "Alinea las lunas en ocho direcciones",
+    "bonus": "El centro se convierte en luna. Rota el anillo interior 45° o 90° en ambos sentidos o mantenlo. Cada nuevo rayo válido aporta 4× al cálculo. Solo se premia la mejora neta.",
+    "test": "Rotar 90° y comprobar el desplazamiento de dos casillas del anillo.",
+    "theme": "órbita"
+  },
+  {
+    "id": 10,
+    "goal": "Elige un túnel o retira el oro",
+    "bonus": "Comienzas con 1×. En cada nivel hay una roca entre tres túneles. Retirarte conserva el extra. Un acierto lo duplica hasta 8× en tres niveles. Una roca borra solo el extra.",
+    "test": "Retirarse en el primer nivel y comprobar que se cobra 1× adicional antes del factor.",
+    "theme": "derrumbre"
+  },
+  {
+    "id": 11,
+    "goal": "Sigue la línea de fuego por el tablero",
+    "bonus": "Línea de fuego: 8 giros gratis automáticos. Una fila completa de comodín baja un paso en cada giro, de arriba hacia abajo, y después una columna completa de comodín cruza el tablero de izquierda a derecha. Lo ganado se multiplica por el multiplicador de bono.",
+    "test": "Comprobar que los comodines se quedan o se mueven como dice el bono y que los giros corren solos.",
+    "theme": "brasa"
+  },
+  {
+    "id": 16,
+    "goal": "Administra el aire durante la inmersión",
+    "bonus": "",
+    "test": "Agotar tres burbujas o llegar a cinco niveles. Revisar que el aire recuperado solo compensa la inmersión actual.",
+    "theme": "burbuja"
+  },
+  {
+    "id": 17,
+    "goal": "Sigue a los lobos errantes",
+    "bonus": "Lobos errantes: 8 giros gratis automáticos. Los lobos WILD entran por la última columna y avanzan una columna a la izquierda en cada giro hasta salir del tablero. El primer giro trae un lobo seguro. Lo ganado se multiplica por el multiplicador de bono.",
+    "test": "Comprobar que los comodines se quedan o se mueven como dice el bono y que los giros corren solos.",
+    "theme": "acero"
+  },
+  {
+    "id": 18,
+    "goal": "La aguja gira y frena sola al azar",
+    "bonus": "",
+    "test": "Verificar los límites de la zona dorada de 55° a menos de 105° y turquesa de 25° a menos de 135° fuera del dorado.",
+    "theme": "péndulo"
+  },
+  {
+    "id": 19,
+    "goal": "La luz recorre cuatro paneles y frena al azar",
+    "bonus": "",
+    "test": "Ganar las tres rondas suma 7×. Fallar durante la segunda conserva 1×.",
+    "theme": "pulso"
+  },
+  {
+    "id": 20,
+    "goal": "Acumula brasas entre renacimientos",
+    "bonus": "Seis giros manuales. Solo se recogen las brasas del tablero final si hubo premio. Se suman a la energía y multiplican el subtotal desde ese mismo giro. La energía se conserva durante el bono. En la partida natural los giros restantes se guardan en la cartera local.",
+    "test": "Obtener brasas en una caída sin pago y verificar que la energía no cambia.",
+    "theme": "ceniza"
+  },
+  {
+    "id": 21,
+    "goal": "Elige veneno o ruptura",
+    "bonus": "",
+    "test": "Probar los dos poderes tras retirar trece piezas. La cruz incluye su centro una sola vez.",
+    "theme": "veneno"
+  },
+  {
+    "id": 22,
+    "goal": "Duplica las vías de un rodillo",
+    "bonus": "",
+    "test": "Elegir una columna cruzada por una ruta. Si ninguna paga, verificar que el segundo giro conserva las tres piezas duplicadas sin permitir otro intento.",
+    "theme": "garra"
+  },
+  {
+    "id": 23,
+    "goal": "Cambia la polaridad del campo",
+    "bonus": "",
+    "test": "Probar dos baterías alineadas. Solo cuentan las que se movieron y quedaron junto a un imán.",
+    "theme": "inducción"
+  },
+  {
+    "id": 24,
+    "goal": "Traza un vuelo entre libros y lunas",
+    "bonus": "",
+    "test": "Cruzar el borde y comprobar que una luna duplica únicamente los libros posteriores.",
+    "theme": "pluma"
+  },
+  {
+    "id": 25,
+    "goal": "Navega entre olas y faros",
+    "bonus": "",
+    "test": "Comprobar que el barco no salta filas y que una ola no deja el acumulado en negativo.",
+    "theme": "marea"
+  },
+  {
+    "id": 26,
+    "goal": "Tres golpes de forja decididos por el azar",
+    "bonus": "",
+    "test": "Acertar tres golpes paga 6× y dos pagan 2× antes del factor.",
+    "theme": "forja"
+  },
+  {
+    "id": 27,
+    "goal": "Cinco compases decididos por el azar",
+    "bonus": "",
+    "test": "Cinco pulsaciones con error máximo del 14 % del ciclo desde el punto medio pagan 5,5× antes del factor.",
+    "theme": "vinilo"
+  },
+  {
+    "id": 28,
+    "goal": "Busca flores que aún tengan néctar",
+    "bonus": "Hasta tres vuelos. Si no hay abejas aparece una en el centro. Elige una distinta en cada turno. Cada flor vecina ortogonal sin recoger añade 0,5×, se consume y no se vuelve a contar. Termina al agotar abejas o vuelos.",
+    "test": "Elegir dos abejas junto a una misma flor y verificar un solo cobro.",
+    "theme": "polen"
+  },
+  {
+    "id": 29,
+    "goal": "Fija monedas y reúne el tesoro",
+    "bonus": "",
+    "test": "Comprobar que cada moneda nueva reinicia los intentos y que llenar el tablero paga el premio adicional una vez.",
+    "theme": "moneda"
+  },
+  {
+    "id": 30,
+    "goal": "Haz crecer el multiplicador de bambú",
+    "bonus": "",
+    "test": "Comprobar que cada WILD eleva el multiplicador y las pagodas conceden cinco giros extra.",
+    "theme": "bambú"
+  },
+  {
+    "id": 31,
+    "goal": "Combina bombas después de la cascada",
+    "bonus": "",
+    "test": "Terminar una cadena con bombas y comprobar el multiplicador en el siguiente giro.",
+    "theme": "cristal"
+  },
+  {
+    "id": 32,
+    "goal": "Lanza la red cuando aparezca el pescador",
+    "bonus": "",
+    "test": "Al cuarto pescador verificar el aumento de nivel y diez giros nuevos. Sin pescador los peces no se cobran.",
+    "theme": "red"
+  },
+  {
+    "id": 33,
+    "goal": "Conecta rodillos de altura variable",
+    "bonus": "",
+    "test": "Verificar alturas de dos a siete y que el multiplicador de cascada no supera ×20.",
+    "theme": "templo"
+  },
+  {
+    "id": 34,
+    "goal": "Vuelve a ganar sobre casillas marcadas",
+    "bonus": "",
+    "test": "Ganar dos veces en una posición y comprobar que su marca se duplica y persiste.",
+    "theme": "luna"
+  },
+  {
+    "id": 35,
+    "goal": "Elige qué duelo ensayar en práctica",
+    "bonus": "",
+    "test": "Probar los tres modos. En el tercero revisar seis giros de acumulación y tres de duelo final.",
+    "theme": "duelo"
+  },
+  {
+    "id": 36,
+    "goal": "Prueba la rueda, los cofres o los giros",
+    "bonus": "",
+    "test": "Comprobar los tres desenlaces. Las tres elecciones de cofre revelan los importes ya sorteados.",
+    "theme": "rueda"
+  }
+]

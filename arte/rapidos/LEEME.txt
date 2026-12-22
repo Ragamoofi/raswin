@@ -1,0 +1,1 @@
+Portadas de los juegos rápidos: aviator.png, gallina.png, minas.png, plinko.png, crazytime.png (ver ARTE_GPT_CRAZYTIME.md)

@@ -1,0 +1,2309 @@
+[
+  {
+    "id": 2,
+    "name": "Pirata del Caribe",
+    "variant": 0,
+    "opening": "Activación · 3 o más llaves en cualquier lugar.",
+    "trigger": "3 o más llaves en cualquier lugar.",
+    "rules": "Abre hasta dos de cinco cofres con valores 0, 1, 2, 3 y 5 sin reemplazo. La calavera termina la búsqueda y conserva el botín previo. Los valores ya están colocados al elegir.",
+    "message": "Práctica terminada · premio simulado $320 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Cofre I"
+    ],
+    "prize": "$320",
+    "balance": 0
+  },
+  {
+    "id": 1,
+    "name": "Hechizo Violeta",
+    "variant": 0,
+    "opening": "Activación · 4 o más pociones en cualquier lugar.",
+    "trigger": "4 o más pociones en cualquier lugar.",
+    "rules": "Elige un ingrediente. Sus copias se convierten en pociones. Conservas el premio inicial y se suma solo la mejora. Si se forma un grupo de al menos seis pociones se vacían los grupos premiados y se evalúa una segunda caída una sola vez.",
+    "message": "Práctica terminada · premio simulado $49.800 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$49.800",
+    "balance": 0
+  },
+  {
+    "id": 0,
+    "name": "Rey Solar",
+    "variant": 0,
+    "opening": "Activación · 3 o más soles ☀ en cualquier lugar del tablero.",
+    "trigger": "3 o más soles ☀ en cualquier lugar del tablero.",
+    "rules": "Soles pegajosos: 8 giros gratis automáticos. En los rodillos 2, 3 y 4 caen comodines WILD con ×2 o ×3 que se quedan fijos hasta el final del bono. Si varios WILD están en la misma línea, sus multiplicadores se suman. Al terminar, lo ganado se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $21.607 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$21.607",
+    "balance": 0
+  },
+  {
+    "id": 3,
+    "name": "Dulce Explosión",
+    "variant": 0,
+    "opening": "Activación · 6 o más bombas de chocolate al inicio del giro.",
+    "trigger": "6 o más bombas de chocolate al inicio del giro.",
+    "rules": "Primero se liquida la cascada de entrada sin multiplicador. Después hay ocho giros gratis. Si en un giro del bono salen cinco o más chocolates, ganas 2 giros extra (3 con seis o más), hasta 20 giros en total. Al terminar las cascadas de cada giro pueden caer bombas multiplicadoras de ×2 a ×100: si el giro tuvo premio, sus valores se suman y multiplican lo ganado en ese giro. Máximo ocho tandas por giro.",
+    "message": "Práctica terminada · premio simulado $65.908 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$65.908",
+    "balance": 0
+  },
+  {
+    "id": 4,
+    "name": "Dragón Imperial",
+    "variant": 0,
+    "opening": "Activación · 4 o más dragones en cualquier lugar.",
+    "trigger": "4 o más dragones en cualquier lugar.",
+    "rules": "Columnas de jade: 6 giros gratis automáticos. El primer giro trae una columna entera de comodín en los rodillos 2, 3 o 4, y en cada giro otro dragón puede despertar y convertir su columna en comodín. Las columnas de jade se quedan hasta el final. Lo ganado se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $62.866 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$62.866",
+    "balance": 0
+  },
+  {
+    "id": 2,
+    "name": "Pirata del Caribe",
+    "variant": 1,
+    "opening": "Activación · 3 o más llaves en cualquier lugar.",
+    "trigger": "3 o más llaves en cualquier lugar.",
+    "rules": "Abre hasta dos de cinco cofres con valores 0, 1, 2, 3 y 5 sin reemplazo. La calavera termina la búsqueda y conserva el botín previo. Los valores ya están colocados al elegir.",
+    "message": "Práctica terminada · premio simulado $26.620 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Cofre II",
+      "Cofre III"
+    ],
+    "prize": "$26.620",
+    "balance": 0
+  },
+  {
+    "id": 7,
+    "name": "Lobo Boreal",
+    "variant": 0,
+    "opening": "Activación · 4 o más huellas en cualquier lugar.",
+    "trigger": "4 o más huellas en cualquier lugar.",
+    "rules": "Las huellas se congelan y tienes 3 intentos. Cada huella nueva reinicia los intentos y trae su multiplicador (arriba a la derecha de cada una). La suma total se ve a la derecha.",
+    "message": "Práctica terminada · premio simulado $65.960 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$65.960",
+    "balance": 0
+  },
+  {
+    "id": 5,
+    "name": "Oro de Anubis",
+    "variant": 0,
+    "opening": "Activación · 3 o más pirámides en cualquier lugar.",
+    "trigger": "3 o más pirámides en cualquier lugar.",
+    "rules": "Elige una reliquia. Cada columna donde aparece se rellena de ese símbolo. Cada columna completa paga 5× antes del ajuste por símbolo. Solo se bonifica la diferencia positiva frente al tablero inicial.",
+    "message": "Práctica terminada · premio simulado $16.799 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$16.799",
+    "balance": 0
+  },
+  {
+    "id": 6,
+    "name": "Selva Sagrada",
+    "variant": 0,
+    "opening": "Activación · Un bloque de 2×2 completo de tótems.",
+    "trigger": "Un bloque de 2×2 completo de tótems.",
+    "rules": "Elige una fila y una columna. Se excava primero la fila y luego las otras cinco posiciones de la columna. Cada una de las once casillas tiene una posibilidad entre tres de añadir 1×.",
+    "message": "Práctica terminada · premio simulado $19.760 · saldo sin cambios",
+    "options": 6,
+    "choices": [
+      "↔ 1",
+      "↕ 1"
+    ],
+    "prize": "$19.760",
+    "balance": 0
+  },
+  {
+    "id": 8,
+    "name": "Siete Neón",
+    "variant": 0,
+    "opening": "Activación · 2 o más sietes 7 en cualquier lugar.",
+    "trigger": "2 o más sietes 7 en cualquier lugar.",
+    "rules": "El tablero se oculta. Elige un rodillo para bajarlo un puesto o conserva la jugada, y luego se cobra.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Rodillo 1"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 2,
+    "name": "Pirata del Caribe",
+    "variant": 2,
+    "opening": "Activación · 3 o más llaves en cualquier lugar.",
+    "trigger": "3 o más llaves en cualquier lugar.",
+    "rules": "Abre hasta dos de cinco cofres con valores 0, 1, 2, 3 y 5 sin reemplazo. La calavera termina la búsqueda y conserva el botín previo. Los valores ya están colocados al elegir.",
+    "message": "Práctica terminada · premio simulado $9.500 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Cofre III",
+      "Cofre IV"
+    ],
+    "prize": "$9.500",
+    "balance": 0
+  },
+  {
+    "id": 10,
+    "name": "Fiebre del Oeste",
+    "variant": 0,
+    "opening": "Activación · 5 o más bolsas de oro 💰 en cualquier lugar.",
+    "trigger": "5 o más bolsas de oro 💰 en cualquier lugar.",
+    "rules": "Tres galerías. En cada una elige uno de tres túneles: oro duplica tu extra, roca lo pierde. Puedes cobrar cuando quieras.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Túnel A",
+      "Túnel A",
+      "Túnel A"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 9,
+    "name": "Órbita Lunar",
+    "variant": 0,
+    "opening": "Activación · 5 o más estrellas en cualquier lugar.",
+    "trigger": "5 o más estrellas en cualquier lugar.",
+    "rules": "El anillo de 8 casillas se oculta. Elige a ciegas cuánto gira; si quedan tres lunas en línea con el centro, pagan 4× cada línea.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "↶ 90°"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 8,
+    "name": "Siete Neón",
+    "variant": 1,
+    "opening": "Activación · 2 o más sietes 7 en cualquier lugar.",
+    "trigger": "2 o más sietes 7 en cualquier lugar.",
+    "rules": "El tablero se oculta. Elige un rodillo para bajarlo un puesto o conserva la jugada, y luego se cobra.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Rodillo 2"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 10,
+    "name": "Fiebre del Oeste",
+    "variant": 1,
+    "opening": "Activación · 5 o más bolsas de oro 💰 en cualquier lugar.",
+    "trigger": "5 o más bolsas de oro 💰 en cualquier lugar.",
+    "rules": "Tres galerías. En cada una elige uno de tres túneles: oro duplica tu extra, roca lo pierde. Puedes cobrar cuando quieras.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Túnel B"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 6,
+    "name": "Selva Sagrada",
+    "variant": 1,
+    "opening": "Activación · Un bloque de 2×2 completo de tótems.",
+    "trigger": "Un bloque de 2×2 completo de tótems.",
+    "rules": "Elige una fila y una columna. Se excava primero la fila y luego las otras cinco posiciones de la columna. Cada una de las once casillas tiene una posibilidad entre tres de añadir 1×.",
+    "message": "Práctica terminada · premio simulado $24.550 · saldo sin cambios",
+    "options": 6,
+    "choices": [
+      "↔ 2",
+      "↕ 2"
+    ],
+    "prize": "$24.550",
+    "balance": 0
+  },
+  {
+    "id": 10,
+    "name": "Fiebre del Oeste",
+    "variant": 2,
+    "opening": "Activación · 5 o más bolsas de oro 💰 en cualquier lugar.",
+    "trigger": "5 o más bolsas de oro 💰 en cualquier lugar.",
+    "rules": "Tres galerías. En cada una elige uno de tres túneles: oro duplica tu extra, roca lo pierde. Puedes cobrar cuando quieras.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Túnel C"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 2,
+    "name": "Pirata del Caribe",
+    "variant": 3,
+    "opening": "Activación · 3 o más llaves en cualquier lugar.",
+    "trigger": "3 o más llaves en cualquier lugar.",
+    "rules": "Abre hasta dos de cinco cofres con valores 0, 1, 2, 3 y 5 sin reemplazo. La calavera termina la búsqueda y conserva el botín previo. Los valores ya están colocados al elegir.",
+    "message": "Práctica terminada · premio simulado $67.200 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Cofre IV",
+      "Cofre V"
+    ],
+    "prize": "$67.200",
+    "balance": 0
+  },
+  {
+    "id": 8,
+    "name": "Siete Neón",
+    "variant": 2,
+    "opening": "Activación · 2 o más sietes 7 en cualquier lugar.",
+    "trigger": "2 o más sietes 7 en cualquier lugar.",
+    "rules": "El tablero se oculta. Elige un rodillo para bajarlo un puesto o conserva la jugada, y luego se cobra.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Rodillo 3"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 9,
+    "name": "Órbita Lunar",
+    "variant": 1,
+    "opening": "Activación · 5 o más estrellas en cualquier lugar.",
+    "trigger": "5 o más estrellas en cualquier lugar.",
+    "rules": "El anillo de 8 casillas se oculta. Elige a ciegas cuánto gira; si quedan tres lunas en línea con el centro, pagan 4× cada línea.",
+    "message": "Práctica terminada · premio simulado $72.000 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "↶ 45°"
+    ],
+    "prize": "$72.000",
+    "balance": 0
+  },
+  {
+    "id": 8,
+    "name": "Siete Neón",
+    "variant": 3,
+    "opening": "Activación · 2 o más sietes 7 en cualquier lugar.",
+    "trigger": "2 o más sietes 7 en cualquier lugar.",
+    "rules": "El tablero se oculta. Elige un rodillo para bajarlo un puesto o conserva la jugada, y luego se cobra.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Conservar"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 2,
+    "name": "Pirata del Caribe",
+    "variant": 4,
+    "opening": "Activación · 3 o más llaves en cualquier lugar.",
+    "trigger": "3 o más llaves en cualquier lugar.",
+    "rules": "Abre hasta dos de cinco cofres con valores 0, 1, 2, 3 y 5 sin reemplazo. La calavera termina la búsqueda y conserva el botín previo. Los valores ya están colocados al elegir.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Cofre V"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 6,
+    "name": "Selva Sagrada",
+    "variant": 2,
+    "opening": "Activación · Un bloque de 2×2 completo de tótems.",
+    "trigger": "Un bloque de 2×2 completo de tótems.",
+    "rules": "Elige una fila y una columna. Se excava primero la fila y luego las otras cinco posiciones de la columna. Cada una de las once casillas tiene una posibilidad entre tres de añadir 1×.",
+    "message": "Práctica terminada · premio simulado $19.322 · saldo sin cambios",
+    "options": 6,
+    "choices": [
+      "↔ 3",
+      "↕ 3"
+    ],
+    "prize": "$19.322",
+    "balance": 0
+  },
+  {
+    "id": 10,
+    "name": "Fiebre del Oeste",
+    "variant": 3,
+    "opening": "Activación · 5 o más bolsas de oro 💰 en cualquier lugar.",
+    "trigger": "5 o más bolsas de oro 💰 en cualquier lugar.",
+    "rules": "Tres galerías. En cada una elige uno de tres túneles: oro duplica tu extra, roca lo pierde. Puedes cobrar cuando quieras.",
+    "message": "Práctica terminada · premio simulado $13.000 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Cobrar 1×"
+    ],
+    "prize": "$13.000",
+    "balance": 0
+  },
+  {
+    "id": 16,
+    "name": "Abismo de Perlas",
+    "variant": 0,
+    "opening": "Activación · 4 o más pulpos en cualquier lugar.",
+    "trigger": "4 o más pulpos en cualquier lugar.",
+    "rules": "Inmersión de hasta 5 profundidades con 3 burbujas de aire. Cada inmersión consume una y eliges entre 3 conchas: pueden dar 0,5×, 1×, 2× o una burbuja que repone aire. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $28.560 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Izquierda",
+      "Izquierda",
+      "Izquierda"
+    ],
+    "prize": "$28.560",
+    "balance": 0
+  },
+  {
+    "id": 11,
+    "name": "Cerezas de Fuego",
+    "variant": 0,
+    "opening": "Activación · 4 llamas, una en cada rodillo.",
+    "trigger": "4 llamas, una en cada rodillo.",
+    "rules": "8 giros gratis. En cada giro cae una fila o una columna comodín al azar (a veces dos). A veces caen premios ×2 a ×50: si el giro paga, se multiplica por la suma de los premios que cayeron.",
+    "message": "Práctica terminada · premio simulado $7.767 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$7.767",
+    "balance": 0
+  },
+  {
+    "id": 9,
+    "name": "Órbita Lunar",
+    "variant": 2,
+    "opening": "Activación · 5 o más estrellas en cualquier lugar.",
+    "trigger": "5 o más estrellas en cualquier lugar.",
+    "rules": "El anillo de 8 casillas se oculta. Elige a ciegas cuánto gira; si quedan tres lunas en línea con el centro, pagan 4× cada línea.",
+    "message": "Práctica terminada · premio simulado $72.000 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Mantener"
+    ],
+    "prize": "$72.000",
+    "balance": 0
+  },
+  {
+    "id": 6,
+    "name": "Selva Sagrada",
+    "variant": 3,
+    "opening": "Activación · Un bloque de 2×2 completo de tótems.",
+    "trigger": "Un bloque de 2×2 completo de tótems.",
+    "rules": "Elige una fila y una columna. Se excava primero la fila y luego las otras cinco posiciones de la columna. Cada una de las once casillas tiene una posibilidad entre tres de añadir 1×.",
+    "message": "Práctica terminada · premio simulado $23.529 · saldo sin cambios",
+    "options": 6,
+    "choices": [
+      "↔ 4",
+      "↕ 4"
+    ],
+    "prize": "$23.529",
+    "balance": 0
+  },
+  {
+    "id": 16,
+    "name": "Abismo de Perlas",
+    "variant": 1,
+    "opening": "Activación · 4 o más pulpos en cualquier lugar.",
+    "trigger": "4 o más pulpos en cualquier lugar.",
+    "rules": "Inmersión de hasta 5 profundidades con 3 burbujas de aire. Cada inmersión consume una y eliges entre 3 conchas: pueden dar 0,5×, 1×, 2× o una burbuja que repone aire. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $32.199 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Centro",
+      "Centro",
+      "Centro",
+      "Centro"
+    ],
+    "prize": "$32.199",
+    "balance": 0
+  },
+  {
+    "id": 17,
+    "name": "Furia del Fiordo",
+    "variant": 0,
+    "opening": "Activación · 4 o más runas en cualquier lugar.",
+    "trigger": "4 o más runas en cualquier lugar.",
+    "rules": "Lobos errantes: 8 giros gratis automáticos. Los lobos WILD entran por la última columna y avanzan una columna a la izquierda en cada giro hasta salir del tablero. El primer giro trae un lobo seguro. Lo ganado se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $20.773 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$20.773",
+    "balance": 0
+  },
+  {
+    "id": 18,
+    "name": "La Hora Dorada",
+    "variant": 0,
+    "opening": "Activación · 3 o más relojes en cualquier lugar.",
+    "trigger": "3 o más relojes en cualquier lugar.",
+    "rules": "La aguja gira 3 veces y frena sola al azar. La zona dorada paga 2× y la turquesa 1×. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $15.400 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$15.400",
+    "balance": 0
+  },
+  {
+    "id": 6,
+    "name": "Selva Sagrada",
+    "variant": 4,
+    "opening": "Activación · Un bloque de 2×2 completo de tótems.",
+    "trigger": "Un bloque de 2×2 completo de tótems.",
+    "rules": "Elige una fila y una columna. Se excava primero la fila y luego las otras cinco posiciones de la columna. Cada una de las once casillas tiene una posibilidad entre tres de añadir 1×.",
+    "message": "Práctica terminada · premio simulado $30.880 · saldo sin cambios",
+    "options": 6,
+    "choices": [
+      "↔ 5",
+      "↕ 5"
+    ],
+    "prize": "$30.880",
+    "balance": 0
+  },
+  {
+    "id": 9,
+    "name": "Órbita Lunar",
+    "variant": 3,
+    "opening": "Activación · 5 o más estrellas en cualquier lugar.",
+    "trigger": "5 o más estrellas en cualquier lugar.",
+    "rules": "El anillo de 8 casillas se oculta. Elige a ciegas cuánto gira; si quedan tres lunas en línea con el centro, pagan 4× cada línea.",
+    "message": "Práctica terminada · premio simulado $144.000 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "↷ 45°"
+    ],
+    "prize": "$144.000",
+    "balance": 0
+  },
+  {
+    "id": 19,
+    "name": "Pulso Arcade",
+    "variant": 0,
+    "opening": "Activación · 3 o más mandos en cualquier lugar.",
+    "trigger": "3 o más mandos en cualquier lugar.",
+    "rules": "Circuito de neón: en cada ronda la luz recorre los cuatro paneles y se detiene al azar. Si no cae en CORTE, las rondas pagan 1×, 2× y 4×; si cae en CORTE, conservas lo ganado. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $38.700 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$38.700",
+    "balance": 0
+  },
+  {
+    "id": 16,
+    "name": "Abismo de Perlas",
+    "variant": 2,
+    "opening": "Activación · 4 o más pulpos en cualquier lugar.",
+    "trigger": "4 o más pulpos en cualquier lugar.",
+    "rules": "Inmersión de hasta 5 profundidades con 3 burbujas de aire. Cada inmersión consume una y eliges entre 3 conchas: pueden dar 0,5×, 1×, 2× o una burbuja que repone aire. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $36.800 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Derecha",
+      "Derecha",
+      "Derecha"
+    ],
+    "prize": "$36.800",
+    "balance": 0
+  },
+  {
+    "id": 6,
+    "name": "Selva Sagrada",
+    "variant": 5,
+    "opening": "Activación · Un bloque de 2×2 completo de tótems.",
+    "trigger": "Un bloque de 2×2 completo de tótems.",
+    "rules": "Elige una fila y una columna. Se excava primero la fila y luego las otras cinco posiciones de la columna. Cada una de las once casillas tiene una posibilidad entre tres de añadir 1×.",
+    "message": "Práctica terminada · premio simulado $30.005 · saldo sin cambios",
+    "options": 6,
+    "choices": [
+      "↔ 6",
+      "↕ 6"
+    ],
+    "prize": "$30.005",
+    "balance": 0
+  },
+  {
+    "id": 20,
+    "name": "Fénix de Obsidiana",
+    "variant": 0,
+    "opening": "Activación · 3 o más sellos solares ✺ al final del giro base.",
+    "trigger": "3 o más sellos solares ✺ al final del giro base.",
+    "rules": "Seis giros manuales. Solo se recogen las brasas del tablero final si hubo premio. Se suman a la energía y multiplican el subtotal desde ese mismo giro. La energía se conserva durante el bono. En la partida natural los giros restantes se guardan en la cartera local.",
+    "message": "Práctica terminada · premio simulado $127.806 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$127.806",
+    "balance": 0
+  },
+  {
+    "id": 21,
+    "name": "Reina de Jade",
+    "variant": 0,
+    "opening": "Activación · Eliminar 13 o más piezas entre todas las caídas del giro.",
+    "trigger": "Eliminar 13 o más piezas entre todas las caídas del giro.",
+    "rules": "La máquina sortea el veneno de la reina: transformar un símbolo en cobras o romper una cruz del tablero (0,5× por cobra en la cruz). Después el tablero se evalúa una última vez. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $7.100 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$7.100",
+    "balance": 0
+  },
+  {
+    "id": 22,
+    "name": "Garras de Bengala",
+    "variant": 0,
+    "opening": "Activación · 2 o más garras en cualquier lugar.",
+    "trigger": "2 o más garras en cualquier lugar.",
+    "rules": "La máquina sortea un rodillo y sus símbolos se duplican, lo que suma más rutas posibles. Lo que paga el tablero duplicado se multiplica por el multiplicador de bono. Si no hay rutas ganadoras se bloquea el rodillo elegido. Pulsa Girar para volver a sortear los otros cuatro una sola vez, sin costo.",
+    "message": "Práctica terminada · premio simulado $376.199 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$376.199",
+    "balance": 0
+  },
+  {
+    "id": 24,
+    "name": "Cuervo Astral",
+    "variant": 0,
+    "opening": "Activación · 3 o más cuervos en cualquier lugar.",
+    "trigger": "3 o más cuervos en cualquier lugar.",
+    "rules": "El cuervo que elijas vuela 4 pasos por una ruta sorteada (fila, columna o diagonal). Cada libro que descubre suma 1× y cada luna duplica el valor de los libros siguientes. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 9,
+    "name": "Órbita Lunar",
+    "variant": 4,
+    "opening": "Activación · 5 o más estrellas en cualquier lugar.",
+    "trigger": "5 o más estrellas en cualquier lugar.",
+    "rules": "El anillo de 8 casillas se oculta. Elige a ciegas cuánto gira; si quedan tres lunas en línea con el centro, pagan 4× cada línea.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "↷ 90°"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 25,
+    "name": "Faro de Tormentas",
+    "variant": 0,
+    "opening": "Activación · 3 o más brújulas en cualquier lugar.",
+    "trigger": "3 o más brújulas en cualquier lugar.",
+    "rules": "Conduces un barco desde el borde izquierdo y en cada etapa se sortea una de las filas vecinas. Un ancla suma 1×, el faro 2× y la ola resta 1× (sin dejar el viaje en negativo). Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 23,
+    "name": "Magnetrón",
+    "variant": 0,
+    "opening": "Activación · 3 o más imanes en cualquier lugar.",
+    "trigger": "3 o más imanes en cualquier lugar.",
+    "rules": "La máquina sortea la polaridad (horizontal o vertical) y las baterías se acercan a los imanes. Cada batería desplazada que quede tocando un imán suma 0,5×. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $28.500 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$28.500",
+    "balance": 0
+  },
+  {
+    "id": 26,
+    "name": "Toro de Acero",
+    "variant": 0,
+    "opening": "Activación · 3 o más lingotes en cualquier lugar.",
+    "trigger": "3 o más lingotes en cualquier lugar.",
+    "rules": "Tres golpes de forja: el martillo cae solo y el azar decide si acierta el centro. Cada acierto suma 1× y tres aciertos dan 3× extra. Se multiplica por el multiplicador de bono.",
+    "message": "Práctica terminada · premio simulado $19.814 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$19.814",
+    "balance": 0
+  },
+  {
+    "id": 28,
+    "name": "Reino de Miel",
+    "variant": 0,
+    "opening": "Activación · 5 o más panales en cualquier lugar.",
+    "trigger": "5 o más panales en cualquier lugar.",
+    "rules": "Hasta tres vuelos. Si no hay abejas aparece una en el centro. Elige una distinta en cada turno. Cada flor vecina ortogonal sin recoger añade 0,5×, se consume y no se vuelve a contar. Termina al agotar abejas o vuelos.",
+    "message": "Práctica terminada · premio simulado $70.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$70.000",
+    "balance": 0
+  },
+  {
+    "id": 27,
+    "name": "Disco Rosa",
+    "variant": 0,
+    "opening": "Activación · 3 o más discos de vinilo en cualquier lugar.",
+    "trigger": "3 o más discos de vinilo en cualquier lugar.",
+    "rules": "Cinco compases: el anillo se ajusta solo y el azar decide si coincide. Cada acierto da 0,5× y acertar los cinco suma 3×.",
+    "message": "Práctica terminada · premio simulado $27.849 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$27.849",
+    "balance": 0
+  },
+  {
+    "id": 30,
+    "name": "Panda Rojo",
+    "variant": 0,
+    "opening": "Activación · 3 o más pagodas en cualquier lugar.",
+    "trigger": "3 o más pagodas en cualquier lugar.",
+    "rules": "8 giros gratis (12 con 4 pagodas y 16 con 5). Cada comodín que aparece suma +1 a un multiplicador que se mantiene hasta el final y multiplica todas las ganancias. 3 pagodas durante el bono suman 5 giros más.",
+    "message": "Práctica terminada · premio simulado $21.525 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$21.525",
+    "balance": 0
+  },
+  {
+    "id": 29,
+    "name": "Gata Faraona",
+    "variant": 0,
+    "opening": "Activación · 6 o más monedas 🪙 en cualquier lugar del tablero.",
+    "trigger": "6 o más monedas 🪙 en cualquier lugar del tablero.",
+    "rules": "Las monedas iniciales se revelan sin gastar un intento. Cada hueco tiene un 8,8 % de probabilidad de recibir otra moneda por giro. Una moneda nueva restablece tres intentos. Al final se cobra la suma. Valores posibles de 1,25× a 250×, con Mini 25×, Minor 62,5× y Major 250×. Llenar las 15 posiciones suma 500×.",
+    "message": "Práctica terminada · premio simulado $53.450 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$53.450",
+    "balance": 0
+  },
+  {
+    "id": 31,
+    "name": "Rey de Cristal",
+    "variant": 0,
+    "opening": "Activación · 4 o más rayos ⚡ en el giro inicial.",
+    "trigger": "4 o más rayos ⚡ en el giro inicial.",
+    "rules": "10 giros gratis (12 con 5 rayos, 15 con 6). Las bombas 💣 que quedan al terminar una cadena ganadora se suman a un multiplicador permanente que multiplica el giro actual y los siguientes. 3 rayos durante el bono suman 5 giros.",
+    "message": "Práctica terminada · premio simulado $34.995 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$34.995",
+    "balance": 0
+  },
+  {
+    "id": 32,
+    "name": "Pato Pescador",
+    "variant": 0,
+    "opening": "Activación · Con 3 botes 🛶 (en cualquier lugar) se ganan 10 giros gratis; 4 botes dan 15 y 5 botes dan 20.",
+    "trigger": "Con 3 botes 🛶 (en cualquier lugar) se ganan 10 giros gratis; 4 botes dan 15 y 5 botes dan 20.",
+    "rules": "En los giros gratis caen muchos más peces y el pescador aparece más seguido. Cada pescador recoge el valor de todos los peces a la vista. Cada 4 pescadores recogidos en el bono suben el multiplicador de los peces (×2, ×3 y finalmente ×10) y regalan +10 giros. Otros 3 botes en un giro gratis suman +5 giros. El nivel nuevo se aplica desde el giro siguiente.",
+    "message": "Práctica terminada · premio simulado $131.652 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$131.652",
+    "balance": 0
+  },
+  {
+    "id": 35,
+    "name": "Duelo al Amanecer",
+    "variant": 0,
+    "opening": "Activación · 3, 4 o 5 o más estrellas ⭐ en cualquier lugar. Cuántas caigan decide qué bono juegas: 3 = Cofres pegajosos, 4 = Carretes expandidos, 5 = Duelo al amanecer.",
+    "trigger": "3, 4 o 5 o más estrellas ⭐ en cualquier lugar. Cuántas caigan decide qué bono juegas: 3 = Cofres pegajosos, 4 = Carretes expandidos, 5 = Duelo al amanecer.",
+    "rules": "3 estrellas · COFRES PEGAJOSOS: 8 giros donde cada comodín que cae se queda fijo hasta el final y sigue pagando. 4 estrellas · CARRETES EXPANDIDOS: 8 giros donde cada comodín llena todo su rodillo y le pone un multiplicador ×2, ×3 o ×5; si una línea usa varios, se multiplican entre sí. 5 estrellas · DUELO AL AMANECER: 6 giros en los que los comodines se acumulan y 3 giros de duelo final en los que cada comodín fijo lanza su propio multiplicador ×2, ×3 o ×5.",
+    "message": "Práctica terminada · premio simulado $8.549 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "WILD fijos"
+    ],
+    "prize": "$8.549",
+    "balance": 0
+  },
+  {
+    "id": 33,
+    "name": "Megatemplo",
+    "variant": 0,
+    "opening": "Activación · 4 máscaras 🗿 en cualquier lugar dan 8 giros gratis (+2 por cada máscara extra).",
+    "trigger": "4 máscaras 🗿 en cualquier lugar dan 8 giros gratis (+2 por cada máscara extra).",
+    "rules": "Los símbolos que pagan desaparecen y caen otros (cascada). En los giros gratis cada cascada sube un multiplicador (×1, ×2, ×3…) que NO se reinicia entre giros y llega hasta ×20. Con 3 máscaras en un giro gratis ganas +4 giros. Límite de 14 caídas por giro.",
+    "message": "Práctica terminada · premio simulado $15.396 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$15.396",
+    "balance": 0
+  },
+  {
+    "id": 34,
+    "name": "Luna Golosa",
+    "variant": 0,
+    "opening": "Activación · 3 estrellas 🌠 en el primer tablero dan 8 giros gratis (4 dan 10 y 5 dan 12).",
+    "trigger": "3 estrellas 🌠 en el primer tablero dan 8 giros gratis (4 dan 10 y 5 dan 12).",
+    "rules": "En los giros gratis las marcas NO se borran entre giros, así que los multiplicadores se acumulan en todo el bono. Más comodines caen en los giros gratis y 3 estrellas más dan +4 giros. Límite de 20 caídas por giro.",
+    "message": "Práctica terminada · premio simulado $37.050 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$37.050",
+    "balance": 0
+  },
+  {
+    "id": 37,
+    "name": "Distorsión",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Cada cuatro guitarras elevan el amplificador hasta ×5. Al subir, hasta dos guitarras son WILD. Si hay premio de líneas, las piezas ganadoras salvo esos WILD vuelven a sortearse una vez a ×1.",
+    "message": "Práctica terminada · premio simulado $16.488 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$16.488",
+    "balance": 0
+  },
+  {
+    "id": 35,
+    "name": "Duelo al Amanecer",
+    "variant": 1,
+    "opening": "Activación · 3, 4 o 5 o más estrellas ⭐ en cualquier lugar. Cuántas caigan decide qué bono juegas: 3 = Cofres pegajosos, 4 = Carretes expandidos, 5 = Duelo al amanecer.",
+    "trigger": "3, 4 o 5 o más estrellas ⭐ en cualquier lugar. Cuántas caigan decide qué bono juegas: 3 = Cofres pegajosos, 4 = Carretes expandidos, 5 = Duelo al amanecer.",
+    "rules": "3 estrellas · COFRES PEGAJOSOS: 8 giros donde cada comodín que cae se queda fijo hasta el final y sigue pagando. 4 estrellas · CARRETES EXPANDIDOS: 8 giros donde cada comodín llena todo su rodillo y le pone un multiplicador ×2, ×3 o ×5; si una línea usa varios, se multiplican entre sí. 5 estrellas · DUELO AL AMANECER: 6 giros en los que los comodines se acumulan y 3 giros de duelo final en los que cada comodín fijo lanza su propio multiplicador ×2, ×3 o ×5.",
+    "message": "Práctica terminada · premio simulado $82.800 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Expansión"
+    ],
+    "prize": "$82.800",
+    "balance": 0
+  },
+  {
+    "id": 38,
+    "name": "Cumbre Yeti",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige un borde. Una fila al azar recibe de dos a cinco símbolos de hielo desde ese lado. Se pagan vías. Una victoria o cinco hielos en el tablero aumentan un nivel para el giro siguiente, hasta nivel 4.",
+    "message": "Práctica terminada · premio simulado $40.274 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Izquierda",
+      "Izquierda",
+      "Izquierda",
+      "Izquierda",
+      "Izquierda",
+      "Izquierda"
+    ],
+    "prize": "$40.274",
+    "balance": 0
+  },
+  {
+    "id": 39,
+    "name": "Águila del Alba",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "7 giros iniciales. Siete o más iguales en cualquier posición. Sin anclas se coloca un WILD central. Solo los WILD ganadores se fijan. En su segunda victoria se extienden una casilla hacia arriba si está libre. Un crecimiento añade un giro por ronda de crecimiento, hasta diez giros totales.",
+    "message": "Práctica terminada · premio simulado $26.460 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$26.460",
+    "balance": 0
+  },
+  {
+    "id": 40,
+    "name": "Órbita Cero",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. La primera elección fija una columna WILD. Los cohetes externos pagan 0,5× y dan combustible. Con seis unidades, elegir un sector nuevo lo fija hasta el final. Máximo tres columnas. Se pagan líneas.",
+    "message": "Práctica terminada · premio simulado $23.136 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Sector 1",
+      "Sector 1",
+      "Sector 1",
+      "Sector 1",
+      "Sector 1",
+      "Sector 1"
+    ],
+    "prize": "$23.136",
+    "balance": 0
+  },
+  {
+    "id": 35,
+    "name": "Duelo al Amanecer",
+    "variant": 2,
+    "opening": "Activación · 3, 4 o 5 o más estrellas ⭐ en cualquier lugar. Cuántas caigan decide qué bono juegas: 3 = Cofres pegajosos, 4 = Carretes expandidos, 5 = Duelo al amanecer.",
+    "trigger": "3, 4 o 5 o más estrellas ⭐ en cualquier lugar. Cuántas caigan decide qué bono juegas: 3 = Cofres pegajosos, 4 = Carretes expandidos, 5 = Duelo al amanecer.",
+    "rules": "3 estrellas · COFRES PEGAJOSOS: 8 giros donde cada comodín que cae se queda fijo hasta el final y sigue pagando. 4 estrellas · CARRETES EXPANDIDOS: 8 giros donde cada comodín llena todo su rodillo y le pone un multiplicador ×2, ×3 o ×5; si una línea usa varios, se multiplican entre sí. 5 estrellas · DUELO AL AMANECER: 6 giros en los que los comodines se acumulan y 3 giros de duelo final en los que cada comodín fijo lanza su propio multiplicador ×2, ×3 o ×5.",
+    "message": "Práctica terminada · premio simulado $42.000 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Duelo final"
+    ],
+    "prize": "$42.000",
+    "balance": 0
+  },
+  {
+    "id": 38,
+    "name": "Cumbre Yeti",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige un borde. Una fila al azar recibe de dos a cinco símbolos de hielo desde ese lado. Se pagan vías. Una victoria o cinco hielos en el tablero aumentan un nivel para el giro siguiente, hasta nivel 4.",
+    "message": "Práctica terminada · premio simulado $45.066 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Derecha",
+      "Derecha",
+      "Derecha",
+      "Derecha",
+      "Derecha",
+      "Derecha"
+    ],
+    "prize": "$45.066",
+    "balance": 0
+  },
+  {
+    "id": 41,
+    "name": "Arena Roja",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "5 giros iniciales. Elige la V o la V invertida. Sus brújulas pagan 1× y se vuelven WILD. Cada brújula acertada y cada grupo premiado de siete o más añaden un cofre. Al cerrar se abren hasta veinte de 1× a 4× cada uno.",
+    "message": "Práctica terminada · premio simulado $62.178 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Ruta norte",
+      "Ruta norte",
+      "Ruta norte",
+      "Ruta norte",
+      "Ruta norte"
+    ],
+    "prize": "$62.178",
+    "balance": 0
+  },
+  {
+    "id": 40,
+    "name": "Órbita Cero",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. La primera elección fija una columna WILD. Los cohetes externos pagan 0,5× y dan combustible. Con seis unidades, elegir un sector nuevo lo fija hasta el final. Máximo tres columnas. Se pagan líneas.",
+    "message": "Práctica terminada · premio simulado $35.668 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Sector 3",
+      "Sector 3",
+      "Sector 3",
+      "Sector 3",
+      "Sector 3",
+      "Sector 3",
+      "Sector 3",
+      "Sector 3"
+    ],
+    "prize": "$35.668",
+    "balance": 0
+  },
+  {
+    "id": 42,
+    "name": "Magma Vivo",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "7 giros iniciales. Empiezas con dos filas abiertas. Cada tres cristales rojos descubren una fila adicional, máximo una por giro. Hasta dos cristales se vuelven WILD y cada uno añade un nivel al multiplicador de líneas de ese giro, hasta ×3.",
+    "message": "Práctica terminada · premio simulado $14.656 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$14.656",
+    "balance": 0
+  },
+  {
+    "id": 41,
+    "name": "Arena Roja",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "5 giros iniciales. Elige la V o la V invertida. Sus brújulas pagan 1× y se vuelven WILD. Cada brújula acertada y cada grupo premiado de siete o más añaden un cofre. Al cerrar se abren hasta veinte de 1× a 4× cada uno.",
+    "message": "Práctica terminada · premio simulado $18.316 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Ruta sur",
+      "Ruta sur",
+      "Ruta sur",
+      "Ruta sur",
+      "Ruta sur"
+    ],
+    "prize": "$18.316",
+    "balance": 0
+  },
+  {
+    "id": 43,
+    "name": "Velo Lunar",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "5 giros iniciales. Refleja la mitad elegida. La prensa recorre una fila por giro desde arriba. Si tres o más casillas de esa fila coinciden con su centro se vuelven WILD y el multiplicador de líneas sube un nivel hasta ×4 durante el bono.",
+    "message": "Práctica terminada · premio simulado $67.854 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Reflejar izquierda",
+      "Reflejar izquierda",
+      "Reflejar izquierda",
+      "Reflejar izquierda",
+      "Reflejar izquierda",
+      "Reflejar izquierda",
+      "Reflejar izquierda",
+      "Reflejar izquierda",
+      "Reflejar izquierda"
+    ],
+    "prize": "$67.854",
+    "balance": 0
+  },
+  {
+    "id": 40,
+    "name": "Órbita Cero",
+    "variant": 2,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. La primera elección fija una columna WILD. Los cohetes externos pagan 0,5× y dan combustible. Con seis unidades, elegir un sector nuevo lo fija hasta el final. Máximo tres columnas. Se pagan líneas.",
+    "message": "Práctica terminada · premio simulado $24.100 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Sector 5",
+      "Sector 5",
+      "Sector 5",
+      "Sector 5",
+      "Sector 5",
+      "Sector 5",
+      "Sector 5",
+      "Sector 5",
+      "Sector 5",
+      "Sector 5"
+    ],
+    "prize": "$24.100",
+    "balance": 0
+  },
+  {
+    "id": 44,
+    "name": "Esfinge de Ámbar",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Cada escarabajo guarda una unidad en su columna. Tras cargarlas todas, las coronas descargan una vez cada columna afectada y pagan 1× por unidad. Luego se pagan grupos de siete iguales en cualquier posición. Las cargas sobrantes expiran.",
+    "message": "Práctica terminada · premio simulado $19.280 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$19.280",
+    "balance": 0
+  },
+  {
+    "id": 43,
+    "name": "Velo Lunar",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "5 giros iniciales. Refleja la mitad elegida. La prensa recorre una fila por giro desde arriba. Si tres o más casillas de esa fila coinciden con su centro se vuelven WILD y el multiplicador de líneas sube un nivel hasta ×4 durante el bono.",
+    "message": "Práctica terminada · premio simulado $76.946 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Reflejar derecha",
+      "Reflejar derecha",
+      "Reflejar derecha",
+      "Reflejar derecha",
+      "Reflejar derecha"
+    ],
+    "prize": "$76.946",
+    "balance": 0
+  },
+  {
+    "id": 45,
+    "name": "Capitana Coral",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "5 giros iniciales. Elige babor o estribor antes de lanzar dos dados por lado. Si ganas se expande la columna exterior de tu lado en WILD y las líneas pagan entre ×2 y ×4. Empate añade 1×. Si pierdes se evalúan las líneas normales.",
+    "message": "Práctica terminada · premio simulado $25.648 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Babor",
+      "Babor",
+      "Babor",
+      "Babor",
+      "Babor",
+      "Babor",
+      "Babor"
+    ],
+    "prize": "$25.648",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 0,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $122.000 · saldo sin cambios",
+    "options": 9,
+    "choices": [
+      "Al azar",
+      "1",
+      "2",
+      "3",
+      "1",
+      "2",
+      "3"
+    ],
+    "prize": "$122.000",
+    "balance": 0
+  },
+  {
+    "id": 45,
+    "name": "Capitana Coral",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "5 giros iniciales. Elige babor o estribor antes de lanzar dos dados por lado. Si ganas se expande la columna exterior de tu lado en WILD y las líneas pagan entre ×2 y ×4. Empate añade 1×. Si pierdes se evalúan las líneas normales.",
+    "message": "Práctica terminada · premio simulado $1.832 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Estribor",
+      "Estribor",
+      "Estribor",
+      "Estribor",
+      "Estribor",
+      "Estribor",
+      "Estribor"
+    ],
+    "prize": "$1.832",
+    "balance": 0
+  },
+  {
+    "id": 48,
+    "name": "Fosa Azul",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Cada concha revela el mismo símbolo sorteado entre cinco y deja otra concha una fila más abajo para el giro siguiente. Las heredadas elevan el multiplicador de columnas hasta ×4. Sin herencia vuelve a ×1. Cada perla revelada añade 2× sin multiplicar.",
+    "message": "Práctica terminada · premio simulado $179.541 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$179.541",
+    "balance": 0
+  },
+  {
+    "id": 47,
+    "name": "Piña Eléctrica",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Tablero 7×6. Grupos de cinco o más del mismo color conectados por lados pagan tamaño menos cuatro. Dos amplificadores empiezan en ×2. Se suman los adyacentes y multiplican el grupo. Al ganar saltan a huecos vecinos y crecen hasta ×9. Persisten entre giros. Hasta ocho caídas por giro.",
+    "message": "Práctica terminada · premio simulado $17.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$17.000",
+    "balance": 0
+  },
+  {
+    "id": 49,
+    "name": "Dino Brote",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "7 giros iniciales. Cada seis mieles agrandan el nido de 1×1 a 2×2 y luego a 3×3. Cubre el centro inferior con WILD persistentes. Se pagan líneas.",
+    "message": "Práctica terminada · premio simulado $65.551 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$65.551",
+    "balance": 0
+  },
+  {
+    "id": 46,
+    "name": "Charca Esmeralda",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "Tablero 6×5. Elige Laguna con seis giros o Tormenta con cuatro. Ocho iguales en cualquier posición desaparecen y pagan su cantidad menos seis en múltiplos de apuesta. En Tormenta se multiplica por el número de caída más uno. Máximo seis oleadas por giro.",
+    "message": "Práctica terminada · premio simulado $35.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Laguna"
+    ],
+    "prize": "$35.000",
+    "balance": 0
+  },
+  {
+    "id": 50,
+    "name": "Búho Polar",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige una columna. Cada cristal de hielo o diamante paga 1×. Cada tres recogidos aumenta la altura del ala WILD de uno a cuatro. Se pagan grupos de siete o más. Al crecer o en el giro final se entrega un regalo de una a tres veces la altura.",
+    "message": "Práctica terminada · premio simulado $39.524 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Columna 1",
+      "Columna 1",
+      "Columna 1",
+      "Columna 1",
+      "Columna 1",
+      "Columna 1"
+    ],
+    "prize": "$39.524",
+    "balance": 0
+  },
+  {
+    "id": 51,
+    "name": "Neón Ronin",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "5 giros iniciales. Elige una diagonal. Cada espada cruzada transforma su fila y paga 1×. Cada tres cortes acumulados se lanza un contraataque en una columna interior WILD, máximo uno por giro. Dos cortes en el mismo giro duplican los premios verticales.",
+    "message": "Práctica terminada · premio simulado $28.920 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Descendente",
+      "Descendente",
+      "Descendente",
+      "Descendente",
+      "Descendente"
+    ],
+    "prize": "$28.920",
+    "balance": 0
+  },
+  {
+    "id": 52,
+    "name": "Fortaleza Espectral",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "7 giros iniciales. Arranca con la fila superior bloqueada. Cada columna con escudo abre permanentemente su reja y recibe un WILD al abrirse. Se evalúan vías y abrir las cinco duplica su valor desde ese giro.",
+    "message": "Práctica terminada · premio simulado $96.954 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$96.954",
+    "balance": 0
+  },
+  {
+    "id": 50,
+    "name": "Búho Polar",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige una columna. Cada cristal de hielo o diamante paga 1×. Cada tres recogidos aumenta la altura del ala WILD de uno a cuatro. Se pagan grupos de siete o más. Al crecer o en el giro final se entrega un regalo de una a tres veces la altura.",
+    "message": "Práctica terminada · premio simulado $62.213 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Columna 2",
+      "Columna 2",
+      "Columna 2",
+      "Columna 2",
+      "Columna 2",
+      "Columna 2"
+    ],
+    "prize": "$62.213",
+    "balance": 0
+  },
+  {
+    "id": 46,
+    "name": "Charca Esmeralda",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "Tablero 6×5. Elige Laguna con seis giros o Tormenta con cuatro. Ocho iguales en cualquier posición desaparecen y pagan su cantidad menos seis en múltiplos de apuesta. En Tormenta se multiplica por el número de caída más uno. Máximo seis oleadas por giro.",
+    "message": "Práctica terminada · premio simulado $116.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Tormenta"
+    ],
+    "prize": "$116.000",
+    "balance": 0
+  },
+  {
+    "id": 51,
+    "name": "Neón Ronin",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "5 giros iniciales. Elige una diagonal. Cada espada cruzada transforma su fila y paga 1×. Cada tres cortes acumulados se lanza un contraataque en una columna interior WILD, máximo uno por giro. Dos cortes en el mismo giro duplican los premios verticales.",
+    "message": "Práctica terminada · premio simulado $20.244 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Ascendente",
+      "Ascendente",
+      "Ascendente",
+      "Ascendente",
+      "Ascendente",
+      "Ascendente",
+      "Ascendente"
+    ],
+    "prize": "$20.244",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 1,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $100.000 · saldo sin cambios",
+    "options": 9,
+    "choices": [
+      "Cofres",
+      "2",
+      "3",
+      "4"
+    ],
+    "prize": "$100.000",
+    "balance": 0
+  },
+  {
+    "id": 50,
+    "name": "Búho Polar",
+    "variant": 2,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige una columna. Cada cristal de hielo o diamante paga 1×. Cada tres recogidos aumenta la altura del ala WILD de uno a cuatro. Se pagan grupos de siete o más. Al crecer o en el giro final se entrega un regalo de una a tres veces la altura.",
+    "message": "Práctica terminada · premio simulado $36.632 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Columna 3",
+      "Columna 3",
+      "Columna 3",
+      "Columna 3",
+      "Columna 3",
+      "Columna 3"
+    ],
+    "prize": "$36.632",
+    "balance": 0
+  },
+  {
+    "id": 54,
+    "name": "Motor del Tiempo",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "Tres vidas. Empiezas con diez espacios y tres fichas de 1× a 4×. Cada cuatro fichas se habilita otra fila al próximo giro, hasta veinte espacios. Probabilidad de entrada 48 % para una o dos fichas. En giros pares la primera nueva copia la suma de su columna excluyéndose y la añade a su valor. En impares posteriores aumenta en dos las demás de su columna. Una entrada reinicia tres vidas. Al llenarse o agotar vidas se cobra una vez.",
+    "message": "Práctica terminada · premio simulado $6.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$6.000",
+    "balance": 0
+  },
+  {
+    "id": 50,
+    "name": "Búho Polar",
+    "variant": 3,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige una columna. Cada cristal de hielo o diamante paga 1×. Cada tres recogidos aumenta la altura del ala WILD de uno a cuatro. Se pagan grupos de siete o más. Al crecer o en el giro final se entrega un regalo de una a tres veces la altura.",
+    "message": "Práctica terminada · premio simulado $51.574 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Columna 4",
+      "Columna 4",
+      "Columna 4",
+      "Columna 4",
+      "Columna 4",
+      "Columna 4"
+    ],
+    "prize": "$51.574",
+    "balance": 0
+  },
+  {
+    "id": 53,
+    "name": "Michi Grafiti",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "Tres vidas. Arranca con cinco aerosoles de 1× a 4×. Cada intento posterior tiene 40 % de añadir uno o dos. Si entra pintura vuelves a tres vidas. Si no, pierdes una. Al agotarlas o llenar el mural se paga la suma de las cinco columnas una sola vez.",
+    "message": "Práctica terminada · premio simulado $52.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$52.000",
+    "balance": 0
+  },
+  {
+    "id": 56,
+    "name": "Cóndor Austral",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige un paso en V o V invertida. Los cristales de la ruta se acumulan. La suma más el índice del giro determina la columna. El ascenso cubre de una a cuatro casillas WILD desde abajo según el resto de dividir la suma por cuatro, más uno. Al cubrir cuatro, la suma vuelve a cero y sube el multiplicador permanente hasta ×4. Se pagan grupos de siete o más.",
+    "message": "Práctica terminada · premio simulado $21.102 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Paso alto",
+      "Paso alto",
+      "Paso alto",
+      "Paso alto",
+      "Paso alto",
+      "Paso alto"
+    ],
+    "prize": "$21.102",
+    "balance": 0
+  },
+  {
+    "id": 55,
+    "name": "Cosmocan",
+    "variant": 0,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "7 giros iniciales. Empiezas con un WILD central garantizado. Cada cinco planetas sumados entre las órbitas desbloquean otro tablero para el siguiente giro, hasta cuatro. Máximo una apertura por giro. Copia los WILD de la primera órbita. Cada tablero gira y paga líneas por separado. Los WILD quedan fijos con ×2 o ×3 y sus valores se suman en cada línea ganadora.",
+    "message": "Práctica terminada · premio simulado $25.717 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$25.717",
+    "balance": 0
+  },
+  {
+    "id": 50,
+    "name": "Búho Polar",
+    "variant": 4,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige una columna. Cada cristal de hielo o diamante paga 1×. Cada tres recogidos aumenta la altura del ala WILD de uno a cuatro. Se pagan grupos de siete o más. Al crecer o en el giro final se entrega un regalo de una a tres veces la altura.",
+    "message": "Práctica terminada · premio simulado $15.905 · saldo sin cambios",
+    "options": 5,
+    "choices": [
+      "Columna 5",
+      "Columna 5",
+      "Columna 5",
+      "Columna 5",
+      "Columna 5",
+      "Columna 5"
+    ],
+    "prize": "$15.905",
+    "balance": 0
+  },
+  {
+    "id": 56,
+    "name": "Cóndor Austral",
+    "variant": 1,
+    "opening": "Activación · Tres o más símbolos de bono en cualquier posición.",
+    "trigger": "Tres o más símbolos de bono en cualquier posición.",
+    "rules": "6 giros iniciales. Elige un paso en V o V invertida. Los cristales de la ruta se acumulan. La suma más el índice del giro determina la columna. El ascenso cubre de una a cuatro casillas WILD desde abajo según el resto de dividir la suma por cuatro, más uno. Al cubrir cuatro, la suma vuelve a cero y sube el multiplicador permanente hasta ×4. Se pagan grupos de siete o más.",
+    "message": "Práctica terminada · premio simulado $26.564 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Paso bajo",
+      "Paso bajo",
+      "Paso bajo",
+      "Paso bajo",
+      "Paso bajo",
+      "Paso bajo"
+    ],
+    "prize": "$26.564",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 2,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $4.960 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Giros gratis"
+    ],
+    "prize": "$4.960",
+    "balance": 0
+  },
+  {
+    "id": 57,
+    "name": "Imperio del Inframundo",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Ataca con lanzas y llamas o consume un turno para duplicar el daño del siguiente golpe. A 12 y 24 de daño rompes una armadura y vences al rey.",
+    "message": "Práctica terminada · premio simulado $35.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Atacar",
+      "Atacar",
+      "Atacar",
+      "Atacar"
+    ],
+    "prize": "$35.000",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 3,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $10.000 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Al azar"
+    ],
+    "prize": "$10.000",
+    "balance": 0
+  },
+  {
+    "id": 60,
+    "name": "Laboratorio Mutante",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Cada muestra engendra un WILD fijo. Dos cultivos vecinos se fusionan en uno de nivel superior. Las líneas suman los niveles de sus WILD.",
+    "message": "Práctica terminada · premio simulado $55.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$55.000",
+    "balance": 0
+  },
+  {
+    "id": 57,
+    "name": "Imperio del Inframundo",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Ataca con lanzas y llamas o consume un turno para duplicar el daño del siguiente golpe. A 12 y 24 de daño rompes una armadura y vences al rey.",
+    "message": "Práctica terminada · premio simulado $8.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Cargar ×2",
+      "Cargar ×2",
+      "Cargar ×2",
+      "Cargar ×2",
+      "Cargar ×2",
+      "Cargar ×2"
+    ],
+    "prize": "$8.000",
+    "balance": 0
+  },
+  {
+    "id": 59,
+    "name": "Los Tres Calderos",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Carga tres calderos con setas, varitas y libros. Al reunir cuatro ingredientes se activa su poder para el resto del bono. Combina comodines, duplicación y una repetición.",
+    "message": "Práctica terminada · premio simulado $10.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$10.000",
+    "balance": 0
+  },
+  {
+    "id": 61,
+    "name": "La Isla Perdida",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige el dado corto o largo para avanzar por el mapa. Los puertos dan llaves, las islas pagan y los templos consumen llaves por tesoros.",
+    "message": "Práctica terminada · premio simulado $12.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "⚀–⚂",
+      "⚀–⚂",
+      "⚀–⚂",
+      "⚀–⚂",
+      "⚀–⚂",
+      "⚀–⚂"
+    ],
+    "prize": "$12.000",
+    "balance": 0
+  },
+  {
+    "id": 62,
+    "name": "Invasión Alienígena",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Defiende un flanco. Las naves conquistan parcelas y los astronautas las recuperan. Al final cada parcela humana paga y dominar el planeta da un extra.",
+    "message": "Práctica terminada · premio simulado $16.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "🛡 Izquierda",
+      "🛡 Izquierda",
+      "🛡 Izquierda",
+      "🛡 Izquierda",
+      "🛡 Izquierda",
+      "🛡 Izquierda",
+      "🛡 Izquierda"
+    ],
+    "prize": "$16.000",
+    "balance": 0
+  },
+  {
+    "id": 63,
+    "name": "El Circo Maldito",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "5 giros gratis manuales. Tres máscaras o un billete dorado abren un camerino dentro del giro. Elige el mago para revelar premios o la trapecista para encadenar saltos.",
+    "message": "Práctica terminada · premio simulado $29.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "3 cartas",
+      "3 cartas",
+      "3 cartas",
+      "3 cartas",
+      "3 cartas"
+    ],
+    "prize": "$29.000",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 4,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $75.000 · saldo sin cambios",
+    "options": 9,
+    "choices": [
+      "Cofres",
+      "5",
+      "6",
+      "7"
+    ],
+    "prize": "$75.000",
+    "balance": 0
+  },
+  {
+    "id": 61,
+    "name": "La Isla Perdida",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige el dado corto o largo para avanzar por el mapa. Los puertos dan llaves, las islas pagan y los templos consumen llaves por tesoros.",
+    "message": "Práctica terminada · premio simulado $18.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "⚀–⚅",
+      "⚀–⚅",
+      "⚀–⚅",
+      "⚀–⚅",
+      "⚀–⚅",
+      "⚀–⚅"
+    ],
+    "prize": "$18.000",
+    "balance": 0
+  },
+  {
+    "id": 63,
+    "name": "El Circo Maldito",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "5 giros gratis manuales. Tres máscaras o un billete dorado abren un camerino dentro del giro. Elige el mago para revelar premios o la trapecista para encadenar saltos.",
+    "message": "Práctica terminada · premio simulado $7.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Trapecio",
+      "Trapecio",
+      "Trapecio",
+      "Trapecio",
+      "Trapecio"
+    ],
+    "prize": "$7.000",
+    "balance": 0
+  },
+  {
+    "id": 62,
+    "name": "Invasión Alienígena",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Defiende un flanco. Las naves conquistan parcelas y los astronautas las recuperan. Al final cada parcela humana paga y dominar el planeta da un extra.",
+    "message": "Práctica terminada · premio simulado $15.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Derecha 🛡",
+      "Derecha 🛡",
+      "Derecha 🛡",
+      "Derecha 🛡",
+      "Derecha 🛡",
+      "Derecha 🛡",
+      "Derecha 🛡"
+    ],
+    "prize": "$15.000",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 5,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $2.945 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Giros gratis"
+    ],
+    "prize": "$2.945",
+    "balance": 0
+  },
+  {
+    "id": 65,
+    "name": "Dimensión Paralela",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "5 giros gratis manuales. Dos tableros pagan por separado. Elige el sentido del portal. Cada prisma de origen crea un WILD en la posición reflejada del otro mundo.",
+    "message": "Práctica terminada · premio simulado $9.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Violeta → Azul",
+      "Violeta → Azul",
+      "Violeta → Azul",
+      "Violeta → Azul",
+      "Violeta → Azul"
+    ],
+    "prize": "$9.000",
+    "balance": 0
+  },
+  {
+    "id": 64,
+    "name": "Reino de los Titanes",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Los martillos cargan el puño. Con cuatro cargas aparece un titán de 2×2. El siguiente impacto es de 3×3 y transforma las casillas en WILD.",
+    "message": "Práctica terminada · premio simulado $82.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$82.000",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 6,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $20.000 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Al azar"
+    ],
+    "prize": "$20.000",
+    "balance": 0
+  },
+  {
+    "id": 58,
+    "name": "El Tren del Último Oro",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "3 intentos iniciales. Solo pagan los depósitos en el bono. Los lingotes se fijan. El bandido recauda los valores de su fila, la dinamita duplica los vecinos y el maquinista suma dos a toda la carga. Cada llegada repone tres intentos.",
+    "message": "Práctica terminada · premio simulado $463.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$463.000",
+    "balance": 0
+  },
+  {
+    "id": 65,
+    "name": "Dimensión Paralela",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "5 giros gratis manuales. Dos tableros pagan por separado. Elige el sentido del portal. Cada prisma de origen crea un WILD en la posición reflejada del otro mundo.",
+    "message": "Práctica terminada · premio simulado $6.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Azul → Violeta",
+      "Azul → Violeta",
+      "Azul → Violeta",
+      "Azul → Violeta",
+      "Azul → Violeta"
+    ],
+    "prize": "$6.000",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 7,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $94.000 · saldo sin cambios",
+    "options": 9,
+    "choices": [
+      "Cofres",
+      "8",
+      "9",
+      "1"
+    ],
+    "prize": "$94.000",
+    "balance": 0
+  },
+  {
+    "id": 68,
+    "name": "Dragones Elementales",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige el elemento activo. Los dragones de su color cargan el pacto. Cada cuatro activan un poder permanente. Combina fuego, agua, tierra y viento.",
+    "message": "Práctica terminada · premio simulado $0 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Fuego",
+      "Fuego",
+      "Fuego",
+      "Fuego",
+      "Fuego",
+      "Fuego"
+    ],
+    "prize": "$0",
+    "balance": 0
+  },
+  {
+    "id": 69,
+    "name": "Gravedad Cero",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Durante el bono se pagan grupos en lugar de líneas. Elige la gravedad. Los grupos de cuatro iguales conectados por lados explotan. Las piezas caen en esa dirección y la gravedad rota tras cada reacción, hasta seis.",
+    "message": "Práctica terminada · premio simulado $6.000 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "↓",
+      "↓",
+      "↓",
+      "↓",
+      "↓",
+      "↓"
+    ],
+    "prize": "$6.000",
+    "balance": 0
+  },
+  {
+    "id": 36,
+    "name": "Rueda del Dragón",
+    "variant": 8,
+    "opening": "Activación · Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "trigger": "Tres o más ruedas dan un giro de rueda por cada símbolo a partir del tercero, hasta ocho.",
+    "rules": "Cada giro de rueda cae en una casilla: multiplicadores ×10, ×20, ×40 y ×100 sobre tu apuesta, el premio mayor ×500, COFRES (abres 3 cofres y cobras lo que contienen) o GIROS (8 giros gratis donde todos los comodines valen ×2).",
+    "message": "Práctica terminada · premio simulado $1.395 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Giros gratis"
+    ],
+    "prize": "$1.395",
+    "balance": 0
+  },
+  {
+    "id": 66,
+    "name": "La Fábrica de Dulces",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "8 giros gratis manuales. Elige el sentido de la cinta. Los dulces viajan al depósito. Dos del mismo nivel se funden en uno mayor. Cobra los que salen y la carga restante.",
+    "message": "Práctica terminada · premio simulado $24.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "←1×",
+      "←0×",
+      "←2×",
+      "←0×",
+      "←2×",
+      "←0×",
+      "←1×",
+      "←2×"
+    ],
+    "prize": "$24.000",
+    "balance": 0
+  },
+  {
+    "id": 67,
+    "name": "Asalto al Banco",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "3 intentos iniciales. Solo pagan los depósitos en el bono. Cuatro cajas independientes. Una bolsa en la cerradura de cada caja abre la siguiente. Cada depósito reinicia los tres intentos compartidos. Se suman todos los valores al cerrar.",
+    "message": "Práctica terminada · premio simulado $36.000 · saldo sin cambios",
+    "options": 1,
+    "choices": [],
+    "prize": "$36.000",
+    "balance": 0
+  },
+  {
+    "id": 69,
+    "name": "Gravedad Cero",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Durante el bono se pagan grupos en lugar de líneas. Elige la gravedad. Los grupos de cuatro iguales conectados por lados explotan. Las piezas caen en esa dirección y la gravedad rota tras cada reacción, hasta seis.",
+    "message": "Práctica terminada · premio simulado $4.000 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "←",
+      "←",
+      "←",
+      "←",
+      "←",
+      "←"
+    ],
+    "prize": "$4.000",
+    "balance": 0
+  },
+  {
+    "id": 68,
+    "name": "Dragones Elementales",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige el elemento activo. Los dragones de su color cargan el pacto. Cada cuatro activan un poder permanente. Combina fuego, agua, tierra y viento.",
+    "message": "Práctica terminada · premio simulado $1.000 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Agua",
+      "Agua",
+      "Agua",
+      "Agua",
+      "Agua",
+      "Agua"
+    ],
+    "prize": "$1.000",
+    "balance": 0
+  },
+  {
+    "id": 70,
+    "name": "El Coliseo",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige al campeón de bronce o por el león. Los escudos abren duelos en cada columna. Empates para bronce. El vencedor aliado transforma el rodillo y aumenta el factor.",
+    "message": "Práctica terminada · premio simulado $61.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Bronce",
+      "Bronce",
+      "Bronce",
+      "Bronce",
+      "Bronce",
+      "Bronce"
+    ],
+    "prize": "$61.000",
+    "balance": 0
+  },
+  {
+    "id": 69,
+    "name": "Gravedad Cero",
+    "variant": 2,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Durante el bono se pagan grupos en lugar de líneas. Elige la gravedad. Los grupos de cuatro iguales conectados por lados explotan. Las piezas caen en esa dirección y la gravedad rota tras cada reacción, hasta seis.",
+    "message": "Práctica terminada · premio simulado $6.000 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "↑",
+      "↑",
+      "↑",
+      "↑",
+      "↑",
+      "↑"
+    ],
+    "prize": "$6.000",
+    "balance": 0
+  },
+  {
+    "id": 71,
+    "name": "Ciudad Radiactiva",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige contagio horizontal o vertical. La infección deja WILD fijos en casillas vecinas. Cada reactor adyacente desata un segundo contagio.",
+    "message": "Práctica terminada · premio simulado $152.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "↔",
+      "↔",
+      "↔",
+      "↔",
+      "↔",
+      "↔"
+    ],
+    "prize": "$152.000",
+    "balance": 0
+  },
+  {
+    "id": 69,
+    "name": "Gravedad Cero",
+    "variant": 3,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Durante el bono se pagan grupos en lugar de líneas. Elige la gravedad. Los grupos de cuatro iguales conectados por lados explotan. Las piezas caen en esa dirección y la gravedad rota tras cada reacción, hasta seis.",
+    "message": "Práctica terminada · premio simulado $3.000 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "→",
+      "→",
+      "→",
+      "→",
+      "→",
+      "→"
+    ],
+    "prize": "$3.000",
+    "balance": 0
+  },
+  {
+    "id": 68,
+    "name": "Dragones Elementales",
+    "variant": 2,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige el elemento activo. Los dragones de su color cargan el pacto. Cada cuatro activan un poder permanente. Combina fuego, agua, tierra y viento.",
+    "message": "Práctica terminada · premio simulado $14.000 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Tierra",
+      "Tierra",
+      "Tierra",
+      "Tierra",
+      "Tierra",
+      "Tierra"
+    ],
+    "prize": "$14.000",
+    "balance": 0
+  },
+  {
+    "id": 71,
+    "name": "Ciudad Radiactiva",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige contagio horizontal o vertical. La infección deja WILD fijos en casillas vecinas. Cada reactor adyacente desata un segundo contagio.",
+    "message": "Práctica terminada · premio simulado $91.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "↕",
+      "↕",
+      "↕",
+      "↕",
+      "↕",
+      "↕"
+    ],
+    "prize": "$91.000",
+    "balance": 0
+  },
+  {
+    "id": 70,
+    "name": "El Coliseo",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige al campeón de bronce o por el león. Los escudos abren duelos en cada columna. Empates para bronce. El vencedor aliado transforma el rodillo y aumenta el factor.",
+    "message": "Práctica terminada · premio simulado $126.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "León",
+      "León",
+      "León",
+      "León",
+      "León",
+      "León"
+    ],
+    "prize": "$126.000",
+    "balance": 0
+  },
+  {
+    "id": 68,
+    "name": "Dragones Elementales",
+    "variant": 3,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "6 giros gratis manuales. Elige el elemento activo. Los dragones de su color cargan el pacto. Cada cuatro activan un poder permanente. Combina fuego, agua, tierra y viento.",
+    "message": "Práctica terminada · premio simulado $20.000 · saldo sin cambios",
+    "options": 4,
+    "choices": [
+      "Viento",
+      "Viento",
+      "Viento",
+      "Viento",
+      "Viento",
+      "Viento"
+    ],
+    "prize": "$20.000",
+    "balance": 0
+  },
+  {
+    "id": 66,
+    "name": "La Fábrica de Dulces",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "8 giros gratis manuales. Elige el sentido de la cinta. Los dulces viajan al depósito. Dos del mismo nivel se funden en uno mayor. Cobra los que salen y la carga restante.",
+    "message": "Práctica terminada · premio simulado $18.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "→1×",
+      "→0×",
+      "→2×",
+      "→0×",
+      "→2×",
+      "→0×",
+      "→4×",
+      "→0×"
+    ],
+    "prize": "$18.000",
+    "balance": 0
+  },
+  {
+    "id": 72,
+    "name": "Expedición al Dorado",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Elige selva o río. Reúne las reliquias de tu ruta y cruza tres regiones. Al completar la expedición se abre la cámara de oro.",
+    "message": "Práctica terminada · premio simulado $39.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Selva",
+      "Selva",
+      "Selva",
+      "Selva",
+      "Selva",
+      "Selva",
+      "Selva"
+    ],
+    "prize": "$39.000",
+    "balance": 0
+  },
+  {
+    "id": 73,
+    "name": "Carnaval Cósmico",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "5 giros gratis manuales. Elige un carril para la bola. La bola sale de uno de los tres puntos del carril. Ocho rebotes deciden el casillero. Los premios extremos abren un segundo tablero con valores dobles.",
+    "message": "Práctica terminada · premio simulado $41.000 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "↙",
+      "↙",
+      "↙",
+      "↙",
+      "↙"
+    ],
+    "prize": "$41.000",
+    "balance": 0
+  },
+  {
+    "id": 74,
+    "name": "El Alquimista",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Guarda frascos, lavanda y sales. La poción cuesta dos de cada ingrediente y paga 4×. La piedra cuesta cinco de cada uno, paga 15× y convierte las piedras del giro en WILD. Los sobrantes también pagan.",
+    "message": "Práctica terminada · premio simulado $21.250 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Guardar",
+      "Guardar",
+      "Guardar",
+      "Guardar",
+      "Guardar",
+      "Guardar",
+      "Guardar"
+    ],
+    "prize": "$21.250",
+    "balance": 0
+  },
+  {
+    "id": 75,
+    "name": "Carrera Infernal",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Acelera o guarda nitro. Las ruedas impulsan tu coche, las banderas al rival. La gasolina carga el depósito. Cada adelantamiento y ganar la carrera dan premios.",
+    "message": "Práctica terminada · premio simulado $7.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Guardar nitro",
+      "Guardar nitro",
+      "Guardar nitro",
+      "Guardar nitro",
+      "Guardar nitro",
+      "Guardar nitro",
+      "Guardar nitro"
+    ],
+    "prize": "$7.000",
+    "balance": 0
+  },
+  {
+    "id": 76,
+    "name": "La Torre del Destino",
+    "variant": 0,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Escoge una mejora al ascender cada dos plantas. Suma WILD o multiplicador. En la azotea usa todas tus mejoras en un último giro doble.",
+    "message": "Práctica terminada · premio simulado $33.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "+1 WILD",
+      "+1 WILD",
+      "+1 WILD"
+    ],
+    "prize": "$33.000",
+    "balance": 0
+  },
+  {
+    "id": 72,
+    "name": "Expedición al Dorado",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Elige selva o río. Reúne las reliquias de tu ruta y cruza tres regiones. Al completar la expedición se abre la cámara de oro.",
+    "message": "Práctica terminada · premio simulado $50.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Río",
+      "Río",
+      "Río",
+      "Río",
+      "Río",
+      "Río",
+      "Río"
+    ],
+    "prize": "$50.000",
+    "balance": 0
+  },
+  {
+    "id": 74,
+    "name": "El Alquimista",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Guarda frascos, lavanda y sales. La poción cuesta dos de cada ingrediente y paga 4×. La piedra cuesta cinco de cada uno, paga 15× y convierte las piedras del giro en WILD. Los sobrantes también pagan.",
+    "message": "Práctica terminada · premio simulado $40.000 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Poción · 2",
+      "Poción · 2",
+      "Poción · 2",
+      "Poción · 2",
+      "Poción · 2",
+      "Poción · 2",
+      "Poción · 2"
+    ],
+    "prize": "$40.000",
+    "balance": 0
+  },
+  {
+    "id": 73,
+    "name": "Carnaval Cósmico",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "5 giros gratis manuales. Elige un carril para la bola. La bola sale de uno de los tres puntos del carril. Ocho rebotes deciden el casillero. Los premios extremos abren un segundo tablero con valores dobles.",
+    "message": "Práctica terminada · premio simulado $30.000 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "↓",
+      "↓",
+      "↓",
+      "↓",
+      "↓"
+    ],
+    "prize": "$30.000",
+    "balance": 0
+  },
+  {
+    "id": 76,
+    "name": "La Torre del Destino",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Escoge una mejora al ascender cada dos plantas. Suma WILD o multiplicador. En la azotea usa todas tus mejoras en un último giro doble.",
+    "message": "Práctica terminada · premio simulado $6.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Factor +1",
+      "Factor +1",
+      "Factor +1"
+    ],
+    "prize": "$6.000",
+    "balance": 0
+  },
+  {
+    "id": 75,
+    "name": "Carrera Infernal",
+    "variant": 1,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Acelera o guarda nitro. Las ruedas impulsan tu coche, las banderas al rival. La gasolina carga el depósito. Cada adelantamiento y ganar la carrera dan premios.",
+    "message": "Práctica terminada · premio simulado $12.000 · saldo sin cambios",
+    "options": 2,
+    "choices": [
+      "Acelerar",
+      "Acelerar",
+      "Acelerar",
+      "Acelerar",
+      "Acelerar",
+      "Acelerar",
+      "Acelerar"
+    ],
+    "prize": "$12.000",
+    "balance": 0
+  },
+  {
+    "id": 74,
+    "name": "El Alquimista",
+    "variant": 2,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "7 giros gratis manuales. Guarda frascos, lavanda y sales. La poción cuesta dos de cada ingrediente y paga 4×. La piedra cuesta cinco de cada uno, paga 15× y convierte las piedras del giro en WILD. Los sobrantes también pagan.",
+    "message": "Práctica terminada · premio simulado $52.500 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "Piedra · 5",
+      "Piedra · 5",
+      "Piedra · 5",
+      "Piedra · 5",
+      "Piedra · 5",
+      "Piedra · 5",
+      "Piedra · 5"
+    ],
+    "prize": "$52.500",
+    "balance": 0
+  },
+  {
+    "id": 73,
+    "name": "Carnaval Cósmico",
+    "variant": 2,
+    "opening": "Activación · Tres SCATTER en rodillos distintos activan el bono.",
+    "trigger": "Tres SCATTER en rodillos distintos activan el bono.",
+    "rules": "5 giros gratis manuales. Elige un carril para la bola. La bola sale de uno de los tres puntos del carril. Ocho rebotes deciden el casillero. Los premios extremos abren un segundo tablero con valores dobles.",
+    "message": "Práctica terminada · premio simulado $29.000 · saldo sin cambios",
+    "options": 3,
+    "choices": [
+      "↘",
+      "↘",
+      "↘",
+      "↘",
+      "↘"
+    ],
+    "prize": "$29.000",
+    "balance": 0
+  }
+]
