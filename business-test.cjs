@@ -19,7 +19,7 @@ assert.equal(B.act(l,{type:'collect'},now+B.DAY,own,TIENDA,wallet),null);
 const finish=B.settle(l,now+B.MONTH,own,TIENDA);assert.equal(finish.available,650000);assert.equal(finish.ledger.businesses[id].active,false);
 const paused=B.act(l,{type:'pause',id},now+B.DAY,own,TIENDA,wallet).ledger;
 assert(B.settle(paused,now+2*B.DAY,own,TIENDA).ledger.businesses[id].funds<paused.businesses[id].funds);
-const bad=find(x=>x===.55);let poor={...l,lastAt:bad,businesses:{[id]:{...l.businesses[id],paidUntil:bad+B.MONTH,funds:0,report:null}}};
+const bad=find(x=>x===.25);let poor={...l,lastAt:bad,businesses:{[id]:{...l.businesses[id],paidUntil:bad+B.MONTH,funds:0,report:null}}};
 const end=B.settle(poor,bad+B.MONTH,own,TIENDA);assert(end.arrears>0);assert.equal(end.available,0);assert(end.ledger.businesses[id].insolvent);
 const step=B.settle(B.settle(poor,bad+B.DAY,own,TIENDA).ledger,bad+B.MONTH,own,TIENDA);
 assert(Math.abs(step.arrears-end.arrears)<.01);
