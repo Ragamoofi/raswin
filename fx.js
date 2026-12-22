@@ -86,7 +86,7 @@ async function fxBigWin(amount,ratio,bonusEnd=false){
  let [,label,level,color]=T;if(bonusEnd&&fxTier(ratio))label=label+' EN EL BONO';if(bonusEnd&&!fxTier(ratio))label='BONO COMPLETADO'
  const sp=bonusEnd?1:turbo?.55:1,dur=(1.7+level*.75)*1000*sp
  const o=document.createElement('div');o.className='bigwin';o.style.setProperty('--tier',color)
- o.innerHTML='<div class=bwRays></div><small>'+(bonusEnd?'TOTAL GANADO EN EL BONO':'¡FELICITACIONES!')+'</small><strong>'+label+'</strong><b>$0</b><em>×'+(+ratio.toFixed(ratio<100?1:0))+' tu apuesta</em>'
+ o.innerHTML='<div class=bwRays></div><small>'+(bonusEnd?'TOTAL DE LA RONDA (INCLUYE ENTRADA)':'¡FELICITACIONES!')+'</small><strong>'+label+'</strong><b>$0</b><em>×'+(+ratio.toFixed(ratio<100?1:0))+' tu apuesta</em>'
 s.append(o);let done=false;o.onclick=()=>{done=true}
  fxFlash(color);fxShake(5+level*3,520);fxFanfare(level)
  const c=fxCanvas();if(c){fxCoins(30+level*22,c.width/2,c.height*.62,{power:620+level*80,spread:1.7,size:11});fxRain(1.4+level*.9,10+level*5)}
@@ -164,7 +164,7 @@ function fxInstall(){
  const rs=runSlot;runSlot=function(a,b){FX.summary=false;fxBonusReset();return rs(a,b)}
  const fin=finish;finish=function(n,desc){
   fin(n,desc);if(!$('matrix'))return
-  if(FX.bonus&&!FX.summary&&n>0){FX.summary=true;fxBigWin(n,n/(bet||1),true).then(fxBonusReset)}else fxBonusReset()
+  if(FX.bonus&&!FX.summary&&n>0){FX.summary=true;fxBigWin(n,n/(bet||1),true).then(fxBonusReset)}else if(FX.bonus&&!FX.summary&&n===0){rwBonusSet({},'Bono terminado · sin premio');setTimeout(()=>{if(FX.bonus&&!FX.summary)fxBonusReset()},900)}else fxBonusReset()
   const ratio=n/(bet||1)
   if(n>0&&ratio<5){const c=fxCanvas();if(c){fxCoins(Math.round(3+Math.min(ratio,5)*3),c.width/2,c.height*.6,{power:300+ratio*30,spread:1.1});for(let i=0;i<Math.min(7,2+ratio*2);i++)setTimeout(()=>fxClink(i),i*70)}}
  }

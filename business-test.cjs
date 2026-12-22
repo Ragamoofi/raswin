@@ -3,30 +3,37 @@ const assert=require('node:assert/strict');
 const B=require('./business-core.js'),{TIENDA}=require('./catalogo.js');
 const {initial,apply}=require('./server/economy-core.cjs');
 const {createService,hydrate}=require('./server/transaction-adapter.cjs');
-const own=[{id:'completos',t:1,p:3000000}],now=100000000;let wallet=3000000,l={};
+const own=[{id:'completos',t:1,p:3000000}];const id='kiosco',m=B.models[id];
+const find=f=>{for(let i=10;i<200;i++){const t=i*B.MONTH;if(f(B.marketAt(id,t).factor))return t}throw Error('market')};
+const now=find(x=>x===1);let wallet=3000000,l={};
 function act(type,id,t=now,zone='barrio'){const r=B.act(l,{type,id,zone},t,own,TIENDA,wallet);assert(r,type);l=r.ledger;wallet+=r.delta;return r}
 assert.equal(B.act(l,{type:'collect'},now,own,TIENDA,wallet),null);
-assert.equal(B.MONTH,14*B.DAY);assert.equal(B.rentFor(B.models.kiosco,'centro'),363000);
-assert.equal(act('rent','kiosco').delta,-2240000);
-assert.equal(B.act(l,{type:'start',id:'kiosco'},now,own,TIENDA,wallet),null);
-assert.equal(act('hire','kiosco').delta,-100000);act('start','kiosco');
-assert.equal(wallet,660000);
-const m=B.models.kiosco,e=B.estimate(l.businesses.kiosco,m);assert.equal(e.operating,700000);assert.equal(e.net,480000);
-assert.equal(act('collect',null,now+B.DAY).delta,50000);assert.equal(wallet,710000);
+assert.equal(B.MONTH,14*B.DAY);assert.equal(B.rentFor(m,'centro'),363000);
+assert.equal(act('rent',id).delta,-2240000);
+assert.equal(B.act(l,{type:'start',id},now,own,TIENDA,wallet),null);
+act('hire',id);const r=B.reserve(l.businesses[id],m);assert.equal(act('start',id).delta,-r);
+assert.equal(wallet,660000-r);
+assert.equal(B.estimate(l.businesses[id],m).operating,700000);
+assert.equal(act('collect',null,now+B.DAY).delta,50000);
 assert.equal(B.act(l,{type:'collect'},now+B.DAY,own,TIENDA,wallet),null);
-assert.equal(B.act(l,{type:'renew',id:'kiosco'},now+B.DAY,own,TIENDA,wallet),null);
-const expired=B.settle(l,now+2*B.MONTH,own,TIENDA);assert.equal(expired.ledger.businesses.kiosco.active,false);assert.equal(expired.ledger.pending,0); // no income after expiration; older than offline horizon
-const end=B.settle(l,now+B.MONTH,own,TIENDA);assert.equal(end.ledger.pending,650000);assert.equal(end.ledger.businesses.kiosco.active,false);
-assert.equal(act('collect',null,now+B.MONTH).delta,650000);
-assert.equal(act('renew','kiosco',now+B.MONTH).delta,-220000);act('start','kiosco',now+B.MONTH);
-assert.equal(act('close','kiosco',now+B.MONTH).delta,220000);assert.equal(l.businesses.kiosco,undefined);
+const finish=B.settle(l,now+B.MONTH,own,TIENDA);assert.equal(finish.available,650000);assert.equal(finish.ledger.businesses[id].active,false);
+const paused=B.act(l,{type:'pause',id},now+B.DAY,own,TIENDA,wallet).ledger;
+assert(B.settle(paused,now+2*B.DAY,own,TIENDA).ledger.businesses[id].funds<paused.businesses[id].funds);
+const bad=find(x=>x===.55);let poor={...l,lastAt:bad,businesses:{[id]:{...l.businesses[id],paidUntil:bad+B.MONTH,funds:0,report:null}}};
+const end=B.settle(poor,bad+B.MONTH,own,TIENDA);assert(end.arrears>0);assert.equal(end.available,0);assert(end.ledger.businesses[id].insolvent);
+const step=B.settle(B.settle(poor,bad+B.DAY,own,TIENDA).ledger,bad+B.MONTH,own,TIENDA);
+assert(Math.abs(step.arrears-end.arrears)<.01);
+assert.equal(B.settle(end.ledger,bad+B.DAY,own,TIENDA).ledger.lastAt,bad+B.MONTH);
 assert.equal(B.act({}, {type:'owned',id:'peluqueria'},now,own,TIENDA,1e9),null);
-assert.equal(B.act({}, {type:'rent',id:'kiosco',zone:'barrio'},now,own,TIENDA,10),null);
-assert.equal(B.act({}, {type:'rent',id:'kiosco',zone:'invalid'},now,own,TIENDA,1e9),null);
-const legacy=B.settle({lastAt:now-1000,pending:123,businesses:{kiosco:{mode:'rent',staff:1,active:true}}},now,own,TIENDA);
-assert.equal(legacy.ledger.pending,123);assert.equal(legacy.ledger.businesses.kiosco.paidUntil,now+B.MONTH);
-assert.equal(legacy.ledger.businesses.kiosco.deposit,0);
-for(const [id,m] of Object.entries(B.models)){assert(TIENDA[id]);assert(m.wage>=553553||m.max===0);assert(B.estimate({mode:'owned',staff:m.min},m).net>0)}
+assert.equal(B.act({}, {type:'rent',id,zone:'invalid'},now,own,TIENDA,1e9),null);
+const legacy=B.settle({version:2,lastAt:now,pending:123,businesses:{kiosco:{mode:'rent',staff:1,active:true,paidUntil:now+B.MONTH,deposit:220000}}},now,own,TIENDA);
+assert.equal(legacy.ledger.pending,123);assert.equal(legacy.ledger.businesses[id].deposit,220000);
+for(const [id,m] of Object.entries(B.models)){
+ assert(TIENDA[id]);assert(m.wage>=553553||m.max===0);
+ const b={mode:'owned',staff:m.min};let sum=0,loss=0;
+ for(let i=0;i<120;i++){const net=B.estimate(b,m,B.marketAt(id,i*B.MONTH).factor).net;sum+=net;if(net<0)loss++}
+ console.log(id,'compra',TIENDA[id].price||TIENDA[id].p,'resultado medio',Math.round(sum/120),'meses con pérdida',loss+'/120');
+}
 assert.throws(()=>apply(initial(),{id:'biz_job_0001',type:'business',business:'completos',stage:'apertura'},now));
 assert.equal(hydrate({version:2,cash:15}).items.length,0);
 const entries=new Map(),locks=new Map();

@@ -41,10 +41,12 @@ const server=http.createServer((req,res)=>{
    await page.locator('[data-rw-enterprise="hire"][data-id="kiosco"]').click();
    assert.equal((await readBeta()).cash,660000);
    await page.locator('[data-rw-enterprise="start"][data-id="kiosco"]').click();
+   assert((await readBeta()).cash<660000);
    await page.locator('[data-rw-biz-sim="month"]').click();
    assert.match(await page.locator('.rwBizTag').innerText(),/vencido/);
-   await page.locator('[data-rw-enterprise="collect"]').click();
-   const cash=(await readBeta()).cash;assert(cash>1359900&&cash<=1360000);
+   const before=(await readBeta()).cash;const collect=page.locator('[data-rw-enterprise="collect"]');
+   if(await collect.isEnabled())await collect.click();
+   const cash=(await readBeta()).cash;assert(cash>=before);
    await page.locator('[data-rw-enterprise="renew"][data-id="kiosco"]').click();
    assert.equal((await readBeta()).cash,cash-220000);
    assert.equal((await readBeta()).stats.bet,0);

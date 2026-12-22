@@ -221,8 +221,9 @@ modernSpin.push(spin32,spin33,spin34)
     mShow(res.grid,seq(15).filter(i=>res.grid[i]===7));await T(620)
     await splash(res.spinsAwarded+' giros gratis','BOTE DE PESCA')
     window.__spinTotal=res.spinsAwarded||res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
-     rwBonusSet({'Multiplicador de peces':(f.coll.mult||f.mult)+'×','Pescadores':String(f.fishers),'Giros restantes':String(f.left)},'Giro '+(n+1));announce('Giro gratis '+(n+1)+' · quedan '+f.left+' · peces ×'+(f.coll.mult||f.mult)+' · pescadores '+f.fishers)
+     rwBonusSet({},'Giro '+(n+1)+' · rodillos en movimiento');
      mShow(f.grid,[],'rain',f.vals);cue('land',n%7);await T(820)
+     rwBonusSet({'Multiplicador de peces':(f.coll.mult||f.mult)+'×','Pescadores':String(f.fishers),'Giros restantes':String(f.left)},'Giro '+(n+1));announce('Giro gratis '+(n+1)+' · quedan '+f.left+' · peces ×'+(f.coll.mult||f.mult)+' · pescadores '+f.fishers)
      await lines(f.wins)
      if(f.coll.w){const ids=seq(15).filter(i=>f.grid[i]===5||f.grid[i]===6);await haulFish(f.grid);announce('Pesca · '+f.coll.w+' × '+(+f.coll.sum.toFixed(2))+' × '+f.coll.mult+' = '+(+f.coll.pay.toFixed(2))+'×');await pay(ids,f.coll.pay)}
      else await T(200)
