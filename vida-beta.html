@@ -1,4 +1,4 @@
-<!doctype html><html lang=es data-rw-preview=1><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Vida 2.2 beta</title>
+<!doctype html><html lang=es data-rw-preview=1><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Vida 2.3 beta</title>
 <style>
 *{box-sizing:border-box}body{background:#0c0e16;color:white;font:15px Arial,sans-serif;margin:0}header{background:#131620;border-bottom:1px solid #232735}main,.bar{width:min(1200px,92%);margin:auto}.bar,.row,nav,.controls{display:flex;align-items:center;gap:10px}.bar{height:76px}b.logo{font:italic 1000 30px Arial;letter-spacing:-2px;margin-right:auto}.logo i{display:inline-block;background:#bcff38;width:25px;height:30px;clip-path:polygon(45% 0,100% 0,60% 40%,95% 40%,12% 100%,36% 55%,0 55%);vertical-align:middle}
 button,input,select{font:inherit;color:white;background:#212533;border:0;border-radius:11px;padding:12px 16px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.22)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:default}.lime,.active{background:#bbfb42;color:#121806}small,p,footer{color:#adb3c7}#wallet{color:#c3ff56}#wallet:before{content:'◉ ';color:#ffd64d}svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -1549,13 +1549,86 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .rwBetaBanner[hidden]{display:none!important}.rwBetaBanner>div{flex:1;min-width:210px}.rwBetaBanner b{color:#d8f7a5;font-size:16px}.rwBetaBanner p{margin:5px 0 0;color:#d0e2d3;font-size:13px;line-height:1.4}.rwBetaBanner button{background:#c6fa70;color:#182612}.rwBetaBanner a{color:#d6e8c6;font-size:13px;text-decoration:underline}
 @media(max-width:640px){.rwBetaBanner{padding:12px}.rwBetaBanner button{width:100%}}
 
-undefined
-.rwBusinessHero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;background:linear-gradient(115deg,#2c4432,#15201d);border:1px solid #4a6350;border-radius:18px;overflow:hidden;align-items:center;padding:16px}.rwBusinessPhoto .vPic{min-height:155px;aspect-ratio:16/10}.rwBusinessHero h2{margin:5px 0;font-size:clamp(22px,3vw,34px);line-height:1.12}.rwBusinessHero p{color:#d0dfd5;line-height:1.4}.rwBusinessHero small,.rwBusinessHero b{color:#d4f5a8}.rwBusinessGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rwBusinessGrid article{display:flex;flex-direction:column;gap:9px;padding:16px;border:1px solid #40564a;border-radius:12px;background:#20322b}.rwBusinessGrid h3,.rwBusinessGrid p{margin:0}.rwBusinessGrid p{color:#d0ddd4;flex:1}.rwBusinessGrid strong{color:#c6fa70}.rwBusinessGrid button{margin-top:8px;background:#c6fa70;color:#182612}.rwBusinessGrid button:disabled{background:#4b5651;color:#e4e8e4}
-@media(max-width:640px){.rwBusinessHero{grid-template-columns:1fr;padding:12px}.rwBusinessGrid{grid-template-columns:1fr}}
+/* RasWin · espacios de Vida 2.1, compatible con los assets existentes. */
+.rwStudio{display:grid;gap:14px;text-align:left;color:#eef4ef}
+.rwStudioBar{display:flex;flex-direction:column;gap:7px}
+.rwStudioBar nav{display:flex;gap:5px;overflow-x:auto;flex-wrap:wrap;background:#162021;border:1px solid #34433f;border-radius:13px;padding:7px}
+.rwStudioBar nav button,.rwThemeList button{background:#24322e;border:1px solid #43534b;color:#e5eee7;border-radius:9px;white-space:nowrap}
+.rwStudioBar nav button[aria-pressed="true"],.rwThemeList button[aria-pressed="true"]{background:#c6fa70;color:#172513;border-color:#c6fa70}
+.rwStudioBar>small,.rwStudioNotice{color:#b6c7bf;font-size:12px}
+.rwStudioNotice:empty{display:none}.rwStudioNotice{padding:7px 10px;background:#283c30;border-radius:8px;color:#e7f6d8}
+.rwStudioHero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr);border:1px solid #435145;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,var(--rw-theme-wall),var(--rw-theme-floor))}
+.rwStudioHomePhoto{min-height:260px;display:grid;align-items:center;position:relative;background:linear-gradient(160deg,var(--rw-theme-wall) 64%,var(--rw-theme-floor) 64%)}
+.rwStudioHomePhoto .vPic{width:100%;height:100%;min-height:260px;max-height:440px;border-radius:0;aspect-ratio:auto!important;background:transparent}
+.rwStudioHomePhoto .vPic img{object-fit:cover!important;width:100%;height:100%}
+.rwStudioIntro{padding:clamp(18px,4vw,32px);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.rwStudioIntro>small,.rwStudioSectionHead small{color:var(--rw-theme-accent,#c6fa70);font-size:11px;letter-spacing:.12em;font-weight:800}
+.rwStudioIntro h2,.rwStudioSectionHead h2{font-size:clamp(25px,4vw,39px);line-height:1.12;letter-spacing:-.04em;margin:0}
+.rwStudioIntro h3,.rwStudioIntro p,.rwStudioSectionHead p{margin:0;color:#d9e5dc;line-height:1.45}
+.rwStudioIntro label,.rwStudioCards label,.rwDecorSlot label{display:grid;gap:6px;font-size:12px;color:#bccac2;font-weight:600}
+.rwStudio select,.rwStudio input,.rwStudio textarea{width:100%;min-width:0;background:#192724;border:1px solid #4b6057;color:#eaf0ea;border-radius:8px;padding:9px 10px;font:inherit}
+.rwStudio textarea{min-height:76px;resize:vertical}.rwThemeList{display:flex;flex-wrap:wrap;gap:5px}
+.rwThemeList button{font-size:12px;padding:7px 9px;display:flex;align-items:center;gap:6px}.rwThemeList i{width:10px;height:10px;border-radius:50%;background:var(--swatch);border:1px solid #101915}
+.rwStarterRoom{min-height:260px;position:relative;overflow:hidden;background:linear-gradient(160deg,var(--rw-theme-wall) 65%,var(--rw-theme-floor) 65%)}
+.rwStarterRoom:after{content:'';position:absolute;inset:0;background:linear-gradient(140deg,#ffffff09,transparent 45%,#0004);pointer-events:none}
+.rwWindow{position:absolute;top:16%;left:14%;width:45%;height:44%;border:9px solid #343f3a;background:linear-gradient(180deg,#526c7c,#adabab 72%,#364c4c 73%);box-shadow:0 0 30px #bfd6cc30}
+.rwWindow:before,.rwWindow:after{content:'';position:absolute;background:#34423e}.rwWindow:before{width:6px;inset:0 auto 0 49%}.rwWindow:after{height:6px;inset:49% 0 auto}
+.rwSofa{position:absolute;left:11%;bottom:17%;width:59%;height:21%;border-radius:12px 12px 6px 6px;background:#66736b;box-shadow:inset 0 10px #82958a,0 16px 24px #0006}
+.rwSofa:before{content:'';position:absolute;inset:auto 4% 100%;height:53%;border-radius:12px 12px 4px 4px;background:#73867b}
+.rwLamp{position:absolute;width:5px;right:16%;bottom:17%;height:47%;background:#b5b9a5}.rwLamp:before{content:'';position:absolute;bottom:100%;left:-19px;width:44px;height:28px;background:var(--rw-theme-accent);border-radius:40% 40% 0 0;box-shadow:0 14px 60px var(--rw-theme-accent)}
+.rwDecor,.rwGarage,.rwStudioSection,.rwStudioJournal{border:1px solid #34433f;border-radius:15px;background:#151f20;padding:16px}
+.rwDecor{background:linear-gradient(180deg,var(--rw-theme-wall),var(--rw-theme-floor))}
+.rwDecor header{background:none;border:0;padding:0;margin:0 0 14px}
+.rwDecor h3,.rwStudioSection h3,.rwStudioJournal h3,.rwStudioEntry h3{margin:0 0 6px;font-size:20px}
+.rwDecor p,.rwStudioSection p,.rwStudioJournal p,.rwStudioEntry p{margin:0 0 10px;color:#c4d0c9}
+.rwDecorGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.rwDecorSlot,.rwBay,.rwStudioCards article{min-width:0;background:#172623cc;border:1px solid #455b50;border-radius:11px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.rwDecorSlot h4,.rwStudioCards h4{font-size:14px;margin:0;line-height:1.3;overflow-wrap:anywhere}
+.rwStudio .vPic{border-radius:8px;overflow:hidden;background:#263835;aspect-ratio:4/3;margin:0}
+.rwStudio .vPic img{width:100%;height:100%;object-fit:contain}
+.rwStudioEmpty{display:grid;place-items:center;color:#a1b4a9;aspect-ratio:4/3;border:1px dashed #50675e;border-radius:8px;background:#1c2926}
+.rwGarage{background:linear-gradient(160deg,var(--rw-theme-wall),var(--rw-theme-floor));box-shadow:inset 0 2px var(--rw-theme-accent)}
+.rwStudioSectionHead{display:flex;gap:16px;align-items:center;justify-content:space-between;margin:0 0 18px;flex-wrap:wrap}
+.rwStudioSectionHead p{max-width:570px;margin-top:6px;font-size:14px}
+.rwGarageBays,.rwStudioCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rwBay{background:linear-gradient(#20302b,#182320);text-align:center;border-top:3px solid var(--rw-theme-accent)}
+.rwBay small{color:var(--rw-theme-accent);font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.rwBay p,.rwBay b,.rwStudioCards p{font-size:13px;margin:0;overflow-wrap:anywhere}
+.rwStudioCards article>button,.rwBay button,.rwPetActions button,.rwStudioSectionHead>button{padding:9px 12px;font-size:12px;background:#2b3f37;border:1px solid #526a58;color:#eaf4ed;border-radius:8px}
+.rwStudioCards article>button:hover,.rwBay button:hover{background:#385043}
+.rwStudioCards article>small{color:#b8c6be}
+.rwPetActions{display:flex;flex-wrap:wrap;gap:6px}.rwPetActions button{flex:1}
+.rwStudioJournal ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.rwStudioJournal li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px 12px;background:#22312b;border-radius:8px}.rwStudioJournal li b{color:#d1edab;font-size:12px}.rwStudioJournal li small{font-size:11px}
+.rwStudioEntry{margin:12px 0;padding:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:linear-gradient(100deg,#29382d,#182723);border:1px solid #405c43;border-radius:13px;text-align:left}
+.rwStudioEntry p{margin:0;font-size:13px}
+.rwWishlistBtn{background:#273632!important;color:#d7e8da!important;border:1px solid #52675b!important;font-size:11px!important;padding:8px 9px!important;border-radius:8px!important;margin-top:6px!important;width:100%;white-space:normal}
+.rwWishlistBtn[aria-pressed="true"]{color:#d5fa96!important;border-color:#86a957!important}
+.rwSr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:900px){.rwDecorGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.rwStudioCards{grid-template-columns:repeat(2,minmax(0,1fr))}.rwStudioHero{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.rwStudioHero{grid-template-columns:1fr}.rwStudioHomePhoto,.rwStarterRoom,.rwStudioHomePhoto .vPic{min-height:200px}.rwStudioIntro{padding:16px}.rwGarageBays,.rwStudioCards{grid-template-columns:1fr}.rwDecor,.rwGarage,.rwStudioSection,.rwStudioJournal{padding:12px}.rwStudioEntry{align-items:stretch;flex-direction:column}.rwStudioJournal li{grid-template-columns:1fr}.rwStudioBar nav button{padding:8px;font-size:12px}.rwDecorSlot{padding:7px}.rwDecorSlot select{font-size:11px}.rwStudioSectionHead{gap:8px}}
+
+.rwStarterPhoto{position:relative;min-height:220px;overflow:hidden;display:grid;place-items:center;background:#202925}
+.rwStarterPhoto img{width:100%;height:100%;max-height:290px;object-fit:cover;opacity:.82}
+.rwStarterPhoto span{position:absolute;bottom:15px;left:15px;background:#111c;padding:8px 12px;border-radius:8px;color:white}
+.rwBiz{display:grid;gap:16px}.rwBiz h2,.rwBiz h3,.rwBiz p{margin:0}
+.rwBizTop{background:linear-gradient(145deg,#263c32,#172521);border:1px solid #455b4c;border-radius:16px;padding:20px;display:grid;gap:14px}
+.rwBizMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rwBizMetrics>div{background:#141f1b;border-radius:9px;padding:12px;display:grid;gap:8px}
+.rwBizMetrics small,.rwBizFine,.rwBizCard small{color:#b6c7bf}.rwBizMetrics strong{font-size:clamp(16px,2.5vw,25px);color:#c6fa70}
+.rwBizGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.rwBizCard{min-width:0;overflow:hidden;background:#1d2926;border:1px solid #3d5146;border-radius:14px}
+.rwBizCard .vPic{width:100%;height:150px;aspect-ratio:auto!important;border-radius:0}
+.rwBizCard .vPic img{object-fit:cover!important;width:100%;height:100%}
+.rwBizBody{display:grid;gap:12px;padding:14px}.rwBizTag{color:#c6fa70;font-size:12px;font-weight:700}
+.rwBizBody dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:8px 12px;font-size:12px}.rwBizBody dt{color:#bbc9c0}.rwBizBody dd{margin:0;text-align:right;font-weight:700}
+.rwBizActions{display:flex;flex-wrap:wrap;gap:6px}.rwBizActions button{border:1px solid #5a7962;background:#344c3d;color:#ecf6ed;border-radius:8px;padding:9px;font-weight:700}
+.rwBizActions button:disabled{opacity:.45;cursor:not-allowed}.rwBizActions button[data-rw-enterprise="collect"],.rwBizActions button[data-rw-enterprise="start"]{background:#c6fa70;color:#192816}
+.rwBizEmpty{padding:15px;background:#202e29;border-radius:10px;color:#c2d2c6}
+@media(max-width:560px){.rwBizMetrics{grid-template-columns:1fr}.rwBizMetrics>div{display:flex;justify-content:space-between;align-items:center}.rwBizTop{padding:12px}.rwBizCard .vPic{height:130px}}
 
 :root{--v57:url(arte/vertice/57.png);--v58:url(arte/vertice/58.png);--v59:url(arte/vertice/59.png);--v60:url(arte/vertice/60.png);--v61:url(arte/vertice/61.png);--v62:url(arte/vertice/62.png);--v63:url(arte/vertice/63.png);--v64:url(arte/vertice/64.png);--v65:url(arte/vertice/65.png);--v66:url(arte/vertice/66.png);--v67:url(arte/vertice/67.png);--v68:url(arte/vertice/68.png);--v69:url(arte/vertice/69.png);--v70:url(arte/vertice/70.png);--v71:url(arte/vertice/71.png);--v72:url(arte/vertice/72.png);--v73:url(arte/vertice/73.png);--v74:url(arte/vertice/74.png);--v75:url(arte/vertice/75.png);--v76:url(arte/vertice/76.png);--vcover0:url(arte/vertice/portada0.jpg);--vcover1:url(arte/vertice/portada1.jpg);--vcover2:url(arte/vertice/portada2.jpg);--vcover3:url(arte/vertice/portada3.jpg);--vact0:url(arte/vertice/acto0.jpg);--vact1:url(arte/vertice/acto1.jpg);--vact2:url(arte/vertice/acto2.jpg);--vact3:url(arte/vertice/acto3.jpg);--vact4:url(arte/vertice/acto4.jpg);--vbonus0:url(arte/vertice/bono0.jpg);--vbonus1:url(arte/vertice/bono1.jpg);--vland0:url(arte/vertice/escena0.jpg);--vland1:url(arte/vertice/escena1.jpg)}/*endcss*/</style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><span id="rwSync" data-mode="local" role="status">Modo local</span><button id="rwRetry" type="button" hidden>Reintentar</button><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
-<main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.2 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, completa proyectos y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Encargos de Vida</b><small>Proyectos de planificación sin azar</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
+<main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.3 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
 <nav id=nav></nav><h2 id=heading></h2><section id=grid><p>Para ver las máquinas abre <a href="RasWin.html">RasWin.html</a>.</p></section><footer>RasWin · Simulador con pesos chilenos ficticios · Sin depósitos, compras ni retiros</footer></main>
 <dialog id=modal><div class=row><strong id=title></strong><b id=balance></b><button id=closeBtn aria-label=Cerrar>✕</button></div><div id=body></div></dialog>
 <script>
@@ -1565,7 +1638,7 @@ const icons=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M2 6h18v14
 const icon=i=>'<svg viewBox="0 0 24 24"><path d="'+icons[i]+'"/></svg>'
 const names='Rey Solar|Hechizo Violeta|Pirata del Caribe|Dulce Explosión|Dragón Imperial|Oro de Anubis|Selva Sagrada|Lobo Boreal|Siete Neón|Órbita Lunar|Fiebre del Oeste|Cerezas de Fuego|Blackjack|Ruleta europea|Dados 7|Cara o sello|Abismo de Perlas|Furia del Fiordo|La Hora Dorada|Pulso Arcade|Fénix de Obsidiana|Reina de Jade|Garras de Bengala|Magnetrón|Cuervo Astral|Faro de Tormentas|Toro de Acero|Disco Rosa|Reino de Miel|Gata Faraona|Panda Rojo|Rey de Cristal|Pato Pescador|Megatemplo|Luna Golosa|Duelo al Amanecer|Rueda del Dragón'.split('|')
 let paidCost=0,lastGross=0,sandboxPlay=false,practiceFree={};let pendingRound=false;
-const rwDefaults=()=>({stakes:{},cash:0,last:0,fav:[],recent:[],log:[],mute:false,free:{},stats:{bet:0,won:0,rounds:0,best:0},auto:{n:25,win:0,loss:0},items:[],month:{},home:null,name:'',photo:'',best:0,feat:{},sold:0,rwCareer:{},rwBusiness:{}});
+const rwDefaults=()=>({stakes:{},cash:0,last:0,fav:[],recent:[],log:[],mute:false,free:{},stats:{bet:0,won:0,rounds:0,best:0},auto:{n:25,win:0,loss:0},items:[],month:{},home:null,name:'',photo:'',best:0,feat:{},sold:0,rwCareer:{},rwBusiness:{},rwEnterprise:{},rwBizOffset:0});
 const RW_PREVIEW=document.documentElement.dataset.rwPreview==='1',RW_LOCAL_KEY=RW_PREVIEW?'rayo1:vida-beta':'rayo1';
 let state=rwDefaults(),local=true,rwStorageKey=RW_LOCAL_KEY,rwSyncMode='local';
 function rwReadStorage(key){let data={};try{data=JSON.parse(localStorage.getItem(key)||'{}');local=true}catch{local=false}return Object.assign(rwDefaults(),data&&typeof data==='object'&&!Array.isArray(data)?data:{})}
@@ -1660,11 +1733,7 @@ const RWLife = (() => {
   return {cost,quality,ok:cost<=j.budget&&quality>=j.quality};
  };
  const completed=ledger=>jobs.filter(j=>ledger?.[j.id]===true);
- const claim=(id,selection,ledger)=>{
-  const j=getJob(id),result=evaluate(id,selection);
-  if(!result?.ok||ledger?.[id]===true)return null;
-  return {reward:j.reward,ledger:{...Object.fromEntries(completed(ledger).map(x=>[x.id,true])),[id]:true}};
- };
+ const claim=()=>null; // Proyectos anteriores retirados.
  const collection=(items,catalog)=>{
   const ids=new Set((Array.isArray(items)?items:[]).filter(x=>x&&Object.hasOwn(catalog,x.id)).map(x=>x.id));
   const owned=[...ids].map(id=>catalog[id]),cats=new Set(owned.map(x=>x.cat));
@@ -1680,7 +1749,7 @@ const RWLife = (() => {
  const worth=(items,catalog)=>(Array.isArray(items)?items:[]).reduce((sum,x)=>sum+(x&&Object.hasOwn(catalog,x.id)?catalog[x.id].price:0),0);
  const classify=(n,label)=>{
   label=String(label||'');
-  if(/^(Compra ·|Venta ·|Bono diario|Ajuste|Oficio ·)/.test(label))return 'other';
+  if(/^(Compra ·|Venta ·|Bono diario|Ajuste|Oficio ·|Negocio ·)/.test(label))return 'other';
   if(n<0)return 'stake';
   if(n>0&&/^(Premio|Devoluci|Póker · cierre de mano)/.test(label))return 'return';
   return 'other';
@@ -7586,7 +7655,7 @@ function vStatus(w){let i=0;while(i+1<VSTATUS.length&&w>=VSTATUS[i+1][0])i++;con
 
 // ── Registro de la ganancia del mes: solo cuenta lo que se apuesta y se gana jugando ──
 {const c0=change;change=function(n,label){
- if(!/^(Bono diario|Compra|Venta|Ajuste|Oficio)/.test(label||'')){const k=vMonth();state.month[k]=(state.month[k]||0)+n}
+ if(!/^(Bono diario|Compra|Venta|Ajuste|Oficio|Negocio)/.test(label||'')){const k=vMonth();state.month[k]=(state.month[k]||0)+n}
  return c0.apply(this,arguments)}}
 // Premios grandes al muro (×100 o más)
 {const f0=finish;finish=function(n,desc){const cost=paidCost,game=names[g];const r=f0.apply(this,arguments)
@@ -7614,7 +7683,7 @@ function vOpen(title,html,keep){resetSessionView();stopMusic();$('title').textCo
 $('modal').addEventListener('close',()=>{$('modal').classList.remove('vida');document.querySelector('.vWin')?.remove()})
 {const p0=play;play=function(){$('modal').classList.remove('vida');return p0.apply(this,arguments)}}
 {const w0=wallet;wallet=function(){$('modal').classList.remove('vida');return w0.apply(this,arguments)}}
-function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['studio','Estudio','gem','rwStudio()'],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
+function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['studio','Mi espacio','gem','rwStudio()'],['business','Negocios','shop',"rwStudio('business')"],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
 
 // ── Tienda ──
 let vCat='autos',vQ='',vSort='asc',vAfford=false
@@ -8009,40 +8078,9 @@ const rwJobLedger=()=>state.rwCareer&&typeof state.rwCareer==='object'?state.rwC
 const rwIsLocal=()=>!VIDA.online&&VIDA.uid==='local'&&rwStorageKey===RW_LOCAL_KEY&&rwSyncMode!=='connecting'&&rwSyncMode!=='loading';
 function rwGoals(p){
  const {unique,categories,goals}=RWLife.collection(p.items,TIENDA);
- return '<section class="rwGoals"><div class="rwSectionHead"><div><h3>Mi colección</h3><p>'+unique+' de '+Object.keys(TIENDA).length+' modelos · '+categories+' de '+TIENDA_CATS.length+' categorías</p></div><button class="rwQuiet" data-rw-career>Encargos de Vida</button></div><div class="rwGoalGrid">'+goals.map(x=>'<div class="rwGoal"><b>'+vEsc(x.title)+'</b><small>'+Math.min(x.now,x.target)+' / '+x.target+(x.now>=x.target?' · Completado':'')+'</small><progress value="'+Math.min(x.now,x.target)+'" max="'+x.target+'"></progress></div>').join('')+'</div></section>';
+ return '<section class="rwGoals"><div class="rwSectionHead"><div><h3>Mi colección</h3><p>'+unique+' de '+Object.keys(TIENDA).length+' modelos · '+categories+' de '+TIENDA_CATS.length+' categorías</p></div><button class="rwQuiet" data-rw-career>Mis negocios</button></div><div class="rwGoalGrid">'+goals.map(x=>'<div class="rwGoal"><b>'+vEsc(x.title)+'</b><small>'+Math.min(x.now,x.target)+' / '+x.target+(x.now>=x.target?' · Completado':'')+'</small><progress value="'+Math.min(x.now,x.target)+'" max="'+x.target+'"></progress></div>').join('')+'</div></section>';
 }
-function rwCareer(id=null,keep=false){
- rwJobId=id;
- const active=RWLife.getJob(id),done=RWLife.completed(rwJobLedger()),localMode=rwIsLocal(),earned=done.reduce((n,j)=>n+j.reward,0);
- const info=localMode?'Resuelve encargos sin costo y recibe CLP ficticios una sola vez por cada proyecto.':'Modo práctica: las recompensas de oficios en cuentas online están pendientes de validación del servidor.';
- let body='<section class="rwCareerHead"><div><span>PROYECTOS DE VIDA</span><h2>Oficios y encargos</h2><p>'+info+'</p></div><div class="rwCareerStat"><b>'+done.length+' / '+RWLife.jobs.length+'</b><small>Completados en este perfil local</small><strong>'+money(earned)+'</strong><small>Recompensas obtenidas</small></div></section>';
- if(active){
-  if(!keep){rwSelection=active.choices.map(()=>-1);rwJobNote=''}
-  const result=RWLife.evaluate(id,rwSelection);
-  body+='<button class="rwQuiet" data-rw-back>← Todos los encargos</button><section class="rwProject"><h3>'+vEsc(active.title)+'</h3><p>'+vEsc(active.desc)+'</p><div class="rwProjectStats"><div><small>Presupuesto</small><b>'+active.budget.toLocaleString('es-CL')+' pts</b></div><div><small>Calidad objetivo</small><b>'+active.quality+' pts</b></div><div><small>Pago local</small><b>'+money(active.reward)+'</b></div></div>';
-  body+=active.choices.map(([title,opts],i)=>'<fieldset class="rwOptions"><legend>'+vEsc(title)+'</legend>'+opts.map(([label,cost,q],n)=>'<label class="rwOption"><input type="radio" name="rw-opt-'+i+'" value="'+n+'" '+(rwSelection[i]===n?'checked':'')+'><span><b>'+vEsc(label)+'</b><small>'+cost+' costo · '+q+' calidad</small></span></label>').join('')+'</fieldset>').join('');
-  body+='<div class="rwResult" role="status">'+(result?'Costo: '+result.cost+' / '+active.budget+' · Calidad: '+result.quality+' / '+active.quality:'Selecciona una opción de cada categoría.')+(rwJobNote?'<p>'+vEsc(rwJobNote)+'</p>':'')+'</div><button class="vYes" data-rw-submit '+(!result?'disabled':'')+'>'+(localMode&&!rwJobLedger()[id]?'Entregar proyecto':'Comprobar proyecto')+'</button></section>';
- }else{
-  body+='<div class="rwJobGrid">'+RWLife.jobs.map(j=>'<article class="rwJob"><small>'+ (rwJobLedger()[j.id]===true?'Completado':'Proyecto disponible')+'</small><h3>'+vEsc(j.title)+'</h3><p>'+vEsc(j.desc)+'</p><strong>'+money(j.reward)+'</strong><button class="rwQuiet" data-rw-job="'+j.id+'">'+(rwJobLedger()[j.id]===true?'Revisar':'Abrir proyecto')+'</button></article>').join('')+'</div>';
- }
- vOpen('Encargos',vTabs('')+body,keep);
- const host=$('body');
- host.querySelectorAll('[data-rw-job]').forEach(b=>b.onclick=()=>rwCareer(b.dataset.rwJob));
- host.querySelector('[data-rw-back]')?.addEventListener('click',()=>rwCareer());
- host.querySelectorAll('.rwOptions input').forEach((el)=>el.addEventListener('change',()=>{
-  rwSelection[Number(el.name.split('-').pop())]=Number(el.value);rwJobNote='';
-  const r=RWLife.evaluate(id,rwSelection),out=host.querySelector('.rwResult'),go=host.querySelector('[data-rw-submit]');
-  out.textContent=r?'Costo: '+r.cost+' / '+active.budget+' · Calidad: '+r.quality+' / '+active.quality:'Selecciona una opción de cada categoría.';go.disabled=!r;
- }));
- host.querySelector('[data-rw-submit]')?.addEventListener('click',()=>{
-  const r=RWLife.evaluate(id,rwSelection);
-  if(!r?.ok){rwJobNote='Revisa el presupuesto y la calidad. Puedes intentarlo de nuevo sin costo.';rwCareer(id,true);return}
-  const award=rwIsLocal()?RWLife.claim(id,rwSelection,rwJobLedger()):null;
-  if(award){const before=state.rwCareer;state.rwCareer=award.ledger;try{change(award.reward,'Oficio · '+active.title)}catch(e){state.rwCareer=before;throw e}rwJobNote='Proyecto completado. Recibiste '+money(award.reward)+'.'}
-  else rwJobNote='Proyecto correcto. '+(rwIsLocal()?'Ya recibiste su recompensa.':'Práctica completada sin modificar tu saldo online.');
-  rwCareer(id,true);
- });
-}
+function rwCareer(){rwBizNotice='';rwStudio('business')}
 {const original=vLife;vLife=function(uid=VIDA.uid){
  original(uid);
  const p=vPlayers().find(x=>x.uid===uid)||vMe();
@@ -8143,7 +8181,7 @@ function rwStudioJournal(p){
 }
 function rwStudioHome(p){
  const prop=p.home==='starter'?null:p.home,room=p.rooms[p.home],t=RWStudio.themes[room.theme],homes=rwOwn(['casas']);
- return '<section class="rwStudioHero" style="'+rwThemeStyle(t)+'"><div class="rwStudioHomePhoto">'+(prop?rwPhoto(prop,'rwHeroPic'):'<div class="rwStarterRoom"><div class="rwWindow"></div><div class="rwSofa"></div><div class="rwLamp"></div></div>')+'</div><div class="rwStudioIntro"><small>TU ESPACIO PERSONAL</small><h2>'+(prop?rwItemLabel(prop):'Mi estudio')+'</h2><p>'+(prop?'Exhibe tus objetos en una composición personalizada.':'Un espacio base gratuito para que tu colección tenga un hogar desde el primer día.')+'</p><label>Espacio <select data-rw-select="home"><option value="starter" '+(!prop?'selected':'')+'>Mi estudio (gratuito)</option>'+homes.map(id=>'<option value="'+id+'" '+(id===p.home?'selected':'')+'>'+rwItemLabel(id)+'</option>').join('')+'</select></label><h3>Ambiente</h3>'+rwThemeButtons(room.theme,'theme')+'</div></section>'
+ return '<section class="rwStudioHero" style="'+rwThemeStyle(t)+'"><div class="rwStudioHomePhoto">'+(prop?rwPhoto(prop,'rwHeroPic'):'<div class="rwStarterPhoto"><img src="arte/vida/cat-casas.png" alt="Espacio personal"><span>Tu primer espacio</span></div>')+'</div><div class="rwStudioIntro"><small>TU ESPACIO PERSONAL</small><h2>'+(prop?rwItemLabel(prop):'Mi espacio')+'</h2><p>'+(prop?'Exhibe tus objetos en una composición personalizada.':'Un espacio base gratuito para que tu colección tenga un hogar desde el primer día.')+'</p><label>Espacio <select data-rw-select="home"><option value="starter" '+(!prop?'selected':'')+'>Mi espacio (gratuito)</option>'+homes.map(id=>'<option value="'+id+'" '+(id===p.home?'selected':'')+'>'+rwItemLabel(id)+'</option>').join('')+'</select></label><h3>Ambiente</h3>'+rwThemeButtons(room.theme,'theme')+'</div></section>'
  +'<section class="rwDecor" style="'+rwThemeStyle(t)+'"><header><h3>Decora tu espacio</h3><p>Usa bienes que ya tienes. Cambiar la distribución no cuesta CLP.</p></header><div class="rwDecorGrid">'+Object.entries(RWStudio.slots).map(([key,slot])=>'<article class="rwDecorSlot"><h4>'+vEsc(slot.label)+'</h4>'+rwPhoto(room.slots[key])+'<label><span class="rwSr">Objeto para '+vEsc(slot.label)+'</span><select data-rw-select="slot" data-key="'+key+'">'+rwPickOptions(rwOwn(slot.cats),room.slots[key])+'</select></label></article>').join('')+'</div></section>';
 }
 function rwStudioGarage(p){
@@ -8159,10 +8197,6 @@ function rwStudioAlbum(p){
  const exp=rwOwn(['exp']);
  return '<section class="rwStudioSection"><div class="rwStudioSectionHead"><div><h2>Álbum de experiencias</h2><p>Guarda una nota de tus experiencias virtuales. Cada una tiene su propia ficha.</p></div></div>'+(exp.length?'<div class="rwStudioCards">'+exp.map(id=>'<article>'+rwPhoto(id)+'<h4>'+rwItemLabel(id)+'</h4><label>Recuerdo <textarea maxlength="140" data-caption="'+id+'" placeholder="Escribe una nota…">'+vEsc(p.captions[id]||'')+'</textarea></label><button data-rw-caption="'+id+'">Guardar recuerdo</button></article>').join('')+'</div>':'<p>Tu álbum está vacío por ahora.</p><button class="rwQuiet" data-rw-shopcat="exp">Ver experiencias</button>')+'</section>';
 }
-function rwStudioBusiness(p){
- const biz=rwOwn(['negocios']);
- return '<section class="rwStudioSection"><div class="rwStudioSectionHead"><div><h2>Mis negocios</h2><p>Define la prioridad de diseño y gestión para cada negocio. Son planes personales; todavía no producen ingresos online.</p></div></div>'+(biz.length?'<div class="rwStudioCards">'+biz.map(id=>'<article>'+rwPhoto(id)+'<h4>'+rwItemLabel(id)+'</h4><label>Plan de gestión <select data-rw-select="plan" data-id="'+id+'"><option value="">Seleccionar</option>'+Object.entries(RWStudio.businessPlans).map(([k,b])=>'<option value="'+k+'" '+(p.plans[id]===k?'selected':'')+'>'+vEsc(b.name)+'</option>').join('')+'</select></label><p>'+vEsc(RWStudio.businessPlans[p.plans[id]]?.desc||'Elige una prioridad para tu negocio.')+'</p><button data-rw-business="'+id+'">Gestionar operaciones</button><button data-rw-career>Resolver proyectos de planificación</button></article>').join('')+'</div>':'<p>Los negocios que adquieras aparecen aquí. También puedes resolver encargos sin comprar ninguno.</p><button class="rwQuiet" data-rw-career>Ir a los encargos</button>')+'</section>';
-}
 function rwStudioWishlist(p){
  const owned=new Set(rwOwn(null));
  return '<section class="rwStudioSection"><div class="rwStudioSectionHead"><div><h2>Mi lista de deseos</h2><p>Guarda objetos para encontrarlos después. No cambia tu saldo.</p></div><button data-rw-shopcat="autos">Explorar tienda</button></div>'+(p.wishlist.length?'<div class="rwStudioCards">'+p.wishlist.map(id=>'<article>'+rwPhoto(id)+'<h4>'+rwItemLabel(id)+'</h4><b>'+money(TIENDA[id].price)+'</b><small>'+(owned.has(id)?'En tu colección':'Guardado')+'</small><button data-rw-shopitem="'+id+'">Ver producto</button><button data-rw-cmd="wishlist" data-id="'+id+'">Quitar de la lista</button></article>').join('')+'</div>':'<p>Usa el botón “Guardar” de cualquier producto en la tienda.</p>')+'</section>';
@@ -8172,8 +8206,9 @@ function rwStudio(view='home',keep=false){
  if(!Object.hasOwn(views,view))view='home';rwStudioView=view;
  if(!keep)rwStudioNotice='';
  const p=rwStudioRead();
- vOpen('Estudio personal',vTabs('studio')+'<section class="rwStudio"><div class="rwStudioBar"><nav aria-label="Estudio personal">'+Object.entries(views).map(([k,v])=>'<button data-rw-view="'+k+'" aria-pressed="'+(view===k)+'">'+v[0]+'</button>').join('')+'</nav><small>Personalización en este dispositivo · sin cambios en el saldo</small></div><div class="rwStudioNotice" role="status">'+vEsc(rwStudioNotice)+'</div>'+views[view][1](p)+'</section>',keep);
+ vOpen('Mi espacio',vTabs(view==='business'?'business':'studio')+'<section class="rwStudio"><div class="rwStudioBar"><nav aria-label="Estudio personal">'+Object.entries(views).map(([k,v])=>'<button data-rw-view="'+k+'" aria-pressed="'+(view===k)+'">'+v[0]+'</button>').join('')+'</nav><small>Tu colección, tus espacios y negocios</small></div><div class="rwStudioNotice" role="status">'+vEsc(rwStudioNotice)+'</div>'+views[view][1](p)+'</section>',keep);
  const host=$('body');
+ rwBindBusiness(host);
  host.querySelectorAll('[data-rw-view]').forEach(b=>b.onclick=()=>rwStudio(b.dataset.rwView));
  host.querySelectorAll('[data-rw-cmd]').forEach(b=>b.onclick=()=>rwStudioDo({type:b.dataset.rwCmd,id:b.dataset.id,key:b.dataset.key,value:b.dataset.value}));
  host.querySelectorAll('[data-rw-select]').forEach(b=>b.onchange=()=>rwStudioDo({type:b.dataset.rwSelect,id:b.dataset.rwSelect==='home'?b.value:b.dataset.id,key:b.dataset.key,value:b.value}));
@@ -8223,76 +8258,83 @@ if(RW_PREVIEW){
  };
 }
 
-/* Operaciones de negocios: proyectos deterministas, sin apuesta ni coste de CLP.
-   Un premio fijo por etapa y modelo adquirido; el servidor recalcula la solución. */
+/* Gestión de negocios ficticios: se paga por abrir y contratar, no por acertar opciones. */
 const RWBusiness=(()=>{
- const stages=[
- {id:'apertura',title:'Preparar operación',desc:'Equilibra recursos, organización y servicio.',budget:13,quality:11,reward:180000,choices:[
- ['Herramientas',[['Equipo básico',2,2],['Equipo equilibrado',4,5],['Equipamiento premium',7,6]]],
- ['Organización',[['Plan simple',2,2],['Proceso definido',4,5],['Plan exhaustivo',7,7]]],
- ['Atención',[['Esencial',2,2],['Personalizada',4,4],['Completa',6,6]]]]},
- {id:'servicio',title:'Mejorar experiencia',desc:'Diseña un servicio de calidad dentro de los recursos disponibles.',budget:15,quality:15,reward:270000,choices:[
- ['Logística',[['Revisión básica',2,3],['Flujo optimizado',5,6],['Sistema avanzado',8,8]]],
- ['Equipo',[['Una sesión',3,3],['Formación interna',5,6],['Formación completa',8,8]]],
- ['Presentación',[['Ajustes mínimos',2,2],['Rediseño claro',4,5],['Producción integral',7,8]]]]},
- {id:'consolidacion',title:'Consolidar el negocio',desc:'Completa un plan de operación sostenible y bien coordinado.',budget:17,quality:18,reward:400000,choices:[
- ['Control',[['Manual básico',3,3],['Registro completo',5,6],['Sistema avanzado',8,8]]],
- ['Recursos',[['Suministro mínimo',3,3],['Plan equilibrado',6,7],['Plan intensivo',9,9]]],
- ['Servicio',[['Formato estándar',3,3],['Mejoras selectivas',5,6],['Atención completa',8,9]]]]}
- ];
- const validBusiness=(id,catalog)=>typeof id==='string'&&Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios';
- const owns=(id,items,catalog)=>validBusiness(id,catalog)&&Array.isArray(items)&&items.some(x=>x&&x.id===id);
- const stage=id=>stages.find(s=>s.id===id);
- const key=(business,id)=>business+':'+id;
- const complete=(ledger,business,id)=>ledger?.[key(business,id)]===true;
- const available=(ledger,business,id)=>{const i=stages.findIndex(s=>s.id===id);return i>=0&&stages.slice(0,i).every(s=>complete(ledger,business,s.id))};
- function evaluate(id,selection){
-  const s=stage(id);if(!s||!Array.isArray(selection)||selection.length!==s.choices.length||selection.some((v,i)=>!Number.isInteger(v)||!s.choices[i][1][v]))return null;
-  const chosen=selection.map((v,i)=>s.choices[i][1][v]);const cost=chosen.reduce((n,r)=>n+r[1],0),quality=chosen.reduce((n,r)=>n+r[2],0);
-  return {cost,quality,ok:cost<=s.budget&&quality>=s.quality};
+ const DAY=86400000, CAP=40000, MAX_PENDING=80000;
+ // montos en CLP ficticios: habilitación, entrada al arriendo, contratación, ventas,
+ // insumos, jornada y arriendo diario (prorrateado).
+ const models={
+  completos:{setup:160000,entry:100000,hire:90000,sales:39000,supplies:15000,wage:15000,rent:4000},
+  kiosco:{setup:200000,entry:120000,hire:100000,sales:45000,supplies:18000,wage:17000,rent:5000},
+  peluqueria:{setup:720000,entry:300000,hire:180000,sales:71000,supplies:14000,wage:28000,rent:13000},
+  foodtruck:{setup:950000,entry:400000,hire:220000,sales:100000,supplies:41000,wage:30000,rent:9000}
+ };
+ const owns=(id,items,catalog)=>Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios'&&Array.isArray(items)&&items.some(x=>x?.id===id);
+ const model=(id,catalog)=>Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios'?(Object.hasOwn(models,id)?models[id]:{setup:Math.min(8000000,Math.max(1500000,Math.round(catalog[id].price*.025))),entry:0,hire:350000,sales:130000,supplies:65000,wage:40000,rent:0}):null;
+ const activeRate=(b,m)=>b.active&&b.staff?Math.max(0,b.staff*(m.sales-m.supplies-m.wage)-(b.mode==='rent'?m.rent:0)):0;
+ function normalize(raw,now,items,catalog){
+  const ledger={lastAt:Number.isSafeInteger(raw?.lastAt)&&raw.lastAt>=0?Math.min(now,raw.lastAt):now,pending:Math.max(0,Math.min(MAX_PENDING,Number.isFinite(raw?.pending)?raw.pending:0)),businesses:{}};
+  for(const [id,b] of Object.entries(raw?.businesses||{})){
+   if(Object.keys(ledger.businesses).length>=3||!model(id,catalog)||!b||!(b.mode==='rent'&&Object.hasOwn(models,id)||b.mode==='owned'&&owns(id,items,catalog)))continue;
+   ledger.businesses[id]={mode:b.mode,staff:Math.max(0,Math.min(3,Math.floor(Number(b.staff)||0))),active:b.active===true};
+  }
+  return ledger;
  }
- function claim({business,id,selection,items,ledger,catalog}){
-  if(!owns(business,items,catalog)||!available(ledger,business,id)||complete(ledger,business,id)||!evaluate(id,selection)?.ok)return null;
-  const clean={};for(const b of Object.keys(catalog).filter(x=>validBusiness(x,catalog)))for(const s of stages)if(complete(ledger,b,s.id))clean[key(b,s.id)]=true;
-  clean[key(business,id)]=true;return {ledger:clean,reward:stage(id).reward};
+ function settle(raw,now,items,catalog){
+  const ledger=normalize(raw,now,items,catalog),rate=Math.min(CAP,Object.entries(ledger.businesses).reduce((sum,[id,b])=>sum+activeRate(b,model(id,catalog)),0));
+  ledger.pending=Math.min(MAX_PENDING,ledger.pending+rate*Math.min(2*DAY,Math.max(0,now-ledger.lastAt))/DAY);
+  ledger.lastAt=now;return {ledger,rate};
  }
- return {stages,stage,key,complete,available,evaluate,claim,owns};
+ function act(raw,cmd,now,items,catalog,cash){
+  const {ledger}=settle(raw,now,items,catalog),id=cmd.id,m=model(id,catalog),b=ledger.businesses[id];let delta=0,label='';
+  if(cmd.type==='collect'){delta=Math.floor(ledger.pending);if(!delta)return null;ledger.pending-=delta;label='Ingresos cobrados'}
+  else if(cmd.type==='rent'||cmd.type==='owned'){
+   if(!m||b||Object.keys(ledger.businesses).length>=3||!(cmd.type==='owned'?owns(id,items,catalog):Object.hasOwn(models,id)))return null;
+   delta=-(m.setup+(cmd.type==='rent'?m.entry:0));ledger.businesses[id]={mode:cmd.type,staff:0,active:false};label='Habilitación · '+catalog[id].brand;
+  }else{
+   if(!b||!m)return null;
+   if(cmd.type==='hire'){if(b.staff>=3)return null;delta=-m.hire;b.staff++;label='Contratación · '+catalog[id].brand}
+   else if(cmd.type==='start'){if(b.active||!b.staff)return null;b.active=true;label='Apertura'}
+   else if(cmd.type==='pause'){if(!b.active)return null;b.active=false;label='Pausa'}
+   else if(cmd.type==='close'){delete ledger.businesses[id];label='Cierre'}
+   else return null;
+  }
+  if(!Number.isSafeInteger(cash)||cash+delta<0)return null;
+  return {ledger,delta,label:'Negocio · '+label};
+ }
+ return {DAY,CAP,MAX_PENDING,models,model,owns,activeRate,settle,act};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=RWBusiness;
 
-/* Operaciones de negocios. Online: práctica hasta activar el backend autoritativo. */
-let rwBusinessSelection=[],rwBusinessNote='';
-const rwBusinessLedger=()=>state.rwBusiness&&typeof state.rwBusiness==='object'?state.rwBusiness:{};
-function rwBusinessView(business,id=null,keep=false){
- if(!RWBusiness.owns(business,state.items,TIENDA))return rwStudio('business');
- const item=TIENDA[business],ledger=rwBusinessLedger(),local=rwIsLocal(),stage=RWBusiness.stage(id);
- if(!keep){rwBusinessNote='';rwBusinessSelection=stage?stage.choices.map(()=>-1):[]}
- const done=RWBusiness.stages.filter(s=>RWBusiness.complete(ledger,business,s.id)).length;
- let html='<section class="rwBusinessHero"><div class="rwBusinessPhoto">'+vPic(item)+'</div><div><small>OPERACIONES DE VIDA</small><h2>'+vEsc(item.brand+' · '+item.name)+'</h2><p>'+(local?'Resuelve tres operaciones consecutivas. Cada etapa tiene una recompensa fija por modelo, una sola vez. Los puntos de presupuesto no son CLP.':'Modo práctica. Las operaciones todavía no modifican saldos online.')+'</p><b>Etapas completadas · '+done+' / '+RWBusiness.stages.length+'</b></div></section><button class="rwQuiet" data-rw-biz-back>← Mis negocios</button>';
- if(!stage){
-  html+='<div class="rwBusinessGrid">'+RWBusiness.stages.map(s=>{const complete=RWBusiness.complete(ledger,business,s.id),open=!local||RWBusiness.available(ledger,business,s.id);return '<article><h3>'+vEsc(s.title)+'</h3><p>'+vEsc(s.desc)+'</p><strong>'+money(s.reward)+'</strong><button data-rw-biz-stage="'+s.id+'" '+(!open?'disabled':'')+'>'+(complete?'Revisar':open?'Abrir operación':'Completa la anterior')+'</button></article>'}).join('')+'</div>';
- }else{
-  if(local&&!RWBusiness.available(ledger,business,id))return rwBusinessView(business);
-  const result=RWBusiness.evaluate(id,rwBusinessSelection);
-  html+='<button class="rwQuiet" data-rw-biz-all>← Todas las operaciones</button><section class="rwProject"><h3>'+vEsc(stage.title)+'</h3><p>'+vEsc(stage.desc)+'</p><div class="rwProjectStats"><div><small>Presupuesto</small><b>'+stage.budget+' pts</b></div><div><small>Calidad mínima</small><b>'+stage.quality+' pts</b></div><div><small>Pago local</small><b>'+money(stage.reward)+'</b></div></div>'+stage.choices.map(([title,opts],i)=>'<fieldset class="rwOptions"><legend>'+vEsc(title)+'</legend>'+opts.map(([label,cost,q],n)=>'<label class="rwOption"><input type="radio" name="rw-biz-'+i+'" value="'+n+'" '+(rwBusinessSelection[i]===n?'checked':'')+'><span><b>'+vEsc(label)+'</b><small>'+cost+' pts · calidad '+q+'</small></span></label>').join('')+'</fieldset>').join('')+'<div class="rwResult" role="status">'+(result?'Costo: '+result.cost+' / '+stage.budget+' · Calidad: '+result.quality+' / '+stage.quality:'Selecciona una alternativa de cada área.')+(rwBusinessNote?'<p>'+vEsc(rwBusinessNote)+'</p>':'')+'</div><button class="vYes" data-rw-biz-submit '+(!result?'disabled':'')+'>'+(local&&!RWBusiness.complete(ledger,business,id)?'Entregar operación':'Comprobar operación')+'</button></section>';
- }
- vOpen('Gestión de negocio',vTabs('studio')+'<section class="rwStudio">'+html+'</section>',keep);
- const host=$('body');
- host.querySelector('[data-rw-biz-back]').onclick=()=>rwStudio('business');
- host.querySelector('[data-rw-biz-all]')?.addEventListener('click',()=>rwBusinessView(business));
- host.querySelectorAll('[data-rw-biz-stage]').forEach(b=>b.onclick=()=>rwBusinessView(business,b.dataset.rwBizStage));
- host.querySelectorAll('.rwOptions input').forEach(el=>el.onchange=()=>{
-  rwBusinessSelection[Number(el.name.split('-').pop())]=Number(el.value);rwBusinessNote='';
-  const r=RWBusiness.evaluate(id,rwBusinessSelection),out=host.querySelector('.rwResult'),go=host.querySelector('[data-rw-biz-submit]');
-  out.textContent=r?'Costo: '+r.cost+' / '+stage.budget+' · Calidad: '+r.quality+' / '+stage.quality:'Selecciona una alternativa de cada área.';go.disabled=!r;
+/* Negocios: simulador local de inversión y administración. */
+let rwBizNotice='';
+const rwBizNow=()=>Date.now()+(RW_PREVIEW?Math.max(0,Number(state.rwBizOffset)||0):0);
+function rwBusinessView(){rwStudio('business')}
+function rwStudioBusiness(){
+ const local=rwIsLocal(),{ledger,rate}=RWBusiness.settle(state.rwEnterprise,rwBizNow(),state.items,TIENDA);
+ const btn=(type,id,title,disabled=false)=>'<button data-rw-enterprise="'+type+'" data-id="'+(id||'')+'" '+(!local||disabled?'disabled':'')+'>'+title+'</button>';
+ const metric=(label,n)=>'<div><small>'+label+'</small><strong>'+money(n)+'</strong></div>';
+ const ids=[...new Set([...Object.keys(RWBusiness.models),...rwOwn(['negocios'])])];
+ return '<section class="rwBiz"><div class="rwBizTop"><h2>Mis negocios</h2><p>Arrienda un local o habilita uno propio. Contrata personal y abre para recibir ingresos netos con el tiempo.</p><div class="rwBizMetrics">'+metric('Saldo disponible',state.cash)+metric('Ganancia neta por día',rate)+metric('Disponible para cobrar',Math.floor(ledger.pending))+'</div><div class="rwBizActions">'+btn('collect','','Cobrar ingresos',ledger.pending<1)+(RW_PREVIEW&&local?'<button data-rw-biz-sim>Simular 24 horas (beta)</button>':'')+'</div><p class="rwBizFine">Hasta 3 locales, '+money(RWBusiness.CAP)+' netos por día en total. Se acumulan hasta 48 horas fuera del juego. Los locales en pausa no generan ingresos ni gastos.</p>'+(!local?'<p>La administración con saldo real de la cuenta está desactivada mientras validamos el sistema en beta.</p>':'')+'<p role="status">'+vEsc(rwBizNotice)+'</p></div><h3>Mis locales · '+Object.keys(ledger.businesses).length+' / 3</h3><div class="rwBizGrid">'+(Object.entries(ledger.businesses).map(([id,b])=>{
+ const m=RWBusiness.model(id,TIENDA),net=RWBusiness.activeRate(b,m);
+ return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><div class="rwBizTag">'+(b.active?'Abierto':'Cerrado temporalmente')+' · '+(b.mode==='rent'?'Arriendo':'Propio')+'</div><h3>'+rwItemLabel(id)+'</h3><p>Personal: '+b.staff+' / 3</p><dl><dt>Ventas diarias</dt><dd>'+money(b.staff*m.sales)+'</dd><dt>Insumos y sueldos</dt><dd>−'+money(b.staff*(m.supplies+m.wage))+'</dd><dt>Arriendo diario</dt><dd>−'+money(b.mode==='rent'?m.rent:0)+'</dd><dt>Ganancia neta actual</dt><dd>'+money(net)+'</dd></dl><div class="rwBizActions">'+btn('hire',id,'Contratar · '+money(m.hire),b.staff>=3||state.cash<m.hire)+btn(b.active?'pause':'start',id,b.active?'Pausar':'Abrir local',!b.staff)+btn('close',id,'Cerrar definitivamente')+'</div></div></article>';
+ }).join('')||'<p class="rwBizEmpty">Todavía no tienes locales habilitados. Elige una oportunidad para empezar.</p>')+'</div><h3>Oportunidades</h3><div class="rwBizGrid">'+ids.filter(id=>!ledger.businesses[id]).map(id=>{
+ const m=RWBusiness.model(id,TIENDA),owned=RWBusiness.owns(id,state.items,TIENDA),rent=Object.hasOwn(RWBusiness.models,id),full=Object.keys(ledger.businesses).length>=3;
+ return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><h3>'+rwItemLabel(id)+'</h3><dl><dt>Habilitación y equipo</dt><dd>'+money(m.setup)+'</dd>'+(rent?'<dt>Entrada al arriendo</dt><dd>'+money(m.entry)+'</dd>':'')+'<dt>Primer trabajador</dt><dd>'+money(m.hire)+'</dd><dt>Ganancia neta diaria con 1 trabajador'+(owned?' (propio)':' (arriendo)')+'</dt><dd>'+money(Math.max(0,m.sales-m.supplies-m.wage-(owned?0:m.rent)))+'</dd></dl><div class="rwBizActions">'+(owned?btn('owned',id,'Habilitar propio · '+money(m.setup),full||state.cash<m.setup):'')+(rent?btn('rent',id,'Arrendar · '+money(m.setup+m.entry),full||state.cash<m.setup+m.entry):'')+'</div><small>Necesitas contratar al menos una persona antes de abrir.</small></div></article>';
+ }).join('')+'</div></section>';
+}
+function rwBindBusiness(host){
+ host.querySelectorAll('[data-rw-enterprise]').forEach(b=>b.onclick=()=>{
+  if(!rwIsLocal())return;
+  const type=b.dataset.rwEnterprise,id=b.dataset.id;
+  if(type==='close'&&!confirm('Cerrar este local sin devolución de los costos iniciales? Los ingresos acumulados se conservan.'))return;
+  const result=RWBusiness.act(state.rwEnterprise,{type,id},rwBizNow(),state.items,TIENDA,state.cash);
+  if(!result){rwBizNotice='No se pudo realizar la operación.';return rwStudio('business',true)}
+  state.rwEnterprise=result.ledger;if(result.delta)change(result.delta,result.label);else save();
+  rwBizNotice=type==='collect'?'Cobraste '+money(result.delta)+'.':'Operación guardada.';rwStudio('business',true);
  });
- host.querySelector('[data-rw-biz-submit]')?.addEventListener('click',()=>{
-  const result=RWBusiness.evaluate(id,rwBusinessSelection);
-  if(!result?.ok){rwBusinessNote='Revisa presupuesto y calidad; no pierdes saldo.';return rwBusinessView(business,id,true)}
-  const award=rwIsLocal()?RWBusiness.claim({business,id,selection:rwBusinessSelection,items:state.items,ledger:rwBusinessLedger(),catalog:TIENDA}):null;
-  if(award){state.rwBusiness=award.ledger;change(award.reward,'Oficio · '+item.brand+' · '+stage.title);rwBusinessNote='Operación completada. Recibiste '+money(award.reward)+'.'}
-  else rwBusinessNote=rwIsLocal()?'Operación correcta; la recompensa ya fue registrada.':'Operación correcta en práctica, sin cambios en el saldo online.';
-  rwBusinessView(business,id,true);
+ host.querySelector('[data-rw-biz-sim]')?.addEventListener('click',()=>{
+  if(!RW_PREVIEW||!rwIsLocal())return;state.rwBizOffset=(Number(state.rwBizOffset)||0)+RWBusiness.DAY;state.rwEnterprise=RWBusiness.settle(state.rwEnterprise,rwBizNow(),state.items,TIENDA).ledger;save();rwBizNotice='Pasaron 24 horas de prueba.';rwStudio('business',true);
  });
 }
 
