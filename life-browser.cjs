@@ -42,12 +42,32 @@ const server=http.createServer((req,res)=>{
    await page.screenshot({path:'web/qa-vida-beta-'+viewport.width+'.png',fullPage:true});
    assert.equal(await page.evaluate(()=>localStorage.getItem('rayo1')),normal);
    assert.deepEqual(betaRequests,[]);
-   // Verify that the real reel renderer creates moving strips, not just symbols.
+   // Real browser: reproduce Windows/browser reduced motion, then explicitly override.
+   await page.emulateMedia({reducedMotion:'reduce'});
    await page.reload();
-   await page.evaluate(()=>{const original=Element.prototype.animate;window.qaReels=[];Element.prototype.animate=function(...args){const a=original.apply(this,args);if(this.classList.contains('reelStrip'))window.qaReels.push({keyframes:args[0],duration:args[1].duration});return a};play(0)});
+   await page.evaluate(()=>play(0));
+   assert.match(await page.locator('#reelMotion').innerText(),/sin movimiento.*sistema/);
+   assert.equal(await page.evaluate(()=>reelReduced()),true);
+   await page.locator('#reelMotion').click();
+   assert.equal(await page.evaluate(()=>reelReduced()),false);
+   await page.reload();
+   await page.evaluate(()=>play(0));
+   assert.match(await page.locator('#reelMotion').innerText(),/animados/);
    await page.locator('#go').click();
-   await page.waitForFunction(()=>window.qaReels.length>0,{},{timeout:15000});
-   assert(await page.evaluate(()=>window.qaReels.some(a=>a.duration>0&&a.keyframes[0].transform!==a.keyframes[1].transform)));
+   const reel=page.locator('.reelBox').last();
+   await reel.waitFor({state:'visible',timeout:15000});
+   const strip=reel.locator('.reelStrip');
+   const frame=()=>strip.evaluate(el=>{
+    const r=el.parentElement.getBoundingClientRect();
+    const visible=[...el.children].filter(c=>{const q=c.getBoundingClientRect();return q.bottom>r.top&&q.top<r.bottom&&q.right>r.left&&q.left<r.right&&getComputedStyle(c).visibility==='visible'&&getComputedStyle(c).opacity!=='0'});
+    return {transform:getComputedStyle(el).transform,cells:visible.length,width:r.width,height:r.height,ids:visible.map(c=>c.innerHTML).join('')};
+   });
+   const f1=await frame();
+   await page.waitForTimeout(130);
+   const f2=await frame();
+   assert(f1.width>10&&f1.height>10&&f1.cells>0&&f2.cells>0);
+   assert.notEqual(f1.transform,f2.transform,'El desplazamiento real debe cambiar entre fotogramas');
+   await page.locator('#matrix').screenshot({path:'web/qa-vida-rodillos-'+viewport.width+'.png',animations:'allow'});
    await page.waitForFunction(()=>document.querySelectorAll('.reelBox').length===0,{},{timeout:20000});
    assert.deepEqual(errors,[]);
    await page.close();

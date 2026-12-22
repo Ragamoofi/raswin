@@ -104,8 +104,8 @@ dialog.wide #stage #matrix{width:min(60vw,57vh)}
 
 /* Rodillos reales (reels.js) */
 .reelBox{position:absolute;overflow:hidden;z-index:4;pointer-events:none;border-radius:6px}
-.reelStrip{will-change:transform,filter}
-.reelStrip>.cell{display:block;box-sizing:border-box;animation:none!important;visibility:visible!important}
+.reelStrip{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;will-change:transform;pointer-events:none}
+.reelStrip>.cell{flex:none;display:grid;place-items:center;box-sizing:border-box;animation:none!important;visibility:visible!important}
 
 /* Comodines de los bonos (wilds.js) */
 .wildTile{position:relative;display:grid;place-items:center;width:100%;height:100%}

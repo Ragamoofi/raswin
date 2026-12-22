@@ -26,7 +26,7 @@ function hudBuyLabel(){
  b.innerHTML='<small>COMPRAR BONO</small><b>'+money(st*BUY[g])+'</b><em>'+BUY[g]+'× tu apuesta</em>'
 }
 function hudMount(){
- hudWrap();fxInstall();hudWins=[]
+ hudWrap();fxInstall();hudWins=[];reelMountPreference()
  const body=$('body'),panel=$('panel'),stage=$('stage')
  body.classList.add('hud');$('modal').classList.remove('wide')
  const [w,h,k,label,bonus]=games[g],st=STAT[g]||{},d=INFO[g]||{}

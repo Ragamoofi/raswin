@@ -116,3 +116,7 @@ dialog.wide:has(#hud) #stage #matrix{width:var(--side)}
 .pgBox{background:#161927;border:1px solid #383c51;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center}.pgBox h3{margin:0 0 8px}.pgBtns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .autoCfg{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:20;display:grid;gap:8px;box-shadow:0 10px 40px #000a;width:min(340px,92%)}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.tags i{font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:#ffffff14;color:#cfd3e6}.tags i.vAlta{background:#ff6b6b33;color:#ff9a9a}.tags i.vMedia{background:#ffd54a33;color:#ffe08a}.tags i.vBaja{background:#7be07b33;color:#a6f0a6}.tags i.bb{background:#bbfb4233;color:#bbfb42}
+
+/* Control del movimiento junto al título, visible aunque el panel lateral esté oculto. */
+#reelMotion{display:none}dialog:has(#hud) #reelMotion{display:inline-block;font-size:11px;line-height:1.18;padding:5px 8px;max-width:135px;white-space:normal;color:#dce7d9;background:#26382d;border:1px solid #567461;border-radius:7px}
+@media(max-width:550px){dialog:has(#hud) #reelMotion{max-width:100px;font-size:10px;padding:4px}}

@@ -4,7 +4,32 @@
 // y se detiene de izquierda a derecha, con su "tic". En las avalanchas (cascadas) no se gira todo de nuevo:
 // solo caen los símbolos que cambiaron. Funciona sobre el tablero ya dibujado, así que vale para las 53 máquinas.
 const REEL_IN=['roll','pop','flip','rain','wave','orbit','spin']
-const reelReduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+// Preferencia visual local: por defecto respeta la accesibilidad del sistema.
+// El jugador puede elegir animaciones explícitamente, incluso con movimiento reducido.
+const reelSystemReduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+const reelPrefKey='raswin.reels.motion.v1'
+let reelPref='auto'
+try{const saved=localStorage.getItem(reelPrefKey);if(['auto','on','off'].includes(saved))reelPref=saved}catch{}
+const reelReduced=()=>reelPref==='off'||(reelPref==='auto'&&reelSystemReduced())
+function reelMountPreference(){
+ const button=$('reelMotion');if(!button)return
+ const paint=()=>{button.textContent=reelPref==='auto'?(reelSystemReduced()?'Rodillos: sin movimiento (sistema)':'Rodillos: automático'):reelPref==='on'?'Rodillos: animados':'Rodillos: sin movimiento';button.title='Cambiar animación de rodillos; automático respeta los ajustes del sistema';button.setAttribute('aria-label',button.textContent+'. Cambiar modo')}
+ button.onclick=()=>{if(busy)return;reelPref=reelPref==='auto'?'on':reelPref==='on'?'off':'auto';try{localStorage.setItem(reelPrefKey,reelPref)}catch{}paint()}
+ paint()
+}
+// Un solo timeline sin filtros ni temporizadores para cambiar el tramo de giro.
+// Esto evita cuadros congelados en dispositivos con composición gráfica lenta.
+function reelAnimate(strip,A,Lp,pitch,D,LAND,per){
+ const loop=D-LAND, frames=[],pos=y=>'translateY('+y+'px)'
+ for(let i=0;i<per;i++){
+  frames.push({transform:pos(-A-Lp),offset:i*loop/per/D})
+  frames.push({transform:pos(-A),offset:(i+1)*loop/per/D,easing:'linear'})
+ }
+ frames.push({transform:pos(pitch*.10),offset:(loop+LAND*.76)/D,easing:'ease-out'})
+ frames.push({transform:pos(0),offset:1})
+ strip.style.transform=pos(-A-Lp)
+ return strip.animate(frames,{duration:D,easing:'linear',fill:'forwards'})
+}
 let reelEnd=0,reelPrev=null,reelOwn=false,reelNew=false
 function reelHosts(){
  const m=$('matrix');if(!m)return[]
@@ -22,8 +47,8 @@ function reelSpin(host,cells,tz){
  const pool=cells.filter(c=>!c.classList.contains('hEmpty')&&c.innerHTML.trim()).map(c=>({h:c.innerHTML,cls:c.className}))
  if(!pool.length||!xs.length)return
  const fast=typeof turbo!=='undefined'&&turbo&&!(typeof bonusTiming==='function'&&bonusTiming())
- const inBonus=typeof bonusTiming==='function'&&bonusTiming(),t=fast?.45:inBonus?.75:1,n=xs.length,step=Math.max(95,Math.min(185,880/Math.max(1,n-1)))*t,base=560*t
- const clean=c=>c.replace(/\b(lit|roll|pop|flip|rain|wave|orbit|spin)\b/g,'')
+ const inBonus=typeof bonusTiming==='function'&&bonusTiming(),t=fast?.62:inBonus?.85:1,n=xs.length,step=Math.max(100,Math.min(175,880/Math.max(1,n-1)))*t,base=950*t
+ const clean=c=>c.replace(/\b(lit|roll|pop|flip|rain|wave|orbit|spin|held|scHit)\b/g,'')
  xs.forEach((x,ci)=>{
   const col=cells.filter(c=>Math.round(R(c).left)===x).sort((a,b)=>R(a).top-R(b).top)
   if(!col.length||col.every(c=>c.classList.contains('held')))return
@@ -37,8 +62,8 @@ function reelSpin(host,cells,tz){
   const items=[...col.map(c=>({h:c.innerHTML,cls:c.className})),...Array.from({length:h+2+P},(_,i)=>B[i%P])]
   const strip=document.createElement('div');strip.className='reelStrip'
   strip.innerHTML=items.map(it=>'<div class="'+clean(it.cls)+'" style="width:'+r0.width+'px;height:'+r0.height+'px;margin:0 0 '+gap+'px 0">'+it.h+'</div>').join('')
-  const LAND=Math.min(D*.55,fast?260:440),loop=Math.max(1,D-LAND),A=(h+2)*pitch,Lp=P*pitch
-  const per=Math.max(1,Math.round(loop/(P*(fast?38:48)))),cyc=loop/per
+  const LAND=Math.min(D*.42,fast?260:390),loop=Math.max(1,D-LAND),A=(h+2)*pitch,Lp=P*pitch
+  const per=Math.max(1,Math.round(loop/(P*(fast?55:72))))
   strip.style.transform='translateY('+(-A-Lp)+'px)'
   box.append(strip);host.append(box)
   if(tz&&tz.tease.includes(ci)){
@@ -46,12 +71,7 @@ function reelSpin(host,cells,tz){
    setTimeout(()=>{box.classList.add('tease');reelTeaseSound(D-from)},from)
   }
   col.forEach(c=>{if(!c.classList.contains('held'))c.style.visibility='hidden'})
-  strip.animate([{transform:'translateY('+(-A-Lp)+'px)',filter:'blur(2.5px)'},{transform:'translateY('+(-A)+'px)',filter:'blur(2.5px)'}],{duration:cyc,iterations:per,easing:'linear'})
-  setTimeout(()=>strip.animate([
-   {transform:'translateY('+(-A)+'px)',filter:'blur(2px)'},
-   {transform:'translateY('+(pitch*.14)+'px)',filter:'blur(0px)',offset:.72},
-   {transform:'translateY(0px)',filter:'blur(0px)'}
-  ],{duration:LAND,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'}),loop)
+  reelAnimate(strip,A,Lp,pitch,D,LAND,per)
   setTimeout(()=>{col.forEach(c=>c.style.visibility='');box.remove();reelOwn=true;try{cue('land',ci*2)}finally{reelOwn=false}
    if(tz&&tz.hit[ci]){const k=tz.hit[ci];col.forEach((c,j)=>{if(tz.sc.has(cells.indexOf(c)))c.classList.add('scHit')});reelScatterSound(k,k>=tz.need)}},D)
  })
@@ -96,8 +116,8 @@ function reelAfterPaint(motion,arr){
   const same=ps?cells.filter((c,i)=>c.innerHTML===ps[i]).length/cells.length:0
   // Giro nuevo de bono con muchas piezas fijas (cofres pegajosos, columnas que se quedan…): lo fijo se queda quieto
   // por encima y todo lo demás gira detrás, en vez de aparecer de golpe.
-  if(same>=.45&&fresh){cells.forEach((c,i)=>{REEL_IN.forEach(x=>c.classList.remove(x));if(c.innerHTML===ps[i])c.classList.add('held')});reelSpin(h,cells,null);return}
-  if(same>=.45){cells.forEach((c,i)=>{if(c.innerHTML===ps[i])REEL_IN.forEach(x=>c.classList.remove(x))});return}
+  if(same>=.45&&fresh&&typeof bonusTiming==='function'&&bonusTiming()){cells.forEach((c,i)=>{REEL_IN.forEach(x=>c.classList.remove(x));if(c.innerHTML===ps[i])c.classList.add('held')});reelSpin(h,cells,null);return}
+  if(same>=.45&&!fresh){cells.forEach((c,i)=>{if(c.innerHTML===ps[i])REEL_IN.forEach(x=>c.classList.remove(x))});return}
   cells.forEach(c=>REEL_IN.forEach(x=>c.classList.remove(x)))
   reelSpin(h,cells,hosts.length===1?reelTease(arr,cells):null)
  })
@@ -148,8 +168,7 @@ function holdSpin(spin,lastLife){
   const LAND=Math.min(D*.5,fast?240:380),loop=Math.max(1,D-LAND),A=3*r.height,Lp=P*r.height
   const per=Math.max(1,Math.round(loop/(P*(fast?40:52)))),cyc=loop/per
   strip.style.transform='translateY('+(-A-Lp)+'px)'
-  strip.animate([{transform:'translateY('+(-A-Lp)+'px)',filter:'blur(2px)'},{transform:'translateY('+(-A)+'px)',filter:'blur(2px)'}],{duration:cyc,iterations:per,easing:'linear'})
-  setTimeout(()=>strip.animate([{transform:'translateY('+(-A)+'px)',filter:'blur(1.5px)'},{transform:'translateY('+(r.height*.14)+'px)',filter:'blur(0px)',offset:.72},{transform:'translateY(0px)',filter:'blur(0px)'}],{duration:LAND,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'}),loop)
+  reelAnimate(strip,A,Lp,r.height,D,LAND,per)
   if(tz>0){const from=o?base+(o-1)*step+Math.max(0,o-1-(n-3))*teaseAdd:0;setTimeout(()=>{box.classList.add('tease');reelTeaseSound(D-from)},from)}
   setTimeout(()=>{c.style.visibility='';box.remove()
    const hit=!c.classList.contains('hEmpty')&&c.innerHTML.trim()
