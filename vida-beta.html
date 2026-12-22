@@ -1,4 +1,4 @@
-<!doctype html><html lang=es data-rw-preview=1><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Vida 2.3 beta</title>
+<!doctype html><html lang=es data-rw-preview=1><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Vida 2.3.1 beta</title>
 <style>
 *{box-sizing:border-box}body{background:#0c0e16;color:white;font:15px Arial,sans-serif;margin:0}header{background:#131620;border-bottom:1px solid #232735}main,.bar{width:min(1200px,92%);margin:auto}.bar,.row,nav,.controls{display:flex;align-items:center;gap:10px}.bar{height:76px}b.logo{font:italic 1000 30px Arial;letter-spacing:-2px;margin-right:auto}.logo i{display:inline-block;background:#bcff38;width:25px;height:30px;clip-path:polygon(45% 0,100% 0,60% 40%,95% 40%,12% 100%,36% 55%,0 55%);vertical-align:middle}
 button,input,select{font:inherit;color:white;background:#212533;border:0;border-radius:11px;padding:12px 16px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.22)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:default}.lime,.active{background:#bbfb42;color:#121806}small,p,footer{color:#adb3c7}#wallet{color:#c3ff56}#wallet:before{content:'◉ ';color:#ffd64d}svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -113,8 +113,8 @@ dialog.wide #stage #matrix{width:min(60vw,57vh)}
 
 /* Rodillos reales (reels.js) */
 .reelBox{position:absolute;overflow:hidden;z-index:4;pointer-events:none;border-radius:6px}
-.reelStrip{will-change:transform,filter}
-.reelStrip>.cell{display:block;box-sizing:border-box;animation:none!important;visibility:visible!important}
+.reelStrip{position:absolute;left:0;top:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;will-change:transform;pointer-events:none}
+.reelStrip>.cell{flex:none;display:grid;place-items:center;box-sizing:border-box;animation:none!important;visibility:visible!important}
 
 /* Comodines de los bonos (wilds.js) */
 .wildTile{position:relative;display:grid;place-items:center;width:100%;height:100%}
@@ -356,6 +356,10 @@ dialog.wide:has(#hud) #stage #matrix{width:var(--side)}
 .pgBox{background:#161927;border:1px solid #383c51;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center}.pgBox h3{margin:0 0 8px}.pgBtns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .autoCfg{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:20;display:grid;gap:8px;box-shadow:0 10px 40px #000a;width:min(340px,92%)}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.tags i{font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:#ffffff14;color:#cfd3e6}.tags i.vAlta{background:#ff6b6b33;color:#ff9a9a}.tags i.vMedia{background:#ffd54a33;color:#ffe08a}.tags i.vBaja{background:#7be07b33;color:#a6f0a6}.tags i.bb{background:#bbfb4233;color:#bbfb42}
+
+/* Control del movimiento junto al título, visible aunque el panel lateral esté oculto. */
+#reelMotion{display:none}dialog:has(#hud) #reelMotion{display:inline-block;font-size:11px;line-height:1.18;padding:5px 8px;max-width:135px;white-space:normal;color:#dce7d9;background:#26382d;border:1px solid #567461;border-radius:7px}
+@media(max-width:550px){dialog:has(#hud) #reelMotion{max-width:100px;font-size:10px;padding:4px}}
 
 dialog:not([open]){display:none!important}
 [hidden]{display:none!important}
@@ -1628,9 +1632,9 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 :root{--v57:url(arte/vertice/57.png);--v58:url(arte/vertice/58.png);--v59:url(arte/vertice/59.png);--v60:url(arte/vertice/60.png);--v61:url(arte/vertice/61.png);--v62:url(arte/vertice/62.png);--v63:url(arte/vertice/63.png);--v64:url(arte/vertice/64.png);--v65:url(arte/vertice/65.png);--v66:url(arte/vertice/66.png);--v67:url(arte/vertice/67.png);--v68:url(arte/vertice/68.png);--v69:url(arte/vertice/69.png);--v70:url(arte/vertice/70.png);--v71:url(arte/vertice/71.png);--v72:url(arte/vertice/72.png);--v73:url(arte/vertice/73.png);--v74:url(arte/vertice/74.png);--v75:url(arte/vertice/75.png);--v76:url(arte/vertice/76.png);--vcover0:url(arte/vertice/portada0.jpg);--vcover1:url(arte/vertice/portada1.jpg);--vcover2:url(arte/vertice/portada2.jpg);--vcover3:url(arte/vertice/portada3.jpg);--vact0:url(arte/vertice/acto0.jpg);--vact1:url(arte/vertice/acto1.jpg);--vact2:url(arte/vertice/acto2.jpg);--vact3:url(arte/vertice/acto3.jpg);--vact4:url(arte/vertice/acto4.jpg);--vbonus0:url(arte/vertice/bono0.jpg);--vbonus1:url(arte/vertice/bono1.jpg);--vland0:url(arte/vertice/escena0.jpg);--vland1:url(arte/vertice/escena1.jpg)}/*endcss*/</style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><span id="rwSync" data-mode="local" role="status">Modo local</span><button id="rwRetry" type="button" hidden>Reintentar</button><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
-<main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.3 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
+<main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.3.1 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
 <nav id=nav></nav><h2 id=heading></h2><section id=grid><p>Para ver las máquinas abre <a href="RasWin.html">RasWin.html</a>.</p></section><footer>RasWin · Simulador con pesos chilenos ficticios · Sin depósitos, compras ni retiros</footer></main>
-<dialog id=modal><div class=row><strong id=title></strong><b id=balance></b><button id=closeBtn aria-label=Cerrar>✕</button></div><div id=body></div></dialog>
+<dialog id=modal><div class=row><strong id=title></strong><b id=balance></b><button type=button id=reelMotion aria-label="Cambiar animación de rodillos">Rodillos</button><button id=closeBtn aria-label=Cerrar>✕</button></div><div id=body></div></dialog>
 <script>
 let turbo=false
 const $=id=>document.getElementById(id),money=n=>'$'+n.toLocaleString('es-CL'),wait=t=>new Promise(r=>setTimeout(r,gameDelay(t))),rnd=n=>Math.floor(Math.random()*n)
@@ -4235,7 +4239,7 @@ function hudBuyLabel(){
  b.innerHTML='<small>COMPRAR BONO</small><b>'+money(st*BUY[g])+'</b><em>'+BUY[g]+'× tu apuesta</em>'
 }
 function hudMount(){
- hudWrap();fxInstall();hudWins=[]
+ hudWrap();fxInstall();hudWins=[];reelMountPreference()
  const body=$('body'),panel=$('panel'),stage=$('stage')
  body.classList.add('hud');$('modal').classList.remove('wide')
  const [w,h,k,label,bonus]=games[g],st=STAT[g]||{},d=INFO[g]||{}
@@ -5602,7 +5606,32 @@ const vManual=manualSpin;
 // y se detiene de izquierda a derecha, con su "tic". En las avalanchas (cascadas) no se gira todo de nuevo:
 // solo caen los símbolos que cambiaron. Funciona sobre el tablero ya dibujado, así que vale para las 53 máquinas.
 const REEL_IN=['roll','pop','flip','rain','wave','orbit','spin']
-const reelReduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+// Preferencia visual local: por defecto respeta la accesibilidad del sistema.
+// El jugador puede elegir animaciones explícitamente, incluso con movimiento reducido.
+const reelSystemReduced=()=>typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches
+const reelPrefKey='raswin.reels.motion.v1'
+let reelPref='auto'
+try{const saved=localStorage.getItem(reelPrefKey);if(['auto','on','off'].includes(saved))reelPref=saved}catch{}
+const reelReduced=()=>reelPref==='off'||(reelPref==='auto'&&reelSystemReduced())
+function reelMountPreference(){
+ const button=$('reelMotion');if(!button)return
+ const paint=()=>{button.textContent=reelPref==='auto'?(reelSystemReduced()?'Rodillos: sin movimiento (sistema)':'Rodillos: automático'):reelPref==='on'?'Rodillos: animados':'Rodillos: sin movimiento';button.title='Cambiar animación de rodillos; automático respeta los ajustes del sistema';button.setAttribute('aria-label',button.textContent+'. Cambiar modo')}
+ button.onclick=()=>{if(busy)return;reelPref=reelPref==='auto'?'on':reelPref==='on'?'off':'auto';try{localStorage.setItem(reelPrefKey,reelPref)}catch{}paint()}
+ paint()
+}
+// Un solo timeline sin filtros ni temporizadores para cambiar el tramo de giro.
+// Esto evita cuadros congelados en dispositivos con composición gráfica lenta.
+function reelAnimate(strip,A,Lp,pitch,D,LAND,per){
+ const loop=D-LAND, frames=[],pos=y=>'translateY('+y+'px)'
+ for(let i=0;i<per;i++){
+  frames.push({transform:pos(-A-Lp),offset:i*loop/per/D})
+  frames.push({transform:pos(-A),offset:(i+1)*loop/per/D,easing:'linear'})
+ }
+ frames.push({transform:pos(pitch*.10),offset:(loop+LAND*.76)/D,easing:'ease-out'})
+ frames.push({transform:pos(0),offset:1})
+ strip.style.transform=pos(-A-Lp)
+ return strip.animate(frames,{duration:D,easing:'linear',fill:'forwards'})
+}
 let reelEnd=0,reelPrev=null,reelOwn=false,reelNew=false
 function reelHosts(){
  const m=$('matrix');if(!m)return[]
@@ -5620,8 +5649,8 @@ function reelSpin(host,cells,tz){
  const pool=cells.filter(c=>!c.classList.contains('hEmpty')&&c.innerHTML.trim()).map(c=>({h:c.innerHTML,cls:c.className}))
  if(!pool.length||!xs.length)return
  const fast=typeof turbo!=='undefined'&&turbo&&!(typeof bonusTiming==='function'&&bonusTiming())
- const inBonus=typeof bonusTiming==='function'&&bonusTiming(),t=fast?.45:inBonus?.75:1,n=xs.length,step=Math.max(95,Math.min(185,880/Math.max(1,n-1)))*t,base=560*t
- const clean=c=>c.replace(/\b(lit|roll|pop|flip|rain|wave|orbit|spin)\b/g,'')
+ const inBonus=typeof bonusTiming==='function'&&bonusTiming(),t=fast?.62:inBonus?.85:1,n=xs.length,step=Math.max(100,Math.min(175,880/Math.max(1,n-1)))*t,base=950*t
+ const clean=c=>c.replace(/\b(lit|roll|pop|flip|rain|wave|orbit|spin|held|scHit)\b/g,'')
  xs.forEach((x,ci)=>{
   const col=cells.filter(c=>Math.round(R(c).left)===x).sort((a,b)=>R(a).top-R(b).top)
   if(!col.length||col.every(c=>c.classList.contains('held')))return
@@ -5635,8 +5664,8 @@ function reelSpin(host,cells,tz){
   const items=[...col.map(c=>({h:c.innerHTML,cls:c.className})),...Array.from({length:h+2+P},(_,i)=>B[i%P])]
   const strip=document.createElement('div');strip.className='reelStrip'
   strip.innerHTML=items.map(it=>'<div class="'+clean(it.cls)+'" style="width:'+r0.width+'px;height:'+r0.height+'px;margin:0 0 '+gap+'px 0">'+it.h+'</div>').join('')
-  const LAND=Math.min(D*.55,fast?260:440),loop=Math.max(1,D-LAND),A=(h+2)*pitch,Lp=P*pitch
-  const per=Math.max(1,Math.round(loop/(P*(fast?38:48)))),cyc=loop/per
+  const LAND=Math.min(D*.42,fast?260:390),loop=Math.max(1,D-LAND),A=(h+2)*pitch,Lp=P*pitch
+  const per=Math.max(1,Math.round(loop/(P*(fast?55:72))))
   strip.style.transform='translateY('+(-A-Lp)+'px)'
   box.append(strip);host.append(box)
   if(tz&&tz.tease.includes(ci)){
@@ -5644,12 +5673,7 @@ function reelSpin(host,cells,tz){
    setTimeout(()=>{box.classList.add('tease');reelTeaseSound(D-from)},from)
   }
   col.forEach(c=>{if(!c.classList.contains('held'))c.style.visibility='hidden'})
-  strip.animate([{transform:'translateY('+(-A-Lp)+'px)',filter:'blur(2.5px)'},{transform:'translateY('+(-A)+'px)',filter:'blur(2.5px)'}],{duration:cyc,iterations:per,easing:'linear'})
-  setTimeout(()=>strip.animate([
-   {transform:'translateY('+(-A)+'px)',filter:'blur(2px)'},
-   {transform:'translateY('+(pitch*.14)+'px)',filter:'blur(0px)',offset:.72},
-   {transform:'translateY(0px)',filter:'blur(0px)'}
-  ],{duration:LAND,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'}),loop)
+  reelAnimate(strip,A,Lp,pitch,D,LAND,per)
   setTimeout(()=>{col.forEach(c=>c.style.visibility='');box.remove();reelOwn=true;try{cue('land',ci*2)}finally{reelOwn=false}
    if(tz&&tz.hit[ci]){const k=tz.hit[ci];col.forEach((c,j)=>{if(tz.sc.has(cells.indexOf(c)))c.classList.add('scHit')});reelScatterSound(k,k>=tz.need)}},D)
  })
@@ -5694,8 +5718,8 @@ function reelAfterPaint(motion,arr){
   const same=ps?cells.filter((c,i)=>c.innerHTML===ps[i]).length/cells.length:0
   // Giro nuevo de bono con muchas piezas fijas (cofres pegajosos, columnas que se quedan…): lo fijo se queda quieto
   // por encima y todo lo demás gira detrás, en vez de aparecer de golpe.
-  if(same>=.45&&fresh){cells.forEach((c,i)=>{REEL_IN.forEach(x=>c.classList.remove(x));if(c.innerHTML===ps[i])c.classList.add('held')});reelSpin(h,cells,null);return}
-  if(same>=.45){cells.forEach((c,i)=>{if(c.innerHTML===ps[i])REEL_IN.forEach(x=>c.classList.remove(x))});return}
+  if(same>=.45&&fresh&&typeof bonusTiming==='function'&&bonusTiming()){cells.forEach((c,i)=>{REEL_IN.forEach(x=>c.classList.remove(x));if(c.innerHTML===ps[i])c.classList.add('held')});reelSpin(h,cells,null);return}
+  if(same>=.45&&!fresh){cells.forEach((c,i)=>{if(c.innerHTML===ps[i])REEL_IN.forEach(x=>c.classList.remove(x))});return}
   cells.forEach(c=>REEL_IN.forEach(x=>c.classList.remove(x)))
   reelSpin(h,cells,hosts.length===1?reelTease(arr,cells):null)
  })
@@ -5746,8 +5770,7 @@ function holdSpin(spin,lastLife){
   const LAND=Math.min(D*.5,fast?240:380),loop=Math.max(1,D-LAND),A=3*r.height,Lp=P*r.height
   const per=Math.max(1,Math.round(loop/(P*(fast?40:52)))),cyc=loop/per
   strip.style.transform='translateY('+(-A-Lp)+'px)'
-  strip.animate([{transform:'translateY('+(-A-Lp)+'px)',filter:'blur(2px)'},{transform:'translateY('+(-A)+'px)',filter:'blur(2px)'}],{duration:cyc,iterations:per,easing:'linear'})
-  setTimeout(()=>strip.animate([{transform:'translateY('+(-A)+'px)',filter:'blur(1.5px)'},{transform:'translateY('+(r.height*.14)+'px)',filter:'blur(0px)',offset:.72},{transform:'translateY(0px)',filter:'blur(0px)'}],{duration:LAND,easing:'cubic-bezier(.25,.6,.35,1)',fill:'forwards'}),loop)
+  reelAnimate(strip,A,Lp,r.height,D,LAND,per)
   if(tz>0){const from=o?base+(o-1)*step+Math.max(0,o-1-(n-3))*teaseAdd:0;setTimeout(()=>{box.classList.add('tease');reelTeaseSound(D-from)},from)}
   setTimeout(()=>{c.style.visibility='';box.remove()
    const hit=!c.classList.contains('hEmpty')&&c.innerHTML.trim()
