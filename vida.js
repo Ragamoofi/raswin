@@ -50,7 +50,7 @@ function vStatus(w){let i=0;while(i+1<VSTATUS.length&&w>=VSTATUS[i+1][0])i++;con
 
 // ── Registro de la ganancia del mes: solo cuenta lo que se apuesta y se gana jugando ──
 {const c0=change;change=function(n,label){
- if(!/^(Bono diario|Compra|Venta|Ajuste|Oficio)/.test(label||'')){const k=vMonth();state.month[k]=(state.month[k]||0)+n}
+ if(!/^(Bono diario|Compra|Venta|Ajuste|Oficio|Negocio)/.test(label||'')){const k=vMonth();state.month[k]=(state.month[k]||0)+n}
  return c0.apply(this,arguments)}}
 // Premios grandes al muro (×100 o más)
 {const f0=finish;finish=function(n,desc){const cost=paidCost,game=names[g];const r=f0.apply(this,arguments)
@@ -78,7 +78,7 @@ function vOpen(title,html,keep){resetSessionView();stopMusic();$('title').textCo
 $('modal').addEventListener('close',()=>{$('modal').classList.remove('vida');document.querySelector('.vWin')?.remove()})
 {const p0=play;play=function(){$('modal').classList.remove('vida');return p0.apply(this,arguments)}}
 {const w0=wallet;wallet=function(){$('modal').classList.remove('vida');return w0.apply(this,arguments)}}
-function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['studio','Estudio','gem','rwStudio()'],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
+function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['studio','Mi espacio','gem','rwStudio()'],['business','Negocios','shop',"rwStudio('business')"],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
 
 // ── Tienda ──
 let vCat='autos',vQ='',vSort='asc',vAfford=false

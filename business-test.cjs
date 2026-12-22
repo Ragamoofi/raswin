@@ -3,19 +3,20 @@ const assert=require('node:assert/strict');
 const B=require('./business-core.js'),{TIENDA}=require('./catalogo.js');
 const {initial,apply}=require('./server/economy-core.cjs');
 const {createService,hydrate}=require('./server/transaction-adapter.cjs');
-const own=[{id:'completos',t:1}];let ledger={};const solutions=[[0,1,1],[0,1,2],[0,1,2]];
-for(const [i,s] of B.stages.entries()){
- assert(B.evaluate(s.id,solutions[i]).ok);
- assert.equal(B.claim({business:'completos',id:s.id,selection:solutions[i],items:[],ledger,catalog:TIENDA}),null);
- if(i)assert.equal(B.claim({business:'completos',id:s.id,selection:solutions[i],items:own,ledger:{},catalog:TIENDA}),null);
- const award=B.claim({business:'completos',id:s.id,selection:solutions[i],items:own,ledger,catalog:TIENDA});
- assert.equal(award.reward,s.reward);ledger=award.ledger;
- assert.equal(B.claim({business:'completos',id:s.id,selection:solutions[i],items:own,ledger,catalog:TIENDA}),null)
-}
-const state={...initial(),cash:3000000};const bought=apply(state,{id:'biz_buy_0001',type:'buy',item:'completos'},100).state;
-const cmd={id:'biz_job_0001',type:'business',business:'completos',stage:'apertura',selection:solutions[0],reward:1e14};
-const paid=apply(bought,cmd,101);assert.equal(paid.result.delta,180000);assert.equal(apply(paid.state,cmd,102).replayed,true);
-assert.throws(()=>apply(paid.state,{...cmd,id:'biz_job_0002'},102));
+const own=[{id:'completos',t:1}],now=100000000;let wallet=500000,l={};
+function act(type,id,t=now){const r=B.act(l,{type,id},t,own,TIENDA,wallet);assert(r);l=r.ledger;wallet+=r.delta;return r}
+assert.equal(B.act(l,{type:'collect'},now,own,TIENDA,wallet),null);
+assert.equal(act('rent','kiosco').delta,-320000);
+assert.equal(B.act(l,{type:'start',id:'kiosco'},now,own,TIENDA,wallet),null);
+assert.equal(act('hire','kiosco').delta,-100000);act('start','kiosco');
+assert.equal(wallet,80000);assert.equal(B.settle(l,now+B.DAY,own,TIENDA).rate,5000);
+assert.equal(act('collect',null,now+B.DAY).delta,5000);assert.equal(wallet,85000);
+assert.equal(B.act(l,{type:'collect'},now+B.DAY,own,TIENDA,wallet),null);
+assert.equal(B.settle(l,now+10*B.DAY,own,TIENDA).ledger.pending,10000);
+act('pause','kiosco',now+B.DAY);assert.equal(B.settle(l,now+2*B.DAY,own,TIENDA).rate,0);
+assert.equal(B.act({}, {type:'owned',id:'peluqueria'},now,own,TIENDA,1e9),null);
+assert.equal(B.act({}, {type:'rent',id:'kiosco'},now,own,TIENDA,10),null);
+assert.throws(()=>apply(initial(),{id:'biz_job_0001',type:'business',business:'completos',stage:'apertura'},now));
 assert.equal(hydrate({version:2,cash:15}).items.length,0);
 const entries=new Map(),locks=new Map();
 const db={ref:path=>({get:async()=>({val:()=>entries.get(path)??null}),transaction:fn=>{

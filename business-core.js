@@ -1,36 +1,47 @@
-/* Operaciones de negocios: proyectos deterministas, sin apuesta ni coste de CLP.
-   Un premio fijo por etapa y modelo adquirido; el servidor recalcula la solución. */
+/* Gestión de negocios ficticios: se paga por abrir y contratar, no por acertar opciones. */
 const RWBusiness=(()=>{
- const stages=[
- {id:'apertura',title:'Preparar operación',desc:'Equilibra recursos, organización y servicio.',budget:13,quality:11,reward:180000,choices:[
- ['Herramientas',[['Equipo básico',2,2],['Equipo equilibrado',4,5],['Equipamiento premium',7,6]]],
- ['Organización',[['Plan simple',2,2],['Proceso definido',4,5],['Plan exhaustivo',7,7]]],
- ['Atención',[['Esencial',2,2],['Personalizada',4,4],['Completa',6,6]]]]},
- {id:'servicio',title:'Mejorar experiencia',desc:'Diseña un servicio de calidad dentro de los recursos disponibles.',budget:15,quality:15,reward:270000,choices:[
- ['Logística',[['Revisión básica',2,3],['Flujo optimizado',5,6],['Sistema avanzado',8,8]]],
- ['Equipo',[['Una sesión',3,3],['Formación interna',5,6],['Formación completa',8,8]]],
- ['Presentación',[['Ajustes mínimos',2,2],['Rediseño claro',4,5],['Producción integral',7,8]]]]},
- {id:'consolidacion',title:'Consolidar el negocio',desc:'Completa un plan de operación sostenible y bien coordinado.',budget:17,quality:18,reward:400000,choices:[
- ['Control',[['Manual básico',3,3],['Registro completo',5,6],['Sistema avanzado',8,8]]],
- ['Recursos',[['Suministro mínimo',3,3],['Plan equilibrado',6,7],['Plan intensivo',9,9]]],
- ['Servicio',[['Formato estándar',3,3],['Mejoras selectivas',5,6],['Atención completa',8,9]]]]}
- ];
- const validBusiness=(id,catalog)=>typeof id==='string'&&Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios';
- const owns=(id,items,catalog)=>validBusiness(id,catalog)&&Array.isArray(items)&&items.some(x=>x&&x.id===id);
- const stage=id=>stages.find(s=>s.id===id);
- const key=(business,id)=>business+':'+id;
- const complete=(ledger,business,id)=>ledger?.[key(business,id)]===true;
- const available=(ledger,business,id)=>{const i=stages.findIndex(s=>s.id===id);return i>=0&&stages.slice(0,i).every(s=>complete(ledger,business,s.id))};
- function evaluate(id,selection){
-  const s=stage(id);if(!s||!Array.isArray(selection)||selection.length!==s.choices.length||selection.some((v,i)=>!Number.isInteger(v)||!s.choices[i][1][v]))return null;
-  const chosen=selection.map((v,i)=>s.choices[i][1][v]);const cost=chosen.reduce((n,r)=>n+r[1],0),quality=chosen.reduce((n,r)=>n+r[2],0);
-  return {cost,quality,ok:cost<=s.budget&&quality>=s.quality};
+ const DAY=86400000, CAP=40000, MAX_PENDING=80000;
+ // montos en CLP ficticios: habilitación, entrada al arriendo, contratación, ventas,
+ // insumos, jornada y arriendo diario (prorrateado).
+ const models={
+  completos:{setup:160000,entry:100000,hire:90000,sales:39000,supplies:15000,wage:15000,rent:4000},
+  kiosco:{setup:200000,entry:120000,hire:100000,sales:45000,supplies:18000,wage:17000,rent:5000},
+  peluqueria:{setup:720000,entry:300000,hire:180000,sales:71000,supplies:14000,wage:28000,rent:13000},
+  foodtruck:{setup:950000,entry:400000,hire:220000,sales:100000,supplies:41000,wage:30000,rent:9000}
+ };
+ const owns=(id,items,catalog)=>Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios'&&Array.isArray(items)&&items.some(x=>x?.id===id);
+ const model=(id,catalog)=>Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios'?(Object.hasOwn(models,id)?models[id]:{setup:Math.min(8000000,Math.max(1500000,Math.round(catalog[id].price*.025))),entry:0,hire:350000,sales:130000,supplies:65000,wage:40000,rent:0}):null;
+ const activeRate=(b,m)=>b.active&&b.staff?Math.max(0,b.staff*(m.sales-m.supplies-m.wage)-(b.mode==='rent'?m.rent:0)):0;
+ function normalize(raw,now,items,catalog){
+  const ledger={lastAt:Number.isSafeInteger(raw?.lastAt)&&raw.lastAt>=0?Math.min(now,raw.lastAt):now,pending:Math.max(0,Math.min(MAX_PENDING,Number.isFinite(raw?.pending)?raw.pending:0)),businesses:{}};
+  for(const [id,b] of Object.entries(raw?.businesses||{})){
+   if(Object.keys(ledger.businesses).length>=3||!model(id,catalog)||!b||!(b.mode==='rent'&&Object.hasOwn(models,id)||b.mode==='owned'&&owns(id,items,catalog)))continue;
+   ledger.businesses[id]={mode:b.mode,staff:Math.max(0,Math.min(3,Math.floor(Number(b.staff)||0))),active:b.active===true};
+  }
+  return ledger;
  }
- function claim({business,id,selection,items,ledger,catalog}){
-  if(!owns(business,items,catalog)||!available(ledger,business,id)||complete(ledger,business,id)||!evaluate(id,selection)?.ok)return null;
-  const clean={};for(const b of Object.keys(catalog).filter(x=>validBusiness(x,catalog)))for(const s of stages)if(complete(ledger,b,s.id))clean[key(b,s.id)]=true;
-  clean[key(business,id)]=true;return {ledger:clean,reward:stage(id).reward};
+ function settle(raw,now,items,catalog){
+  const ledger=normalize(raw,now,items,catalog),rate=Math.min(CAP,Object.entries(ledger.businesses).reduce((sum,[id,b])=>sum+activeRate(b,model(id,catalog)),0));
+  ledger.pending=Math.min(MAX_PENDING,ledger.pending+rate*Math.min(2*DAY,Math.max(0,now-ledger.lastAt))/DAY);
+  ledger.lastAt=now;return {ledger,rate};
  }
- return {stages,stage,key,complete,available,evaluate,claim,owns};
+ function act(raw,cmd,now,items,catalog,cash){
+  const {ledger}=settle(raw,now,items,catalog),id=cmd.id,m=model(id,catalog),b=ledger.businesses[id];let delta=0,label='';
+  if(cmd.type==='collect'){delta=Math.floor(ledger.pending);if(!delta)return null;ledger.pending-=delta;label='Ingresos cobrados'}
+  else if(cmd.type==='rent'||cmd.type==='owned'){
+   if(!m||b||Object.keys(ledger.businesses).length>=3||!(cmd.type==='owned'?owns(id,items,catalog):Object.hasOwn(models,id)))return null;
+   delta=-(m.setup+(cmd.type==='rent'?m.entry:0));ledger.businesses[id]={mode:cmd.type,staff:0,active:false};label='Habilitación · '+catalog[id].brand;
+  }else{
+   if(!b||!m)return null;
+   if(cmd.type==='hire'){if(b.staff>=3)return null;delta=-m.hire;b.staff++;label='Contratación · '+catalog[id].brand}
+   else if(cmd.type==='start'){if(b.active||!b.staff)return null;b.active=true;label='Apertura'}
+   else if(cmd.type==='pause'){if(!b.active)return null;b.active=false;label='Pausa'}
+   else if(cmd.type==='close'){delete ledger.businesses[id];label='Cierre'}
+   else return null;
+  }
+  if(!Number.isSafeInteger(cash)||cash+delta<0)return null;
+  return {ledger,delta,label:'Negocio · '+label};
+ }
+ return {DAY,CAP,MAX_PENDING,models,model,owns,activeRate,settle,act};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=RWBusiness;

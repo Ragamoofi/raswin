@@ -19,16 +19,7 @@ function apply(current,cmd,now){
   case 'daily':
    if(st.lastDaily!==null&&now-st.lastDaily<DAY)fail('Saldo diario todavía no disponible');
    st.lastDaily=now;delta=50000;label='Bono diario';break;
-  case 'career': {
-   const j=getJob(cmd.job);
-   if(!j||!evaluate(j.id,cmd.selection)?.ok||Object.hasOwn(st.career,j.id))fail('Proyecto no válido o ya completado');
-   st.career[j.id]=true;delta=j.reward;label='Oficio · '+j.title;break;
-  }
-  case 'business': {
-   const award=RWBusiness.claim({business:cmd.business,id:cmd.stage,selection:cmd.selection,items:st.items,ledger:st.business,catalog:TIENDA});
-   if(!award)fail('Operación de negocio no válida o ya completada');
-   st.business=award.ledger;delta=award.reward;label='Oficio · '+TIENDA[cmd.business].brand+' · '+RWBusiness.stage(cmd.stage).title;break;
-  }
+  case 'career': case 'business': fail('Proyectos retirados');break;
   case 'buy': {
    if(typeof cmd.item!=='string'||!Object.hasOwn(TIENDA,cmd.item)||st.items.length>=MAX_ITEMS)fail('Producto inválido o inventario lleno');
    const item=TIENDA[cmd.item];

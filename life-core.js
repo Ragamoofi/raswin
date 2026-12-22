@@ -17,11 +17,7 @@ const RWLife = (() => {
   return {cost,quality,ok:cost<=j.budget&&quality>=j.quality};
  };
  const completed=ledger=>jobs.filter(j=>ledger?.[j.id]===true);
- const claim=(id,selection,ledger)=>{
-  const j=getJob(id),result=evaluate(id,selection);
-  if(!result?.ok||ledger?.[id]===true)return null;
-  return {reward:j.reward,ledger:{...Object.fromEntries(completed(ledger).map(x=>[x.id,true])),[id]:true}};
- };
+ const claim=()=>null; // Proyectos anteriores retirados.
  const collection=(items,catalog)=>{
   const ids=new Set((Array.isArray(items)?items:[]).filter(x=>x&&Object.hasOwn(catalog,x.id)).map(x=>x.id));
   const owned=[...ids].map(id=>catalog[id]),cats=new Set(owned.map(x=>x.cat));
@@ -37,7 +33,7 @@ const RWLife = (() => {
  const worth=(items,catalog)=>(Array.isArray(items)?items:[]).reduce((sum,x)=>sum+(x&&Object.hasOwn(catalog,x.id)?catalog[x.id].price:0),0);
  const classify=(n,label)=>{
   label=String(label||'');
-  if(/^(Compra ·|Venta ·|Bono diario|Ajuste|Oficio ·)/.test(label))return 'other';
+  if(/^(Compra ·|Venta ·|Bono diario|Ajuste|Oficio ·|Negocio ·)/.test(label))return 'other';
   if(n<0)return 'stake';
   if(n>0&&/^(Premio|Devoluci|Póker · cierre de mano)/.test(label))return 'return';
   return 'other';

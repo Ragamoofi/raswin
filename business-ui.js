@@ -1,35 +1,31 @@
-/* Operaciones de negocios. Online: práctica hasta activar el backend autoritativo. */
-let rwBusinessSelection=[],rwBusinessNote='';
-const rwBusinessLedger=()=>state.rwBusiness&&typeof state.rwBusiness==='object'?state.rwBusiness:{};
-function rwBusinessView(business,id=null,keep=false){
- if(!RWBusiness.owns(business,state.items,TIENDA))return rwStudio('business');
- const item=TIENDA[business],ledger=rwBusinessLedger(),local=rwIsLocal(),stage=RWBusiness.stage(id);
- if(!keep){rwBusinessNote='';rwBusinessSelection=stage?stage.choices.map(()=>-1):[]}
- const done=RWBusiness.stages.filter(s=>RWBusiness.complete(ledger,business,s.id)).length;
- let html='<section class="rwBusinessHero"><div class="rwBusinessPhoto">'+vPic(item)+'</div><div><small>OPERACIONES DE VIDA</small><h2>'+vEsc(item.brand+' · '+item.name)+'</h2><p>'+(local?'Resuelve tres operaciones consecutivas. Cada etapa tiene una recompensa fija por modelo, una sola vez. Los puntos de presupuesto no son CLP.':'Modo práctica. Las operaciones todavía no modifican saldos online.')+'</p><b>Etapas completadas · '+done+' / '+RWBusiness.stages.length+'</b></div></section><button class="rwQuiet" data-rw-biz-back>← Mis negocios</button>';
- if(!stage){
-  html+='<div class="rwBusinessGrid">'+RWBusiness.stages.map(s=>{const complete=RWBusiness.complete(ledger,business,s.id),open=!local||RWBusiness.available(ledger,business,s.id);return '<article><h3>'+vEsc(s.title)+'</h3><p>'+vEsc(s.desc)+'</p><strong>'+money(s.reward)+'</strong><button data-rw-biz-stage="'+s.id+'" '+(!open?'disabled':'')+'>'+(complete?'Revisar':open?'Abrir operación':'Completa la anterior')+'</button></article>'}).join('')+'</div>';
- }else{
-  if(local&&!RWBusiness.available(ledger,business,id))return rwBusinessView(business);
-  const result=RWBusiness.evaluate(id,rwBusinessSelection);
-  html+='<button class="rwQuiet" data-rw-biz-all>← Todas las operaciones</button><section class="rwProject"><h3>'+vEsc(stage.title)+'</h3><p>'+vEsc(stage.desc)+'</p><div class="rwProjectStats"><div><small>Presupuesto</small><b>'+stage.budget+' pts</b></div><div><small>Calidad mínima</small><b>'+stage.quality+' pts</b></div><div><small>Pago local</small><b>'+money(stage.reward)+'</b></div></div>'+stage.choices.map(([title,opts],i)=>'<fieldset class="rwOptions"><legend>'+vEsc(title)+'</legend>'+opts.map(([label,cost,q],n)=>'<label class="rwOption"><input type="radio" name="rw-biz-'+i+'" value="'+n+'" '+(rwBusinessSelection[i]===n?'checked':'')+'><span><b>'+vEsc(label)+'</b><small>'+cost+' pts · calidad '+q+'</small></span></label>').join('')+'</fieldset>').join('')+'<div class="rwResult" role="status">'+(result?'Costo: '+result.cost+' / '+stage.budget+' · Calidad: '+result.quality+' / '+stage.quality:'Selecciona una alternativa de cada área.')+(rwBusinessNote?'<p>'+vEsc(rwBusinessNote)+'</p>':'')+'</div><button class="vYes" data-rw-biz-submit '+(!result?'disabled':'')+'>'+(local&&!RWBusiness.complete(ledger,business,id)?'Entregar operación':'Comprobar operación')+'</button></section>';
- }
- vOpen('Gestión de negocio',vTabs('studio')+'<section class="rwStudio">'+html+'</section>',keep);
- const host=$('body');
- host.querySelector('[data-rw-biz-back]').onclick=()=>rwStudio('business');
- host.querySelector('[data-rw-biz-all]')?.addEventListener('click',()=>rwBusinessView(business));
- host.querySelectorAll('[data-rw-biz-stage]').forEach(b=>b.onclick=()=>rwBusinessView(business,b.dataset.rwBizStage));
- host.querySelectorAll('.rwOptions input').forEach(el=>el.onchange=()=>{
-  rwBusinessSelection[Number(el.name.split('-').pop())]=Number(el.value);rwBusinessNote='';
-  const r=RWBusiness.evaluate(id,rwBusinessSelection),out=host.querySelector('.rwResult'),go=host.querySelector('[data-rw-biz-submit]');
-  out.textContent=r?'Costo: '+r.cost+' / '+stage.budget+' · Calidad: '+r.quality+' / '+stage.quality:'Selecciona una alternativa de cada área.';go.disabled=!r;
+/* Negocios: simulador local de inversión y administración. */
+let rwBizNotice='';
+const rwBizNow=()=>Date.now()+(RW_PREVIEW?Math.max(0,Number(state.rwBizOffset)||0):0);
+function rwBusinessView(){rwStudio('business')}
+function rwStudioBusiness(){
+ const local=rwIsLocal(),{ledger,rate}=RWBusiness.settle(state.rwEnterprise,rwBizNow(),state.items,TIENDA);
+ const btn=(type,id,title,disabled=false)=>'<button data-rw-enterprise="'+type+'" data-id="'+(id||'')+'" '+(!local||disabled?'disabled':'')+'>'+title+'</button>';
+ const metric=(label,n)=>'<div><small>'+label+'</small><strong>'+money(n)+'</strong></div>';
+ const ids=[...new Set([...Object.keys(RWBusiness.models),...rwOwn(['negocios'])])];
+ return '<section class="rwBiz"><div class="rwBizTop"><h2>Mis negocios</h2><p>Arrienda un local o habilita uno propio. Contrata personal y abre para recibir ingresos netos con el tiempo.</p><div class="rwBizMetrics">'+metric('Saldo disponible',state.cash)+metric('Ganancia neta por día',rate)+metric('Disponible para cobrar',Math.floor(ledger.pending))+'</div><div class="rwBizActions">'+btn('collect','','Cobrar ingresos',ledger.pending<1)+(RW_PREVIEW&&local?'<button data-rw-biz-sim>Simular 24 horas (beta)</button>':'')+'</div><p class="rwBizFine">Hasta 3 locales, '+money(RWBusiness.CAP)+' netos por día en total. Se acumulan hasta 48 horas fuera del juego. Los locales en pausa no generan ingresos ni gastos.</p>'+(!local?'<p>La administración con saldo real de la cuenta está desactivada mientras validamos el sistema en beta.</p>':'')+'<p role="status">'+vEsc(rwBizNotice)+'</p></div><h3>Mis locales · '+Object.keys(ledger.businesses).length+' / 3</h3><div class="rwBizGrid">'+(Object.entries(ledger.businesses).map(([id,b])=>{
+ const m=RWBusiness.model(id,TIENDA),net=RWBusiness.activeRate(b,m);
+ return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><div class="rwBizTag">'+(b.active?'Abierto':'Cerrado temporalmente')+' · '+(b.mode==='rent'?'Arriendo':'Propio')+'</div><h3>'+rwItemLabel(id)+'</h3><p>Personal: '+b.staff+' / 3</p><dl><dt>Ventas diarias</dt><dd>'+money(b.staff*m.sales)+'</dd><dt>Insumos y sueldos</dt><dd>−'+money(b.staff*(m.supplies+m.wage))+'</dd><dt>Arriendo diario</dt><dd>−'+money(b.mode==='rent'?m.rent:0)+'</dd><dt>Ganancia neta actual</dt><dd>'+money(net)+'</dd></dl><div class="rwBizActions">'+btn('hire',id,'Contratar · '+money(m.hire),b.staff>=3||state.cash<m.hire)+btn(b.active?'pause':'start',id,b.active?'Pausar':'Abrir local',!b.staff)+btn('close',id,'Cerrar definitivamente')+'</div></div></article>';
+ }).join('')||'<p class="rwBizEmpty">Todavía no tienes locales habilitados. Elige una oportunidad para empezar.</p>')+'</div><h3>Oportunidades</h3><div class="rwBizGrid">'+ids.filter(id=>!ledger.businesses[id]).map(id=>{
+ const m=RWBusiness.model(id,TIENDA),owned=RWBusiness.owns(id,state.items,TIENDA),rent=Object.hasOwn(RWBusiness.models,id),full=Object.keys(ledger.businesses).length>=3;
+ return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><h3>'+rwItemLabel(id)+'</h3><dl><dt>Habilitación y equipo</dt><dd>'+money(m.setup)+'</dd>'+(rent?'<dt>Entrada al arriendo</dt><dd>'+money(m.entry)+'</dd>':'')+'<dt>Primer trabajador</dt><dd>'+money(m.hire)+'</dd><dt>Ganancia neta diaria con 1 trabajador'+(owned?' (propio)':' (arriendo)')+'</dt><dd>'+money(Math.max(0,m.sales-m.supplies-m.wage-(owned?0:m.rent)))+'</dd></dl><div class="rwBizActions">'+(owned?btn('owned',id,'Habilitar propio · '+money(m.setup),full||state.cash<m.setup):'')+(rent?btn('rent',id,'Arrendar · '+money(m.setup+m.entry),full||state.cash<m.setup+m.entry):'')+'</div><small>Necesitas contratar al menos una persona antes de abrir.</small></div></article>';
+ }).join('')+'</div></section>';
+}
+function rwBindBusiness(host){
+ host.querySelectorAll('[data-rw-enterprise]').forEach(b=>b.onclick=()=>{
+  if(!rwIsLocal())return;
+  const type=b.dataset.rwEnterprise,id=b.dataset.id;
+  if(type==='close'&&!confirm('Cerrar este local sin devolución de los costos iniciales? Los ingresos acumulados se conservan.'))return;
+  const result=RWBusiness.act(state.rwEnterprise,{type,id},rwBizNow(),state.items,TIENDA,state.cash);
+  if(!result){rwBizNotice='No se pudo realizar la operación.';return rwStudio('business',true)}
+  state.rwEnterprise=result.ledger;if(result.delta)change(result.delta,result.label);else save();
+  rwBizNotice=type==='collect'?'Cobraste '+money(result.delta)+'.':'Operación guardada.';rwStudio('business',true);
  });
- host.querySelector('[data-rw-biz-submit]')?.addEventListener('click',()=>{
-  const result=RWBusiness.evaluate(id,rwBusinessSelection);
-  if(!result?.ok){rwBusinessNote='Revisa presupuesto y calidad; no pierdes saldo.';return rwBusinessView(business,id,true)}
-  const award=rwIsLocal()?RWBusiness.claim({business,id,selection:rwBusinessSelection,items:state.items,ledger:rwBusinessLedger(),catalog:TIENDA}):null;
-  if(award){state.rwBusiness=award.ledger;change(award.reward,'Oficio · '+item.brand+' · '+stage.title);rwBusinessNote='Operación completada. Recibiste '+money(award.reward)+'.'}
-  else rwBusinessNote=rwIsLocal()?'Operación correcta; la recompensa ya fue registrada.':'Operación correcta en práctica, sin cambios en el saldo online.';
-  rwBusinessView(business,id,true);
+ host.querySelector('[data-rw-biz-sim]')?.addEventListener('click',()=>{
+  if(!RW_PREVIEW||!rwIsLocal())return;state.rwBizOffset=(Number(state.rwBizOffset)||0)+RWBusiness.DAY;state.rwEnterprise=RWBusiness.settle(state.rwEnterprise,rwBizNow(),state.items,TIENDA).ledger;save();rwBizNotice='Pasaron 24 horas de prueba.';rwStudio('business',true);
  });
 }
