@@ -36,9 +36,55 @@ const server=http.createServer((req,res)=>{
    assert.match(await page.locator('.rwGoals').innerText(),/1 de 235/);
    const state=await read();assert.equal(state.cash,0);assert.equal(state.stats.bet,0);assert.equal(state.items[0].id,'gshock');
    await page.screenshot({path:'web/qa-vida-'+viewport.width+'.png',fullPage:true});
+   // Estudio con el bien adquirido mediante el flujo real anterior.
+   await page.locator('[data-rw-studio]').click();
+   await page.locator('[data-rw-select="slot"][data-key="display"]').selectOption('gshock');
+   await page.locator('[data-rw-cmd="theme"][data-value="calido"]').click();
+   assert.match(await page.locator('.rwDecorSlot').filter({hasText:'Vitrina personal'}).locator('select').inputValue(),/^gshock$/);
+   const readStudio=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('raswin.studio.v1:rayo1')));
+   assert.equal((await readStudio()).rooms.starter.theme,'calido');
+   await page.locator('.vTabs button').filter({hasText:'Tienda'}).click();
+   await page.locator('#vSearch').fill('Kia Morning');
+   await page.locator('#vc_morning .rwWishlistBtn').click();
+   await page.locator('.vTools button').filter({hasText:'Mi lista'}).click();
+   assert.match(await page.locator('.rwStudioCards').innerText(),/Morning/);
+   // Fixture únicamente local y aislada: bienes de muestra para cubrir todos los espacios.
+   await page.evaluate(()=>{
+    const s=JSON.parse(localStorage.getItem('rayo1'));
+    for(const id of ['mediagua','nespresso','kindle','rembrandt','morning','swift','golden','lolla','completos'])s.items.push({id,t:123,p:0});
+    localStorage.setItem('rayo1',JSON.stringify(s));
+   });
+   await page.reload();
+   await page.locator('#rwSync[data-mode="error"]').waitFor({timeout:15000});
+   await page.locator('[data-rw-open="vida"]').click();
+   await page.locator('[data-rw-studio]').click();
+   assert.equal(await page.locator('[data-rw-select="slot"][data-key="display"]').inputValue(),'gshock');
+   await page.locator('[data-rw-select="home"]').selectOption('mediagua');
+   await page.locator('[data-rw-select="slot"][data-key="living"]').selectOption('nespresso');
+   await page.screenshot({path:'web/qa-vida-estudio-'+viewport.width+'.png',fullPage:true});
+   await page.locator('[data-rw-view="garage"]').click();
+   await page.locator('.rwStudioCards [data-rw-cmd="garage"][data-id="morning"]').click();
+   await page.locator('[data-route-for="morning"]').selectOption('montana');
+   await page.locator('[data-rw-drive="morning"]').click();
+   assert.match(await page.locator('.rwStudioJournal').innerText(),/Cordillera/);
+   await page.screenshot({path:'web/qa-vida-garage-'+viewport.width+'.png',fullPage:true});
+   await page.locator('[data-rw-view="pets"]').click();
+   await page.locator('[data-pet-name="golden"]').fill('Luna');
+   await page.locator('[data-rw-name="golden"]').click();
+   await page.locator('[data-rw-cmd="pet"][data-id="golden"][data-value="juego"]').click();
+   assert.match(await page.locator('.rwStudioCards').innerText(),/Luna/);
+   await page.locator('[data-rw-view="album"]').click();
+   await page.locator('[data-caption="lolla"]').fill('Recuerdo virtual');
+   await page.locator('[data-rw-caption="lolla"]').click();
+   assert.equal((await readStudio()).captions.lolla,'Recuerdo virtual');
+   await page.locator('[data-rw-view="business"]').click();
+   await page.locator('[data-rw-select="plan"][data-id="completos"]').selectOption('operacion');
+   assert.equal((await readStudio()).plans.completos,'operacion');
+   assert.equal((await read()).cash,0);
+   assert.equal((await read()).stats.bet,0);
    assert.deepEqual(errors,[]);
    await page.close();
   }
-  console.log('OK: escritorio y móvil, proyecto y cobro único, compra y colección sin afectar apuestas.');
+  console.log('OK: escritorio y móvil, proyecto y cobro único, compra, colección y estudio sin afectar saldo ni apuestas.');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1});

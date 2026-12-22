@@ -78,7 +78,7 @@ function vOpen(title,html,keep){resetSessionView();stopMusic();$('title').textCo
 $('modal').addEventListener('close',()=>{$('modal').classList.remove('vida');document.querySelector('.vWin')?.remove()})
 {const p0=play;play=function(){$('modal').classList.remove('vida');return p0.apply(this,arguments)}}
 {const w0=wallet;wallet=function(){$('modal').classList.remove('vida');return w0.apply(this,arguments)}}
-function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
+function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['studio','Estudio','gem','rwStudio()'],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
 
 // ── Tienda ──
 let vCat='autos',vQ='',vSort='asc',vAfford=false
@@ -104,7 +104,7 @@ function vShop(cat=vCat,keep){vCat=cat
      :state.items.length>=301?'<div class=vNeed><span>Inventario lleno (301 bienes)</span></div>':'<div class=vNeed><span>Te faltan <b>'+vShort(it.price-state.cash)+'</b></span><div class=vBar title="Llevas el '+pct+' %"><i style="width:'+Math.max(pct,1)+'%"></i></div></div>')
     +'</div></article>'}).join('')+'</div>'
   +'<p class=vCredit>Fotos reales de Wikimedia Commons, con licencias libres · <a href="creditos.html" target=_blank rel=noopener>autores y licencias</a></p>'
-  +(list.length?'':'<div class=vEmpty>'+vdIcon(q?'tec':vCat,'big')+'<p>'+(vAfford?'Con tu saldo actual todavía no te alcanza para nada de aquí. ¡A girar!':'Sin resultados para esa búsqueda.')+'</p></div>'),keep)
+  +(list.length?'':'<div class=vEmpty>'+vdIcon(q?'tec':vCat,'big')+'<p>'+(vAfford?'Con tu saldo actual no hay productos disponibles en esta categoría.':'Sin resultados para esa búsqueda.')+'</p></div>'),keep)
  {const on=document.querySelector('.vCats .on'),bar=on?.parentElement;if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.clientWidth/2}
  const s=$('vSearch');s.oninput=()=>{vQ=s.value;const pos=s.selectionStart;vShop(vCat,1);const t=$('vSearch');t.focus();t.setSelectionRange(pos,pos)}
 }
@@ -144,7 +144,7 @@ function vLife(uid=VIDA.uid){const p=vPlayers().find(x=>x.uid===uid)||vMe(),mine
    :'<p class=vShelfEmpty>'+(mine?'Termina un mes entre los tres que más ganaron y tu primer trofeo aparecerá aquí.':'Todavía no gana ninguna temporada.')+'</p>')+'</section>'
   +(sect.length?sect.map(([l,ic,list])=>'<section class=vSect><h3 class=vH style="--cc:'+VCAT[ic].c+'">'+vdIcon(ic)+l+' <small>'+list.length+' · '+vShort(list.reduce((a,b)=>a+b.price,0))+'</small></h3><div class="vGrid own">'+list.map(it=>'<article class="vCard mine'+(home===it.id?' home':'')+'" style="--cc:'+VCAT[it.cat].c+'">'+vPic(it)+(home===it.id?'<span class=vOwn>'+vUi('life')+'Vive aquí</span>':'')+'<div class=vInfo><small>'+vEsc(it.brand)+'</small><b>'+vEsc(it.name)+'</b><em>'+money(it.price)+'</em>'
     +(mine?'<div class=vOwnBtns id="vo_'+it.i+'">'+(TIENDA_HOME.has(it.id)&&home!==it.id?'<button onclick="vSetHome(\''+it.id+'\')">Vivir aquí</button>':'')+'<button class=vSell onclick="vSellAsk('+it.i+')">Vender</button></div>':'')+'</div></article>').join('')+'</div></section>').join('')
-   :'<div class="vEmpty big">'+vdIcon('casas','big')+'<h3>'+(mine?'Tu vida está por empezar':'Todavía no tiene nada')+'</h3><p>'+(mine?'Gana en las máquinas y pasa por la tienda: autos, casas, relojes, yates y mucho más.':'Cuando compre algo, aparecerá aquí.')+'</p>'+(mine?'<button class=vYes onclick="vShop()">Ir a la tienda</button>':'')+'</div>'));vRoomsEnhance(p,mine,items,home,sect)
+   :'<div class="vEmpty big">'+vdIcon('casas','big')+'<h3>'+(mine?'Tu vida está por empezar':'Todavía no tiene nada')+'</h3><p>'+(mine?'Explora encargos, organiza tu estudio y descubre bienes que quieras coleccionar.':'Cuando compre algo, aparecerá aquí.')+'</p>'+(mine?'<button class=vYes onclick="vShop()">Ir a la tienda</button>':'')+'</div>'));vRoomsEnhance(p,mine,items,home,sect)
 }
 // ── Salas de la casa: pestañas (Garage, Puerto y hangar, Vitrina…) con el objeto protagonista a lo grande ──
 let vRoom='todo'

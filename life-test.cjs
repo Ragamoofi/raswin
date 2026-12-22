@@ -28,3 +28,5 @@ assert.throws(()=>transaction(cmd('buy',{item:'salvator'})));assert.throws(()=>t
 assert.equal(st.items.length,0);assert(st.cash>=0);assert.equal(st.ledger.reduce((s,e)=>s+e.delta,0),st.cash);
 const immutable=server.initial();assert.throws(()=>server.apply(immutable,{id:'invalid_123',type:'buy',item:'gshock'},now));assert.equal(immutable.cash,0);assert.equal(immutable.items.length,0);
 console.log('OK: 6 encargos, colección, estadísticas, diario, idempotencia, compra, venta, validación de precios y saldo.'); 
+
+require('./studio-test.cjs');

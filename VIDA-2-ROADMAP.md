@@ -42,3 +42,13 @@ Con el repositorio completo: `node build.cjs --web` y servir `web/` en un servid
 - Backend seguro, rondas recuperables, temporadas consolidadas, salas compartidas y juego social.
 
 No publicar en `main` hasta terminar QA de navegador y revisión de persistencia.
+
+## Entrega 2 · Estudio personal (Vida 2.1)
+
+El nuevo panel permite organizar un estudio gratuito o personalizar una propiedad comprada, con cuatro ambientes y cuatro espacios para bienes propios. La vitrina del garaje admite tres modelos; los paseos virtuales no pagan CLP. Las mascotas pueden recibir un nombre y registrar actividades; las experiencias tienen recuerdos escritos; los negocios tienen un plan de gestión y acceso a los encargos. En tienda puedes guardar modelos en Mi lista e ir directamente al producto.
+
+- La personalización, el diario y la lista de deseos son **cosméticos y locales por UID/dispositivo** (clave independiente de saldo). No se sincronizan con otros dispositivos ni son editables al visitar otro perfil. Las plazas y nombres se identifican por modelo del catálogo, no por cada copia idéntica. El diario conserva las actividades pasadas incluso al vender el bien; un objeto vendido no permanece en el escenario ni el garaje.
+- Se reutiliza el arte actual y no se alteran precios, patrimonio, pagos, reglas de Firebase ni rankings. Las escenas son composiciones 2D, no interiores 3D navegables. Los planes de negocio no simulan ingresos recurrentes; aún dependen de la economía autoritativa futura.
+- Pruebas: `node studio-test.cjs` y el flujo ampliado de `life-browser.cjs`. Este último usa una fixture de inventario aislada **solo en Chromium de CI**, sin conectarse a Firebase ni afectar cuentas reales. Verifica decoración, persistencia tras recarga, lista de deseos, garaje, diario, mascota, recuerdo y plan de gestión; comprueba que el saldo y las estadísticas de apuestas no cambian.
+
+Siguiente paso: seguridad online y sincronización real de personalizaciones/proyecciones, una vez exista un backend y emulador controlados; revisar las capturas de escritorio y móvil antes de publicar.
