@@ -1,0 +1,27 @@
+name: RasWin QA (no publica)
+on:
+  pull_request:
+    branches: [desarrollo]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node life-test.cjs
+      - run: node build.cjs --web
+      - run: npm install --no-save --no-package-lock playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node life-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raswin-qa-capturas
+          path: web/qa-vida-*.png
+          if-no-files-found: ignore
