@@ -1,4 +1,4 @@
-<!doctype html><html lang=es data-rw-preview=1><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Vida 2.3.1 beta</title>
+<!doctype html><html lang=es data-rw-preview=1><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Vida 2.4 beta</title>
 <style>
 *{box-sizing:border-box}body{background:#0c0e16;color:white;font:15px Arial,sans-serif;margin:0}header{background:#131620;border-bottom:1px solid #232735}main,.bar{width:min(1200px,92%);margin:auto}.bar,.row,nav,.controls{display:flex;align-items:center;gap:10px}.bar{height:76px}b.logo{font:italic 1000 30px Arial;letter-spacing:-2px;margin-right:auto}.logo i{display:inline-block;background:#bcff38;width:25px;height:30px;clip-path:polygon(45% 0,100% 0,60% 40%,95% 40%,12% 100%,36% 55%,0 55%);vertical-align:middle}
 button,input,select{font:inherit;color:white;background:#212533;border:0;border-radius:11px;padding:12px 16px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.22)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:default}.lime,.active{background:#bbfb42;color:#121806}small,p,footer{color:#adb3c7}#wallet{color:#c3ff56}#wallet:before{content:'◉ ';color:#ffd64d}svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -1630,9 +1630,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 .rwBizEmpty{padding:15px;background:#202e29;border-radius:10px;color:#c2d2c6}
 @media(max-width:560px){.rwBizMetrics{grid-template-columns:1fr}.rwBizMetrics>div{display:flex;justify-content:space-between;align-items:center}.rwBizTop{padding:12px}.rwBizCard .vPic{height:130px}}
 
+/* Fotos originales generadas para los nuevos modelos de negocio. */
+.vPic.rwBizSprite{background-image:url(arte/tienda/negocios-nuevos.png);background-size:300% 300%;background-position:var(--bx) var(--by);background-repeat:no-repeat;aspect-ratio:1.5;min-height:120px}.rwRentPrice{font-size:20px;color:#c6fa70}.rwLeaseDue{color:#f3d292;font-size:12px}.rwRentTab{border-color:#7eaf67!important}.rwBizTop select{max-width:360px;display:block;margin-top:6px}
+
 :root{--v57:url(arte/vertice/57.png);--v58:url(arte/vertice/58.png);--v59:url(arte/vertice/59.png);--v60:url(arte/vertice/60.png);--v61:url(arte/vertice/61.png);--v62:url(arte/vertice/62.png);--v63:url(arte/vertice/63.png);--v64:url(arte/vertice/64.png);--v65:url(arte/vertice/65.png);--v66:url(arte/vertice/66.png);--v67:url(arte/vertice/67.png);--v68:url(arte/vertice/68.png);--v69:url(arte/vertice/69.png);--v70:url(arte/vertice/70.png);--v71:url(arte/vertice/71.png);--v72:url(arte/vertice/72.png);--v73:url(arte/vertice/73.png);--v74:url(arte/vertice/74.png);--v75:url(arte/vertice/75.png);--v76:url(arte/vertice/76.png);--vcover0:url(arte/vertice/portada0.jpg);--vcover1:url(arte/vertice/portada1.jpg);--vcover2:url(arte/vertice/portada2.jpg);--vcover3:url(arte/vertice/portada3.jpg);--vact0:url(arte/vertice/acto0.jpg);--vact1:url(arte/vertice/acto1.jpg);--vact2:url(arte/vertice/acto2.jpg);--vact3:url(arte/vertice/acto3.jpg);--vact4:url(arte/vertice/acto4.jpg);--vbonus0:url(arte/vertice/bono0.jpg);--vbonus1:url(arte/vertice/bono1.jpg);--vland0:url(arte/vertice/escena0.jpg);--vland1:url(arte/vertice/escena1.jpg)}/*endcss*/</style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><span id="rwSync" data-mode="local" role="status">Modo local</span><button id="rwRetry" type="button" hidden>Reintentar</button><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
-<main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.3.1 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
+<main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.4 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
 <nav id=nav></nav><h2 id=heading></h2><section id=grid><p>Para ver las máquinas abre <a href="RasWin.html">RasWin.html</a>.</p></section><footer>RasWin · Simulador con pesos chilenos ficticios · Sin depósitos, compras ni retiros</footer></main>
 <dialog id=modal><div class=row><strong id=title></strong><b id=balance></b><button type=button id=reelMotion aria-label="Cambiar animación de rodillos">Rodillos</button><button id=closeBtn aria-label=Cerrar>✕</button></div><div id=body></div></dialog>
 <script>
@@ -7364,7 +7367,7 @@ function vAccent(k,s,f){
  if(k===1&&f.hot.length)f.hot.forEach((i,j)=>pulse(i,Math.min(j*36,280)))
 }
 
-const TIENDA_ART=new Map([["296gtb","296gtb.jpg"],["750s","750s.jpg"],["911s","911s.jpg"],["africatwin","africatwin.jpg"],["airpods_pro2","airpods_pro2.jpg"],["alpaca","alpaca.jpg"],["antartica","antartica.jpg"],["ap_royaloak","ap_royaloak.jpg"],["arabe","arabe.jpg"],["atico_ny","atico_ny.jpg"],["azimut68","azimut68.jpg"],["balenciaga","balenciaga.jpg"],["bayliner","bayliner.jpg"],["bbj","bbj.jpg"],["beneteau","beneteau.jpg"],["benetti_oasis","benetti_oasis.jpg"],["bengali","bengali.jpg"],["bespoke","bespoke.jpg"],["birkin","birkin.jpg"],["blue_origin","blue_origin.jpg"],["bose_qc","bose_qc.jpg"],["botilleria","botilleria.jpg"],["breitling","breitling.jpg"],["bulldog","bulldog.jpg"],["bvlgari_serpenti","bvlgari_serpenti.jpg"],["byd_seal","byd_seal.jpg"],["cabana_prefab","cabana_prefab.jpg"],["cabana_pucon","cabana_pucon.jpg"],["cadena_oro","cadena_oro.jpg"],["canada_goose","canada_goose.jpg"],["cartier_love","cartier_love.jpg"],["cartier_santos","cartier_santos.jpg"],["casa_chicureo","casa_chicureo.jpg"],["casa_florida","casa_florida.jpg"],["casa_frutillar","casa_frutillar.jpg"],["casa_maipu","casa_maipu.jpg"],["casa_rodante","casa_rodante.jpg"],["casa_valdivia","casa_valdivia.jpg"],["casa_vina","casa_vina.jpg"],["casa_zapallar","casa_zapallar.jpg"],["catamaran","catamaran.jpg"],["cb500f","cb500f.jpg"],["cessna172","cessna172.jpg"],["cezanne","cezanne.jpg"],["chalet_aspen","chalet_aspen.jpg"],["champions","champions.jpg"],["chanel_flap","chanel_flap.jpg"],["chiron","chiron.jpg"],["club_a","club_a.jpg"],["club_b","club_b.jpg"],["completos","completos.jpg"],["container","container.jpg"],["continental","continental.jpg"],["converse","converse.jpg"],["corollacross","corollacross.jpg"],["corralero","corralero.jpg"],["corvette","corvette.jpg"],["crucero","crucero.jpg"],["cullinan","cullinan.jpg"],["db12","db12.jpg"],["depto_centro","depto_centro.jpg"],["depto_nunoa","depto_nunoa.jpg"],["depto_provi","depto_provi.jpg"],["depto_puente","depto_puente.jpg"],["disney","disney.jpg"],["duke390","duke390.jpg"],["dyson_v15","dyson_v15.jpg"],["enfield","enfield.jpg"],["f1_monaco","f1_monaco.jpg"],["f40","f40.jpg"],["foodtruck","foodtruck.jpg"],["g63","g63.jpg"],["g700","g700.jpg"],["gachet","gachet.jpg"],["galaxy_a56","galaxy_a56.jpg"],["gauguin","gauguin.jpg"],["global8000","global8000.jpg"],["golden","golden.jpg"],["golf_gti","golf_gti.jpg"],["gonzalez","gonzalez.jpg"],["gopro13","gopro13.jpg"],["graff","graff.jpg"],["groove","groove.jpg"],["gshock","gshock.jpg"],["gt3rs","gt3rs.jpg"],["gtr","gtr.jpg"],["guacamayo","guacamayo.jpg"],["gucci_cuero","gucci_cuero.jpg"],["h130","h130.jpg"],["h2r","h2r.jpg"],["halcon","halcon.jpg"],["hilux_gr","hilux_gr.jpg"],["hokusai","hokusai.jpg"],["hotel_boutique","hotel_boutique.jpg"],["hublot","hublot.jpg"],["husky","husky.jpg"],["imac","imac.jpg"],["ipadpro13","ipadpro13.jpg"],["iphone16","iphone16.jpg"],["iphone16pm","iphone16pm.jpg"],["iphone17pm","iphone17pm.jpg"],["isla_caribe","isla_caribe.jpg"],["isla_chiloe","isla_chiloe.jpg"],["iwc","iwc.jpg"],["jacob_astro","jacob_astro.jpg"],["jacuzzi","jacuzzi.jpg"],["japon","japon.jpg"],["jesko","jesko.jpg"],["jimny","jimny.jpg"],["jordan1","jordan1.jpg"],["kayak","kayak.jpg"],["kindle","kindle.jpg"],["kiosco","kiosco.jpg"],["kitchenaid","kitchenaid.jpg"],["klimt","klimt.jpg"],["labrador","labrador.jpg"],["lamarzocco","lamarzocco.jpg"],["lc300","lc300.jpg"],["lg_oled77","lg_oled77.jpg"],["lira","lira.jpg"],["lolla","lolla.jpg"],["longines","longines.jpg"],["lurssen","lurssen.jpg"],["lv_keepall","lv_keepall.jpg"],["m1000rr","m1000rr.jpg"],["m4","m4.jpg"],["mainecoon","mainecoon.jpg"],["mansion_bh","mansion_bh.jpg"],["mansion_dehesa","mansion_dehesa.jpg"],["mavic4","mavic4.jpg"],["maybach","maybach.jpg"],["mazda3","mazda3.jpg"],["mbp16","mbp16.jpg"],["mc20","mc20.jpg"],["mcdonalds","mcdonalds.jpg"],["mediagua","mediagua.jpg"],["mgzs","mgzs.jpg"],["moncler","moncler.jpg"],["monet","monet.jpg"],["montblanc","montblanc.jpg"],["morning","morning.jpg"],["moto_g85","moto_g85.jpg"],["mt09","mt09.jpg"],["mundial","mundial.jpg"],["mustang","mustang.jpg"],["neoqled85","neoqled85.jpg"],["nespresso","nespresso.jpg"],["nmax","nmax.jpg"],["nuptse","nuptse.jpg"],["omega_moon","omega_moon.jpg"],["outback","outback.jpg"],["pandora","pandora.jpg"],["panigale","panigale.jpg"],["paramotor","paramotor.jpg"],["parcela_pvaras","parcela_pvaras.jpg"],["pastor","pastor.jpg"],["patek_nautilus","patek_nautilus.jpg"],["pc12","pc12.jpg"],["peloton","peloton.jpg"],["peluqueria","peluqueria.jpg"],["ph_lascondes","ph_lascondes.jpg"],["ph_miami","ph_miami.jpg"],["phantom","phantom.jpg"],["phenom300","phenom300.jpg"],["pixel10pro","pixel10pro.jpg"],["prada_re","prada_re.jpg"],["ps5_pro","ps5_pro.jpg"],["purasangre","purasangre.jpg"],["purosangue","purosangue.jpg"],["quest3","quest3.jpg"],["r1300gs","r1300gs.jpg"],["r44","r44.jpg"],["rangerover","rangerover.jpg"],["rapanui","rapanui.jpg"],["raptor","raptor.jpg"],["rav4","rav4.jpg"],["rayban","rayban.jpg"],["rembrandt","rembrandt.jpg"],["revuelto","revuelto.jpg"],["rm1103","rm1103.jpg"],["rocket3","rocket3.jpg"],["rog_5090","rog_5090.jpg"],["rolex_daytona","rolex_daytona.jpg"],["rolex_gmt","rolex_gmt.jpg"],["rolex_sub","rolex_sub.jpg"],["roomba","roomba.jpg"],["rs6","rs6.jpg"],["rugendas","rugendas.jpg"],["s25ultra","s25ultra.jpg"],["salvator","salvator.jpg"],["seadoo","seadoo.jpg"],["seiko5","seiko5.jpg"],["sf50","sf50.jpg"],["sf90","sf90.jpg"],["sonos","sonos.jpg"],["sony_a1","sony_a1.jpg"],["steamdeck","steamdeck.jpg"],["streetglide","streetglide.jpg"],["sunseeker90","sunseeker90.jpg"],["swift","swift.jpg"],["switch2","switch2.jpg"],["tag_carrera","tag_carrera.jpg"],["taycan","taycan.jpg"],["temerario","temerario.jpg"],["tesla_3","tesla_3.jpg"],["tesla_y","tesla_y.jpg"],["thermomix","thermomix.jpg"],["tiffany_2ct","tiffany_2ct.jpg"],["tiffany_hw","tiffany_hw.jpg"],["tiggo2","tiggo2.jpg"],["tigre_blanco","tigre_blanco.jpg"],["tissot_prx","tissot_prx.jpg"],["torres","torres.jpg"],["urus","urus.jpg"],["utopia","utopia.jpg"],["valenzuela","valenzuela.jpg"],["vca_alhambra","vca_alhambra.jpg"],["vespa_gts","vespa_gts.jpg"],["villa_costaazul","villa_costaazul.jpg"],["villa_dubai","villa_dubai.jpg"],["vina_colchagua","vina_colchagua.jpg"],["visionpro","visionpro.jpg"],["watch11","watch11.jpg"],["watch_ultra2","watch_ultra2.jpg"],["wave","wave.jpg"],["weber","weber.jpg"],["wrangler","wrangler.jpg"],["xbox_x","xbox_x.jpg"],["xiaomi15u","xiaomi15u.jpg"],["yaris","yaris.jpg"],["ybr","ybr.jpg"],["yeezy","yeezy.jpg"],["zfold7","zfold7.jpg"],["zodiac","zodiac.jpg"],["zx10r","zx10r.jpg"]]);
+const TIENDA_ART=new Map([["296gtb","296gtb.jpg"],["750s","750s.jpg"],["911s","911s.jpg"],["africatwin","africatwin.jpg"],["airpods_pro2","airpods_pro2.jpg"],["alpaca","alpaca.jpg"],["antartica","antartica.jpg"],["ap_royaloak","ap_royaloak.jpg"],["arabe","arabe.jpg"],["atico_ny","atico_ny.jpg"],["azimut68","azimut68.jpg"],["balenciaga","balenciaga.jpg"],["bayliner","bayliner.jpg"],["bbj","bbj.jpg"],["beneteau","beneteau.jpg"],["benetti_oasis","benetti_oasis.jpg"],["bengali","bengali.jpg"],["bespoke","bespoke.jpg"],["birkin","birkin.jpg"],["blue_origin","blue_origin.jpg"],["bose_qc","bose_qc.jpg"],["botilleria","botilleria.jpg"],["breitling","breitling.jpg"],["bulldog","bulldog.jpg"],["bvlgari_serpenti","bvlgari_serpenti.jpg"],["byd_seal","byd_seal.jpg"],["cabana_prefab","cabana_prefab.jpg"],["cabana_pucon","cabana_pucon.jpg"],["cadena_oro","cadena_oro.jpg"],["canada_goose","canada_goose.jpg"],["cartier_love","cartier_love.jpg"],["cartier_santos","cartier_santos.jpg"],["casa_chicureo","casa_chicureo.jpg"],["casa_florida","casa_florida.jpg"],["casa_frutillar","casa_frutillar.jpg"],["casa_maipu","casa_maipu.jpg"],["casa_rodante","casa_rodante.jpg"],["casa_valdivia","casa_valdivia.jpg"],["casa_vina","casa_vina.jpg"],["casa_zapallar","casa_zapallar.jpg"],["catamaran","catamaran.jpg"],["cb500f","cb500f.jpg"],["cessna172","cessna172.jpg"],["cezanne","cezanne.jpg"],["chalet_aspen","chalet_aspen.jpg"],["champions","champions.jpg"],["chanel_flap","chanel_flap.jpg"],["chiron","chiron.jpg"],["club_a","club_a.jpg"],["club_b","club_b.jpg"],["completos","completos.jpg"],["container","container.jpg"],["continental","continental.jpg"],["converse","converse.jpg"],["corollacross","corollacross.jpg"],["corralero","corralero.jpg"],["corvette","corvette.jpg"],["crucero","crucero.jpg"],["cullinan","cullinan.jpg"],["db12","db12.jpg"],["depto_centro","depto_centro.jpg"],["depto_nunoa","depto_nunoa.jpg"],["depto_provi","depto_provi.jpg"],["depto_puente","depto_puente.jpg"],["disney","disney.jpg"],["duke390","duke390.jpg"],["dyson_v15","dyson_v15.jpg"],["enfield","enfield.jpg"],["f1_monaco","f1_monaco.jpg"],["f40","f40.jpg"],["foodtruck","foodtruck.jpg"],["g63","g63.jpg"],["g700","g700.jpg"],["gachet","gachet.jpg"],["galaxy_a56","galaxy_a56.jpg"],["gauguin","gauguin.jpg"],["global8000","global8000.jpg"],["golden","golden.jpg"],["golf_gti","golf_gti.jpg"],["gonzalez","gonzalez.jpg"],["gopro13","gopro13.jpg"],["graff","graff.jpg"],["groove","groove.jpg"],["gshock","gshock.jpg"],["gt3rs","gt3rs.jpg"],["gtr","gtr.jpg"],["guacamayo","guacamayo.jpg"],["gucci_cuero","gucci_cuero.jpg"],["h130","h130.jpg"],["h2r","h2r.jpg"],["halcon","halcon.jpg"],["hilux_gr","hilux_gr.jpg"],["hokusai","hokusai.jpg"],["hotel_boutique","hotel_boutique.jpg"],["hublot","hublot.jpg"],["husky","husky.jpg"],["imac","imac.jpg"],["ipadpro13","ipadpro13.jpg"],["iphone16","iphone16.jpg"],["iphone16pm","iphone16pm.jpg"],["iphone17pm","iphone17pm.jpg"],["isla_caribe","isla_caribe.jpg"],["isla_chiloe","isla_chiloe.jpg"],["iwc","iwc.jpg"],["jacob_astro","jacob_astro.jpg"],["jacuzzi","jacuzzi.jpg"],["japon","japon.jpg"],["jesko","jesko.jpg"],["jimny","jimny.jpg"],["jordan1","jordan1.jpg"],["kayak","kayak.jpg"],["kindle","kindle.jpg"],["kiosco","kiosco.jpg"],["kitchenaid","kitchenaid.jpg"],["klimt","klimt.jpg"],["labrador","labrador.jpg"],["lamarzocco","lamarzocco.jpg"],["lc300","lc300.jpg"],["lg_oled77","lg_oled77.jpg"],["lira","lira.jpg"],["lolla","lolla.jpg"],["longines","longines.jpg"],["lurssen","lurssen.jpg"],["lv_keepall","lv_keepall.jpg"],["m1000rr","m1000rr.jpg"],["m4","m4.jpg"],["mainecoon","mainecoon.jpg"],["mansion_bh","mansion_bh.jpg"],["mansion_dehesa","mansion_dehesa.jpg"],["mavic4","mavic4.jpg"],["maybach","maybach.jpg"],["mazda3","mazda3.jpg"],["mbp16","mbp16.jpg"],["mc20","mc20.jpg"],["mcdonalds","mcdonalds.jpg"],["mediagua","mediagua.jpg"],["mgzs","mgzs.jpg"],["moncler","moncler.jpg"],["monet","monet.jpg"],["montblanc","montblanc.jpg"],["morning","morning.jpg"],["moto_g85","moto_g85.jpg"],["mt09","mt09.jpg"],["mundial","mundial.jpg"],["mustang","mustang.jpg"],["negocios-nuevos","negocios-nuevos.png"],["neoqled85","neoqled85.jpg"],["nespresso","nespresso.jpg"],["nmax","nmax.jpg"],["nuptse","nuptse.jpg"],["omega_moon","omega_moon.jpg"],["outback","outback.jpg"],["pandora","pandora.jpg"],["panigale","panigale.jpg"],["paramotor","paramotor.jpg"],["parcela_pvaras","parcela_pvaras.jpg"],["pastor","pastor.jpg"],["patek_nautilus","patek_nautilus.jpg"],["pc12","pc12.jpg"],["peloton","peloton.jpg"],["peluqueria","peluqueria.jpg"],["ph_lascondes","ph_lascondes.jpg"],["ph_miami","ph_miami.jpg"],["phantom","phantom.jpg"],["phenom300","phenom300.jpg"],["pixel10pro","pixel10pro.jpg"],["prada_re","prada_re.jpg"],["ps5_pro","ps5_pro.jpg"],["purasangre","purasangre.jpg"],["purosangue","purosangue.jpg"],["quest3","quest3.jpg"],["r1300gs","r1300gs.jpg"],["r44","r44.jpg"],["rangerover","rangerover.jpg"],["rapanui","rapanui.jpg"],["raptor","raptor.jpg"],["rav4","rav4.jpg"],["rayban","rayban.jpg"],["rembrandt","rembrandt.jpg"],["revuelto","revuelto.jpg"],["rm1103","rm1103.jpg"],["rocket3","rocket3.jpg"],["rog_5090","rog_5090.jpg"],["rolex_daytona","rolex_daytona.jpg"],["rolex_gmt","rolex_gmt.jpg"],["rolex_sub","rolex_sub.jpg"],["roomba","roomba.jpg"],["rs6","rs6.jpg"],["rugendas","rugendas.jpg"],["s25ultra","s25ultra.jpg"],["salvator","salvator.jpg"],["seadoo","seadoo.jpg"],["seiko5","seiko5.jpg"],["sf50","sf50.jpg"],["sf90","sf90.jpg"],["sonos","sonos.jpg"],["sony_a1","sony_a1.jpg"],["steamdeck","steamdeck.jpg"],["streetglide","streetglide.jpg"],["sunseeker90","sunseeker90.jpg"],["swift","swift.jpg"],["switch2","switch2.jpg"],["tag_carrera","tag_carrera.jpg"],["taycan","taycan.jpg"],["temerario","temerario.jpg"],["tesla_3","tesla_3.jpg"],["tesla_y","tesla_y.jpg"],["thermomix","thermomix.jpg"],["tiffany_2ct","tiffany_2ct.jpg"],["tiffany_hw","tiffany_hw.jpg"],["tiggo2","tiggo2.jpg"],["tigre_blanco","tigre_blanco.jpg"],["tissot_prx","tissot_prx.jpg"],["torres","torres.jpg"],["urus","urus.jpg"],["utopia","utopia.jpg"],["valenzuela","valenzuela.jpg"],["vca_alhambra","vca_alhambra.jpg"],["vespa_gts","vespa_gts.jpg"],["villa_costaazul","villa_costaazul.jpg"],["villa_dubai","villa_dubai.jpg"],["vina_colchagua","vina_colchagua.jpg"],["visionpro","visionpro.jpg"],["watch11","watch11.jpg"],["watch_ultra2","watch_ultra2.jpg"],["wave","wave.jpg"],["weber","weber.jpg"],["wrangler","wrangler.jpg"],["xbox_x","xbox_x.jpg"],["xiaomi15u","xiaomi15u.jpg"],["yaris","yaris.jpg"],["ybr","ybr.jpg"],["yeezy","yeezy.jpg"],["zfold7","zfold7.jpg"],["zodiac","zodiac.jpg"],["zx10r","zx10r.jpg"]]);
 const VIDA_ART=new Set(["cat-aire.png","cat-arte.png","cat-autos.png","cat-casas.png","cat-exp.png","cat-hogar.png","cat-joyas.png","cat-mascotas.png","cat-moda.png","cat-motos.png","cat-nautica.png","cat-negocios.png","cat-relojes.png","cat-tec.png","copa-1.png","copa-2.png","copa-3.png","corona.png"]);
 // RasWin · Catálogo de la tienda "Mi vida": marcas, modelos y precios reales aproximados en pesos chilenos (2026).
 // Cada fila: [id, marca o lugar, nombre, precio CLP]. Las fotos van en arte/tienda/<id>.(jpg|png) (ver CREDITOS_FOTOS.md).
@@ -7606,18 +7609,27 @@ const TIENDA_CATS=[
   ['champions','UEFA','Final de la Champions en palco VIP',60000000],
   ['blue_origin','Blue Origin','Viaje al espacio en New Shepard',600000000]]],
  ['negocios','Negocios',[
-  ['completos','Carrito de completos','En el centro',3000000],
-  ['kiosco','Kiosco','Diarios y confites',8000000],
-  ['peluqueria','Peluquería','Barbería de barrio',20000000],
-  ['hotel_boutique','Hotel boutique','En Valparaíso',2500000000],
-  ['foodtruck','Food truck','Hamburguesas gourmet',25000000],
-  ['botilleria','Botillería','Con patente de alcoholes',80000000],
-  ['mcdonalds','McDonald\'s','Franquicia en Santiago',1800000000],
-  ['vina_colchagua','Valle de Colchagua','Viña propia',4000000000],
-  ['isla_chiloe','Chiloé','Isla privada',3000000000],
-  ['club_b','Fútbol chileno','Club de Primera B',15000000000],
-  ['isla_caribe','Caribe','Isla privada con villa',60000000000],
-  ['club_a','Fútbol chileno','Club de Primera División',80000000000]]]
+  ["puesto_cafe","Puesto de café","Puesto de feria equipado",2400000],
+  ["completos","Carrito de completos","Carro equipado y permiso de ubicación",5500000],
+  ["vending","Máquina vending","Expendedora de snacks y bebidas",5900000],
+  ["kiosco","Kiosco","Módulo comercial equipado",9800000],
+  ["foodtruck","Food truck","Cocina móvil equipada",18500000],
+  ["peluqueria","Peluquería","Local propio de barrio equipado",78000000],
+  ["lavado_autos","Lavado de autos","Box comercial equipado",85000000],
+  ["cafeteria","Cafetería","Local propio con mobiliario",115000000],
+  ["minimarket","Minimarket","Local propio y equipamiento",145000000],
+  ["lavanderia","Lavandería","Local propio y máquinas industriales",155000000],
+  ["panaderia","Panadería","Local propio con obrador",220000000],
+  ["botilleria","Botillería","Local comercial equipado",240000000],
+  ["restaurante","Restaurante","Local y cocina profesional",350000000],
+  ["hostal","Hostal","Alojamiento costero de 12 habitaciones",620000000],
+  ["mcdonalds","McDonald's","Franquicia comercial de gran formato",1800000000],
+  ["hotel_boutique","Hotel boutique","En Valparaíso",2500000000],
+  ["vina_colchagua","Valle de Colchagua","Viña propia",4000000000],
+  ["isla_chiloe","Chiloé","Isla privada",3000000000],
+  ["club_b","Fútbol chileno","Club de Primera B",15000000000],
+  ["isla_caribe","Caribe","Isla privada con villa",60000000000],
+  ["club_a","Fútbol chileno","Club de Primera División",80000000000]]]
 ]
 const TIENDA={};for(const [c,label,rows] of TIENDA_CATS)for(const [id,brand,name,price] of rows)TIENDA[id]={id,cat:c,catLabel:label,brand,name,price}
 // Las propiedades sirven de fondo en "Mi vida": se muestra la que el jugador elige (o la más cara).
@@ -7693,7 +7705,9 @@ const vWorth=p=>RWLife.worth(p.items,TIENDA)
 function vHomeOf(p){const own=(p.items||[]).filter(it=>TIENDA_HOME.has(it.id));if(!own.length)return null
  if(p.home&&own.some(it=>it.id===p.home))return p.home;return own.reduce((a,b)=>TIENDA[b.id].price>TIENDA[a.id].price?b:a).id}
 const vArt=id=>typeof TIENDA_ART!=='undefined'&&TIENDA_ART.has(id)?'arte/tienda/'+TIENDA_ART.get(id):''
-function vPic(it,cls=''){const u=vArt(it.id),col=VCAT[it.cat]?.c||'#7d8cff'
+const RW_NEW_BIZ_ART=['puesto_cafe','vending','minimarket','cafeteria','lavanderia','lavado_autos','panaderia','restaurante','hostal'];
+function vPic(it,cls=''){const u=vArt(it.id),col=VCAT[it.cat]?.c||'#7d8cff',bi=RW_NEW_BIZ_ART.indexOf(it.id)
+ if(bi>=0)return '<div class="vPic rwBizSprite '+cls+'" role="img" aria-label="'+vEsc(it.brand+' '+it.name)+' (ilustración generada)" style="--cc:'+col+';--bx:'+(bi%3*50)+'%;--by:'+Math.floor(bi/3)*50+'%"></div>'
  if(u)return '<div class="vPic has '+cls+'" style="--cc:'+col+'"><img src="'+u+'" alt="'+vEsc(it.brand+' '+it.name)+'" loading=lazy></div>'
  const b=it.brand.length>14?'sm':it.brand.length>9?'md':''
  return '<div class="vPic ph r'+(VRANK[it.id]??0)+' '+cls+'" style="--cc:'+col+'"><i class=vSpot></i><div class=vPh>'+vdIcon(it.cat)+'<span class="vMark '+b+'">'+vEsc(it.brand)+'</span><span class=vModel>'+vEsc(it.name)+'</span></div></div>'}
@@ -7723,7 +7737,7 @@ function vShop(cat=vCat,keep){vCat=cat
   +'<div class=vShopTop><div class=vCash>'+vUi('cash')+'<span>Tu saldo</span><b>'+money(state.cash)+'</b></div>'
   +'<label class=vSearchBox><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id=vSearch type=search placeholder="Busca una marca o modelo: Rolex, Porsche, iPhone…" value="'+vEsc(vQ)+'"></label>'
   +'<div class=vTools><button class="vPill'+(vAfford?' on':'')+'" onclick="vAfford=!vAfford;vShop(vCat,1)">Me alcanza</button><button class=vPill onclick="vSort=vSort===\'asc\'?\'desc\':\'asc\';vShop(vCat,1)">Precio '+(vSort==='asc'?'↑':'↓')+'</button></div></div>'
-  +'<div class=vCats>'+TIENDA_CATS.map(([k,l,rows])=>'<button class="'+(k===vCat&&!q?'on':'')+'" style="--cc:'+VCAT[k].c+'" onclick="vQ=\'\';vShop(\''+k+'\')">'+vdIcon(k)+'<span>'+l+'</span></button>').join('')+'</div>'
+  +'<div class=vCats>'+TIENDA_CATS.map(([k,l,rows])=>'<button class="'+(k===vCat&&!q?'on':'')+'" style="--cc:'+VCAT[k].c+'" onclick="vQ=\'\';vShop(\''+k+'\')">'+vdIcon(k)+'<span>'+l+'</span></button>').join('')+'<button class="rwRentTab" style="--cc:#c6fa70" onclick="rwShopRent()">'+vdIcon('negocios')+'<span>Arriendos</span></button></div>'
   +banner
   +'<div class=vGrid>'+list.map(it=>{const n=own(it.id),can=state.cash>=it.price&&state.items.length<301,t=vTier(it),pct=Math.min(99,Math.floor(state.cash/it.price*100))
    return '<article class="vCard'+(can?' can':'')+'" id="vc_'+it.id+'" style="--cc:'+(VCAT[it.cat]?.c)+'">'+vPic(it)+'<span class="vTier '+t[1]+'">'+t[0]+'</span>'+(n?'<span class=vOwn>'+vUi('gem')+(n>1?n+' ':'')+'Tuyo</span>':'')
@@ -7731,7 +7745,7 @@ function vShop(cat=vCat,keep){vCat=cat
     +(can?'<button class=vBuy onclick="vAsk(\''+it.id+'\')">Comprar</button>'
      :state.items.length>=301?'<div class=vNeed><span>Inventario lleno (301 bienes)</span></div>':'<div class=vNeed><span>Te faltan <b>'+vShort(it.price-state.cash)+'</b></span><div class=vBar title="Llevas el '+pct+' %"><i style="width:'+Math.max(pct,1)+'%"></i></div></div>')
     +'</div></article>'}).join('')+'</div>'
-  +'<p class=vCredit>Fotos reales de Wikimedia Commons, con licencias libres · <a href="creditos.html" target=_blank rel=noopener>autores y licencias</a></p>'
+  +'<p class=vCredit>Fotos de Wikimedia Commons e ilustraciones generadas para los nuevos negocios · <a href="creditos.html" target=_blank rel=noopener>autores y licencias</a></p>'
   +(list.length?'':'<div class=vEmpty>'+vdIcon(q?'tec':vCat,'big')+'<p>'+(vAfford?'Con tu saldo actual no hay productos disponibles en esta categoría.':'Sin resultados para esa búsqueda.')+'</p></div>'),keep)
  {const on=document.querySelector('.vCats .on'),bar=on?.parentElement;if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.clientWidth/2}
  const s=$('vSearch');s.oninput=()=>{vQ=s.value;const pos=s.selectionStart;vShop(vCat,1);const t=$('vSearch');t.focus();t.setSelectionRange(pos,pos)}
@@ -7807,9 +7821,11 @@ function vRoomsEnhance(p,mine,items,home,sect){
 function vSetHome(id){state.home=id;save();vLife()}
 function vRename(){const b=document.querySelector('.vWho .vLink');if(!b)return;b.outerHTML='<span class=vRen><input id=vName maxlength=24 value="'+vEsc(state.name||'')+'" placeholder="Tu nombre"><button class=vYes onclick="vSaveName()">Guardar</button></span>';const i=$('vName');i.focus();i.select();i.onkeydown=e=>{if(e.key==='Enter')vSaveName()}}
 function vSaveName(){const n=($('vName')?.value||'').trim().slice(0,24);if(n){state.name=n;save();VIDA.rename?.(n)}vLife()}
-function vSellAsk(i){const x=state.items[i],box=$('vo_'+i);if(!x||!box||!Object.hasOwn(TIENDA,x.id))return;const v=Math.floor(TIENDA[x.id].price*.7)
- box.outerHTML='<div class=vConfirm><span>¿Venderlo por <b>'+money(v)+'</b>? (70 % de su valor)</span><div><button class="vYes red" onclick="vSell('+i+')">Sí, vender</button><button onclick="vLife()">Cancelar</button></div></div>'}
-function vSell(i){const x=state.items[i];if(!x||!Object.hasOwn(TIENDA,x.id))return;const it=TIENDA[x.id],v=Math.floor(it.price*.7)
+function rwSaleValue(x){const it=TIENDA[x.id],p=it.cat==='negocios'&&Number.isSafeInteger(x.p)&&x.p>0?Math.min(it.price,x.p):it.price;return Math.floor(p*.7)}
+function rwBusinessSaleBlocked(x){return x&&state.rwEnterprise?.businesses?.[x.id]?.mode==='owned'}
+function vSellAsk(i){const x=state.items[i],box=$('vo_'+i);if(!x||!box||!Object.hasOwn(TIENDA,x.id))return;if(rwBusinessSaleBlocked(x)){alert('Cierra primero el negocio en Mis negocios.');return}const v=rwSaleValue(x)
+ box.outerHTML='<div class=vConfirm><span>¿Venderlo por <b>'+money(v)+'</b>? (70 % del valor de reventa)</span><div><button class="vYes red" onclick="vSell('+i+')">Sí, vender</button><button onclick="vLife()">Cancelar</button></div></div>'}
+function vSell(i){const x=state.items[i];if(!x||!Object.hasOwn(TIENDA,x.id))return;if(rwBusinessSaleBlocked(x)){alert('Cierra primero el negocio en Mis negocios.');return}const it=TIENDA[x.id],v=rwSaleValue(x)
  state.items.splice(i,1);state.sold=(state.sold||0)+v;if(state.home===x.id)state.home=null;change(v,'Venta · '+it.brand+' '+it.name);vFeed('vendió su '+it.brand+' '+it.name,'sell',{item:x.id});vLife()}
 
 // ── Top del mes, trofeos y muro ──
@@ -8269,95 +8285,156 @@ function rwStudio(view='home',keep=false){
 if(RW_PREVIEW){
  const banner=$('rwBetaBanner'),button=$('rwBetaDemo');
  banner.hidden=false;rwSetSync('local','Beta · partida separada');
- const paintDemo=()=>{button.disabled=!!state.rwBetaSample;button.textContent=state.rwBetaSample?'Perfil demo cargado':'Cargar perfil de demostración'};
+ const paintDemo=()=>{button.disabled=!!state.rwBizDemo3;button.textContent=state.rwBizDemo3?'Capital de prueba cargado':state.rwBetaSample?'Cargar capital de prueba de negocios':'Cargar perfil de demostración'};
  paintDemo();
  button.onclick=()=>{
-  if(state.rwBetaSample||rwStorageKey!==RW_LOCAL_KEY||VIDA.online)return;
+  if(state.rwBizDemo3||rwStorageKey!==RW_LOCAL_KEY||VIDA.online)return;
   const ids=['mediagua','nespresso','kindle','rembrandt','gshock','morning','swift','golden','lolla','completos','foodtruck','peluqueria'];
   const owned=new Set(state.items.map(x=>x.id));
   for(const id of ids){const it=TIENDA[id];if(it&&!owned.has(id)&&state.items.length<301)state.items.push({id,t:Date.now(),p:it.price})}
-  state.cash=Math.max(state.cash,500000);state.home=state.home||'mediagua';state.rwBetaSample=true;
+  state.cash=Math.max(state.cash,3000000);state.rwBizDemo3=true;state.home=state.home||'mediagua';state.rwBetaSample=true;
   save();render();paintDemo();vLife();
  };
 }
 
-/* Gestión de negocios ficticios: se paga por abrir y contratar, no por acertar opciones. */
+/* RasWin — economía ficticia inspirada en CLP chilenos. Valores mensuales
+   estimados de diseño, no predicciones comerciales. Mes virtual = 14 días reales. */
 const RWBusiness=(()=>{
- const DAY=86400000, CAP=40000, MAX_PENDING=80000;
- // montos en CLP ficticios: habilitación, entrada al arriendo, contratación, ventas,
- // insumos, jornada y arriendo diario (prorrateado).
+ const DAY=86400000,MONTH=14*DAY,MAX_ACTIVE=6,VERSION=2;
+ // arriendo mensual, habilitación arrendada, puesta en marcha propia, contratación,
+ // ventas al personal mínimo, costo variable %, sueldo por persona, gastos fijos,
+ // personal mínimo y máximo. 0 personal = máquina automática con servicio incluido.
+ const row=(rent,setup,capital,hire,sales,cost,wage,fixed,min,max)=>({rent,setup,capital,hire,sales,cost,wage,fixed,min,max});
  const models={
-  completos:{setup:160000,entry:100000,hire:90000,sales:39000,supplies:15000,wage:15000,rent:4000},
-  kiosco:{setup:200000,entry:120000,hire:100000,sales:45000,supplies:18000,wage:17000,rent:5000},
-  peluqueria:{setup:720000,entry:300000,hire:180000,sales:71000,supplies:14000,wage:28000,rent:13000},
-  foodtruck:{setup:950000,entry:400000,hire:220000,sales:100000,supplies:41000,wage:30000,rent:9000}
+  puesto_cafe:row(100000,650000,180000,85000,2100000,.47,660000,120000,1,2),
+  completos:row(180000,1350000,350000,100000,3100000,.49,690000,180000,1,2),
+  vending:row(160000,300000,300000,0,1050000,.58,0,105000,0,0),
+  kiosco:row(220000,1800000,500000,100000,3500000,.57,670000,135000,1,2),
+  foodtruck:row(650000,2500000,900000,140000,5700000,.44,720000,480000,2,3),
+  peluqueria:row(500000,4500000,900000,150000,2600000,.18,860000,260000,1,3),
+  lavado_autos:row(650000,4200000,1200000,130000,4700000,.18,710000,800000,2,4),
+  cafeteria:row(950000,7500000,1800000,140000,8100000,.36,780000,760000,3,5),
+  minimarket:row(850000,9000000,3500000,130000,12500000,.68,690000,580000,2,4),
+  lavanderia:row(850000,12500000,1600000,110000,6100000,.18,710000,1200000,2,3),
+  panaderia:row(1300000,18000000,2800000,180000,12500000,.44,800000,1250000,4,6),
+  botilleria:row(1600000,20000000,6000000,130000,21000000,.72,720000,750000,3,5),
+  restaurante:row(2600000,32000000,5000000,190000,23500000,.41,840000,1850000,6,9),
+  hostal:row(3800000,45000000,8500000,160000,16500000,.22,800000,1900000,6,9),
+  mcdonalds:row(0,0,55000000,200000,120000000,.49,800000,28000000,20,26),
+  hotel_boutique:row(0,0,70000000,210000,80000000,.26,910000,19000000,18,23),
+  vina_colchagua:row(0,0,120000000,240000,130000000,.51,900000,25000000,20,28)
  };
+ const zones={barrio:{name:'Barrio / periferia',rent:1,sales:1},centro:{name:'Centro comercial / urbano',rent:1.65,sales:1.17},premium:{name:'Sector de alta demanda',rent:2.6,sales:1.34}};
+ const model=(id,catalog)=>Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios'&&Object.hasOwn(models,id)?models[id]:null;
  const owns=(id,items,catalog)=>Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios'&&Array.isArray(items)&&items.some(x=>x?.id===id);
- const model=(id,catalog)=>Object.hasOwn(catalog,id)&&catalog[id].cat==='negocios'?(Object.hasOwn(models,id)?models[id]:{setup:Math.min(8000000,Math.max(1500000,Math.round(catalog[id].price*.025))),entry:0,hire:350000,sales:130000,supplies:65000,wage:40000,rent:0}):null;
- const activeRate=(b,m)=>b.active&&b.staff?Math.max(0,b.staff*(m.sales-m.supplies-m.wage)-(b.mode==='rent'?m.rent:0)):0;
+ const zone=id=>Object.hasOwn(zones,id)?zones[id]:zones.barrio;
+ const rentFor=(m,z)=>Math.round(m.rent*zone(z).rent/1000)*1000;
+ const entry=(m,z)=>m.setup+rentFor(m,z)*2;
+ function estimate(b,m){
+  const staff=b.staff,extra=Math.max(0,staff-m.min),factor=1+extra*.19/(1+extra*.07);
+  const sales=staff<m.min?0:Math.round(m.sales*factor*(b.mode==='rent'?zone(b.zone).sales:1));
+  const supplies=Math.round(sales*m.cost),payroll=staff*m.wage,rent=b.mode==='rent'?rentFor(m,b.zone):0;
+  const operating=sales-supplies-payroll-m.fixed;
+  return {sales,supplies,payroll,fixed:m.fixed,rent,operating,net:operating-rent};
+ }
  function normalize(raw,now,items,catalog){
-  const ledger={lastAt:Number.isSafeInteger(raw?.lastAt)&&raw.lastAt>=0?Math.min(now,raw.lastAt):now,pending:Math.max(0,Math.min(MAX_PENDING,Number.isFinite(raw?.pending)?raw.pending:0)),businesses:{}};
+  const legacy=raw?.version!==VERSION;
+  const ledger={version:VERSION,lastAt:!legacy&&Number.isSafeInteger(raw?.lastAt)&&raw.lastAt>=0?Math.min(now,raw.lastAt):now,pending:Math.max(0,Math.min(1e12,Number.isFinite(raw?.pending)?raw.pending:0)),businesses:{}};
   for(const [id,b] of Object.entries(raw?.businesses||{})){
-   if(Object.keys(ledger.businesses).length>=3||!model(id,catalog)||!b||!(b.mode==='rent'&&Object.hasOwn(models,id)||b.mode==='owned'&&owns(id,items,catalog)))continue;
-   ledger.businesses[id]={mode:b.mode,staff:Math.max(0,Math.min(3,Math.floor(Number(b.staff)||0))),active:b.active===true};
+   const m=model(id,catalog);if(Object.keys(ledger.businesses).length>=MAX_ACTIVE||!m||!b||!(b.mode==='rent'&&m.rent>0||b.mode==='owned'&&owns(id,items,catalog)))continue;
+   const z=Object.hasOwn(zones,b.zone)?b.zone:'barrio';
+   const paidUntil=b.mode==='rent'?(legacy?now+MONTH:(Number.isSafeInteger(b.paidUntil)&&b.paidUntil>0?b.paidUntil:0)):0;
+   const staff=Math.max(0,Math.min(m.max,Math.floor(Number(b.staff)||0)));
+   ledger.businesses[id]={mode:b.mode,zone:z,staff,active:b.active===true&&staff>=m.min,paidUntil,deposit:b.mode==='rent'&&!legacy?Math.max(0,Math.min(rentFor(m,z),Number(b.deposit)||0)):0};
   }
   return ledger;
  }
  function settle(raw,now,items,catalog){
-  const ledger=normalize(raw,now,items,catalog),rate=Math.min(CAP,Object.entries(ledger.businesses).reduce((sum,[id,b])=>sum+activeRate(b,model(id,catalog)),0));
-  ledger.pending=Math.min(MAX_PENDING,ledger.pending+rate*Math.min(2*DAY,Math.max(0,now-ledger.lastAt))/DAY);
-  ledger.lastAt=now;return {ledger,rate};
+  const ledger=normalize(raw,now,items,catalog);let rate=0,net=0;
+  const from=Math.max(ledger.lastAt,now-MONTH); // máximo un mes virtual de cobros offline
+  for(const [id,b] of Object.entries(ledger.businesses)){
+   const m=model(id,catalog),e=estimate(b,m);
+   if(b.active&&b.staff>=m.min){
+    const end=b.mode==='rent'?Math.min(now,b.paidUntil):now;
+    ledger.pending+=Math.max(0,e.operating)*Math.max(0,end-from)/MONTH;
+    if(b.mode==='rent'&&b.paidUntil<=now)b.active=false;
+    else{rate+=Math.max(0,e.operating)*DAY/MONTH;net+=e.net*DAY/MONTH}
+   }
+  }
+  ledger.lastAt=now;ledger.pending=Math.min(1e12,ledger.pending);return {ledger,rate,net};
  }
  function act(raw,cmd,now,items,catalog,cash){
   const {ledger}=settle(raw,now,items,catalog),id=cmd.id,m=model(id,catalog),b=ledger.businesses[id];let delta=0,label='';
   if(cmd.type==='collect'){delta=Math.floor(ledger.pending);if(!delta)return null;ledger.pending-=delta;label='Ingresos cobrados'}
   else if(cmd.type==='rent'||cmd.type==='owned'){
-   if(!m||b||Object.keys(ledger.businesses).length>=3||!(cmd.type==='owned'?owns(id,items,catalog):Object.hasOwn(models,id)))return null;
-   delta=-(m.setup+(cmd.type==='rent'?m.entry:0));ledger.businesses[id]={mode:cmd.type,staff:0,active:false};label='Habilitación · '+catalog[id].brand;
+   if(!m||b||Object.keys(ledger.businesses).length>=MAX_ACTIVE||!(cmd.type==='owned'?owns(id,items,catalog):m.rent>0&&Object.hasOwn(zones,cmd.zone)))return null;
+   const z=cmd.type==='rent'?cmd.zone:'barrio',rent=rentFor(m,z);
+   delta=-(cmd.type==='rent'?entry(m,z):m.capital);
+   ledger.businesses[id]={mode:cmd.type,zone:z,staff:0,active:false,paidUntil:cmd.type==='rent'?now+MONTH:0,deposit:cmd.type==='rent'?rent:0};label='Habilitación · '+catalog[id].brand;
   }else{
    if(!b||!m)return null;
-   if(cmd.type==='hire'){if(b.staff>=3)return null;delta=-m.hire;b.staff++;label='Contratación · '+catalog[id].brand}
-   else if(cmd.type==='start'){if(b.active||!b.staff)return null;b.active=true;label='Apertura'}
+   if(cmd.type==='hire'){if(b.staff>=m.max||b.mode==='rent'&&b.paidUntil<=now)return null;const next={...b,staff:b.staff+1};if(b.active&&estimate(next,m).operating<=0)return null;delta=-m.hire;b.staff++;label='Contratación · '+catalog[id].brand}
+   else if(cmd.type==='start'){if(b.active||b.staff<m.min||estimate(b,m).operating<=0||b.mode==='rent'&&b.paidUntil<=now)return null;b.active=true;label='Apertura'}
    else if(cmd.type==='pause'){if(!b.active)return null;b.active=false;label='Pausa'}
-   else if(cmd.type==='close'){delete ledger.businesses[id];label='Cierre'}
+   else if(cmd.type==='renew'){if(b.mode!=='rent'||b.paidUntil>now+3*DAY)return null;delta=-rentFor(m,b.zone);b.paidUntil=Math.max(now,b.paidUntil)+MONTH;label='Arriendo mensual · '+catalog[id].brand}
+   else if(cmd.type==='close'){delta=b.deposit;delete ledger.businesses[id];label='Cierre · devolución de garantía'}
    else return null;
   }
-  if(!Number.isSafeInteger(cash)||cash+delta<0)return null;
+  if(!Number.isSafeInteger(cash)||!Number.isSafeInteger(delta)||cash+delta<0)return null;
   return {ledger,delta,label:'Negocio · '+label};
  }
- return {DAY,CAP,MAX_PENDING,models,model,owns,activeRate,settle,act};
+ return {DAY,MONTH,MAX_ACTIVE,VERSION,models,zones,model,owns,rentFor,entry,estimate,settle,act};
 })();
 if(typeof module!=='undefined'&&module.exports)module.exports=RWBusiness;
 
-/* Negocios: simulador local de inversión y administración. */
-let rwBizNotice='';
+/* Vida — compra y arriendo de negocios, en CLP ficticios. */
+let rwBizNotice='',rwRentZone='barrio';
 const rwBizNow=()=>Date.now()+(RW_PREVIEW?Math.max(0,Number(state.rwBizOffset)||0):0);
+const rwBizRead=()=>RWBusiness.settle(state.rwEnterprise,rwBizNow(),state.items,TIENDA);
+const rwBizMoney=n=>(n<0?'−':'')+money(Math.abs(Math.round(n)));
+const rwBizButton=(type,id,title,disabled=false)=>'<button data-rw-enterprise="'+type+'" data-id="'+(id||'')+'" '+(!rwIsLocal()||disabled?'disabled':'')+'>'+title+'</button>';
+const rwBizMetric=(label,n)=>'<div><small>'+label+'</small><strong>'+rwBizMoney(n)+'</strong></div>';
+const rwBizRows=rows=>'<dl>'+rows.map(([k,v])=>'<dt>'+vEsc(k)+'</dt><dd>'+rwBizMoney(v)+'</dd>').join('')+'</dl>';
 function rwBusinessView(){rwStudio('business')}
 function rwStudioBusiness(){
- const local=rwIsLocal(),{ledger,rate}=RWBusiness.settle(state.rwEnterprise,rwBizNow(),state.items,TIENDA);
- const btn=(type,id,title,disabled=false)=>'<button data-rw-enterprise="'+type+'" data-id="'+(id||'')+'" '+(!local||disabled?'disabled':'')+'>'+title+'</button>';
- const metric=(label,n)=>'<div><small>'+label+'</small><strong>'+money(n)+'</strong></div>';
- const ids=[...new Set([...Object.keys(RWBusiness.models),...rwOwn(['negocios'])])];
- return '<section class="rwBiz"><div class="rwBizTop"><h2>Mis negocios</h2><p>Arrienda un local o habilita uno propio. Contrata personal y abre para recibir ingresos netos con el tiempo.</p><div class="rwBizMetrics">'+metric('Saldo disponible',state.cash)+metric('Ganancia neta por día',rate)+metric('Disponible para cobrar',Math.floor(ledger.pending))+'</div><div class="rwBizActions">'+btn('collect','','Cobrar ingresos',ledger.pending<1)+(RW_PREVIEW&&local?'<button data-rw-biz-sim>Simular 24 horas (beta)</button>':'')+'</div><p class="rwBizFine">Hasta 3 locales, '+money(RWBusiness.CAP)+' netos por día en total. Se acumulan hasta 48 horas fuera del juego. Los locales en pausa no generan ingresos ni gastos.</p>'+(!local?'<p>La administración con saldo real de la cuenta está desactivada mientras validamos el sistema en beta.</p>':'')+'<p role="status">'+vEsc(rwBizNotice)+'</p></div><h3>Mis locales · '+Object.keys(ledger.businesses).length+' / 3</h3><div class="rwBizGrid">'+(Object.entries(ledger.businesses).map(([id,b])=>{
- const m=RWBusiness.model(id,TIENDA),net=RWBusiness.activeRate(b,m);
- return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><div class="rwBizTag">'+(b.active?'Abierto':'Cerrado temporalmente')+' · '+(b.mode==='rent'?'Arriendo':'Propio')+'</div><h3>'+rwItemLabel(id)+'</h3><p>Personal: '+b.staff+' / 3</p><dl><dt>Ventas diarias</dt><dd>'+money(b.staff*m.sales)+'</dd><dt>Insumos y sueldos</dt><dd>−'+money(b.staff*(m.supplies+m.wage))+'</dd><dt>Arriendo diario</dt><dd>−'+money(b.mode==='rent'?m.rent:0)+'</dd><dt>Ganancia neta actual</dt><dd>'+money(net)+'</dd></dl><div class="rwBizActions">'+btn('hire',id,'Contratar · '+money(m.hire),b.staff>=3||state.cash<m.hire)+btn(b.active?'pause':'start',id,b.active?'Pausar':'Abrir local',!b.staff)+btn('close',id,'Cerrar definitivamente')+'</div></div></article>';
- }).join('')||'<p class="rwBizEmpty">Todavía no tienes locales habilitados. Elige una oportunidad para empezar.</p>')+'</div><h3>Oportunidades</h3><div class="rwBizGrid">'+ids.filter(id=>!ledger.businesses[id]).map(id=>{
- const m=RWBusiness.model(id,TIENDA),owned=RWBusiness.owns(id,state.items,TIENDA),rent=Object.hasOwn(RWBusiness.models,id),full=Object.keys(ledger.businesses).length>=3;
- return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><h3>'+rwItemLabel(id)+'</h3><dl><dt>Habilitación y equipo</dt><dd>'+money(m.setup)+'</dd>'+(rent?'<dt>Entrada al arriendo</dt><dd>'+money(m.entry)+'</dd>':'')+'<dt>Primer trabajador</dt><dd>'+money(m.hire)+'</dd><dt>Ganancia neta diaria con 1 trabajador'+(owned?' (propio)':' (arriendo)')+'</dt><dd>'+money(Math.max(0,m.sales-m.supplies-m.wage-(owned?0:m.rent)))+'</dd></dl><div class="rwBizActions">'+(owned?btn('owned',id,'Habilitar propio · '+money(m.setup),full||state.cash<m.setup):'')+(rent?btn('rent',id,'Arrendar · '+money(m.setup+m.entry),full||state.cash<m.setup+m.entry):'')+'</div><small>Necesitas contratar al menos una persona antes de abrir.</small></div></article>';
- }).join('')+'</div></section>';
+ const local=rwIsLocal(),now=rwBizNow(),{ledger,rate,net}=rwBizRead();
+ // Persistir migraciones una vez. No modificar perfiles online.
+ if(local&&state.rwEnterprise?.version!==RWBusiness.VERSION){state.rwEnterprise=ledger;save()}
+ const owned=rwOwn(['negocios']).filter(id=>RWBusiness.model(id,TIENDA)&&!ledger.businesses[id]);
+ return '<section class="rwBiz"><div class="rwBizTop"><h2>Mis negocios</h2><p>Arrienda un negocio o compra el tuyo. Habilita, contrata personal y abre para generar ventas.</p><div class="rwBizMetrics">'+rwBizMetric('Saldo disponible',state.cash)+rwBizMetric('Utilidad estimada / día de juego',net*RWBusiness.MONTH/RWBusiness.DAY/30)+rwBizMetric('Disponible para cobrar',Math.floor(ledger.pending))+'</div><div class="rwBizActions">'+rwBizButton('collect','','Cobrar ingresos',ledger.pending<1)+'<button data-rw-rent-shop>Explorar arriendos</button><button data-rw-buy-shop>Comprar negocios</button>'+(RW_PREVIEW&&local?'<button data-rw-biz-sim="day">Simular 1 día real</button><button data-rw-biz-sim="month">Simular 1 mes de juego</button>':'')+'</div><p class="rwBizFine">1 mes de juego = 14 días reales (30 días virtuales). Máximo '+RWBusiness.MAX_ACTIVE+' negocios y un mes de ingresos acumulables sin entrar. El arriendo se paga por adelantado, incluso si el local está en pausa. Si vence, se cierra hasta que renueves. Los sueldos, insumos y gastos de operación se descuentan de las ventas.</p>'+(!local?'<p>Administración de saldo online pendiente de validación del servidor; disponible en beta local.</p>':'')+'<p role="status">'+vEsc(rwBizNotice)+'</p></div><h3>Mis locales · '+Object.keys(ledger.businesses).length+' / '+RWBusiness.MAX_ACTIVE+'</h3><div class="rwBizGrid">'+(Object.entries(ledger.businesses).map(([id,b])=>{
+ const m=RWBusiness.model(id,TIENDA),e=RWBusiness.estimate(b,m),expired=b.mode==='rent'&&b.paidUntil<=now;
+ const due=b.mode==='rent'?Math.max(0,Math.ceil((b.paidUntil-now)/RWBusiness.DAY)):null;
+ return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><div class="rwBizTag">'+(expired?'Arriendo vencido':b.active?'Abierto':'En pausa')+' · '+(b.mode==='rent'?vEsc(RWBusiness.zones[b.zone].name):'Propio')+'</div><h3>'+rwItemLabel(id)+'</h3><p>Personal: '+b.staff+' / '+m.max+' · mínimo '+m.min+'</p>'+rwBizRows([['Ventas / mes',e.sales],['Insumos / mes',-e.supplies],['Sueldos / mes',-e.payroll],['Servicios y mantención / mes',-e.fixed],['Arriendo / mes',-e.rent],['Utilidad proyectada / mes',e.net],['Utilidad / día virtual',e.net/30],['Flujo cobrable / día real (arriendo prepagado)',b.active&&!expired?e.operating*RWBusiness.DAY/RWBusiness.MONTH:0]])+(due!==null?'<p class="rwLeaseDue">'+(expired?'Contrato vencido. Renueva para reabrir.':'Próximo pago en '+due+' días reales')+' · '+money(e.rent)+'</p>':'')+'<div class="rwBizActions">'+(m.max?rwBizButton('hire',id,'Contratar · '+money(m.hire),b.staff>=m.max||state.cash<m.hire||expired):'')+rwBizButton(b.active?'pause':'start',id,b.active?'Pausar':'Abrir negocio',b.staff<m.min||expired||e.operating<=0)+(b.mode==='rent'?rwBizButton('renew',id,'Renovar · '+money(e.rent),b.paidUntil>now+3*RWBusiness.DAY||state.cash<e.rent):'')+rwBizButton('close',id,'Cerrar contrato')+'</div></div></article>';
+ }).join('')||'<p class="rwBizEmpty">Todavía no tienes negocios habilitados. Explora la tienda para comprar o arrendar uno.</p>')+'</div><h3>Negocios propios sin habilitar</h3><div class="rwBizGrid">'+(owned.map(id=>{const m=RWBusiness.model(id,TIENDA);return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><h3>'+rwItemLabel(id)+'</h3>'+rwBizRows([['Capital de trabajo inicial',m.capital],['Personal mínimo',m.min*m.hire],['Utilidad estimada / mes',RWBusiness.estimate({mode:'owned',staff:m.min},m).net]])+rwBizButton('owned',id,'Habilitar · '+money(m.capital),state.cash<m.capital||Object.keys(ledger.businesses).length>=RWBusiness.MAX_ACTIVE)+'</div></article>'}).join('')||'<p class="rwBizEmpty">Los negocios comprados disponibles para operar aparecerán aquí.</p>')+'</div></section>';
 }
-function rwBindBusiness(host){
+function rwShopRent(keep=false){
+ const {ledger}=rwBizRead(),zone=RWBusiness.zones[rwRentZone],full=Object.keys(ledger.businesses).length>=RWBusiness.MAX_ACTIVE;
+ const ids=Object.keys(RWBusiness.models).filter(id=>RWBusiness.model(id,TIENDA).rent>0).sort((a,b)=>RWBusiness.entry(RWBusiness.models[a],rwRentZone)-RWBusiness.entry(RWBusiness.models[b],rwRentZone));
+ vOpen('Tienda · Arriendos',vTabs('tienda')+'<div class="rwStudio"><section class="rwBiz"><div class="rwBizTop"><div class="rwBizActions"><button data-rw-buy-shop>← Comprar negocios</button><button data-rw-rent-manage>Mis negocios</button></div><h2>Arriendos comerciales</h2><p>Explora locales y equipos según ubicación. Para entrar pagas habilitación, el primer mes y una garantía reembolsable. Contratar se paga aparte.</p><div class="rwBizMetrics">'+rwBizMetric('Saldo disponible',state.cash)+'</div><label>Ubicación <select id="rwRentZone">'+Object.entries(RWBusiness.zones).map(([id,z])=>'<option value="'+id+'" '+(rwRentZone===id?'selected':'')+'>'+vEsc(z.name)+'</option>').join('')+'</select></label><p class="rwBizFine">El contrato dura 30 días virtuales (14 reales). La ubicación modifica arriendo y ventas; las utilidades son estimaciones de juego, no ganancias garantizadas en la realidad.</p><p role="status">'+vEsc(rwBizNotice)+'</p></div><div class="rwBizGrid">'+ids.map(id=>{
+ const m=RWBusiness.models[id],r=RWBusiness.rentFor(m,rwRentZone),entry=RWBusiness.entry(m,rwRentZone),e=RWBusiness.estimate({mode:'rent',zone:rwRentZone,staff:m.min},m);
+ return '<article class="rwBizCard">'+rwPhoto(id)+'<div class="rwBizBody"><h3>'+rwItemLabel(id)+'</h3><strong class="rwRentPrice">'+money(r)+' / mes</strong>'+rwBizRows([['Habilitación y equipo',m.setup],['Garantía reembolsable',r],['Primer mes',r],['Total para firmar',entry],['Contrataciones mínimas',m.min*m.hire],['Utilidad estimada / mes',e.net],['Utilidad / día virtual',e.net/30]])+rwBizButton('rent',id,ledger.businesses[id]?'Ya administras este negocio':'Arrendar · '+money(entry),!!ledger.businesses[id]||full||state.cash<entry)+'</div></article>';
+ }).join('')+'</div></section></div>',keep);
+ $('rwRentZone').onchange=e=>{rwRentZone=e.target.value;rwShopRent(true)};rwBindBusiness($('body'),'rent');
+}
+function rwBindBusiness(host,view='manage'){
+ host.querySelectorAll('[data-rw-rent-shop]').forEach(b=>b.onclick=()=>{rwBizNotice='';rwShopRent()});
+ host.querySelectorAll('[data-rw-buy-shop]').forEach(b=>b.onclick=()=>{vQ='';vShop('negocios')});
+ host.querySelectorAll('[data-rw-rent-manage]').forEach(b=>b.onclick=()=>rwStudio('business'));
  host.querySelectorAll('[data-rw-enterprise]').forEach(b=>b.onclick=()=>{
   if(!rwIsLocal())return;
   const type=b.dataset.rwEnterprise,id=b.dataset.id;
-  if(type==='close'&&!confirm('Cerrar este local sin devolución de los costos iniciales? Los ingresos acumulados se conservan.'))return;
-  const result=RWBusiness.act(state.rwEnterprise,{type,id},rwBizNow(),state.items,TIENDA,state.cash);
-  if(!result){rwBizNotice='No se pudo realizar la operación.';return rwStudio('business',true)}
+  if(type==='close'&&!confirm('¿Cerrar este negocio? Solo se devuelve la garantía del arriendo; la inversión inicial y el mes pagado no se devuelven.'))return;
+  if(type==='rent'&&!confirm('¿Firmar el contrato de arriendo por '+money(RWBusiness.entry(RWBusiness.models[id],rwRentZone))+'? Incluye primer mes, garantía y habilitación.'))return;
+  const result=RWBusiness.act(state.rwEnterprise,{type,id,zone:rwRentZone},rwBizNow(),state.items,TIENDA,state.cash);
+  if(!result){rwBizNotice='No se pudo realizar la operación.';return view==='rent'?rwShopRent(true):rwStudio('business',true)}
   state.rwEnterprise=result.ledger;if(result.delta)change(result.delta,result.label);else save();
-  rwBizNotice=type==='collect'?'Cobraste '+money(result.delta)+'.':'Operación guardada.';rwStudio('business',true);
+  rwBizNotice=type==='collect'?'Cobraste '+money(result.delta)+'.':type==='rent'?'Contrato firmado. Ahora contrata personal y abre el negocio.':'Operación guardada.';
+  rwStudio('business',true);
  });
- host.querySelector('[data-rw-biz-sim]')?.addEventListener('click',()=>{
-  if(!RW_PREVIEW||!rwIsLocal())return;state.rwBizOffset=(Number(state.rwBizOffset)||0)+RWBusiness.DAY;state.rwEnterprise=RWBusiness.settle(state.rwEnterprise,rwBizNow(),state.items,TIENDA).ledger;save();rwBizNotice='Pasaron 24 horas de prueba.';rwStudio('business',true);
+ host.querySelectorAll('[data-rw-biz-sim]').forEach(b=>b.onclick=()=>{
+  if(!RW_PREVIEW||!rwIsLocal())return;
+  state.rwBizOffset=(Number(state.rwBizOffset)||0)+(b.dataset.rwBizSim==='month'?RWBusiness.MONTH:RWBusiness.DAY);
+  state.rwEnterprise=rwBizRead().ledger;save();rwBizNotice='Avanzaste el tiempo de prueba.';rwStudio('business',true);
  });
 }
 
