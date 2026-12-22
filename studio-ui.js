@@ -98,14 +98,14 @@ function rwStudio(view='home',keep=false){
 if(RW_PREVIEW){
  const banner=$('rwBetaBanner'),button=$('rwBetaDemo');
  banner.hidden=false;rwSetSync('local','Beta · partida separada');
- const paintDemo=()=>{button.disabled=!!state.rwBetaSample;button.textContent=state.rwBetaSample?'Perfil demo cargado':'Cargar perfil de demostración'};
+ const paintDemo=()=>{button.disabled=!!state.rwBizDemo3;button.textContent=state.rwBizDemo3?'Capital de prueba cargado':state.rwBetaSample?'Cargar capital de prueba de negocios':'Cargar perfil de demostración'};
  paintDemo();
  button.onclick=()=>{
-  if(state.rwBetaSample||rwStorageKey!==RW_LOCAL_KEY||VIDA.online)return;
+  if(state.rwBizDemo3||rwStorageKey!==RW_LOCAL_KEY||VIDA.online)return;
   const ids=['mediagua','nespresso','kindle','rembrandt','gshock','morning','swift','golden','lolla','completos','foodtruck','peluqueria'];
   const owned=new Set(state.items.map(x=>x.id));
   for(const id of ids){const it=TIENDA[id];if(it&&!owned.has(id)&&state.items.length<301)state.items.push({id,t:Date.now(),p:it.price})}
-  state.cash=Math.max(state.cash,500000);state.home=state.home||'mediagua';state.rwBetaSample=true;
+  state.cash=Math.max(state.cash,3000000);state.rwBizDemo3=true;state.home=state.home||'mediagua';state.rwBetaSample=true;
   save();render();paintDemo();vLife();
  };
 }

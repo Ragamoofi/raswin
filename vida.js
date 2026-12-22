@@ -65,7 +65,9 @@ const vWorth=p=>RWLife.worth(p.items,TIENDA)
 function vHomeOf(p){const own=(p.items||[]).filter(it=>TIENDA_HOME.has(it.id));if(!own.length)return null
  if(p.home&&own.some(it=>it.id===p.home))return p.home;return own.reduce((a,b)=>TIENDA[b.id].price>TIENDA[a.id].price?b:a).id}
 const vArt=id=>typeof TIENDA_ART!=='undefined'&&TIENDA_ART.has(id)?'arte/tienda/'+TIENDA_ART.get(id):''
-function vPic(it,cls=''){const u=vArt(it.id),col=VCAT[it.cat]?.c||'#7d8cff'
+const RW_NEW_BIZ_ART=['puesto_cafe','vending','minimarket','cafeteria','lavanderia','lavado_autos','panaderia','restaurante','hostal'];
+function vPic(it,cls=''){const u=vArt(it.id),col=VCAT[it.cat]?.c||'#7d8cff',bi=RW_NEW_BIZ_ART.indexOf(it.id)
+ if(bi>=0)return '<div class="vPic rwBizSprite '+cls+'" role="img" aria-label="'+vEsc(it.brand+' '+it.name)+' (ilustración generada)" style="--cc:'+col+';--bx:'+(bi%3*50)+'%;--by:'+Math.floor(bi/3)*50+'%"></div>'
  if(u)return '<div class="vPic has '+cls+'" style="--cc:'+col+'"><img src="'+u+'" alt="'+vEsc(it.brand+' '+it.name)+'" loading=lazy></div>'
  const b=it.brand.length>14?'sm':it.brand.length>9?'md':''
  return '<div class="vPic ph r'+(VRANK[it.id]??0)+' '+cls+'" style="--cc:'+col+'"><i class=vSpot></i><div class=vPh>'+vdIcon(it.cat)+'<span class="vMark '+b+'">'+vEsc(it.brand)+'</span><span class=vModel>'+vEsc(it.name)+'</span></div></div>'}
@@ -95,7 +97,7 @@ function vShop(cat=vCat,keep){vCat=cat
   +'<div class=vShopTop><div class=vCash>'+vUi('cash')+'<span>Tu saldo</span><b>'+money(state.cash)+'</b></div>'
   +'<label class=vSearchBox><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id=vSearch type=search placeholder="Busca una marca o modelo: Rolex, Porsche, iPhone…" value="'+vEsc(vQ)+'"></label>'
   +'<div class=vTools><button class="vPill'+(vAfford?' on':'')+'" onclick="vAfford=!vAfford;vShop(vCat,1)">Me alcanza</button><button class=vPill onclick="vSort=vSort===\'asc\'?\'desc\':\'asc\';vShop(vCat,1)">Precio '+(vSort==='asc'?'↑':'↓')+'</button></div></div>'
-  +'<div class=vCats>'+TIENDA_CATS.map(([k,l,rows])=>'<button class="'+(k===vCat&&!q?'on':'')+'" style="--cc:'+VCAT[k].c+'" onclick="vQ=\'\';vShop(\''+k+'\')">'+vdIcon(k)+'<span>'+l+'</span></button>').join('')+'</div>'
+  +'<div class=vCats>'+TIENDA_CATS.map(([k,l,rows])=>'<button class="'+(k===vCat&&!q?'on':'')+'" style="--cc:'+VCAT[k].c+'" onclick="vQ=\'\';vShop(\''+k+'\')">'+vdIcon(k)+'<span>'+l+'</span></button>').join('')+'<button class="rwRentTab" style="--cc:#c6fa70" onclick="rwShopRent()">'+vdIcon('negocios')+'<span>Arriendos</span></button></div>'
   +banner
   +'<div class=vGrid>'+list.map(it=>{const n=own(it.id),can=state.cash>=it.price&&state.items.length<301,t=vTier(it),pct=Math.min(99,Math.floor(state.cash/it.price*100))
    return '<article class="vCard'+(can?' can':'')+'" id="vc_'+it.id+'" style="--cc:'+(VCAT[it.cat]?.c)+'">'+vPic(it)+'<span class="vTier '+t[1]+'">'+t[0]+'</span>'+(n?'<span class=vOwn>'+vUi('gem')+(n>1?n+' ':'')+'Tuyo</span>':'')
@@ -103,7 +105,7 @@ function vShop(cat=vCat,keep){vCat=cat
     +(can?'<button class=vBuy onclick="vAsk(\''+it.id+'\')">Comprar</button>'
      :state.items.length>=301?'<div class=vNeed><span>Inventario lleno (301 bienes)</span></div>':'<div class=vNeed><span>Te faltan <b>'+vShort(it.price-state.cash)+'</b></span><div class=vBar title="Llevas el '+pct+' %"><i style="width:'+Math.max(pct,1)+'%"></i></div></div>')
     +'</div></article>'}).join('')+'</div>'
-  +'<p class=vCredit>Fotos reales de Wikimedia Commons, con licencias libres · <a href="creditos.html" target=_blank rel=noopener>autores y licencias</a></p>'
+  +'<p class=vCredit>Fotos de Wikimedia Commons e ilustraciones generadas para los nuevos negocios · <a href="creditos.html" target=_blank rel=noopener>autores y licencias</a></p>'
   +(list.length?'':'<div class=vEmpty>'+vdIcon(q?'tec':vCat,'big')+'<p>'+(vAfford?'Con tu saldo actual no hay productos disponibles en esta categoría.':'Sin resultados para esa búsqueda.')+'</p></div>'),keep)
  {const on=document.querySelector('.vCats .on'),bar=on?.parentElement;if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.clientWidth/2}
  const s=$('vSearch');s.oninput=()=>{vQ=s.value;const pos=s.selectionStart;vShop(vCat,1);const t=$('vSearch');t.focus();t.setSelectionRange(pos,pos)}
@@ -179,9 +181,11 @@ function vRoomsEnhance(p,mine,items,home,sect){
 function vSetHome(id){state.home=id;save();vLife()}
 function vRename(){const b=document.querySelector('.vWho .vLink');if(!b)return;b.outerHTML='<span class=vRen><input id=vName maxlength=24 value="'+vEsc(state.name||'')+'" placeholder="Tu nombre"><button class=vYes onclick="vSaveName()">Guardar</button></span>';const i=$('vName');i.focus();i.select();i.onkeydown=e=>{if(e.key==='Enter')vSaveName()}}
 function vSaveName(){const n=($('vName')?.value||'').trim().slice(0,24);if(n){state.name=n;save();VIDA.rename?.(n)}vLife()}
-function vSellAsk(i){const x=state.items[i],box=$('vo_'+i);if(!x||!box||!Object.hasOwn(TIENDA,x.id))return;const v=Math.floor(TIENDA[x.id].price*.7)
- box.outerHTML='<div class=vConfirm><span>¿Venderlo por <b>'+money(v)+'</b>? (70 % de su valor)</span><div><button class="vYes red" onclick="vSell('+i+')">Sí, vender</button><button onclick="vLife()">Cancelar</button></div></div>'}
-function vSell(i){const x=state.items[i];if(!x||!Object.hasOwn(TIENDA,x.id))return;const it=TIENDA[x.id],v=Math.floor(it.price*.7)
+function rwSaleValue(x){const it=TIENDA[x.id],p=it.cat==='negocios'&&Number.isSafeInteger(x.p)&&x.p>0?Math.min(it.price,x.p):it.price;return Math.floor(p*.7)}
+function rwBusinessSaleBlocked(x){return x&&state.rwEnterprise?.businesses?.[x.id]?.mode==='owned'}
+function vSellAsk(i){const x=state.items[i],box=$('vo_'+i);if(!x||!box||!Object.hasOwn(TIENDA,x.id))return;if(rwBusinessSaleBlocked(x)){alert('Cierra primero el negocio en Mis negocios.');return}const v=rwSaleValue(x)
+ box.outerHTML='<div class=vConfirm><span>¿Venderlo por <b>'+money(v)+'</b>? (70 % del valor de reventa)</span><div><button class="vYes red" onclick="vSell('+i+')">Sí, vender</button><button onclick="vLife()">Cancelar</button></div></div>'}
+function vSell(i){const x=state.items[i];if(!x||!Object.hasOwn(TIENDA,x.id))return;if(rwBusinessSaleBlocked(x)){alert('Cierra primero el negocio en Mis negocios.');return}const it=TIENDA[x.id],v=rwSaleValue(x)
  state.items.splice(i,1);state.sold=(state.sold||0)+v;if(state.home===x.id)state.home=null;change(v,'Venta · '+it.brand+' '+it.name);vFeed('vendió su '+it.brand+' '+it.name,'sell',{item:x.id});vLife()}
 
 // ── Top del mes, trofeos y muro ──

@@ -74,3 +74,6 @@
 .rwBizActions button:disabled{opacity:.45;cursor:not-allowed}.rwBizActions button[data-rw-enterprise="collect"],.rwBizActions button[data-rw-enterprise="start"]{background:#c6fa70;color:#192816}
 .rwBizEmpty{padding:15px;background:#202e29;border-radius:10px;color:#c2d2c6}
 @media(max-width:560px){.rwBizMetrics{grid-template-columns:1fr}.rwBizMetrics>div{display:flex;justify-content:space-between;align-items:center}.rwBizTop{padding:12px}.rwBizCard .vPic{height:130px}}
+
+/* Fotos originales generadas para los nuevos modelos de negocio. */
+.vPic.rwBizSprite{background-image:url(arte/tienda/negocios-nuevos.png);background-size:300% 300%;background-position:var(--bx) var(--by);background-repeat:no-repeat;aspect-ratio:1.5;min-height:120px}.rwRentPrice{font-size:20px;color:#c6fa70}.rwLeaseDue{color:#f3d292;font-size:12px}.rwRentTab{border-color:#7eaf67!important}.rwBizTop select{max-width:360px;display:block;margin-top:6px}

@@ -31,7 +31,7 @@ function apply(current,cmd,now){
    const idx=st.items.findIndex(x=>x.instance===cmd.instance);
    if(idx<0)fail('Artículo no existe');
    const item=st.items[idx],cat=TIENDA[item.id];if(!cat)fail('Artículo desconocido');
-   delta=Math.floor(cat.price*.7);label='Venta · '+cat.name;st.items.splice(idx,1);
+   delta=Math.floor((cat.cat==='negocios'&&Number.isSafeInteger(item.price)&&item.price>0?Math.min(cat.price,item.price):cat.price)*.7);label='Venta · '+cat.name;st.items.splice(idx,1);
    if(st.home===item.instance)st.home=null;break;
   }
   case 'home': {

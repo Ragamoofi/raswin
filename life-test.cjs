@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const core=require('./life-core.js');
 const {TIENDA,TIENDA_CATS,TIENDA_HOME}=require('./catalogo.js');
 const server=require('./server/economy-core.cjs');
-assert.equal(Object.keys(TIENDA).length,235);assert.equal(TIENDA_CATS.length,14);
+assert.equal(Object.keys(TIENDA).length,244);assert.equal(TIENDA_CATS.length,14);
 const answers={};
 for(const j of core.jobs){
  const variants=[];
