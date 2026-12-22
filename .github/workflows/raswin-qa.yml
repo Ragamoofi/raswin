@@ -15,11 +15,15 @@ jobs:
         with:
           node-version: '22'
       - run: node life-test.cjs
+      - run: node legacy-test.cjs
+      - run: node horizon-test.cjs
+      - run: node vertice-test.cjs
       - run: node build.cjs --web
       - run: git hash-object web/vida-beta.html
       - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium
       - run: node life-browser.cjs
+      - run: node bonus-browser.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:

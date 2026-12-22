@@ -111,7 +111,7 @@ function counter(value){
  let target=$('payout');if(!target)return
  cancelAnimationFrame(rollFrame)
  let start=performance.now(),from=shown,to=Math.floor(unit*value)
- counterTarget=to
+ counterTarget=to;rwBonusValue(value)
  function frame(t){
  let q=Math.min(1,(t-start)/440);shown=Math.round(from+(to-from)*(1-(1-q)**3));target.textContent=money(shown)
  if(q<1)rollFrame=requestAnimationFrame(frame)
@@ -173,27 +173,44 @@ async function collapse(ids,w,h,generate){
  $('matrix').querySelectorAll('.cell').forEach((el,i)=>{if(drops[i])el.animate([{transform:'translateY(-'+drops[i]*104+'%)',opacity:.25},{transform:'translateY(5%)',opacity:1,offset:.8},{transform:'translateY(0)'}],{duration:400,delay:i%w*32,fill:'backwards'})})
  cue('land',5);await wait(620)
 }
+function phoenixEmberSum(a){return a.reduce((n,v)=>n+(v>=10?v-9:0),0)}
+function phoenixHud(free,charge,subtotal,stage,visible=0,applied='—'){
+ if(!free)return
+ const fields={'Energía acumulada':charge+'×','Brasas visibles':'+'+visible+'×','Base del giro':money(Math.floor(subtotal*unit)),'Aplicado':applied}
+ if(rwBonusTitle!=='Renacimiento · Fénix')rwBonusBegin('Renacimiento · Fénix',fields,stage)
+ else rwBonusSet(fields,stage)
+}
 async function phoenixRound(free,demo,index,prior,script=false,buy=false){
  board=seq(30).map(phoenixPiece)
  if(buy&&index===0)for(let i of [1,14,27])board[i]=8
  if(script&&index===0){board[1]=board[14]=board[27]=8;board[17]=11;for(let i of [0,3,7,10,13,20,24])board[i]=2}
  if(script&&index===1){for(let i of [2,4,7,12,16,19,21])board[i]=5;board[22]=10}
  let charge=free?.charge||0,subtotal=0
+ const progress=free?'Giro gratis · quedan '+free.n+' después de este':''
+ phoenixHud(free,charge,0,progress,0);if(free)rwBonusValue(prior)
  announce(free?'Renacimiento · '+(free.n+1)+' giros · energía '+charge+'×':'Reúne 7 símbolos iguales')
  cue('spin');displayBoard(board,[],'rain');await wait(860)
  for(let n=0;n<8;n++){
+ const visible=phoenixEmberSum(board)
+ phoenixHud(free,charge,subtotal,progress+' · caída '+(n+1),visible)
  let r=phoenixEval(board);if(!r.pay)break
  announce('Caída '+(n+1)+' · base '+money(Math.floor((subtotal+r.pay)*unit)))
+ if(visible){const ids=seq(30).filter(i=>board[i]>=10);if(typeof legacyAccent==='function')legacyAccent(ids)}
  await highlight(r,1,prior+subtotal);subtotal+=r.pay
+ phoenixHud(free,charge,subtotal,progress+' · caída '+(n+1),visible)
  if(n===7)break
  displayBoard(board,r.lit,'burst',r.lit);await wait(420);await collapse(r.lit,6,5,phoenixPiece)
  }
- ;let embers=seq(30).filter(i=>board[i]>=10),seals=seq(30).filter(i=>board[i]===8)
+ const embers=seq(30).filter(i=>board[i]>=10),seals=seq(30).filter(i=>board[i]===8)
  if(subtotal&&embers.length){
- for(let i of embers){charge+=board[i]-9;displayBoard(board,[i]);legacyAccent([i]);announce('Brasa +'+(board[i]-9)+'× · energía '+charge+'×');sparks(13);await wait(370)}
+ let pending=phoenixEmberSum(board)
+ for(const i of embers){const gain=board[i]-9;charge+=gain;pending-=gain;displayBoard(board,[i]);legacyAccent([i]);phoenixHud(free,charge,subtotal,'Recogiendo brasas',pending,Math.max(1,charge)+'×');announce('Brasa +'+gain+'× · energía '+charge+'×');sparks(10);await wait(370)}
  if(free)free.charge=charge
+ }else if(free&&embers.length&&!subtotal){
+  phoenixHud(free,charge,0,'Sin premio · las brasas no se suman',phoenixEmberSum(board),'—');announce('Sin combinación ganadora. La energía anterior se conserva.');await wait(500)
  }
  let mult=Math.max(1,charge),pay=subtotal*mult
+ phoenixHud(free,charge,subtotal,subtotal?'Giro liquidado · quedan '+free?.n:'Sin premio · quedan '+free?.n,0,subtotal?mult+'×':'—')
  if(subtotal&&mult>1){announce(money(Math.floor(subtotal*unit))+' × '+mult+' = '+money(Math.floor(pay*unit)));counter(prior+pay);cue('win');await wait(930)}
  if(!free&&seals.length>=3){
  displayBoard(board,seals);await splash('6 giros gratis','RENACIMIENTO')
@@ -205,7 +222,7 @@ async function phoenix(demo,buy=false){
  const forced=demo||buy
  let free=forced?null:pendingPhoenix,total=await phoenixRound(free,forced,0,0,demo,buy)
  if(forced){
- let sim={n:6,charge:0}
+ let sim={n:6,charge:0};window.__spinTotal=6
  while(sim.n>0){await manualSpin(7-sim.n);sim.n--;total+=await phoenixRound(sim,true,6-sim.n,total,demo,false)}
  }
  if(!demo)save()
@@ -216,7 +233,7 @@ async function phoenix(demo,buy=false){
  if(total)await splash('Fénix de Obsidiana',(demo||sandboxPlay)?'SIMULACIÓN':'PREMIO',Math.floor(total*unit))
  $('preview').disabled=false
  if(demo){$('msg').textContent='Práctica terminada · saldo sin cambios';lock(false)}
- else finish(total*unit,'Fin del giro')
+ else {finish(total*unit,'Fin del giro');if(remaining&&g===20){rwBonusBegin('Renacimiento · Fénix',{'Energía acumulada':(remaining.charge||0)+'×','Giros gratis disponibles':String(remaining.n)},'Energía guardada para el siguiente giro');rwBonusValue(total)}}
  practice=false
 }
 let pendingPhoenix

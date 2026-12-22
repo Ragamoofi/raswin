@@ -166,6 +166,7 @@ function vRight(s,f){
  if(k===16)stat=['Bola',f?.level||1]
  let sum=box.querySelector('.tSum')
  if(stat){
+  if(typeof rwBonusSet==='function')rwBonusSet({[stat[0]]:stat[1]+'×'});
   if(!sum){sum=document.createElement('div');sum.className='tSum';sum.innerHTML='<small></small><strong></strong>';box.append(sum)}
   sum.querySelector('small').textContent=stat[0]
   const num=sum.querySelector('strong'),txt='×'+stat[1]
@@ -244,6 +245,7 @@ async function vRun(demo,buy){
    }
    const outcome=frames.at(-1)
    total+=outcome.pay
+   rwBonusSet({'Último giro':money(Math.floor(outcome.pay*unit)),[hold?'Intentos restantes':'Giros restantes']:String(s.left)},outcome.title)
    s.last=outcome.title+' · '+(outcome.pay?'+'+money(Math.floor(outcome.pay*unit)):'Sin premio')
    s.summary=hold?(s.left?'Guardado '+money(vSum(Object.values(s.fixed))*unit)+' · '+s.left+' intentos':'Cobras '+money(outcome.pay*unit)):outcome.title+(outcome.pay?' · +'+money(Math.floor(outcome.pay*unit)):'')
    if(s.left)$('msg').textContent=s.summary

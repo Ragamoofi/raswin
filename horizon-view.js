@@ -53,6 +53,7 @@ async function horizonRun(demo,buy){
    }
    const gain=total-before
    if(k===16||k===17)triesShow(s.left)
+   if(typeof rwBonusSet==='function')rwBonusSet({[k===16||k===17?'Intentos restantes':'Giros restantes']:String(s.left),'Último giro':money(Math.floor(gain*unit))},'Giro '+s.t+' · '+hRemain(k,s));
    announce(([16,17].includes(k)&&s.left?scenes.at(-1).msg:(gain?'+'+gain+'×':'Sin premio')+' · '+hRemain(k,s)))
    if(!s.left)await wait(680)
   }

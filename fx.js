@@ -118,7 +118,7 @@ async function fxBonusIntro(label,sub){
  const o=document.createElement('div');o.className='bigwin bonusIntro';o.style.setProperty('--tier',accent())
  o.innerHTML='<div class=bwRays></div><small>★ '+(/PRÁCTICA|SIMULACI/.test(sub)?'PRÁCTICA':'BONO ACTIVADO')+' ★</small><strong>'+label+'</strong><i class=tap>Toca para continuar</i>'
   if(legacyById[g]){
-  const tip=document.createElement('em');tip.textContent=legacyById[g].goal;o.querySelector('.tap').before(tip)
+  const tip=document.createElement('em');tip.textContent=INFO[g]?.bonus||legacyById[g].goal;o.querySelector('.tap').before(tip)
   if(!calm())o.querySelector('strong').animate([{transform:legMotion[g],opacity:0},{transform:'none',opacity:1}],{duration:570,easing:'ease-out'})
  }
  if(!o.querySelector('em')&&typeof INFO!=='undefined'&&INFO[g]?.bonus){const tip=document.createElement('em');tip.textContent=INFO[g].bonus;o.querySelector('.tap').before(tip)}
@@ -139,10 +139,10 @@ async function fxBonusIntro(label,sub){
  o.animate([{opacity:1},{opacity:0}],{duration:260}).onfinish=()=>o.remove()
  await introWait(260)
  // 3) modo bono
- FX.bonus=true;s.classList.add('inBonus')
+ FX.bonus=true;s.classList.add('inBonus');rwBonusBegin(label,{},'Bono activo')
  if(!s.querySelector('.bonusTag')){const t=document.createElement('div');t.className='bonusTag';t.textContent='★ '+label;$('feature').append(t)}
 }
-function fxBonusReset(){FX.bonus=false;const s=$('stage');if(s){s.classList.remove('inBonus');s.querySelector('.bonusTag')?.remove()}}
+function fxBonusReset(){rwBonusClear();FX.bonus=false;const s=$('stage');if(s){s.classList.remove('inBonus');s.querySelector('.bonusTag')?.remove()}}
 // ───────── anticipación: falta un símbolo de bono ─────────
 // ───────── instalación sobre las funciones existentes ─────────
 function fxInstall(){

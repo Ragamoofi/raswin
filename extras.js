@@ -45,19 +45,17 @@ function bombRoll(){
  const r=Math.random(),n=r<.6?1:r<.9?2:3,W=DE_BOMB_V.reduce((a,x)=>a+x[1],0)
  return Array.from({length:n},()=>{let x=Math.random()*W;for(const [v,w] of DE_BOMB_V){if((x-=w)<0)return v}return 2})
 }
-async function bombDrop(vals,hot){
- if(typeof document==='undefined')return
- const cells=[...$('matrix').querySelectorAll('.cell')],pool=cells.map((_,i)=>i)
+async function bombDrop(vals,hot,winning=[]){
+ if(typeof document==='undefined'||typeof window!=='undefined'&&window.H)return
+ const cells=[...$('matrix').querySelectorAll('.cell')],preferred=cells.map((_,i)=>i).filter(i=>!winning.includes(i)),pool=preferred.length>=vals.length?preferred:cells.map((_,i)=>i)
  const bu=typeof axUrl==='function'&&axUrl('escenas/3_bomba'),art=bu?'<img src="'+bu+'" alt="">':typeof artSymbol==='function'?artSymbol(3,7):''
  for(const v of vals){
   const c=cells[pool.splice(Math.floor(Math.random()*pool.length),1)[0]];if(!c)continue
-  const b=document.createElement('div');b.className='mBomb'+(v>=20?' mBig':'');b.innerHTML=art+'<b>×'+v+'</b>'
-  c.append(b);b.animate([{transform:'translateY(-320%) scale(.6)',opacity:0},{transform:'translateY(8%) scale(1.15)',opacity:1,offset:.75},{transform:'none',opacity:1}],{duration:560,easing:'cubic-bezier(.3,.7,.4,1)'})
-  cue('bonus');await wait(520)
+  const b=document.createElement('div');b.className='mBomb'+(v>=20?' mBig':'');b.innerHTML=art+'<b>×'+v+'</b>';b.setAttribute('aria-label','Bomba '+v+' veces');c.append(b)
+  if(typeof reelReduced!=='function'||!reelReduced())b.animate([{transform:'translateY(-180%) scale(.7)',opacity:0},{transform:'translateY(0) scale(1.08)',opacity:1,offset:.8},{transform:'none',opacity:1}],{duration:500,easing:'ease-out'})
  }
- if(hot){sparks(30);await wait(500)}else await wait(500)
+ cue('bonus');await wait(560)
 }
-
 // Lobo Boreal (Manada helada): cada huella trae su propio multiplicador, en veces la apuesta.
 // Promedio 5× por huella y 200× extra por llenar las 20 (igual que antes: 0,5× por huella y 20× por llenar, con el ×10 del bono).
 const WOLF_V=[1,2,3,5,10,20,50,100],WOLF_W=[30,24,16,13,10,4.5,1.6,.37],WOLF_FULL=200

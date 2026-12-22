@@ -228,3 +228,7 @@ body.rareFlash #modal{animation:rareFlash .5s 5}
 @keyframes wPop{0%{transform:translateX(-50%) scale(2.2);opacity:0}60%{transform:translateX(-50%) scale(.9);opacity:1}100%{transform:translateX(-50%) scale(1)}}
 @keyframes wBeat{50%{transform:translateX(-50%) scale(1.12)}}
 body.maxWin #modal{animation:rareFlash .5s 5}
+
+/* La cartela de la bomba no oculta toda la pieza de pago. */
+.mBomb{inset:3% 3% auto auto!important;width:67%;height:67%;z-index:7;background:radial-gradient(circle,#30142af5 55%,transparent 76%);filter:none!important}
+.mBomb>b{font-size:clamp(12px,2.2vw,23px)!important;top:46%!important;color:#fff;text-shadow:0 2px 4px #150717}

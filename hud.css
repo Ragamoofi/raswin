@@ -120,3 +120,13 @@ dialog.wide:has(#hud) #stage #matrix{width:var(--side)}
 /* Control del movimiento junto al título, visible aunque el panel lateral esté oculto. */
 #reelMotion{display:none}dialog:has(#hud) #reelMotion{display:inline-block;font-size:11px;line-height:1.18;padding:5px 8px;max-width:135px;white-space:normal;color:#dce7d9;background:#26382d;border:1px solid #567461;border-radius:7px}
 @media(max-width:550px){dialog:has(#hud) #reelMotion{max-width:100px;font-size:10px;padding:4px}}
+
+/* Seguimiento uniforme de bonos. Superficie compacta en flujo y sin tapar rodillos. */
+#rwBonusHud{position:relative;z-index:2;width:min(96%,780px);flex:none;margin:0 auto 5px;padding:7px 9px;background:linear-gradient(135deg,#101721ec,#181e29f5);border:1px solid color-mix(in srgb,var(--accent,#c6fa70) 52%,#29323a);border-radius:10px;color:#ecf2f8;text-align:left;box-shadow:0 3px 14px #0005}
+.rwBonusHdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}.rwBonusHdr b{font-size:12px;color:var(--accent,#c6fa70);font-weight:800;white-space:nowrap}.rwBonusHdr span{font-size:10px;line-height:1.2;color:#dbdfeb;text-align:right}
+.rwBonusStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px}.rwBonusStats>div{min-width:0;background:#091015b8;border-radius:6px;padding:5px 7px;display:flex;flex-direction:column;justify-content:center;gap:2px}.rwBonusStats small{font-size:9px;color:#bdc9d1;line-height:1.14}.rwBonusStats strong{font-size:clamp(12px,1.75vw,19px);font-variant-numeric:tabular-nums;line-height:1.13;color:#f2f7fa;overflow-wrap:anywhere}.rwBonusStats>div[data-key="Energía acumulada"] strong,.rwBonusStats>div[data-key="Bombas del giro"] strong,.rwBonusStats>div[data-key="Multiplicador aplicado"] strong{color:var(--accent,#c6fa70)}.rwMetricChanged{animation:rwMetricPulse .36s ease-out}@keyframes rwMetricPulse{from{background:color-mix(in srgb,var(--accent,#c6fa70) 40%,#1a2632)}to{background:#091015b8}}
+#stage:has(#rwBonusHud) .bonusTag{display:none}#stage:has(#rwBonusHud) #paid{display:none!important}
+@media(max-width:540px){#rwBonusHud{padding:5px 6px;margin-bottom:3px}.rwBonusHdr{margin-bottom:3px}.rwBonusHdr b{font-size:11px;white-space:normal}.rwBonusHdr span{font-size:9px}.rwBonusStats{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.rwBonusStats>div{padding:3px 5px}.rwBonusStats strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.rwMetricChanged{animation:none}}
+
+#stage:not(.vStage):has(#rwBonusHud) #triesBox{visibility:hidden;pointer-events:none}

@@ -100,7 +100,7 @@ modernSpin.push(spin35,spin36)
    if(id===35){
     await splash(MODE35[res.mode],res.spinsAwarded+' GIROS')
     window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
-     announce(MODE35[f.mode]+' · giro '+(n+1)+' · quedan '+f.left+(f.phase?' · ¡DUELO FINAL!':''))
+     rwBonusSet({'Modalidad':MODE35[f.mode],'Giros restantes':String(f.left)},'Giro '+(n+1));announce(MODE35[f.mode]+' · giro '+(n+1)+' · quedan '+f.left+(f.phase?' · ¡DUELO FINAL!':''))
      mShow(f.grid,[],'rain',f.vals);cue('land',n%7);await T(820)
      if(f.mode===1||f.phase)legacyAccent(seq(15).filter(i=>f.vals[i]>1));if(f.phase){fxFlash('#e8a33d');fxShake(5,300)}
      await lines(f.wins)
@@ -113,7 +113,7 @@ modernSpin.push(spin35,spin36)
     for(const [n,f] of res.frames.entries()){window.__spinTotal=res.frames.length;await manualSpin(n+1);
      const wh=o.querySelector('.wheel'),res$=o.querySelector('.wRes');res$.textContent='';o.classList.remove('hit')
      const center=(f.seg+.5)*360/WH36.length,target=rot+360*5-((rot%360)+center)+360
-     cue('spin');announce('Giro de rueda '+(n+1)+' de '+res.frames.length)
+     cue('spin');rwBonusSet({'Giros de rueda':(n+1)+'/'+res.frames.length});announce('Giro de rueda '+(n+1)+' de '+res.frames.length)
      wheelClicks(3600,39);if(!calm()&&!window.H)await wh.animate([{transform:'rotate('+rot+'deg)'},{transform:'rotate('+target+'deg)'}],{duration:3600,easing:'cubic-bezier(.12,.7,.1,1)',fill:'forwards'}).finished
      wh.style.transform='rotate('+target+'deg)';rot=target
      o.classList.add('hit');res$.textContent=f.label==='GIROS'?'¡8 GIROS GRATIS!':f.label==='COFRES'?'¡COFRES!':'+'+f.label.replace('MAJOR ','')

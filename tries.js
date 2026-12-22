@@ -14,6 +14,7 @@ function triesPlace(){
 }
 function triesSum(){
  const box=document.getElementById('triesBox');if(!box||window.__wolfSum===undefined)return
+ rwBonusSet({'Valor de huellas':window.__wolfSum+'×'})
  let s=box.querySelector('.tSum');if(!s){s=document.createElement('div');s.className='tSum';s.innerHTML='<small>Suma</small><strong></strong>';box.append(s)}
  const el=s.querySelector('strong'),txt='×'+window.__wolfSum
  if(el.textContent!==txt){el.textContent=txt;s.classList.remove('bump');void s.offsetWidth;s.classList.add('bump')}
@@ -29,7 +30,7 @@ function triesShow(n,max=3){
  box.querySelector('.tPips').innerHTML=Array.from({length:max},(_,i)=>'<i class="'+(i<n?'on':'')+'"></i>').join('')
  box.classList.toggle('last',n===1);box.classList.toggle('out',n===0)
  if(triesLast!==null&&n!==triesLast){const up=n>triesLast;box.classList.remove('up','down');void box.offsetWidth;box.classList.add(up?'up':'down')}
- triesLast=n;triesSum();triesPlace()
+ triesLast=n;triesSum();triesPlace();rwBonusSet({'Intentos restantes':String(n)},n?'Conserva las piezas fijadas':'Fin de intentos')
 }
 function triesHide(){window.__wolfSum=undefined;const b=typeof document!=='undefined'&&$('triesBox');if(b){clearInterval(b._t);b.remove();removeEventListener('resize',triesPlace)}triesLast=null}
 if(typeof play==='function'){const p0=play;play=function(){triesHide();return p0.apply(this,arguments)}}
