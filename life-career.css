@@ -38,3 +38,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 @media(prefers-reduced-motion:reduce){.rwHero *,#grid .art,#grid .tile,.rwExplore button,.rwGoal,.rwJob{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 #rwRetry{font-size:12px;padding:7px 10px;background:#443526;color:#ffe0bd}#rwRetry[hidden]{display:none}
+
+.rwBetaBanner{margin:16px 0 0;padding:15px 18px;border:1px solid #708654;border-radius:14px;background:#223129;display:flex;align-items:center;gap:14px;flex-wrap:wrap;text-align:left}
+.rwBetaBanner[hidden]{display:none!important}.rwBetaBanner>div{flex:1;min-width:210px}.rwBetaBanner b{color:#d8f7a5;font-size:16px}.rwBetaBanner p{margin:5px 0 0;color:#d0e2d3;font-size:13px;line-height:1.4}.rwBetaBanner button{background:#c6fa70;color:#182612}.rwBetaBanner a{color:#d6e8c6;font-size:13px;text-decoration:underline}
+@media(max-width:640px){.rwBetaBanner{padding:12px}.rwBetaBanner button{width:100%}}

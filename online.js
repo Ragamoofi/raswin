@@ -2,7 +2,7 @@
 // perfiles de los amigos y muro en vivo. Si FB_CONFIG es null la página funciona en modo local.
 const FB_CONFIG={apiKey:'AIzaSyBLtp_vrVvnX0pByi-az61eSb_8e0aNip0',authDomain:'raswin-1a8a2.firebaseapp.com',databaseURL:'https://raswin-1a8a2-default-rtdb.firebaseio.com',projectId:'raswin-1a8a2',storageBucket:'raswin-1a8a2.firebasestorage.app',messagingSenderId:'982742226545',appId:'1:982742226545:web:d767c08221ec982aac2dd0'}
 const FB_V='11.0.2'
-if(FB_CONFIG&&typeof document!=='undefined'){
+if(!RW_PREVIEW&&FB_CONFIG&&typeof document!=='undefined'){
 rwSetSync('connecting','Conectando cuenta…');
 (async()=>{
  const base='https://www.gstatic.com/firebasejs/'+FB_V+'/'

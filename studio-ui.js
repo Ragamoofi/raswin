@@ -51,7 +51,7 @@ function rwStudioAlbum(p){
 }
 function rwStudioBusiness(p){
  const biz=rwOwn(['negocios']);
- return '<section class="rwStudioSection"><div class="rwStudioSectionHead"><div><h2>Mis negocios</h2><p>Define la prioridad de diseño y gestión para cada negocio. Son planes personales; todavía no producen ingresos online.</p></div></div>'+(biz.length?'<div class="rwStudioCards">'+biz.map(id=>'<article>'+rwPhoto(id)+'<h4>'+rwItemLabel(id)+'</h4><label>Plan de gestión <select data-rw-select="plan" data-id="'+id+'"><option value="">Seleccionar</option>'+Object.entries(RWStudio.businessPlans).map(([k,b])=>'<option value="'+k+'" '+(p.plans[id]===k?'selected':'')+'>'+vEsc(b.name)+'</option>').join('')+'</select></label><p>'+vEsc(RWStudio.businessPlans[p.plans[id]]?.desc||'Elige una prioridad para tu negocio.')+'</p><button data-rw-career>Resolver proyectos de planificación</button></article>').join('')+'</div>':'<p>Los negocios que adquieras aparecen aquí. También puedes resolver encargos sin comprar ninguno.</p><button class="rwQuiet" data-rw-career>Ir a los encargos</button>')+'</section>';
+ return '<section class="rwStudioSection"><div class="rwStudioSectionHead"><div><h2>Mis negocios</h2><p>Define la prioridad de diseño y gestión para cada negocio. Son planes personales; todavía no producen ingresos online.</p></div></div>'+(biz.length?'<div class="rwStudioCards">'+biz.map(id=>'<article>'+rwPhoto(id)+'<h4>'+rwItemLabel(id)+'</h4><label>Plan de gestión <select data-rw-select="plan" data-id="'+id+'"><option value="">Seleccionar</option>'+Object.entries(RWStudio.businessPlans).map(([k,b])=>'<option value="'+k+'" '+(p.plans[id]===k?'selected':'')+'>'+vEsc(b.name)+'</option>').join('')+'</select></label><p>'+vEsc(RWStudio.businessPlans[p.plans[id]]?.desc||'Elige una prioridad para tu negocio.')+'</p><button data-rw-business="'+id+'">Gestionar operaciones</button><button data-rw-career>Resolver proyectos de planificación</button></article>').join('')+'</div>':'<p>Los negocios que adquieras aparecen aquí. También puedes resolver encargos sin comprar ninguno.</p><button class="rwQuiet" data-rw-career>Ir a los encargos</button>')+'</section>';
 }
 function rwStudioWishlist(p){
  const owned=new Set(rwOwn(null));
@@ -73,6 +73,7 @@ function rwStudio(view='home',keep=false){
  host.querySelectorAll('[data-rw-shopcat]').forEach(b=>b.onclick=()=>{vQ='';vAfford=false;vShop(b.dataset.rwShopcat)});
  host.querySelectorAll('[data-rw-shopitem]').forEach(b=>b.onclick=()=>{const it=TIENDA[b.dataset.rwShopitem];vQ=it.brand+' '+it.name;vAfford=false;vShop(it.cat)});
  host.querySelectorAll('[data-rw-career]').forEach(b=>b.onclick=()=>rwCareer());
+ host.querySelectorAll('[data-rw-business]').forEach(b=>b.onclick=()=>rwBusinessView(b.dataset.rwBusiness));
 }
 {const original=vShop;vShop=function(cat=vCat,keep){
  original(cat,keep);
@@ -94,3 +95,20 @@ function rwStudio(view='home',keep=false){
  $('body').querySelector('[data-rw-studio]').onclick=()=>rwStudio();
 }}
 {const original=vSell;vSell=function(index){original(index);rwStudioWrite(rwStudioRead())}}
+
+/* La beta se sirve bajo la misma web, pero con caché y preferencias separadas.
+   No carga Firebase y el perfil demo solo se puede agregar una vez. */
+if(RW_PREVIEW){
+ const banner=$('rwBetaBanner'),button=$('rwBetaDemo');
+ banner.hidden=false;rwSetSync('local','Beta · partida separada');
+ const paintDemo=()=>{button.disabled=!!state.rwBetaSample;button.textContent=state.rwBetaSample?'Perfil demo cargado':'Cargar perfil de demostración'};
+ paintDemo();
+ button.onclick=()=>{
+  if(state.rwBetaSample||rwStorageKey!==RW_LOCAL_KEY||VIDA.online)return;
+  const ids=['mediagua','nespresso','kindle','rembrandt','gshock','morning','swift','golden','lolla','completos','foodtruck','peluqueria'];
+  const owned=new Set(state.items.map(x=>x.id));
+  for(const id of ids){const it=TIENDA[id];if(it&&!owned.has(id)&&state.items.length<301)state.items.push({id,t:Date.now(),p:it.price})}
+  state.cash=Math.max(state.cash,500000);state.home=state.home||'mediagua';state.rwBetaSample=true;
+  save();render();paintDemo();vLife();
+ };
+}

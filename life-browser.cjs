@@ -82,6 +82,29 @@ const server=http.createServer((req,res)=>{
    assert.equal((await readStudio()).plans.completos,'operacion');
    assert.equal((await read()).cash,0);
    assert.equal((await read()).stats.bet,0);
+   // Beta pública: usa el mismo origen web, pero un almacenamiento aislado y cero llamadas a Firebase.
+   const normal=await page.evaluate(()=>localStorage.getItem('rayo1'));
+   const betaRequests=[];page.on('request',req=>{if(/firebasejs|firebaseio|firebaseapp/.test(req.url()))betaRequests.push(req.url())});
+   await page.goto('http://127.0.0.1:'+server.address().port+'/vida-beta.html');
+   await page.locator('#rwBetaBanner').waitFor();
+   await page.locator('#rwBetaDemo').click();
+   const readBeta=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('rayo1:vida-beta')));
+   assert.equal((await readBeta()).cash,500000);
+   await page.locator('[data-rw-studio]').click();
+   await page.locator('[data-rw-view="business"]').click();
+   await page.locator('[data-rw-business="completos"]').click();
+   assert.equal(await page.locator('[data-rw-biz-stage="servicio"]').isDisabled(),true);
+   await page.locator('[data-rw-biz-stage="apertura"]').click();
+   for(const [i,n] of [0,1,1].entries())await page.locator('input[name="rw-biz-'+i+'"][value="'+n+'"]').check();
+   await page.locator('[data-rw-biz-submit]').click();
+   assert.match(await page.locator('.rwResult').innerText(),/Recibiste/);
+   assert.equal((await readBeta()).cash,680000);
+   await page.locator('[data-rw-biz-submit]').click();
+   assert.equal((await readBeta()).cash,680000);
+   assert.equal((await readBeta()).stats.bet,0);
+   assert.equal(await page.evaluate(()=>localStorage.getItem('rayo1')),normal);
+   assert.deepEqual(betaRequests,[]);
+   await page.screenshot({path:'web/qa-vida-beta-'+viewport.width+'.png',fullPage:true});
    assert.deepEqual(errors,[]);
    await page.close();
   }

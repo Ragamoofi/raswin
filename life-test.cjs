@@ -30,3 +30,5 @@ const immutable=server.initial();assert.throws(()=>server.apply(immutable,{id:'i
 console.log('OK: 6 encargos, colección, estadísticas, diario, idempotencia, compra, venta, validación de precios y saldo.'); 
 
 require('./studio-test.cjs');
+
+require('./business-test.cjs');

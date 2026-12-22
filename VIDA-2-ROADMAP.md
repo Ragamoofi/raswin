@@ -52,3 +52,21 @@ El nuevo panel permite organizar un estudio gratuito o personalizar una propieda
 - Pruebas: `node studio-test.cjs` y el flujo ampliado de `life-browser.cjs`. Este último usa una fixture de inventario aislada **solo en Chromium de CI**, sin conectarse a Firebase ni afectar cuentas reales. Verifica decoración, persistencia tras recarga, lista de deseos, garaje, diario, mascota, recuerdo y plan de gestión; comprueba que el saldo y las estadísticas de apuestas no cambian.
 
 Siguiente paso: seguridad online y sincronización real de personalizaciones/proyecciones, una vez exista un backend y emulador controlados; revisar las capturas de escritorio y móvil antes de publicar.
+
+## Entrega 3 · Vida 2.2 beta pública
+
+La compilación web produce `web/vida-beta.html`: la misma interfaz completa pero con Firebase desactivado, almacenamiento `rayo1:vida-beta` y preferencias cosméticas independientes. El perfil demo aporta bienes y CLP ficticios únicamente en beta, una vez, sin modificar perfiles o estadísticas de la versión normal. La página normal puede enlazar a esta beta. No migrar datos de beta a producción.
+
+Cada modelo de negocio adquirido tiene tres operaciones de planificación y recompensas fijas ($180.000, $270.000 y $400.000 CLP ficticios), secuenciales y cobrables una sola vez por modelo en local. En online son práctica; no existe un pago automático por poseer un negocio ni un sistema de ingresos pasivos. La futura economía V2 valida los mismos proyectos y posesión.
+
+### Preparación de servidor V2
+
+`server/transaction-adapter.cjs` implementa transacciones por UID, hidratación para estructuras vacías de RTDB, idempotencia, y personalización con revisión optimista. `server/firebase-v2.cjs` ofrece tres callables autenticadas: lectura V2, operación económica y preferencias. No toma UID del cliente ni accede a /users legacy. La prueba usa un adaptador de base de datos simulado, no un emulador o producción. El motor V2 todavía no procesa giros, partidas o temporadas.
+
+Para preparar el emulador aislado (sin tocar el proyecto publicado):
+1. `node server/prepare-v2.cjs`
+2. `npm install --prefix functions-v2`
+3. Con Firebase CLI y Java instalados, `firebase emulators:start --project demo-raswin-v2 --config firebase.v2.json`
+4. Validar autenticación, transacciones reales, reglas de solo lectura privada y sincronización en varios dispositivos antes de activar un cliente V2. Este paquete no está desplegado, no hay cambios en las reglas legacy.
+
+El prototipo limita a 4096 operaciones por cuenta para no crecer de forma ilimitada; producción debe dimensionar el registro y definir caducidad/archivo de idempotencia. Los negocios no son individualizados por copia del mismo modelo.

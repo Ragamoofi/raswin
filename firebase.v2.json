@@ -1,0 +1,22 @@
+{
+  "functions": {
+    "source": "functions-v2"
+  },
+  "database": {
+    "rules": "firebase-v2-emulator.rules.json"
+  },
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "database": {
+      "port": 9000
+    },
+    "functions": {
+      "port": 5001
+    },
+    "ui": {
+      "enabled": false
+    }
+  }
+}
