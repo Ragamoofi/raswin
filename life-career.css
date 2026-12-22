@@ -1,0 +1,40 @@
+/* RasWin · dirección visual original: carbón, lima y superficies sobrias. */
+:root{--rw-bg:#0c1014;--rw-panel:#151c21;--rw-edge:#29363a;--rw-acid:#c6fa70;--rw-muted:#a9b8b6}
+body{background:radial-gradient(ellipse at 50% 0,#18251f 0,#0c1014 42%);color:#f4f8f5}
+header{background:#10171a;border-color:#29363a}
+main,.bar{width:min(1320px,94%)}
+.bar{min-height:76px;height:auto;padding:12px 0}
+#rwSync{font-size:12px;color:var(--rw-muted);white-space:nowrap;display:flex;align-items:center;gap:6px}
+#rwSync:before{content:'';width:8px;height:8px;border-radius:50%;background:#899795}
+#rwSync[data-mode="online"]:before{background:var(--rw-acid)}
+#rwSync[data-mode="pending"]:before,#rwSync[data-mode="error"]:before{background:#ffb76e}
+.rwWelcome{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(250px,1fr);gap:16px;margin:24px 0 18px}
+.rwHero{position:relative;isolation:isolate;overflow:hidden;min-height:270px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,4vw,56px);border-radius:22px;border:1px solid #415044;background:linear-gradient(90deg,#111c17 7%,#14251bdc 52%,#10191458),url(hero.jpg) center/cover}
+.rwHero>span,.rwCareerHead>div>span{font-size:12px;letter-spacing:.12em;color:var(--rw-acid);font-weight:800}
+.rwHero h1{max-width:620px;line-height:1.04;font-size:clamp(36px,5vw,64px);margin:14px 0;letter-spacing:-.04em}
+.rwHero p{max-width:490px;color:#d9e6de;font-size:16px;margin:0 0 25px}
+.rwHero button,.rwCareerHead button{background:var(--rw-acid);color:#16210e}
+.rwSide{background:linear-gradient(135deg,#182726,#172020);border:1px solid var(--rw-edge);border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.rwSide h2{font-size:clamp(26px,3vw,38px);margin:5px 0;color:#fff}.rwSide p{margin:0;color:var(--rw-muted)}.rwSide #claim{width:100%;white-space:normal}.rwSide small{color:#bdc9c1}
+.rwExplore{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 30px}
+.rwExplore button{position:relative;display:flex;text-align:left;align-items:center;gap:14px;background:#151d20;border:1px solid var(--rw-edge);padding:16px;border-radius:15px}
+.rwExplore img{width:64px;height:64px;object-fit:contain;flex:none}.rwExplore b,.rwExplore small{display:block}.rwExplore b{font-size:16px;color:#f2f7f2}.rwExplore small{margin-top:4px;color:#a9b8b6;font-weight:400}
+#nav{background:#151d20;border:1px solid var(--rw-edge);border-radius:15px;padding:10px;scrollbar-width:auto;scroll-margin-top:16px;gap:6px}
+#nav button,#nav input,#nav select{background:#202b2c;border-radius:9px}#nav button.active{background:var(--rw-acid);color:#1b2717}
+#grid{gap:18px 14px}#grid article{background:#141d20;border:1px solid #263336;border-radius:15px;padding:8px;overflow:hidden}
+#grid .tile{padding:0 2px 2px}#grid .art{border-radius:10px}#grid article small{padding:0 3px;color:#aab7b1}
+#grid .heart{top:14px;right:14px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--rw-acid);outline-offset:2px}
+.rwGoals,.rwProject{margin:16px 0;padding:18px;background:#141e21;border:1px solid var(--rw-edge);border-radius:18px;text-align:left;color:#f1f6f1}
+.rwSectionHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}.rwSectionHead h3,.rwProject h3{margin:0 0 5px;font-size:21px}.rwSectionHead p,.rwProject p{margin:0;color:var(--rw-muted)}
+.rwGoalGrid,.rwJobGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.rwGoal,.rwJob{background:#1c292b;border:1px solid #344344;border-radius:12px;padding:14px;min-width:0}.rwGoal b,.rwGoal small{display:block;margin-bottom:6px}.rwGoal progress{width:100%;height:8px;accent-color:var(--rw-acid)}.rwQuiet{background:#2a3939;border:1px solid #42534b;color:#e8f2e9}
+.rwCareerHead{display:flex;justify-content:space-between;gap:20px;align-items:center;background:linear-gradient(125deg,#1b3028,#171e20);border:1px solid #34483a;padding:24px;border-radius:18px;margin:14px 0;text-align:left}
+.rwCareerHead h2{margin:8px 0;font-size:clamp(25px,4vw,42px)}.rwCareerHead p{margin:0;color:#c5d4cc;max-width:600px}.rwCareerStat{min-width:190px;border-left:1px solid #415947;padding-left:20px}.rwCareerStat>*{display:block}.rwCareerStat b,.rwCareerStat strong{font-size:24px;color:var(--rw-acid)}.rwCareerStat small{margin-bottom:8px}
+.rwJob{text-align:left;display:flex;flex-direction:column;gap:8px}.rwJob h3,.rwJob p{margin:0}.rwJob p{flex:1;color:#c1cdc6;line-height:1.45}.rwJob strong{color:var(--rw-acid)}.rwJob button{width:100%}
+.rwProjectStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}.rwProjectStats div{background:#23312e;border-radius:10px;padding:12px}.rwProjectStats b,.rwProjectStats small{display:block}.rwProjectStats b{margin-top:5px}
+.rwOptions{border:1px solid #354743;border-radius:12px;padding:10px;margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.rwOptions legend{font-weight:700;color:#d9e6de;padding:0 7px}.rwOption{display:flex;align-items:center;gap:8px;background:#24312e;padding:10px;border-radius:8px;cursor:pointer;min-width:0}.rwOption input{accent-color:var(--rw-acid);flex:none;margin:0}.rwOption b,.rwOption small{display:block}.rwOption small{margin-top:4px}.rwResult{background:#263830;border-radius:10px;padding:12px;margin:16px 0;line-height:1.5}.rwResult p{margin-top:6px;color:#e3efdf}
+@media(max-width:900px){.rwWelcome{grid-template-columns:1fr}.rwHero{min-height:220px}.rwSide{display:grid;grid-template-columns:1fr 1fr;align-items:center}.rwExplore button{padding:12px}.rwExplore img{width:44px;height:44px}.rwGoalGrid,.rwJobGrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.bar{flex-wrap:wrap;gap:6px;padding:8px 0}.bar .logo{margin-right:auto}#rwSync{order:5;width:100%;font-size:11px}.vNav{order:4;width:100%;justify-content:space-between}.vNavBtn{flex:1;justify-content:center;padding:0 6px}.vNavBtn span{display:inline;font-size:11px}.vNavBtn .vUi{width:14px;height:14px}.rwWelcome{margin:14px 0;gap:10px}.rwHero{padding:22px;min-height:230px}.rwHero p{font-size:14px}.rwSide{display:flex;padding:16px}.rwExplore{grid-template-columns:1fr;margin-bottom:18px;gap:8px}.rwExplore button{padding:10px 14px}.rwExplore small{font-size:12px}.rwExplore img{width:42px;height:42px}.rwCareerHead{flex-direction:column;align-items:stretch;padding:16px}.rwCareerStat{border-left:0;border-top:1px solid #415947;padding:14px 0 0}.rwProjectStats{grid-template-columns:1fr}.rwOptions{grid-template-columns:1fr}.rwGoalGrid,.rwJobGrid{grid-template-columns:1fr}.rwGoals,.rwProject{padding:12px}}
+@media(prefers-reduced-motion:reduce){.rwHero *,#grid .art,#grid .tile,.rwExplore button,.rwGoal,.rwJob{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+#rwRetry{font-size:12px;padding:7px 10px;background:#443526;color:#ffe0bd}#rwRetry[hidden]{display:none}

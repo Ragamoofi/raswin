@@ -2,10 +2,12 @@
 state.stats??={bet:0,won:0,rounds:0,best:0};state.auto??={n:25,win:0,loss:0}
 const sess={t0:Date.now(),bet:0,won:0,rounds:0,best:0,remindAt:Date.now()}
 const netS=()=>sess.won-sess.bet
+function rwResetSessionStats(){Object.assign(sess,{t0:Date.now(),bet:0,won:0,rounds:0,best:0,remindAt:Date.now()})}
 {const c=change
  change=function(n,label){
-  if(n<0&&label!=='Póker · entrada a la mesa'){sess.bet-=n;sess.rounds++;state.stats.bet-=n;state.stats.rounds++}
-  else if(n>0&&/^(Premio|Devoluci)/.test(label)){sess.won+=n;state.stats.won+=n;if(n>sess.best)sess.best=n;if(n>state.stats.best)state.stats.best=n}
+  const type=RWLife.classify(n,label);
+  if(type==='stake'){sess.bet-=n;sess.rounds++;state.stats.bet-=n;state.stats.rounds++}
+  else if(type==='return'){sess.won+=n;state.stats.won+=n;if(n>sess.best)sess.best=n;if(n>state.stats.best)state.stats.best=n}
   c(n,label)}
 }
 // ───── billetera: estadísticas y juego responsable ─────
@@ -15,7 +17,7 @@ const netS=()=>sess.won-sess.bet
   const rtp=a=>a.bet?(a.won/a.bet*100).toFixed(1)+' %':'—',net=n=>(n>=0?'+':'−')+money(Math.abs(n))
   const d=document.createElement('div');d.className='pgStats'
   d.innerHTML='<h3>Esta sesión · '+min+' min</h3><div class=pgGrid><div><small>Apostado</small><b>'+money(sess.bet)+'</b></div><div><small>Ganado</small><b>'+money(sess.won)+'</b></div><div><small>Resultado</small><b class="'+(netS()>=0?'up':'dn')+'">'+net(netS())+'</b></div><div><small>Retorno real</small><b>'+rtp(sess)+'</b></div><div><small>Rondas</small><b>'+sess.rounds+'</b></div><div><small>Mejor premio</small><b>'+money(sess.best)+'</b></div></div>'
-   +'<h3>Desde siempre</h3><div class=pgGrid><div><small>Apostado</small><b>'+money(s.bet)+'</b></div><div><small>Ganado</small><b>'+money(s.won)+'</b></div><div><small>Retorno real</small><b>'+rtp(s)+'</b></div></div>'
+   +'<h3>Historial local</h3><div class=pgGrid><div><small>Apostado</small><b>'+money(s.bet)+'</b></div><div><small>Ganado</small><b>'+money(s.won)+'</b></div><div><small>Retorno real</small><b>'+rtp(s)+'</b></div></div>'
    +'<p class=fine>El retorno compara tus premios con lo apostado. Cada juego tiene reglas distintas y los resultados de una sesión pueden variar.</p>'
    +'<p class=fine>⏱ Llevas '+min+' min jugando en esta sesión. RasWin usa dinero ficticio: juega solo el tiempo que quieras.</p>'
   const h=body.querySelector('h3');h?body.insertBefore(d,h):body.append(d)

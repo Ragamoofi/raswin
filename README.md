@@ -60,3 +60,6 @@ Ver [Auditoría de las 20 máquinas](AUDITORIA-HORIZONTE.md) para las reglas, re
 
 ## Juegos rápidos (ids 100–104)
 `arcade.js` + `crazytime.js` + `arcade.css`: Aviator (100), Gallina (101), Minas (102), Plinko (103) y **Crazy Time** (104, ruleta en vivo de 54 casillas con Top Slot y bonos Coin Flip, Cash Hunt, Pachinko y Crazy Time). Arte provisorio (emoji/CSS). Tablas de multiplicadores de Crazy Time: `CF_T`, `CH_T`, `PA_T`, `CTW_T` en `crazytime.js`.
+
+## Vida 2.0 (rama de trabajo)
+Ver [primera entrega, QA y migración](VIDA-2-ROADMAP.md). Ejecuta `node life-test.cjs` para las pruebas nuevas. La economía de servidor es un prototipo **sin desplegar**; los encargos online todavía son solo de práctica. No publicar sin pruebas de navegador y persistencia.

@@ -254,3 +254,6 @@ const TIENDA_CATS=[
 const TIENDA={};for(const [c,label,rows] of TIENDA_CATS)for(const [id,brand,name,price] of rows)TIENDA[id]={id,cat:c,catLabel:label,brand,name,price}
 // Las propiedades sirven de fondo en "Mi vida": se muestra la que el jugador elige (o la más cara).
 const TIENDA_HOME=new Set(TIENDA_CATS.find(c=>c[0]==='casas')[2].map(r=>r[0]))
+
+// Exportación exclusiva para pruebas y el motor servidor; no altera la versión web.
+if(typeof module!=='undefined'&&module.exports)module.exports={TIENDA,TIENDA_CATS,TIENDA_HOME};

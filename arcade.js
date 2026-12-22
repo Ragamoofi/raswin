@@ -278,7 +278,7 @@ function arcCards(q){
   const q=($('search').value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim()
   if(cat===6){$('heading').innerHTML=icon(4)+' Juegos rápidos';$('grid').innerHTML=arcCards(q)||'<p>Sin juegos aquí todavía.</p>'}
   else if(cat===0&&!$('studio').selectedIndex&&$('sortSel')?.value!=='az'){$('grid').insertAdjacentHTML('afterbegin',arcCards(q))}
-  document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('active',i===cat))
+  document.querySelectorAll('#nav > button').forEach((b,i)=>b.classList.toggle('active',i===cat))
  }
  if(!$('arcNav')){const b=document.createElement('button');b.id='arcNav';b.innerHTML='⚡ Rápidos';b.onclick=()=>{cat=6;render()};$('nav').insertBefore(b,$('studio'))}
 }
