@@ -177,7 +177,7 @@ function vRight(s,f){const hold=s.k===1||s.k===10;if(hold)triesShow(s.left,3);el
 function vPresent(s,f,prev,fi,last){
  const kind=fi===0?'spin':/sin |derrota|cerrada/i.test(f.title)?'none':'effect';
  const detail=fi===0?'Se revelan los símbolos':f.route?'La bola recorre los rebotes':f.wins?.length?f.wins.length+' líneas premiadas · factor '+(f.factor||1)+'×':f.rail.filter(Boolean).join(' · ');
- rwBonusReplace(vBonusMetrics(f.state||s,f),'Giro '+s.t+' · '+(last?'Resultado':'Paso '+(fi+1)));rwBonusMoment(f.title,detail,0,kind);
+ const pending=f.route?{...f,route:null}:f;rwBonusReplace(vBonusMetrics(fi===0?(f.state||s):(prev?.state||s),pending),'Giro '+s.t+' · '+(last?'Resultado':'Paso '+(fi+1)));rwBonusMoment(f.route?'Bola '+f.level+' · en juego':f.title,detail,0,kind);
 }
 async function vRun(demo,buy){
  const k=g-57,[,title]=VERT[k],a=vBase(rnd,demo||buy,k),result=vLines(a,{},k)
@@ -223,7 +223,7 @@ async function vRun(demo,buy){
    const frames=vStep(s,pick,rnd,opening)
    for(const [i,f] of frames.entries()){
     if(!i&&opening)continue
-    vPaint(f,i===0);announce(f.title+' · '+(f.state?.left??s.left)+(hold?' intentos':' giros'));vPresent(s,f,frames[i-1],i,i===frames.length-1)
+    vPaint(f,i===0);announce((f.route?'Bola '+f.level+' en juego':f.title)+' · '+(f.state?.left??s.left)+(hold?' intentos':' giros'));vPresent(s,f,frames[i-1],i,i===frames.length-1)
     if(i===0){await wait(940);continue}
     if(i===frames.length-1)s.lastFactor=f.factor
     vDrama(k,s,f)
@@ -239,7 +239,7 @@ async function vRun(demo,buy){
      await highlight({pay:linePay,groups:f.wins,lit:f.hot},1,total+f.pay-linePay)
     }
     await Promise.all([...vMoving])
-    counter(total+f.pay)
+    rwBonusReplace(vBonusMetrics(f.state||s,f),'Giro '+s.t+' · etapa resuelta');counter(total+f.pay)
     const gain=f.pay-(frames[i-1]?.pay||0);if(gain>0){rwBonusMoment(f.title,'Premio de esta etapa',gain,'pay');rwBonusStamp(f.title,gain,'pay');await wait(700)}else if(i>0&&f.hot.length&&!f.wins?.length){rwBonusStamp(f.title,0,'effect');await wait(450)}
     if(i===frames.length-1){
      vRight(s,f)
@@ -254,7 +254,7 @@ async function vRun(demo,buy){
    s.summary=hold?(s.left?'Guardado '+money(vSum(Object.values(s.fixed))*unit)+' · '+s.left+' intentos':'Cobras '+money(outcome.pay*unit)):outcome.title+(outcome.pay?' · +'+money(Math.floor(outcome.pay*unit)):'')
    if(s.left)$('msg').textContent=s.summary
   }
-  rwBonusMoment('Bono terminado','Resultado de la ronda',total,'end');await wait(900);vEnd();triesHide();vMotif(k,2);await splash(title,practice?'SIMULACIÓN':'FIN DEL BONO',Math.floor(total*unit))
+  rwBonusMoment('Bono terminado','Resultado de la ronda',total,'end');await wait(900);vEnd();triesHide();vMotif(k,2);if(total>0)await splash(title,practice?'SIMULACIÓN':'FIN DEL BONO',Math.floor(total*unit))
  }
  counter(total);fxBonusReset();st.classList.remove('vActive');announce('Fin de ronda · '+money(Math.floor(total*unit)))
  if(demo){$('msg').textContent='Práctica terminada · saldo sin cambios';lock(false)}
@@ -461,6 +461,7 @@ async function vBegin(s,hits){
  vBar(s)
  const k=s.k
  if(k===1||k===10){
+  rwBonusReplace(vBonusMetrics({...vVisualState(s),fixed:{0:2,6:1,12:3}}),'Depósitos iniciales');rwBonusMoment('Tres depósitos iniciales','2× + 1× + 3× = 6× guardados',0,'collect');
   const cells=$('matrix').querySelectorAll('.cell'),ids=[0,6,12]
   announce('Los tres símbolos se convierten en premios')
   hits.forEach((h,j)=>vTravel(cells[h],cells[ids[j]],vIcon(g,k===1?4:2),540,j*115))

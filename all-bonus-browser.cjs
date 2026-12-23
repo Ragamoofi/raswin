@@ -14,7 +14,7 @@ const server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+decodeU
      await page.goto(url);await page.evaluate(id=>{
       state.mute=true;gameDelay=ms=>Math.min(ms,22);reelPref='off';
       const anim=Element.prototype.animate;Element.prototype.animate=function(frames,opts){return anim.call(this,frames,typeof opts==='number'?Math.min(opts,60):{...opts,duration:Math.min(60,opts?.duration||60),delay:0})};
-      play(id);window.qaDone=false;window.qaError='';window.qaSeen=0;window.qaMetrics=0;
+      play(id);window.qaDone=false;window.qaError='';window.qaSeen=0;window.qaMetrics=0;window.qaPin=0;if(id===73){const pin=vPinball;vPinball=async function(f){const title=document.querySelector('.rwBonusMoment b')?.textContent,slot=document.querySelector('[data-key="Casillero"] strong')?.textContent;if(!title?.includes('en juego')||slot!=='—')throw Error('La bola reveló su resultado antes de caer');window.qaPin++;return pin(f)}}
       window.qaAuto=setInterval(()=>{
        if(document.querySelector('#rwBonusHud')){window.qaSeen++;window.qaMetrics=Math.max(window.qaMetrics,document.querySelectorAll('#rwBonusHud .rwBonusStats>div').length)}
        const sels=['.bonusIntro','.bigwin','#go.nextSpin','.vCandyExit','.vAsk button:not([disabled])','#decide button:not([disabled])','#matrix button:not([disabled])'];
@@ -23,9 +23,9 @@ const server=http.createServer((req,res)=>{const p=path.resolve(root,'.'+decodeU
       runSlot(true).then(()=>{window.qaDone=true}).catch(e=>{window.qaError=String(e?.stack||e)});
      },row.id);
      await page.waitForFunction(()=>window.qaDone||window.qaError,{},{timeout:70000});
-     const result=await page.evaluate(()=>({error:window.qaError,seen:window.qaSeen,metrics:window.qaMetrics,cash:state.cash}));
+     const result=await page.evaluate(()=>({error:window.qaError,seen:window.qaSeen,metrics:window.qaMetrics,cash:state.cash,pin:window.qaPin}));
      assert.equal(result.error,'');assert.deepEqual(errors,[]);assert.equal(result.cash,0);
-     if(row.id>=37){assert(result.seen>0,'HUD no apareció');assert(result.metrics>=2,'Faltan contadores')}
+     if(row.id===73)assert(result.pin>0,'No se probó el rebote');if(row.id>=37){assert(result.seen>0,'HUD no apareció');assert(result.metrics>=2,'Faltan contadores')}
      out.push({id:row.id,ok:true,...result});console.log('OK bono',row.id,row.name,result.metrics);
     }catch(e){out.push({id:row.id,ok:false,error:String(e),pageErrors:errors});console.log('FALLO bono',row.id,row.name,String(e),errors)}
     finally{page.off('pageerror',onError)}
