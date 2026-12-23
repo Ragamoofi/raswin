@@ -50,7 +50,7 @@ function vStatus(w){let i=0;while(i+1<VSTATUS.length&&w>=VSTATUS[i+1][0])i++;con
 
 // ── Registro de la ganancia del mes: solo cuenta lo que se apuesta y se gana jugando ──
 {const c0=change;change=function(n,label){
- if(!/^(Bono diario|Compra|Venta|Ajuste)/.test(label||'')){const k=vMonth();state.month[k]=(state.month[k]||0)+n}
+ if(!/^(Bono diario|Compra|Venta|Ajuste|Oficio|Negocio)/.test(label||'')){const k=vMonth();state.month[k]=(state.month[k]||0)+n}
  return c0.apply(this,arguments)}}
 // Premios grandes al muro (×100 o más)
 {const f0=finish;finish=function(n,desc){const cost=paidCost,game=names[g];const r=f0.apply(this,arguments)
@@ -61,11 +61,13 @@ function vFeed(text,kind,extra={}){const e={uid:VIDA.uid,name:vMe().name,photo:s
  if(VIDA.push)VIDA.push(e);else{state.feed=[e,...(state.feed||[])].slice(0,40);save()}}
 function vMe(){return {uid:VIDA.uid,name:state.name||'Tú',photo:state.photo||'',cash:state.cash,items:state.items,month:state.month,home:state.home,best:state.best||0,me:true}}
 function vPlayers(){return [vMe(),...VIDA.others.filter(p=>p.uid!==VIDA.uid)]}
-const vWorth=p=>(p.items||[]).reduce((a,it)=>a+(TIENDA[it.id]?.price||it.p||0),0)
+const vWorth=p=>RWLife.worth(p.items,TIENDA)
 function vHomeOf(p){const own=(p.items||[]).filter(it=>TIENDA_HOME.has(it.id));if(!own.length)return null
  if(p.home&&own.some(it=>it.id===p.home))return p.home;return own.reduce((a,b)=>TIENDA[b.id].price>TIENDA[a.id].price?b:a).id}
 const vArt=id=>typeof TIENDA_ART!=='undefined'&&TIENDA_ART.has(id)?'arte/tienda/'+TIENDA_ART.get(id):''
-function vPic(it,cls=''){const u=vArt(it.id),col=VCAT[it.cat]?.c||'#7d8cff'
+const RW_NEW_BIZ_ART=['puesto_cafe','vending','minimarket','cafeteria','lavanderia','lavado_autos','panaderia','restaurante','hostal'];
+function vPic(it,cls=''){const u=vArt(it.id),col=VCAT[it.cat]?.c||'#7d8cff',bi=RW_NEW_BIZ_ART.indexOf(it.id)
+ if(bi>=0)return '<div class="vPic rwBizSprite '+cls+'" role="img" aria-label="'+vEsc(it.brand+' '+it.name)+' (ilustración generada)" style="--cc:'+col+';--bx:'+(bi%3*50)+'%;--by:'+Math.floor(bi/3)*50+'%"></div>'
  if(u)return '<div class="vPic has '+cls+'" style="--cc:'+col+'"><img src="'+u+'" alt="'+vEsc(it.brand+' '+it.name)+'" loading=lazy></div>'
  const b=it.brand.length>14?'sm':it.brand.length>9?'md':''
  return '<div class="vPic ph r'+(VRANK[it.id]??0)+' '+cls+'" style="--cc:'+col+'"><i class=vSpot></i><div class=vPh>'+vdIcon(it.cat)+'<span class="vMark '+b+'">'+vEsc(it.brand)+'</span><span class=vModel>'+vEsc(it.name)+'</span></div></div>'}
@@ -78,7 +80,7 @@ function vOpen(title,html,keep){resetSessionView();stopMusic();$('title').textCo
 $('modal').addEventListener('close',()=>{$('modal').classList.remove('vida');document.querySelector('.vWin')?.remove()})
 {const p0=play;play=function(){$('modal').classList.remove('vida');return p0.apply(this,arguments)}}
 {const w0=wallet;wallet=function(){$('modal').classList.remove('vida');return w0.apply(this,arguments)}}
-function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
+function vTabs(active){return '<nav class=vTabs>'+[['tienda','Tienda','shop','vShop()'],['vida','Mi vida','life','vLife()'],['studio','Mi espacio','gem','rwStudio()'],['business','Negocios','shop',"rwStudio('business')"],['top','Top del mes','top','vTop()']].map(([k,l,ic,fn])=>'<button class="'+(k===active?'on':'')+'" onclick="'+fn+'">'+vUi(ic)+l+'</button>').join('')+'</nav>'}
 
 // ── Tienda ──
 let vCat='autos',vQ='',vSort='asc',vAfford=false
@@ -95,22 +97,22 @@ function vShop(cat=vCat,keep){vCat=cat
   +'<div class=vShopTop><div class=vCash>'+vUi('cash')+'<span>Tu saldo</span><b>'+money(state.cash)+'</b></div>'
   +'<label class=vSearchBox><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id=vSearch type=search placeholder="Busca una marca o modelo: Rolex, Porsche, iPhone…" value="'+vEsc(vQ)+'"></label>'
   +'<div class=vTools><button class="vPill'+(vAfford?' on':'')+'" onclick="vAfford=!vAfford;vShop(vCat,1)">Me alcanza</button><button class=vPill onclick="vSort=vSort===\'asc\'?\'desc\':\'asc\';vShop(vCat,1)">Precio '+(vSort==='asc'?'↑':'↓')+'</button></div></div>'
-  +'<div class=vCats>'+TIENDA_CATS.map(([k,l,rows])=>'<button class="'+(k===vCat&&!q?'on':'')+'" style="--cc:'+VCAT[k].c+'" onclick="vQ=\'\';vShop(\''+k+'\')">'+vdIcon(k)+'<span>'+l+'</span></button>').join('')+'</div>'
+  +'<div class=vCats>'+TIENDA_CATS.map(([k,l,rows])=>'<button class="'+(k===vCat&&!q?'on':'')+'" style="--cc:'+VCAT[k].c+'" onclick="vQ=\'\';vShop(\''+k+'\')">'+vdIcon(k)+'<span>'+l+'</span></button>').join('')+'<button class="rwRentTab" style="--cc:#c6fa70" onclick="rwShopRent()">'+vdIcon('negocios')+'<span>Arriendos</span></button></div>'
   +banner
-  +'<div class=vGrid>'+list.map(it=>{const n=own(it.id),can=state.cash>=it.price,t=vTier(it),pct=Math.min(99,Math.floor(state.cash/it.price*100))
+  +'<div class=vGrid>'+list.map(it=>{const n=own(it.id),can=state.cash>=it.price&&state.items.length<301,t=vTier(it),pct=Math.min(99,Math.floor(state.cash/it.price*100))
    return '<article class="vCard'+(can?' can':'')+'" id="vc_'+it.id+'" style="--cc:'+(VCAT[it.cat]?.c)+'">'+vPic(it)+'<span class="vTier '+t[1]+'">'+t[0]+'</span>'+(n?'<span class=vOwn>'+vUi('gem')+(n>1?n+' ':'')+'Tuyo</span>':'')
     +'<div class=vInfo><small>'+vEsc(it.brand)+'</small><b>'+vEsc(it.name)+'</b><em>'+money(it.price)+'</em>'
     +(can?'<button class=vBuy onclick="vAsk(\''+it.id+'\')">Comprar</button>'
-     :'<div class=vNeed><span>Te faltan <b>'+vShort(it.price-state.cash)+'</b></span><div class=vBar title="Llevas el '+pct+' %"><i style="width:'+Math.max(pct,1)+'%"></i></div></div>')
+     :state.items.length>=301?'<div class=vNeed><span>Inventario lleno (301 bienes)</span></div>':'<div class=vNeed><span>Te faltan <b>'+vShort(it.price-state.cash)+'</b></span><div class=vBar title="Llevas el '+pct+' %"><i style="width:'+Math.max(pct,1)+'%"></i></div></div>')
     +'</div></article>'}).join('')+'</div>'
-  +'<p class=vCredit>Fotos reales de Wikimedia Commons, con licencias libres · <a href="creditos.html" target=_blank rel=noopener>autores y licencias</a></p>'
-  +(list.length?'':'<div class=vEmpty>'+vdIcon(q?'tec':vCat,'big')+'<p>'+(vAfford?'Con tu saldo actual todavía no te alcanza para nada de aquí. ¡A girar!':'Sin resultados para esa búsqueda.')+'</p></div>'),keep)
+  +'<p class=vCredit>Fotos de Wikimedia Commons e ilustraciones generadas para los nuevos negocios · <a href="creditos.html" target=_blank rel=noopener>autores y licencias</a></p>'
+  +(list.length?'':'<div class=vEmpty>'+vdIcon(q?'tec':vCat,'big')+'<p>'+(vAfford?'Con tu saldo actual no hay productos disponibles en esta categoría.':'Sin resultados para esa búsqueda.')+'</p></div>'),keep)
  {const on=document.querySelector('.vCats .on'),bar=on?.parentElement;if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollLeft=on.offsetLeft-bar.clientWidth/2+on.clientWidth/2}
  const s=$('vSearch');s.oninput=()=>{vQ=s.value;const pos=s.selectionStart;vShop(vCat,1);const t=$('vSearch');t.focus();t.setSelectionRange(pos,pos)}
 }
 function vAsk(id){const it=TIENDA[id],card=$('vc_'+id);if(!card||state.cash<it.price)return
  card.querySelector('.vBuy').outerHTML='<div class=vConfirm><span>¿Lo compras por <b>'+money(it.price)+'</b>?</span><div><button class=vYes onclick="vBuy(\''+id+'\')">Sí, es mío</button><button onclick="vShop(vCat,1)">Cancelar</button></div></div>'}
-function vBuy(id){const it=TIENDA[id];if(!it||state.cash<it.price)return vShop(vCat,1)
+function vBuy(id){const it=TIENDA[id];if(!it||!Object.hasOwn(TIENDA,id)||state.cash<it.price||state.items.length>=301)return vShop(vCat,1)
  state.items.push({id,t:Date.now(),p:it.price});const isHome=TIENDA_HOME.has(id);if(isHome)state.home=id
  change(-it.price,'Compra · '+it.brand+' '+it.name);vFeed('se compró '+it.brand+' '+it.name,'buy',{item:id,price:it.price})
  vShop(vCat,1);vCelebrate(it,isHome)}
@@ -144,7 +146,7 @@ function vLife(uid=VIDA.uid){const p=vPlayers().find(x=>x.uid===uid)||vMe(),mine
    :'<p class=vShelfEmpty>'+(mine?'Termina un mes entre los tres que más ganaron y tu primer trofeo aparecerá aquí.':'Todavía no gana ninguna temporada.')+'</p>')+'</section>'
   +(sect.length?sect.map(([l,ic,list])=>'<section class=vSect><h3 class=vH style="--cc:'+VCAT[ic].c+'">'+vdIcon(ic)+l+' <small>'+list.length+' · '+vShort(list.reduce((a,b)=>a+b.price,0))+'</small></h3><div class="vGrid own">'+list.map(it=>'<article class="vCard mine'+(home===it.id?' home':'')+'" style="--cc:'+VCAT[it.cat].c+'">'+vPic(it)+(home===it.id?'<span class=vOwn>'+vUi('life')+'Vive aquí</span>':'')+'<div class=vInfo><small>'+vEsc(it.brand)+'</small><b>'+vEsc(it.name)+'</b><em>'+money(it.price)+'</em>'
     +(mine?'<div class=vOwnBtns id="vo_'+it.i+'">'+(TIENDA_HOME.has(it.id)&&home!==it.id?'<button onclick="vSetHome(\''+it.id+'\')">Vivir aquí</button>':'')+'<button class=vSell onclick="vSellAsk('+it.i+')">Vender</button></div>':'')+'</div></article>').join('')+'</div></section>').join('')
-   :'<div class="vEmpty big">'+vdIcon('casas','big')+'<h3>'+(mine?'Tu vida está por empezar':'Todavía no tiene nada')+'</h3><p>'+(mine?'Gana en las máquinas y pasa por la tienda: autos, casas, relojes, yates y mucho más.':'Cuando compre algo, aparecerá aquí.')+'</p>'+(mine?'<button class=vYes onclick="vShop()">Ir a la tienda</button>':'')+'</div>'));vRoomsEnhance(p,mine,items,home,sect)
+   :'<div class="vEmpty big">'+vdIcon('casas','big')+'<h3>'+(mine?'Tu vida está por empezar':'Todavía no tiene nada')+'</h3><p>'+(mine?'Explora encargos, organiza tu estudio y descubre bienes que quieras coleccionar.':'Cuando compre algo, aparecerá aquí.')+'</p>'+(mine?'<button class=vYes onclick="vShop()">Ir a la tienda</button>':'')+'</div>'));vRoomsEnhance(p,mine,items,home,sect)
 }
 // ── Salas de la casa: pestañas (Garage, Puerto y hangar, Vitrina…) con el objeto protagonista a lo grande ──
 let vRoom='todo'
@@ -179,9 +181,11 @@ function vRoomsEnhance(p,mine,items,home,sect){
 function vSetHome(id){state.home=id;save();vLife()}
 function vRename(){const b=document.querySelector('.vWho .vLink');if(!b)return;b.outerHTML='<span class=vRen><input id=vName maxlength=24 value="'+vEsc(state.name||'')+'" placeholder="Tu nombre"><button class=vYes onclick="vSaveName()">Guardar</button></span>';const i=$('vName');i.focus();i.select();i.onkeydown=e=>{if(e.key==='Enter')vSaveName()}}
 function vSaveName(){const n=($('vName')?.value||'').trim().slice(0,24);if(n){state.name=n;save();VIDA.rename?.(n)}vLife()}
-function vSellAsk(i){const x=state.items[i],box=$('vo_'+i);if(!x||!box)return;const v=Math.floor(TIENDA[x.id].price*.7)
- box.outerHTML='<div class=vConfirm><span>¿Venderlo por <b>'+money(v)+'</b>? (70 % de su valor)</span><div><button class="vYes red" onclick="vSell('+i+')">Sí, vender</button><button onclick="vLife()">Cancelar</button></div></div>'}
-function vSell(i){const x=state.items[i];if(!x)return;const it=TIENDA[x.id],v=Math.floor(it.price*.7)
+function rwSaleValue(x){const it=TIENDA[x.id],p=it.cat==='negocios'&&Number.isSafeInteger(x.p)&&x.p>0?Math.min(it.price,x.p):it.price;return Math.floor(p*.7)}
+function rwBusinessSaleBlocked(x){return x&&state.rwEnterprise?.businesses?.[x.id]?.mode==='owned'}
+function vSellAsk(i){const x=state.items[i],box=$('vo_'+i);if(!x||!box||!Object.hasOwn(TIENDA,x.id))return;if(rwBusinessSaleBlocked(x)){alert('Cierra primero el negocio en Mis negocios.');return}const v=rwSaleValue(x)
+ box.outerHTML='<div class=vConfirm><span>¿Venderlo por <b>'+money(v)+'</b>? (70 % del valor de reventa)</span><div><button class="vYes red" onclick="vSell('+i+')">Sí, vender</button><button onclick="vLife()">Cancelar</button></div></div>'}
+function vSell(i){const x=state.items[i];if(!x||!Object.hasOwn(TIENDA,x.id))return;if(rwBusinessSaleBlocked(x)){alert('Cierra primero el negocio en Mis negocios.');return}const it=TIENDA[x.id],v=rwSaleValue(x)
  state.items.splice(i,1);state.sold=(state.sold||0)+v;if(state.home===x.id)state.home=null;change(v,'Venta · '+it.brand+' '+it.name);vFeed('vendió su '+it.brand+' '+it.name,'sell',{item:x.id});vLife()}
 
 // ── Top del mes, trofeos y muro ──
@@ -195,17 +199,18 @@ function vTop(){const k=vMonth(),ps=vPlayers(),netOf=p=>(p.month||{})[k]||0,rank
  const now=new Date(),days=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),left=days-now.getDate(),pct=(now.getDate()-1+now.getHours()/24)/days*100
  const feed=(VIDA.online?VIDA.feed:state.feed||[]).slice(0,30)
  const ago=t=>{const s=(Date.now()-t)/1000;return s<60?'recién':s<3600?'hace '+Math.floor(s/60)+' min':s<86400?'hace '+Math.floor(s/3600)+' h':'hace '+Math.floor(s/86400)+' d'}
- const fmt=v=>(v>0?'+':'')+vShort(v),go=p=>'onclick="vLife(\''+vEsc(p.uid)+'\')"'
+ const fmt=v=>(v>0?'+':'')+vShort(v),go=p=>'data-rw-profile="'+vEsc(p.uid)+'"'
  const pod=[rank[1],rank[0],rank[2]].map((p,j)=>{const pos=[2,1,3][j];return p?'<button class="vPod p'+pos+(p.uid===VIDA.uid?' me':'')+'" '+go(p)+'>'+(pos===1?'<span class=vCrown>'+(vImgOf('corona','vUi')||vUi('crown'))+'</span>':'')+vAvatar(p,pos===1?78:62,'pod')+'<b>'+vEsc(p.name||'Jugador')+'</b><em class="'+(netOf(p)>0?'up':netOf(p)<0?'down':'')+'">'+fmt(netOf(p))+'</em><div class=vStep><span>'+pos+'</span></div></button>':'<div class="vPod p'+pos+' empty"><span class="vAva pod" style="width:62px;height:62px"><b>?</b></span><b>Libre</b><em>—</em><div class=vStep><span>'+pos+'</span></div></div>'}).join('')
  vOpen('Top del mes',vTabs('top')+'<div class=vTopGrid><div>'
-  +'<section class=vSeason><div><small>Temporada en curso</small><h2>'+vMonthName(k)+'</h2></div><div class=vSeasonEnd><b>'+(left?left+' día'+(left===1?'':'s'):'Último día')+'</b><small>'+(left?'para el cierre':'¡se cierra hoy!')+'</small></div><div class=vBar><i style="width:'+pct.toFixed(1)+'%"></i></div><p>Gana la temporada quien más plata gane jugando este mes. El bono diario y las compras no cuentan. Los tres primeros se llevan un trofeo para su vitrina.</p></section>'
+  +'<section class=vSeason><div><small>Temporada en curso</small><h2>'+vMonthName(k)+'</h2></div><div class=vSeasonEnd><b>'+(left?left+' día'+(left===1?'':'s'):'Último día')+'</b><small>'+(left?'para el cierre':'¡se cierra hoy!')+'</small></div><div class=vBar><i style="width:'+pct.toFixed(1)+'%"></i></div><p>Clasificación provisional según los resultados del mes. Los bonos, compras y oficios no cuentan. Los trofeos se calculan con los datos disponibles; todavía no son resultados verificados.</p></section>'
   +'<div class=vPodium>'+pod+'</div>'
   +(rank.length>3?'<div class=vRank>'+rank.slice(3).map((p,i)=>'<button class="vRow'+(p.uid===VIDA.uid?' me':'')+'" '+go(p)+'><i>'+(i+4)+'</i>'+vAvatar(p,34)+'<span class=vRn>'+vEsc(p.name||'Jugador')+'</span><b class="'+(netOf(p)>0?'up':netOf(p)<0?'down':'')+'">'+fmt(netOf(p))+'</b></button>').join('')+'</div>':'')
   +'<h3 class=vH>'+vUi('crown')+'Los más ricos <small>saldo + bienes</small></h3><div class=vRank>'+rich.map((p,i)=>{const w=p.cash+vWorth(p);return '<button class="vRow rich'+(p.uid===VIDA.uid?' me':'')+'" '+go(p)+'><i>'+(i+1)+'</i>'+vAvatar(p,34)+'<span class=vRn>'+vEsc(p.name||'Jugador')+'<small>'+vStatus(w).label+'</small></span><b>'+vShort(w)+'</b><div class=vRichBar><i style="width:'+(w/maxRich*100).toFixed(1)+'%"></i></div></button>'}).join('')+'</div>'
   +(past.length?'<h3 class=vH>'+vUi('top')+'Temporadas anteriores</h3>'+past.map(m=>'<div class=vPast><b>'+vMonthName(m)+'</b><div>'+tro.filter(t=>t.month===m).map(t=>'<span class=p'+t.pos+'>'+vTrophySvg(t.pos)+vEsc(t.name||'Jugador')+' <em>+'+vShort(t.net)+'</em></span>').join('')+'</div></div>').join(''):'')
   +(VIDA.online?'':'<p class=vNote>Modo local: por ahora solo apareces tú. Cuando la página se conecte al servidor, aquí verás a todos tus amigos.</p>')
-  +'</div><aside class=vWall><h3 class=vH>'+vUi('up')+'Muro <small>en vivo</small></h3><div class=vFeed>'+(feed.length?feed.map(e=>{const it=e.item&&TIENDA[e.item];return '<div class="vPost '+(e.kind||'')+'">'+vAvatar(e,34)+'<div><p><b>'+vEsc(e.name||'Alguien')+'</b> '+vEsc(e.text)+'</p><small>'+ago(e.ts)+(e.price?' · '+vShort(e.price):'')+'</small></div>'+(it?'<div class=vPostPic>'+vPic(it,'mini')+'</div>':'')+'</div>'}).join('')
+  +'</div><aside class=vWall><h3 class=vH>'+vUi('up')+'Muro <small>actividad compartida</small></h3><div class=vFeed>'+(feed.length?feed.map(e=>{const it=e.item&&TIENDA[e.item];return '<div class="vPost '+(['buy','sell','win'].includes(e.kind)?e.kind:'')+'">'+vAvatar(e,34)+'<div><p><b>'+vEsc(e.name||'Alguien')+'</b> '+vEsc(e.text)+'</p><small>'+ago(e.ts)+(e.price?' · '+vShort(e.price):'')+'</small></div>'+(it?'<div class=vPostPic>'+vPic(it,'mini')+'</div>':'')+'</div>'}).join('')
    :'<div class=vEmpty>'+vdIcon('exp','big')+'<p>Todavía no pasa nada. Las compras y los premios de ×100 o más aparecen aquí.</p></div>')+'</div></aside></div>')
+ $('body').querySelectorAll('[data-rw-profile]').forEach(b=>b.onclick=()=>vLife(b.dataset.rwProfile));
 }
 
 // ── Botones en la cabecera ──

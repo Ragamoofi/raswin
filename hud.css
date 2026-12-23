@@ -116,3 +116,99 @@ dialog.wide:has(#hud) #stage #matrix{width:var(--side)}
 .pgBox{background:#161927;border:1px solid #383c51;border-radius:16px;padding:18px;max-width:420px;width:100%;text-align:center}.pgBox h3{margin:0 0 8px}.pgBtns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
 .autoCfg{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:20;display:grid;gap:8px;box-shadow:0 10px 40px #000a;width:min(340px,92%)}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}.tags i{font-style:normal;font-size:10px;font-weight:800;padding:2px 7px;border-radius:99px;background:#ffffff14;color:#cfd3e6}.tags i.vAlta{background:#ff6b6b33;color:#ff9a9a}.tags i.vMedia{background:#ffd54a33;color:#ffe08a}.tags i.vBaja{background:#7be07b33;color:#a6f0a6}.tags i.bb{background:#bbfb4233;color:#bbfb42}
+
+/* Control del movimiento junto al título, visible aunque el panel lateral esté oculto. */
+#reelMotion{display:none}dialog:has(#hud) #reelMotion{display:inline-block;font-size:11px;line-height:1.18;padding:5px 8px;max-width:135px;white-space:normal;color:#dce7d9;background:#26382d;border:1px solid #567461;border-radius:7px}
+@media(max-width:550px){dialog:has(#hud) #reelMotion{max-width:100px;font-size:10px;padding:4px}}
+
+/* Seguimiento uniforme de bonos. Superficie compacta en flujo y sin tapar rodillos. */
+#rwBonusHud{position:relative;z-index:2;width:min(96%,780px);flex:none;margin:0 auto 5px;padding:7px 9px;background:linear-gradient(135deg,#101721ec,#181e29f5);border:1px solid color-mix(in srgb,var(--accent,#c6fa70) 52%,#29323a);border-radius:10px;color:#ecf2f8;text-align:left;box-shadow:0 3px 14px #0005}
+.rwBonusHdr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}.rwBonusHdr b{font-size:12px;color:var(--accent,#c6fa70);font-weight:800;white-space:nowrap}.rwBonusHdr span{font-size:10px;line-height:1.2;color:#dbdfeb;text-align:right}
+.rwBonusStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:4px}.rwBonusStats>div{min-width:0;background:#091015b8;border-radius:6px;padding:5px 7px;display:flex;flex-direction:column;justify-content:center;gap:2px}.rwBonusStats small{font-size:9px;color:#bdc9d1;line-height:1.14}.rwBonusStats strong{font-size:clamp(12px,1.75vw,19px);font-variant-numeric:tabular-nums;line-height:1.13;color:#f2f7fa;overflow-wrap:anywhere}.rwBonusStats>div[data-key="Energía acumulada"] strong,.rwBonusStats>div[data-key="Bombas del giro"] strong,.rwBonusStats>div[data-key="Multiplicador aplicado"] strong{color:var(--accent,#c6fa70)}.rwMetricChanged{animation:rwMetricPulse .36s ease-out}@keyframes rwMetricPulse{from{background:color-mix(in srgb,var(--accent,#c6fa70) 40%,#1a2632)}to{background:#091015b8}}
+#stage:has(#rwBonusHud) .bonusTag{display:none}#stage:has(#rwBonusHud) #paid{display:none!important}
+@media(max-width:540px){#rwBonusHud{padding:5px 6px;margin-bottom:3px}.rwBonusHdr{margin-bottom:3px}.rwBonusHdr b{font-size:11px;white-space:normal}.rwBonusHdr span{font-size:9px}.rwBonusStats{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.rwBonusStats>div{padding:3px 5px}.rwBonusStats strong{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.rwMetricChanged{animation:none}}
+
+#stage:not(.vStage):has(#rwBonusHud) #triesBox{visibility:hidden;pointer-events:none}
+
+/* Bono 3.0 — información sincronizada con cada escena. */
+#rwBonusHud{border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#c6fa70) 11%,#0b1120),#101723);padding:8px 10px}
+.rwBonusHdr b{font-size:clamp(12px,1.35vw,17px);letter-spacing:.015em}.rwBonusHdr span{font-size:11px}.rwBonusStats strong{font-size:clamp(13px,2vw,21px);font-weight:850}
+.rwBonusStats>div[data-key="Premio de ronda"]{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}.rwBonusStats>div[data-key="Premio de ronda"] strong{color:var(--accent)}
+.rwBonusMoment[hidden]{display:none}.rwBonusMoment{display:flex;gap:9px;align-items:center;margin-top:5px;padding:5px 7px;min-height:31px;border-top:1px solid #a8b8ce26;color:#f5f6ff}
+.rwBonusMoment i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 23%,#101421);color:var(--accent);font:bold 21px system-ui;font-style:normal}
+.rwBonusMoment div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.rwBonusMoment b{font-size:clamp(11px,1.2vw,15px);line-height:1.15;overflow-wrap:anywhere}.rwBonusMoment small{font-size:10px;line-height:1.2;color:#b6c6d9;overflow-wrap:anywhere}.rwBonusMoment small:empty{display:none}.rwBonusMoment strong{font-size:clamp(13px,1.8vw,21px);color:var(--accent);font-variant-numeric:tabular-nums;flex:none}.rwBonusMoment[data-kind="none"] i{color:#ccd0db;background:#26303e}
+.rwMomentNew i,.rwMomentNew strong{animation:rwMomentPop .46s cubic-bezier(.34,1.42,.64,1)}@keyframes rwMomentPop{0%{scale:.75;opacity:.5}70%{scale:1.12;opacity:1}100%{scale:1}}
+.rwSceneStamp{position:absolute;z-index:30;left:50%;top:5%;translate:-50% 0;max-width:94%;pointer-events:none;padding:5px 12px;border-radius:7px;border:1px solid var(--accent);background:linear-gradient(155deg,#162134ef,#070e18f5);box-shadow:0 3px 15px #0009;color:#fff;display:flex;gap:9px;align-items:center;text-align:center;font:800 clamp(11px,1.4vw,17px)/1.15 system-ui;animation:rwStamp .85s both}.rwSceneStamp strong{color:var(--accent);white-space:nowrap;font-size:1.2em}@keyframes rwStamp{0%{opacity:0;transform:translateY(-12px) scale(.9)}17%,83%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7px)}}
+#hudMain #stage.inBonus{overflow-y:auto;justify-content:safe center;scrollbar-width:thin}
+.rwIntroSymbols{display:flex;justify-content:center;gap:8px;width:min(85%,340px);margin:4px auto}.rwIntroSymbols .cell{width:clamp(34px,6vw,66px);aspect-ratio:1;border:1px solid var(--tier);background:#1b1a30;border-radius:10px;animation:rwIntroToken .7s calc(var(--i)*.11s) both}.rwIntroSymbols .cell>*{max-width:100%;max-height:100%}@keyframes rwIntroToken{from{transform:translateY(15px) scale(.75);opacity:0}to{transform:none;opacity:1}}
+.bonusIntro .tap{display:block;opacity:1;animation:none;padding:9px 20px;border-radius:20px;background:var(--tier);color:#17202b;text-shadow:none;font-weight:800;font-style:normal}.bonusIntro em{max-width:91%;line-height:1.32;font-size:clamp(12px,1.25vw,17px);text-wrap:balance}
+@media(max-width:540px){#rwBonusHud{padding:5px 6px}.rwBonusMoment{gap:5px;min-height:23px;padding:3px 4px}.rwBonusMoment i{width:22px;height:22px;font-size:15px}.rwBonusMoment b{font-size:11px}.rwBonusMoment small{font-size:9px}.rwBonusStats strong{font-size:12px}.rwBonusHdr span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.rwMomentNew i,.rwMomentNew strong,.rwIntroSymbols .cell{animation:none}.rwSceneStamp{display:none}}
+
+/* RASWIN · bonus console: theme accent, clear cash vs. held values */
+#rwBonusHud{--bonusAccent:var(--accent,#bbf773);isolation:isolate;padding:9px 11px;border-radius:14px;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--bonusAccent) 16%,transparent),transparent 65%),linear-gradient(165deg,#171c2d,#0c111d 70%);border:1px solid color-mix(in srgb,var(--bonusAccent) 58%,#384255);box-shadow:0 5px 20px #0008,inset 0 1px 0 #ffffff19}
+.rwBonusHdr{display:flex;align-items:center;gap:10px;padding-bottom:5px;margin-bottom:6px;border-bottom:1px solid #ffffff15}.rwBonusHdr b{font-size:clamp(14px,1.55vw,21px);font-weight:900;color:#fff;letter-spacing:.015em;text-shadow:0 0 15px color-mix(in srgb,var(--bonusAccent) 35%,transparent)}.rwBonusHdr span{background:#080d17;border:1px solid #ffffff15;border-radius:7px;padding:4px 7px;color:#cbd5e2;font:650 11px system-ui;text-align:right}
+.rwBonusStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px}.rwBonusStats>div{border:1px solid #ffffff12;background:linear-gradient(180deg,#ffffff09,#040a11a0);padding:6px 7px;border-radius:8px}.rwBonusStats small{font-size:10px;color:#b9c8df;font-weight:650}.rwBonusStats strong{font-size:clamp(14px,1.65vw,20px);font-weight:850;color:#fff}.rwBonusStats>div[data-key="Premio de ronda"]{background:linear-gradient(135deg,color-mix(in srgb,var(--bonusAccent) 17%,#101827),#111827);border-color:color-mix(in srgb,var(--bonusAccent) 50%,transparent)}.rwBonusStats>div[data-key="Premio de ronda"] strong{font-size:clamp(14px,1.8vw,23px);color:var(--bonusAccent);text-shadow:0 0 9px color-mix(in srgb,var(--bonusAccent) 28%,transparent)}
+.rwBonusMoment{background:#080d18a8;border:1px solid #ffffff14;border-radius:9px;margin-top:6px;padding:5px 7px}.rwBonusMoment i{border-radius:7px;background:color-mix(in srgb,var(--bonusAccent) 19%,#0d1627);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bonusAccent) 35%,transparent)}.rwBonusMoment[data-kind="collect"] i{color:#ffe3a5;background:#625025}.rwBonusMoment b{font-weight:800}.rwBonusMoment strong{color:var(--bonusAccent)}
+.rwHoldPanel[hidden]{display:none}.rwHoldPanel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;margin-bottom:5px;border:1px solid color-mix(in srgb,var(--bonusAccent) 48%,#3c4658);border-radius:11px;background:linear-gradient(120deg,color-mix(in srgb,var(--bonusAccent) 16%,#0c1321),#080c17 75%);box-shadow:inset 0 1px 0 #ffffff20}
+.rwHoldAmount{min-width:0;display:flex;flex-direction:column;gap:2px}.rwHoldAmount small,.rwHoldDetails small{color:#cbd5e1;text-transform:uppercase;font-size:10px;font-weight:750;letter-spacing:.03em}.rwHoldAmount strong{font:900 clamp(21px,3vw,39px)/1.08 system-ui;color:var(--bonusAccent);font-variant-numeric:tabular-nums;text-shadow:0 0 18px color-mix(in srgb,var(--bonusAccent) 30%,transparent);overflow-wrap:anywhere}.rwHoldAmount span{font-size:11px;color:#d2deef;font-weight:650}
+.rwHoldDetails{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rwHoldDetails>div{min-width:0;display:grid;gap:4px}.rwHoldDetails b{color:white;font-size:clamp(15px,2vw,24px);font-variant-numeric:tabular-nums;line-height:1.05}
+.rwHoldPips{display:flex;gap:3px}.rwHoldPips i{width:30%;height:7px;border-radius:3px;background:#344052}.rwHoldPips i.on{background:var(--bonusAccent);box-shadow:0 0 7px color-mix(in srgb,var(--bonusAccent) 50%,transparent)}.rwHoldDetails progress{appearance:none;width:100%;height:7px;border:none;border-radius:4px;background:#344052;overflow:hidden}.rwHoldDetails progress::-webkit-progress-bar{background:#344052}.rwHoldDetails progress::-webkit-progress-value{background:var(--bonusAccent);border-radius:4px;transition:width .22s}.rwHoldPulse{animation:rwHoldPulse .38s cubic-bezier(.2,.8,.2,1)}@keyframes rwHoldPulse{0%{filter:brightness(1.6);transform:translateY(2px)}100%{filter:none;transform:none}}
+#stage .rwHoldCell{position:relative;isolation:isolate}#stage .rwHoldCell.rwHeld{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 75%,transparent),inset 0 0 14px color-mix(in srgb,var(--accent) 22%,transparent);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--accent) 22%,#0a111c),#080d16)}.rwHoldCellMoney{position:absolute;bottom:3%;left:3%;right:3%;z-index:4;display:block;background:#080d18e8;border:1px solid #ffffff29;color:#fff4ca;border-radius:4px;font:800 clamp(9px,1.05vw,14px)/1.1 system-ui;text-align:center;text-shadow:0 1px 3px #000;padding:2px;white-space:nowrap;pointer-events:none}.rwHoldCell.rwHeld .hValue{top:2%;bottom:auto!important;font-size:clamp(12px,1.8vw,25px);z-index:5}.rwHoldCell.rwHeld .vIcon{max-height:72%;max-width:80%}.rwReelPreview{opacity:.82}.rwHoldActive #triesBox{display:none}
+@media(max-width:600px){#rwBonusHud{padding:6px 7px;border-radius:10px}.rwBonusHdr{margin-bottom:4px;padding-bottom:4px}.rwBonusHdr b{font-size:13px}.rwBonusHdr span{font-size:9px;padding:3px 4px}.rwBonusStats{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.rwBonusStats>div{padding:3px 4px}.rwBonusStats small{font-size:9px}.rwBonusStats strong,.rwBonusStats>div[data-key="Premio de ronda"] strong{font-size:12px}.rwHoldPanel{gap:6px;padding:5px 6px;border-radius:8px}.rwHoldAmount small,.rwHoldDetails small{font-size:8px}.rwHoldAmount strong{font-size:clamp(16px,5vw,25px)}.rwHoldAmount span{font-size:9px}.rwHoldDetails{gap:5px}.rwHoldDetails b{font-size:15px}.rwHoldCellMoney{font-size:8px;padding:1px}.rwHoldCell.rwHeld .hValue{font-size:12px}.rwBonusMoment{padding:3px 4px;margin-top:4px}}
+.vFleet .rwHoldCellMoney{font-size:clamp(6px,.7vw,10px)}.vFleet .rwHoldCell.rwHeld .hValue{font-size:clamp(9px,1vw,16px)}
+@media(prefers-reduced-motion:reduce){.rwHoldPulse{animation:none}.rwHoldDetails progress::-webkit-progress-value{transition:none}}
+
+#stage .rwHoldCell.rwHeld :is(.mv,.wVal){top:2%;bottom:auto;margin:0 4%;max-height:34%;z-index:5}#stage .rwHoldCell.rwHeld .wVal img{max-height:100%;max-width:100%;object-fit:contain}
+
+.rwHoldAmount span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.15em}.rwHoldDetails small{white-space:nowrap}
+
+
+/* Vida 2.9 — reel-first HUD. No stacked dashboard over the playfield. */
+#stage #rwBonusHud{box-sizing:border-box;width:min(96%,760px);margin:0 auto;padding:4px 7px;display:flex;flex-direction:column;gap:3px;border-radius:9px;border:1px solid color-mix(in srgb,var(--bonusAccent) 42%,#353d50);background:linear-gradient(165deg,#121827f5,#080c16f5);box-shadow:0 2px 8px #0006}
+#stage #rwBonusHud .rwBonusHdr{margin:0;padding:0 2px;min-height:0;gap:6px;border:0;line-height:1.05}
+#stage #rwBonusHud .rwBonusHdr b{font-size:12px;font-weight:750;text-shadow:none;white-space:normal}
+#stage #rwBonusHud .rwBonusHdr span{font-size:10px;border:0;background:none;padding:0;color:#bdc8da;line-height:1.1}
+#stage #rwBonusHud .rwBonusStats{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch}
+#stage #rwBonusHud .rwBonusStats>div{flex:1 1 90px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:2px 5px;background:#ffffff08;border:0;border-left:2px solid #ffffff23;border-radius:3px;min-width:0}
+#stage #rwBonusHud .rwBonusStats small{font-size:9px;line-height:1.05;color:#c5d0e0;font-weight:600}
+#stage #rwBonusHud .rwBonusStats strong{font-size:15px;line-height:1.07;text-shadow:none;white-space:normal}
+#stage #rwBonusHud .rwBonusStats>div[data-key="Premio de ronda"]{border-left-color:var(--bonusAccent)}
+#stage #rwBonusHud .rwBonusMoment:not([hidden]){margin:0;padding:1px 3px;gap:5px;min-height:0;border:0;border-top:1px solid #ffffff18;border-radius:0;background:none}
+#stage #rwBonusHud .rwBonusMoment i{width:15px;height:15px;font-size:11px;border-radius:3px;box-shadow:none;flex:none}
+#stage #rwBonusHud .rwBonusMoment div{display:flex;flex-direction:row;align-items:baseline;gap:5px;min-width:0}
+#stage #rwBonusHud .rwBonusMoment b{font-size:11px;line-height:1.1;flex:none;max-width:100%;white-space:normal}
+#stage #rwBonusHud .rwBonusMoment small{font-size:10px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage #rwBonusHud .rwBonusMoment strong{font-size:12px;line-height:1.1}
+#stage #rwBonusHud.rwHoldActive{display:grid;grid-template-columns:minmax(0,3fr) minmax(90px,1fr);gap:2px 7px;align-items:center}
+#stage #rwBonusHud.rwHoldActive .rwBonusHdr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;margin:0}
+#stage #rwBonusHud.rwHoldActive .rwHoldPanel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:9px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#stage #rwBonusHud.rwHoldActive .rwHoldAmount{display:grid;grid-template-columns:1fr auto;gap:1px 4px;align-items:baseline}
+#stage #rwBonusHud.rwHoldActive .rwHoldAmount small{grid-column:1/-1;font-size:9px;line-height:1;text-transform:none;letter-spacing:0}
+#stage #rwBonusHud.rwHoldActive .rwHoldAmount strong{grid-column:1/-1;font-size:clamp(15px,1.9vw,24px);line-height:1.05;overflow-wrap:normal;white-space:nowrap;text-shadow:none}
+#stage #rwBonusHud.rwHoldActive .rwHoldAmount span{grid-column:1/-1;font-size:9px;line-height:1;min-height:0}
+#stage #rwBonusHud.rwHoldActive .rwHoldDetails{gap:8px}
+#stage #rwBonusHud.rwHoldActive .rwHoldDetails>div{gap:2px;border-left:1px solid #ffffff21;padding-left:7px}
+#stage #rwBonusHud.rwHoldActive .rwHoldDetails small{font-size:9px;line-height:1;text-transform:none;letter-spacing:0}
+#stage #rwBonusHud.rwHoldActive .rwHoldDetails b{font-size:17px;line-height:1.05}
+#stage #rwBonusHud.rwHoldActive :is(.rwHoldPips i,progress){height:3px;box-shadow:none}
+#stage #rwBonusHud.rwHoldActive .rwBonusStats>div{flex-basis:64px}
+#stage #rwBonusHud.rwHoldActive .rwBonusMoment{grid-column:1/-1}
+#hudMain #stage.inBonus #event:not(:has(button)){padding:3px 8px;margin:0;line-height:1.15;letter-spacing:0;font-size:12px;min-height:24px}
+@media(max-width:600px){
+ #stage #rwBonusHud{width:98%;padding:3px 4px;gap:2px}
+ #stage #rwBonusHud .rwBonusStats{gap:3px}
+ #stage #rwBonusHud .rwBonusStats>div{flex-basis:70px;padding:2px 3px}
+ #stage #rwBonusHud .rwBonusStats strong{font-size:12px}
+ #stage #rwBonusHud .rwBonusStats small{font-size:9px}
+ #stage #rwBonusHud.rwHoldActive{grid-template-columns:minmax(0,3fr) minmax(62px,1fr);gap:2px 4px}
+ #stage #rwBonusHud.rwHoldActive .rwHoldPanel{gap:4px;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr)}
+ #stage #rwBonusHud.rwHoldActive .rwHoldAmount strong{font-size:clamp(12px,3.8vw,17px)}
+ #stage #rwBonusHud.rwHoldActive .rwHoldDetails{gap:3px}
+ #stage #rwBonusHud.rwHoldActive .rwHoldDetails>div{padding-left:3px}
+ #stage #rwBonusHud.rwHoldActive .rwHoldDetails b{font-size:14px}
+ #stage #rwBonusHud.rwHoldActive .rwHoldAmount small,#stage #rwBonusHud.rwHoldActive .rwHoldDetails small{font-size:8px;white-space:normal}
+ #stage #rwBonusHud .rwBonusMoment b{font-size:10px;flex:0 1 auto}
+ #stage #rwBonusHud .rwBonusMoment small{font-size:9px}
+}

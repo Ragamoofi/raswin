@@ -22,9 +22,9 @@
   },
   {
     "id": 3,
-    "goal": "Encadena explosiones de chocolate",
-    "bonus": "Primero se liquida la cascada de entrada sin multiplicador. Después hay ocho giros manuales. Las tandas de cada giro pagan desde ×2 hasta ×9 y vuelven a ×2 al iniciar otro giro. Máximo ocho tandas por giro.",
-    "test": "Contar ocho pulsaciones después de la cascada de entrada.",
+    "goal": "Bombas de azúcar antes de cada combinación",
+    "bonus": "Ocho giros gratis, hasta veinte con chocolates extra. Las bombas aparecen antes de la explosión de una combinación o al iniciar una tirada sin premio. Suma sus valores y aplica esa suma al subtotal de ese giro; no se arrastra al siguiente. Sin premio no se cobran. La cascada de entrada no usa bombas.",
+    "test": "Verificar que las bombas preceden a las combinaciones y que solo multiplican una vez el subtotal.",
     "theme": "estallido"
   },
   {
@@ -51,7 +51,7 @@
   {
     "id": 7,
     "goal": "Completa la manada antes de perder el hielo",
-    "bonus": "Las huellas quedan fijas. Cada hueco tiene probabilidad 1/26 de sumar otra por intento manual. Una aparición reinicia tres intentos. Se paga al final 0,5× por huella y 20× adicionales si se llenan las veinte posiciones.",
+    "bonus": "Las huellas quedan fijas. Cada huella nueva reinicia tres intentos. Cada huella tiene su propio valor y se cobra la suma al terminar; llenar veinte posiciones agrega 200×.",
     "test": "Comprobar que solo los huecos cambian y que tres fallos consecutivos cierran el bono.",
     "theme": "escarcha"
   },
@@ -113,8 +113,8 @@
   },
   {
     "id": 20,
-    "goal": "Acumula brasas entre renacimientos",
-    "bonus": "Seis giros manuales. Solo se recogen las brasas del tablero final si hubo premio. Se suman a la energía y multiplican el subtotal desde ese mismo giro. La energía se conserva durante el bono. En la partida natural los giros restantes se guardan en la cartera local.",
+    "goal": "Acumula energía de las brasas ganadoras",
+    "bonus": "Seis giros gratis. Las brasas son visibles en el tablero durante las caídas. Solo si hubo combinación ganadora se suman al acumulado; la energía previa se conserva incluso en giros sin premio. El subtotal se multiplica al cierre de cada giro. El HUD muestra energía guardada, brasas visibles, base y multiplicador.",
     "test": "Obtener brasas en una caída sin pago y verificar que la energía no cambia.",
     "theme": "ceniza"
   },
@@ -190,7 +190,7 @@
   },
   {
     "id": 31,
-    "goal": "Combina bombas después de la cascada",
+    "goal": "Reúne bombas de hielo y acumula su energía",
     "bonus": "",
     "test": "Terminar una cadena con bombas y comprobar el multiplicador en el siguiente giro.",
     "theme": "cristal"

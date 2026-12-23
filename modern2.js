@@ -205,7 +205,7 @@ modernSpin.push(spin32,spin33,spin34)
     mShow(s.before,lit,'',vals?s.marksBefore:null);legacyAccent(lit)
     announce(label+'Cascada '+(n+1)+' · +'+(+s.pay.toFixed(2))+'×'+(s.mult>1?' (multiplicador ×'+s.mult+')':'')+(g===34&&s.wins.some(x=>x.mult>1)?' · marcas ×'+Math.max(...s.wins.map(x=>x.mult)):''))
     cue('choice',n*2+2);fxExplode(lit,2);if(s.pay>=2)fxShake(4,260)
-    running+=s.pay;counter(running);await T(760)
+    if(rwBonusTitle)rwBonusSet({'Cascada':String(n+1),'Multiplicador de caída':(s.mult||Math.max(1,...(s.wins||[]).map(x=>x.mult||1)))+'×'});running+=s.pay;counter(running);await T(760)
     mShow(s.after,[],'cascade',vals?s.marksAfter:null);cue('land',n+3);await T(520)
    }
   }
@@ -220,13 +220,14 @@ modernSpin.push(spin32,spin33,spin34)
    if(res.frames.length){
     mShow(res.grid,seq(15).filter(i=>res.grid[i]===7));await T(620)
     await splash(res.spinsAwarded+' giros gratis','BOTE DE PESCA')
-    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
-     announce('Giro gratis '+(n+1)+' · quedan '+f.left+' · peces ×'+(f.coll.mult||f.mult)+' · pescadores '+f.fishers)
+    window.__spinTotal=res.spinsAwarded||res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+     rwBonusSet({},'Giro '+(n+1)+' · rodillos en movimiento');
      mShow(f.grid,[],'rain',f.vals);cue('land',n%7);await T(820)
+     rwBonusSet({'Multiplicador de peces':(f.coll.mult||f.mult)+'×','Pescadores':String(f.fishers),'Giros restantes':String(f.left)},'Giro '+(n+1));announce('Giro gratis '+(n+1)+' · quedan '+f.left+' · peces ×'+(f.coll.mult||f.mult)+' · pescadores '+f.fishers)
      await lines(f.wins)
      if(f.coll.w){const ids=seq(15).filter(i=>f.grid[i]===5||f.grid[i]===6);await haulFish(f.grid);announce('Pesca · '+f.coll.w+' × '+(+f.coll.sum.toFixed(2))+' × '+f.coll.mult+' = '+(+f.coll.pay.toFixed(2))+'×');await pay(ids,f.coll.pay)}
      else await T(200)
-     if(f.up){await splash('Peces ×'+f.mult,'¡+10 GIROS!')}
+     if(f.up){await splash('Peces ×'+f.mult,'¡+10 GIROS!')}window.__spinTotal=n+1+f.left;spinHud(n+1,window.__spinTotal)
     }
    }
   }
@@ -236,10 +237,10 @@ modernSpin.push(spin32,spin33,spin34)
    if(res.frames.length){
     mShow(res.first,[],'');await T(200)
     await splash(res.spinsAwarded+' giros gratis','MÁSCARAS DEL TEMPLO')
-    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+    window.__spinTotal=res.spinsAwarded||res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
      announce('Giro '+(n+1)+' · quedan '+f.left)
      mShow(f.first,[],'rain');cue('land',n%7);await T(820)
-     await cascadeShow(f,'Giro '+(n+1)+' · quedan '+f.left+' · ',false)
+     await cascadeShow(f,'Giro '+(n+1)+' · quedan '+f.left+' · ',false);window.__spinTotal=n+1+f.left;spinHud(n+1,window.__spinTotal)
     }
    }
   }
@@ -249,10 +250,10 @@ modernSpin.push(spin32,spin33,spin34)
    if(res.frames.length){
     mShow(res.first,seq(36).filter(i=>res.first[i]===7));await T(500)
     await splash(res.spinsAwarded+' giros gratis','FRASCOS DE LUNA')
-    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+    window.__spinTotal=res.spinsAwarded||res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
      announce('Giro '+(n+1)+' · quedan '+f.left)
      mShow(f.first,[],'rain',n?res.frames[n-1].marks:Array(36).fill(0));cue('land',n%7);await T(820)
-     await cascadeShow(f,'Giro '+(n+1)+' · quedan '+f.left+' · ',true)
+     await cascadeShow(f,'Giro '+(n+1)+' · quedan '+f.left+' · ',true);window.__spinTotal=n+1+f.left;spinHud(n+1,window.__spinTotal)
     }
    }
   }

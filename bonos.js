@@ -21,7 +21,7 @@ function spinHud(cur,total,flash){
  box.querySelector('em').innerHTML='giro '+cur+(total?' de '+total:'')+(flash?'<i class=spinPlus>'+flash+'</i>':'')
  box.classList.toggle('last',left===1&&!!total)
  if(box._last!==left||flash){box.classList.remove('up','down');void box.offsetWidth;box.classList.add(flash?'up':'down')}
- box._last=left;triesPlace()
+ box._last=left;triesPlace();rwBonusSet({'Giros restantes':String(left)},'Giro '+cur+(total?' de '+total:''))
 }
 {const m0=manualSpin;manualSpin=function(i){if(!window.H&&window.__spinTotal)spinHud(i,window.__spinTotal);return m0.apply(this,arguments)}}
 {const r0=runSlot;runSlot=function(){window.__spinTotal=0;return r0.apply(this,arguments)}}

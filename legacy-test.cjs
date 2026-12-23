@@ -32,6 +32,16 @@ eval(source+`
   if(g>=35)return variant
   return trial%labels.length
  }
+ const board0=[...Array(8).fill(0),...Array.from({length:22},(_,i)=>1+i%7)];
+ const plan=candyPlan(board0,a=>evaluateGrid(3,a),()=>1,[2,5,10],n=>n-1);
+ assert(plan.length>1);assert.deepEqual(plan[0].board,board0);
+ assert.equal(plan.flatMap(f=>f.bombs).reduce((a,b)=>a+b,0),17);
+ assert(plan.filter(f=>f.bombs.length).every(f=>f.result.pay>0));
+ assert.equal(plan[0].draws.length,plan[0].result.lit.length);
+ const miss=Array.from({length:30},(_,i)=>i%8);
+ const empty=candyPlan(miss,a=>evaluateGrid(3,a),()=>0,[5],()=>0);
+ assert.equal(empty.length,1);assert.equal(empty[0].result.pay,0);assert.deepEqual(empty[0].bombs,[5]);
+ assert.equal(phoenixEmberSum([0,8,10,11,13,16]),14);
  const claw=rerollClaw(seq(15),2,()=>55)
  assert.deepEqual(claw.filter(v=>v!==55),[2,7,12])
  assert.deepEqual(discoScore([1680,2240,2800,3360,3920]),[true,true,true,true,true])

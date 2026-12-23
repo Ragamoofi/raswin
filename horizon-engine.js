@@ -62,11 +62,12 @@ function hInput(k,s){
  if(k===18)for(const i in s.worlds[0])a[i]=6
  return a
 }
+function hVisualState(s){return {left:s.left,t:s.t,sum:s.sum,level:s.level,keep:s.keep.slice(),bank:s.bank.slice(),locks:{...s.locks},worlds:s.worlds.map(w=>({...w})),beats:{...s.beats},tokens:{...s.tokens},mode:s.mode}}
 function hStep(k,a,s,pick=0){
  const t=s.t++,frames=[],pos=v=>a.flatMap((x,i)=>x===v?[i]:[]),fill=(ids,v=6)=>ids.forEach(i=>a[i]=v)
  s.left--
  const scene=(msg,lit=[],pay=0,tags={},motion='pop',boards=null)=>{
-  frames.push({a:a.slice(),msg,lit:[...new Set(lit)],pay,tags:{...tags},motion,boards})
+  frames.push({a:a.slice(),msg,lit:[...new Set(lit)],pay,tags:{...tags},motion,boards,state:hVisualState(s)})
  }
  function score(label,mode=k%3,m=1,extra=0,tags={}){
   const r=mode===3?hWays(a):hScore(a,mode)

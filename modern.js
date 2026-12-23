@@ -204,15 +204,15 @@ async function modernRound(demo,buy=false){
    await splash('Hold & Win',demo||buy?'BONO':'BONO ACTIVADO')
    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){if(n)await manualSpin(n);
     const grid=f.vals.map(v=>v?5:-1)
-    if(n){mShow(grid,[],'',f.vals);await holdSpin(seq(15).filter(i=>!res.frames[n-1].vals[i]),res.frames[n-1].respins===1)}
+    const prior=n?res.frames[n-1].vals:[];if(n){mShow(grid,[],'',f.vals);await rwHoldAnimate(seq(15).filter(i=>!prior[i]),res.frames[n-1].respins===1,prior,f.vals,15,res.frames[n-1].respins)}
     mShow(grid,f.fresh,'',f.vals);legacyAccent(f.fresh);triesShow(f.respins)
-    const sum=f.vals.reduce((a,b)=>a+b,0)
+    const sum=f.vals.reduce((a,b)=>a+b,0);rwHoldSet(f.vals,15,f.respins,f.respins?'guardado':'cobrado',sum-rwHoldValue(prior));rwBonusMoment(f.fresh.length?'Monedas fijadas':'Sin monedas nuevas',f.fresh.length+' nuevas · '+f.respins+' intentos',0,f.fresh.length?'collect':'none')
     cue('choice',Math.min(11,f.fresh.length*2));if(f.fresh.length)sparks(10)
     announce('Respins '+f.respins+' · monedas '+f.vals.filter(Boolean).length+'/15 · suma '+(+sum.toFixed(2))+'×')
-    counter(running+sum);await T(f.fresh.length?820:560)
+    counter(running);await T(f.fresh.length?420:300)
    }
    await T(400);triesHide()
-   if(res.grand){await splash('¡GRAND!','TABLERO COMPLETO',Math.floor(500*unit))}
+   if(res.grand){rwHoldSet(res.frames.at(-1).vals,15,0,'cobrado',0,1,500);await splash('¡GRAND!','TABLERO COMPLETO',Math.floor(500*unit))}
    running+=res.feature
   }
  }
@@ -222,32 +222,36 @@ async function modernRound(demo,buy=false){
   if(res.frames.length){
    mShow(res.grid,seq(15).filter(i=>res.grid[i]===6));await T(620)
    await splash(res.spinsAwarded+' giros gratis','BAMBÚ ENCANTADO')
-   window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
-    announce('Giro gratis '+(n+1)+' · quedan '+f.left+' · multiplicador ×'+f.gm+(f.wilds?' (+'+f.wilds+')':'')+(f.retrig?' · ¡+5 giros!':''))
+   window.__spinTotal=res.spinsAwarded||res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);
+    rwBonusSet({},'Giro '+(n+1)+' · rodillos en movimiento');
     mShow(f.grid,[],'wave');cue('land',n%7);await T(820);if(f.wilds){legacyAccent(seq(15).filter(i=>f.grid[i]===5));await T(490)}
-    if(f.wins.length){await lines(f.wins,f.gm)}else await T(220)
+    rwBonusSet({'Multiplicador del giro':f.gm+'×','Giros restantes':String(f.left)},'Giro '+(n+1));announce('Giro gratis '+(n+1)+' · quedan '+f.left+' · multiplicador ×'+f.gm+(f.wilds?' (+'+f.wilds+')':'')+(f.retrig?' · ¡+5 giros!':''))
+    if(f.wins.length){await lines(f.wins,f.gm)}else await T(220);window.__spinTotal=n+1+f.left;spinHud(n+1,window.__spinTotal)
    }
   }
  }
  if(id===31){
   const play=async(r,label)=>{
+   const oldEnergy=Math.max(0,r.gm-(r.sub>0?r.bombSum:0));let visible=0;
+   const update=(grid,base)=>{if(label){visible=grid.grid.reduce((n,v,i)=>n+(v===8?grid.bv[i]:0),0);rwBonusSet({'Energía acumulada':oldEnergy+'×','Bombas visibles':visible+'×','Base del giro':money(Math.floor(base*unit))})}};
    if(label)announce(label.slice(0,-3))
-   if(!r.steps.length){mShow(r.final.grid,[],'rain',r.final.bv);await T(820);return}
-   mShow(r.first.grid,[],'rain',r.first.bv);cue('land',2);await T(760)
+   if(!r.steps.length){mShow(r.final.grid,[],'rain',r.final.bv);await T(820);update(r.final,0);if(label){rwBonusSet({'Multiplicador aplicado':'—'},'Sin combinación · bombas no cobradas');await T(800)}return}
+   mShow(r.first.grid,[],'rain',r.first.bv);cue('land',2);await T(760);update(r.first,0)
    let sub=0
    for(const [n,s] of r.steps.entries()){
     mShow(s.before.grid,[...new Set(s.wins.flatMap(x=>x.ids))],'',s.before.bv)
     announce(label+'Cascada '+(n+1)+' · +'+(+s.pay.toFixed(2))+'×')
-    cue('choice',n*2+2);sparks(8);sub+=s.pay;counter(running+sub);await T(720)
-    mShow(s.after.grid,[],'cascade',s.after.bv);cue('land',n+3);await T(520)
+    cue('choice',n*2+2);sparks(8);sub+=s.pay;update(s.before,sub);counter(running+sub);await T(720)
+    mShow(s.after.grid,[],'cascade',s.after.bv);cue('land',n+3);await T(520);update(s.after,sub)
    }
+   update(r.final,r.sub);
    if(r.bombSum){legacyAccent(seq(30).filter(i=>r.final.grid[i]===8));announce(label+'Bombas ×'+r.bombSum+(r.mult>r.bombSum?' · multiplicador total ×'+r.mult:''));sparks(20);cue('win');await T(760)}
-   running+=r.total;counter(running)
+   if(label)rwBonusSet({'Energía acumulada':r.gm+'×','Bombas visibles':'0×','Multiplicador aplicado':r.mult+'×','Base del giro':money(Math.floor(r.sub*unit))},'Giro liquidado · '+money(Math.floor(r.sub*unit))+' × '+r.mult+' = '+money(Math.floor(r.total*unit)));running+=r.total;counter(running)
   }
   await play(res.base,'')
   if(res.frames.length){
    await splash(res.spinsAwarded+' giros gratis','TORMENTA DE HIELO')
-   window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);await play(f,'Giro '+(n+1)+' · quedan '+f.left+' · ×'+Math.max(1,f.gm)+' · ')}
+   window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){await manualSpin(n+1);await play(f,'Giro '+(n+1)+' · ');window.__spinTotal=n+1+f.left;spinHud(n+1,window.__spinTotal)}
   }
  }
  if(res.feature>0){const nf=await rareAdj(res.feature);res.total+=nf-res.feature}

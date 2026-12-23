@@ -45,7 +45,7 @@ for(let k=0;k<20;k++){
    for(const f of frames){
     const n=f.boards?20*f.boards.length:f.a.length
     assert(f.lit.every(i=>i>=0&&i<n))
-    assert(Number.isFinite(f.pay)&&f.pay>=0)
+    assert(Number.isFinite(f.pay)&&f.pay>=0);assert(f.state&&f.state.t===s.t&&f.state.tokens!==s.tokens&&f.state.bank!==s.bank)
     if([16,17].includes(k)&&s.left)assert.equal(f.pay,0)
     money+=f.pay
    }
