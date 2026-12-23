@@ -141,21 +141,33 @@ function evaluateGrid(id,a){
 }
 /* Panel de seguimiento compartido por los bonos. No calcula premios; muestra
    los datos que entregan los motores. Se inserta en el flujo, no sobre el tablero. */
-let rwBonusMetrics={},rwBonusTitle='',rwBonusStep='',rwBonusRound=0,rwBonusEvent=null
+let rwBonusMetrics={},rwBonusTitle='',rwBonusStep='',rwBonusRound=0,rwBonusEvent=null,rwHoldState=null
+const rwHoldValue=(values)=>Object.values(values||{}).reduce((n,x)=>n+(Number.isFinite(x)&&x>0?x:0),0)
+function rwHoldSet(values,capacity,left,phase='guardado',delta=0,factor=1,extra=0){
+ if(typeof window!=='undefined'&&window.H||!rwBonusTitle)return;
+ rwHoldState={sum:rwHoldValue(values)*factor+extra,count:Object.values(values||{}).filter(x=>x>0).length,capacity,left,phase,delta:delta*factor};rwBonusRender();if(typeof document!=='undefined'&&typeof reelHosts==='function'&&![58,67].includes(g)){const cells=reelHosts().flatMap(reelCells);cells.forEach((cell,i)=>{const val=Number(values?.[i])||0;cell.classList.add('rwHoldCell');cell.classList.toggle('rwHeld',val>0);let label=cell.querySelector('.rwHoldCellMoney');if(val>0){if(!label){label=document.createElement('span');label.className='rwHoldCellMoney';cell.append(label)}label.textContent=money(Math.floor(val*factor*(unit||1)))}else label?.remove()})}
+}
+async function rwHoldAnimate(spin,last,previous,next,capacity,left,factor=1,extra=0){
+ const visible={...previous};rwHoldSet(visible,capacity,left,'girando',0,factor);
+ const before=rwHoldValue(previous);let lives=left;
+ await holdSpin(spin,last,{onLand:i=>{if(next[i]>0&&!visible[i]){visible[i]=next[i];lives=3;rwHoldSet(visible,capacity,lives,'nuevo depósito',rwHoldValue(visible)-before,factor)}}});
+ rwHoldSet(next,capacity,lives,'guardado',rwHoldValue(next)-before,factor,extra)
+}
 function rwBonusRender(){
  if(typeof document==='undefined'||typeof window!=='undefined'&&window.H)return
  const stage=$('stage');if(!stage||!$('matrix')||!rwBonusTitle)return
  let el=$('rwBonusHud')
  if(!el){
   el=document.createElement('section');el.id='rwBonusHud';el.setAttribute('aria-label','Seguimiento de bono')
-  el.innerHTML='<div class="rwBonusHdr"><b></b><span></span></div><div class="rwBonusStats"></div><div class="rwBonusMoment" hidden><i aria-hidden="true"></i><div><b></b><small></small></div><strong></strong></div>'
+  el.innerHTML='<div class="rwBonusHdr"><b></b><span></span></div><div class="rwHoldPanel" hidden><div class="rwHoldAmount"><small>Acumulado · por cobrar al cierre</small><strong></strong><span></span></div><div class="rwHoldDetails"><div><small>Intentos</small><b></b><div class="rwHoldPips"></div></div><div><small>Casillas fijadas</small><b></b><progress max="1" value="0"></progress></div></div></div><div class="rwBonusStats"></div><div class="rwBonusMoment" hidden><i aria-hidden="true"></i><div><b></b><small></small></div><strong></strong></div>'
   const anchor=$('paid')||$('feature');if(anchor)anchor.after(el);else stage.prepend(el)
   if(typeof fitBoard==='function')requestAnimationFrame(()=>{if($('rwBonusHud')===el&&$('matrix'))fitBoard()})
  }
  el.querySelector('.rwBonusHdr b').textContent=rwBonusTitle
  el.querySelector('.rwBonusHdr span').textContent=rwBonusStep||'Ronda en curso'
  const event=el.querySelector('.rwBonusMoment');if(rwBonusEvent){event.hidden=false;const {title,detail,amount,kind}=rwBonusEvent,key=JSON.stringify(rwBonusEvent);if(event.dataset.event!==key){event.dataset.event=key;event.dataset.kind=kind;event.querySelector('i').textContent=({choice:'?',spin:'↻',effect:'✦',pay:'+',collect:'↓',end:'✓',none:'–'})[kind]||'✦';event.querySelector('b').textContent=title;event.querySelector('small').textContent=detail;event.querySelector('strong').textContent=amount>0?'+'+money(Math.floor(amount*(unit||1))):'';event.classList.remove('rwMomentNew');void event.offsetWidth;event.classList.add('rwMomentNew')}}else event.hidden=true;
- const stats=el.querySelector('.rwBonusStats'),data={...rwBonusMetrics,'Premio de ronda':money(Math.floor(Math.max(0,rwBonusRound)*(unit||1)))}
+ const hold=el.querySelector('.rwHoldPanel');el.classList.toggle('rwHoldActive',!!rwHoldState);hold.hidden=!rwHoldState;if(rwHoldState){const h=rwHoldState,amount=hold.querySelector('.rwHoldAmount strong'),txt=money(Math.floor(h.sum*(unit||1)));if(amount.textContent!==txt){amount.textContent=txt;amount.classList.remove('rwHoldPulse');void amount.offsetWidth;amount.classList.add('rwHoldPulse')}hold.querySelector('.rwHoldAmount small').textContent=h.phase==='cobrado'?'Acumulación final':'Acumulado · por cobrar al cierre';hold.querySelector('.rwHoldAmount span').textContent=(+h.sum.toFixed(2))+'×'+(h.delta>0?' · +'+money(Math.floor(h.delta*(unit||1)))+' incorporados':'');const details=hold.querySelectorAll('.rwHoldDetails b');details[0].textContent=h.left+'/3';details[1].textContent=h.count+'/'+h.capacity;hold.querySelector('.rwHoldPips').innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<h.left?'on':'')+'"></i>').join('');const p=hold.querySelector('progress');p.max=Math.max(1,h.capacity);p.value=Math.min(h.count,h.capacity);hold.dataset.phase=h.phase}
+ const stats=el.querySelector('.rwBonusStats'),data={'Premio de ronda':money(Math.floor(Math.max(0,rwBonusRound)*(unit||1))),...rwBonusMetrics};if(rwHoldState)for(const k of ['Intentos','Intentos restantes','Monedas fijadas','Valor guardado','Lingotes','Carga guardada','Piezas fijadas','Reserva','Valor de huellas'])delete data[k]
  // Actualiza los campos sin reiniciar la animación si el valor no cambia.
  for(const child of [...stats.children])if(!Object.hasOwn(data,child.dataset.key))child.remove()
  for(const [key,value] of Object.entries(data)){
@@ -167,7 +179,7 @@ function rwBonusRender(){
 }
 function rwBonusBegin(title,metrics={},step=''){
  if(typeof window!=='undefined'&&window.H)return
- rwBonusEvent=null;rwBonusTitle=title;rwBonusMetrics={...metrics};rwBonusStep=step;rwBonusRound=typeof counterTarget==='number'?counterTarget/(unit||1):0;rwBonusRender()
+ rwHoldState=null;rwBonusEvent=null;rwBonusTitle=title;rwBonusMetrics={...metrics};rwBonusStep=step;rwBonusRound=typeof counterTarget==='number'?counterTarget/(unit||1):0;rwBonusRender()
 }
 function rwBonusSet(metrics={},step){
  if(typeof window!=='undefined'&&window.H)return
@@ -188,7 +200,7 @@ function rwBonusValue(value){
 }
 function rwBonusClear(){
  if(typeof window!=='undefined'&&window.H)return
- const el=typeof document!=='undefined'&&$('rwBonusHud');el?.remove();rwBonusMetrics={};rwBonusTitle='';rwBonusStep='';rwBonusRound=0;rwBonusEvent=null
+ const el=typeof document!=='undefined'&&$('rwBonusHud');el?.remove();rwBonusMetrics={};rwBonusTitle='';rwBonusStep='';rwBonusRound=0;rwBonusEvent=null;rwHoldState=null
 }
 /* Plan visual de una tirada: piénsalo como un guion de tableros.
    Las extracciones se hacen una sola vez y collapse recibe exactamente sus piezas.
@@ -336,17 +348,17 @@ async function runSlot(demo=false,buy=false){
  board=board.map(x=>x===5?5:-2)
  let turns=3,held=()=>seq(20).filter(i=>board[i]===5),hv=board.map(x=>x===5?wolfRoll():0)
  const hsum=()=>hv.reduce((a,b)=>a+b,0),hpaint=(f=[])=>wolfVals(hv,f)
- hpaint(held());await wait(500)
+ hpaint(held());rwHoldSet(hv,20,turns,'guardado');await wait(500)
  let turn=0;triesShow(turns);while(turns&&held().length<20){await manualSpin(++turn);
  displayBoard(board,held());hpaint();announce('Huellas '+held().length+'/20 · suma '+hsum()+'×');await wait(620)
- let empty=seq(20).filter(i=>board[i]!==5),freshIds=empty.filter(()=>rnd(26)===0);freshIds.forEach(i=>{board[i]=5;hv[i]=wolfRoll()})
- displayBoard(board,[]);hpaint();await holdSpin(empty,turns===1);turns=freshIds.length?3:turns-1;triesShow(turns)
+ const prior=hv.slice();let empty=seq(20).filter(i=>board[i]!==5),freshIds=empty.filter(()=>rnd(26)===0);freshIds.forEach(i=>{board[i]=5;hv[i]=wolfRoll()})
+ displayBoard(board,[]);hpaint();await rwHoldAnimate(empty,turns===1,prior,hv,20,turns);turns=freshIds.length?3:turns-1;triesShow(turns);rwHoldSet(hv,20,turns,'guardado',hsum()-rwHoldValue(prior))
  if(freshIds.length){displayBoard(board,freshIds);hpaint(freshIds);await show(freshIds,'¡Congelada! · '+freshIds.map(i=>'×'+hv[i]).join(' · '));hpaint(freshIds)}else{announce('Sin huellas nuevas · suma '+hsum()+'×');await wait(420)}
  }
  await wait(500);triesHide();displayBoard(board,held());hpaint();const full=held().length===20
  announce('Suma de huellas '+hsum()+'×');await wait(900)
  if(full){if(typeof splash==='function')await splash('¡MANADA COMPLETA!','PREMIO EXTRA',0);announce('Manada completa · +'+WOLF_FULL+'×');await wait(900)}
- total+=hsum()+(full?WOLF_FULL:0);detail+=' · '+held().length+' huellas · '+hsum()+'×'
+ rwHoldSet(hv,20,0,'cobrado',0,1,full?WOLF_FULL:0);total+=hsum()+(full?WOLF_FULL:0);detail+=' · '+held().length+' huellas · '+hsum()+'×'
  }break
  case 8:if(bonus){
  displayBoard(board,[]);{const cs=$('matrix').querySelectorAll('.cell');cs.forEach(c=>{c.classList.add('veiled');c.innerHTML='<span class=vq>7</span>'})}

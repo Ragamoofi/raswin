@@ -204,15 +204,15 @@ async function modernRound(demo,buy=false){
    await splash('Hold & Win',demo||buy?'BONO':'BONO ACTIVADO')
    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){if(n)await manualSpin(n);
     const grid=f.vals.map(v=>v?5:-1)
-    if(n){mShow(grid,[],'',f.vals);await holdSpin(seq(15).filter(i=>!res.frames[n-1].vals[i]),res.frames[n-1].respins===1)}
+    const prior=n?res.frames[n-1].vals:[];if(n){mShow(grid,[],'',f.vals);await rwHoldAnimate(seq(15).filter(i=>!prior[i]),res.frames[n-1].respins===1,prior,f.vals,15,res.frames[n-1].respins)}
     mShow(grid,f.fresh,'',f.vals);legacyAccent(f.fresh);triesShow(f.respins)
-    const sum=f.vals.reduce((a,b)=>a+b,0);rwBonusSet({'Monedas fijadas':f.vals.filter(Boolean).length+'/15','Valor guardado':money(Math.floor(sum*unit))})
+    const sum=f.vals.reduce((a,b)=>a+b,0);rwHoldSet(f.vals,15,f.respins,f.respins?'guardado':'cobrado',sum-rwHoldValue(prior));rwBonusMoment(f.fresh.length?'Monedas fijadas':'Sin monedas nuevas',f.fresh.length+' nuevas · '+f.respins+' intentos',0,f.fresh.length?'collect':'none')
     cue('choice',Math.min(11,f.fresh.length*2));if(f.fresh.length)sparks(10)
     announce('Respins '+f.respins+' · monedas '+f.vals.filter(Boolean).length+'/15 · suma '+(+sum.toFixed(2))+'×')
-    counter(running+sum);await T(f.fresh.length?820:560)
+    counter(running);await T(f.fresh.length?420:300)
    }
    await T(400);triesHide()
-   if(res.grand){await splash('¡GRAND!','TABLERO COMPLETO',Math.floor(500*unit))}
+   if(res.grand){rwHoldSet(res.frames.at(-1).vals,15,0,'cobrado',0,1,500);await splash('¡GRAND!','TABLERO COMPLETO',Math.floor(500*unit))}
    running+=res.feature
   }
  }

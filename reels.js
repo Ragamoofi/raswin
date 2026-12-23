@@ -139,29 +139,29 @@ manualSpin=function(index){reelNew=true;
 // Hold & Win (Gata Faraona, Michi Grafiti, Engranajes): las fichas ganadas quedan fijas y cada casilla vacía es
 // su propio rodillo que gira y se detiene una por una (columna por columna). En la última vida, las dos últimas
 // casillas se encienden en fuego y tardan más, para que se vea si entra o no la ficha que te salva.
-function holdSpin(spin,lastLife){
+function stripPreview(html){const tmp=document.createElement('template');tmp.innerHTML=html;tmp.content.querySelectorAll('.hValue,.mVal,.wolfVal,.wValue,.rwHoldCellMoney,b,strong,em').forEach(x=>x.remove());return tmp.innerHTML}
+function holdSpin(spin,lastLife,options={}){
  if(reelReduced())return Promise.resolve()
- const host=reelHosts()[0];if(!host||!spin.length)return Promise.resolve()
- const cells=reelCells(host),R=c=>c.getBoundingClientRect()
- if(getComputedStyle(host).position==='static')host.style.position='relative'
- const hr=host.getBoundingClientRect()
+ const hosts=reelHosts();if(!hosts.length||!spin.length)return Promise.resolve()
+ const cells=hosts.flatMap(reelCells),R=c=>c.getBoundingClientRect()
+ for(const host of hosts)if(getComputedStyle(host).position==='static')host.style.position='relative'
  const fill=cells.filter((c,i)=>!spin.includes(i)&&!c.classList.contains('hEmpty')&&c.innerHTML.trim()).map(c=>c.innerHTML)
  spin.forEach(i=>{const c=cells[i];if(c&&!c.classList.contains('hEmpty')&&c.innerHTML.trim())fill.push(c.innerHTML)})
  const order=spin.filter(i=>cells[i]).sort((a,b)=>{const A=R(cells[a]),B=R(cells[b]);return Math.round(A.left-B.left)||A.top-B.top})
  const fast=typeof turbo!=='undefined'&&turbo,t=fast?.5:1,n=order.length
- const base=650*t,step=Math.max(70,Math.min(150,2200/Math.max(1,n)))*t,teaseAdd=fast?500:1100
+ const base=520*t,step=Math.max(15,Math.min(95,1150/Math.max(1,n)))*t,teaseAdd=fast?180:340
  const blank=order.map(i=>cells[i]).find(c=>c.classList.contains('hEmpty')||!c.innerHTML.trim())||cells.find(c=>c.classList.contains('hEmpty'))
  const blankCls=(blank?blank.className:'cell hEmpty').replace(/\b(lit|roll|pop|flip|rain|wave|orbit|spin|scHit)\b/g,'')
  let end=0
  order.forEach((i,o)=>{
-  const c=cells[i],r=R(c),tz=lastLife&&o>=n-2?o-(n-3):0
+  const c=cells[i],host=c.parentElement,hr=host.getBoundingClientRect(),r=R(c),tz=lastLife&&o>=n-2?o-(n-3):0
   const D=base+o*step+(lastLife?Math.max(0,o-(n-3))*teaseAdd:0)
   end=Math.max(end,D)
   const box=document.createElement('div');box.className='reelBox'
   box.style.cssText='left:'+(r.left-hr.left-host.clientLeft)+'px;top:'+(r.top-hr.top-host.clientTop)+'px;width:'+r.width+'px;height:'+r.height+'px'
   const P=6,item=(cls,h)=>'<div class="'+cls+'" style="width:'+r.width+'px;height:'+r.height+'px">'+h+'</div>'
-  const rand=()=>fill.length&&Math.random()<.3?item(c.className.replace(/\b(hEmpty|lit|roll|pop|flip|rain|wave|orbit|spin|scHit)\b/g,''),fill[Math.floor(Math.random()*fill.length)]):item(blankCls,'')
-  const B=Array.from({length:P},rand)
+  const rand=j=>fill.length&&(i+j)%4===0?item('cell rwReelPreview',stripPreview(fill[(i+j)%fill.length])):item(blankCls,'')
+  const B=Array.from({length:P},(_,j)=>rand(j))
   const strip=document.createElement('div');strip.className='reelStrip'
   strip.innerHTML=item(c.className.replace(/\b(lit|roll|pop|flip|rain|wave|orbit|spin|scHit)\b/g,''),c.innerHTML)+B[0]+B[1]+B.join('')
   box.append(strip);host.append(box);c.style.visibility='hidden'
@@ -170,7 +170,7 @@ function holdSpin(spin,lastLife){
   strip.style.transform='translateY('+(-A-Lp)+'px)'
   reelAnimate(strip,A,Lp,r.height,D,LAND,per)
   if(tz>0){const from=o?base+(o-1)*step+Math.max(0,o-1-(n-3))*teaseAdd:0;setTimeout(()=>{box.classList.add('tease');reelTeaseSound(D-from)},from)}
-  setTimeout(()=>{c.style.visibility='';box.remove()
+  setTimeout(()=>{c.style.visibility='';box.remove();options.onLand?.(i)
    const hit=!c.classList.contains('hEmpty')&&c.innerHTML.trim()
    if(hit){c.classList.add('scHit');reelScatterSound(2,false)}else{reelOwn=true;try{cue('land',o%8)}finally{reelOwn=false}}
   },D)

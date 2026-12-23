@@ -44,7 +44,7 @@ async function horizonRun(demo,buy){
  cue('spin');hPaint(k,{a:base,lit:[],tags:{},motion:['rain','wave','flip','orbit','pop'][k%5]});await wait(850);await highlight(baseResult)
  if(ids.length>=3){
   hPaint(k,{a:base,lit:ids,tags:{},motion:'score'});await splash(horizons[k][1],practice?'PRÁCTICA':'BONO')
-  const s=hStart(k);rwBonusReplace(hBonusMetrics(k,s),'Bono preparado');rwBonusMoment('Cómo funciona',INFO[g]?.bonus||horizons[k][1],0,'effect')
+  const s=hStart(k);if(k===16||k===17)rwHoldSet({},k===16?20:10,s.left);rwBonusReplace(hBonusMetrics(k,s),'Bono preparado');rwBonusMoment('Cómo funciona',INFO[g]?.bonus||horizons[k][1],0,'effect')
   if(k!==16&&k!==17){const ex=Math.max(0,ids.length-3)*SC_EXTRA;if(ex){s.left+=ex;announce('¡'+ids.length+' SCATTER! +'+ex+' giros gratis');await splash('+'+ex+' giros','SCATTER EXTRA')}}
   announce(horizons[k][1]+' · '+hRemain(k,s))
   if(k===16||k===17)triesShow(s.left)
@@ -53,7 +53,7 @@ async function horizonRun(demo,buy){
    const before=total,a=hInput(k,s)
    const tags=k===10?s.beats:k===16||k===17?s.tokens:k===18?s.worlds[0]:{}
    const paths=k===4||k===19?[...hPaths[4],...hPaths[5]]:k===14?[0,6,12,18,15,11,7,3]:[]
-   const hold=k===16||k===17,last=s.left===1,spin=hold?hList(k===16?20:Math.min(20,10+5*Math.floor(Object.keys(s.tokens).length/4))).filter(i=>!s.tokens[i]):[]
+   const hold=k===16||k===17,last=s.left===1,priorTokens=hold?{...s.tokens}:{},priorLife=s.left,capacity=k===16?20:Math.min(20,10+5*Math.floor(Object.keys(s.tokens).length/4)),spin=hold?hList(k===16?20:Math.min(20,10+5*Math.floor(Object.keys(s.tokens).length/4))).filter(i=>!s.tokens[i]):[]
    // Elecciones a ciegas: el jugador elige ANTES de ver el tablero del giro, así la decisión es de verdad (suerte, no habilidad)
    const blind=[1,3,4,6,13,14,19].includes(k)&&hPlayChoice(k,s.t)
    let pick0=0;if(blind){announce('Elige antes de ver el giro · '+hAsk[k]);pick0=await choose(hAsk[k],hPick[k])}
@@ -62,9 +62,9 @@ async function horizonRun(demo,buy){
    const pick=blind?pick0:hPlayChoice(k,s.t)?await choose(hAsk[k],hPick[k]):0
    const scenes=hStep(k,a,s,pick)
    for(const [fi,f] of scenes.entries()){
-    if(hold&&fi===0){hPaint(k,{...f,lit:[],motion:''});await holdSpin(spin,last);if(f.lit.length)hPaint(k,{...f,motion:''})}
+    if(hold&&fi===0){hPaint(k,{...f,lit:[],motion:''});await rwHoldAnimate(spin,last,priorTokens,f.state.tokens,capacity,priorLife,SC_FACTOR[g]||1);if(f.lit.length)hPaint(k,{...f,motion:''})}
     else hPaint(k,f)
-    announce(f.msg+(f.pay?' · +'+f.pay+'×':''));rwBonusReplace(hBonusMetrics(k,f.state||s,f),'Giro '+s.t+' · etapa '+(fi+1));rwBonusMoment(f.msg,f.lit.length?f.lit.length+' casillas implicadas':'',0,/sin |retirada/i.test(f.msg)?'none':f.motion==='rain'?'spin':'effect')
+    if(hold)rwHoldSet(f.state.tokens,capacity,f.state.left,f.state.left?'guardado':'cobrado',rwHoldValue(f.state.tokens)-rwHoldValue(priorTokens),SC_FACTOR[g]||1);announce(f.msg+(f.pay?' · +'+f.pay+'×':''));rwBonusReplace(hBonusMetrics(k,f.state||s,f),'Giro '+s.t+' · etapa '+(fi+1));rwBonusMoment(f.msg,f.lit.length?f.lit.length+' casillas implicadas':'',0,/sin |retirada/i.test(f.msg)?'none':f.motion==='rain'?'spin':'effect')
     if(f.pay){
      f.pay*=SC_FACTOR[g]||1;total+=f.pay;counter(total);rwBonusMoment(f.msg,'Premio de esta etapa',f.pay,'pay');rwBonusStamp(f.msg,f.pay,'pay')
      if(typeof document!=='undefined'){
@@ -77,7 +77,7 @@ async function horizonRun(demo,buy){
    }
    const gain=total-before
    if(k===16||k===17)triesShow(s.left)
-   rwBonusReplace({...hBonusMetrics(k,s,scenes.at(-1)),'Último giro':money(Math.floor(gain*unit))},'Giro '+s.t+' · '+hRemain(k,s));rwBonusMoment(gain?'Giro liquidado':'Giro sin premio',scenes.at(-1).msg,gain,gain?'pay':'none');await wait(600);
+   if(hold){const delta=rwHoldValue(s.tokens)-rwHoldValue(priorTokens);rwHoldSet(s.tokens,capacity,s.left,s.left?'guardado':'cobrado',delta,SC_FACTOR[g]||1);rwBonusReplace(hBonusMetrics(k,s,scenes.at(-1)),'Intento '+s.t);rwBonusMoment(s.left?(delta>0?'Depósito guardado':'Sin nuevo depósito'):'Cierre del bono',scenes.at(-1).msg,s.left?0:gain,s.left?(delta>0?'collect':'none'):'end')}else{rwBonusReplace({...hBonusMetrics(k,s,scenes.at(-1)),'Último giro':money(Math.floor(gain*unit))},'Giro '+s.t+' · '+hRemain(k,s));rwBonusMoment(gain?'Giro liquidado':'Giro sin premio',scenes.at(-1).msg,gain,gain?'pay':'none')}await wait(hold?300:600);
    announce(([16,17].includes(k)&&s.left?scenes.at(-1).msg:(gain?'+'+gain+'×':'Sin premio')+' · '+hRemain(k,s)))
    if(!s.left){rwBonusMoment('Bono terminado','Premio total de la ronda',total,'end');await wait(1050)}
   }

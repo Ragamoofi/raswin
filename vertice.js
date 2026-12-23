@@ -67,7 +67,7 @@ function vPaint(f,spin=false){
  const previous=$('stage').classList.contains('vActive')&&!spin&&!calm()
   ?Array.from(mx.querySelectorAll('.cell')):[]
  const locked=i=>g===67&&i%20===19&&i===f.boards.length*20-1&&i<79&&f.boards.at(-1)[19]<0
- const card=(v,i)=>'<div class="cell '+(v<0?'hEmpty ':'')+(f.hot.includes(i)?'lit vHit':'')+'">'+(locked(i)?'<i class="vLock" title="Cerradura">'+vIcon(g,0)+'</i>':vIcon(g,v))+(f.tags[i]?'<strong class="hValue">'+f.tags[i]+'</strong>':'')+'</div>'
+ const hold=[58,67].includes(g)&&$('stage').classList.contains('vActive'),card=(v,i)=>{const tag=f.tags[i],value=hold&&tag?Number(tag.slice(1)):0;return '<div class="cell '+(v<0?'hEmpty ':'')+(hold?'rwHoldCell ':'')+(hold&&value?'rwHeld ':'')+(f.hot.includes(i)?'lit vHit':'')+'">'+(locked(i)?'<i class="vLock" title="Cerradura">'+vIcon(g,0)+'</i>':vIcon(g,v))+(tag?'<strong class="hValue">'+tag+'</strong>':'')+(value>0?'<span class="rwHoldCellMoney">'+money(Math.floor(value*unit))+'</span>':'')+'</div>'}
  mx.innerHTML=many?'<div class="hFleet vFleet">'+f.boards.map((b,j)=>'<section>'+b.map((v,i)=>card(v,i+20*j)).join('')+'</section>').join('')+'</div>':'<div class="hDeck" style="--cols:5">'+f.boards[0].map(card).join('')+'</div>'
  if(previous.length){
   const cells=mx.querySelectorAll('.cell')
@@ -113,7 +113,7 @@ function vPaint(f,spin=false){
  }
  if(many){
   const strip=document.createElement('div');strip.className='vWorlds'
-  strip.innerHTML=f.boards.map((b,j)=>'<span>'+(g===65?['Mundo violeta','Mundo azul'][j]:'Bóveda '+(j+1)+' · '+vSum(b.map((_,i)=>parseInt((f.tags[20*j+i]||'×0').slice(1))))+'×')+'</span>').join('')
+  strip.innerHTML=f.boards.map((b,j)=>'<span>'+(g===65?['Mundo violeta','Mundo azul'][j]:'Bóveda '+(j+1)+' · '+vSum(b.map((_,i)=>parseInt(((f.displayTags||f.tags)[20*j+i]||'×0').slice(1))))+'×')+'</span>').join('')
   mx.append(strip)
   if(f.boards.length===2){
    const hint=document.createElement('div');hint.className='vHint'
@@ -122,7 +122,7 @@ function vPaint(f,spin=false){
   }
  }
  if(spin&&[58,67].includes(g)&&$('stage').classList.contains('vActive')){
-  mx.querySelectorAll('.hEmpty').forEach((e,j)=>e.animate([{background:'var(--glow)'},{background:'transparent'}],{duration:400,delay:450*(j/(20*f.boards.length))}))
+  // El rodillo por casilla se ejecuta de forma coordinada en vRun.
  }else if(spin){reelNew=true;reelAfterPaint('roll',many?null:f.boards[0])}
 }
 function vDrama(k,s,f){
@@ -194,7 +194,7 @@ async function vRun(demo,buy){
   vRight(s);rwBonusMoment('Cómo funciona',vGoals[k],0,'effect')
   await vBegin(s,hits)
   while(s.left){
-   const remain=s.left+(hold?' intentos':' giros');vRight(s);rwBonusMoment(s.t?'Siguiente giro':'Bono preparado',vGoals[k],0,'spin')
+   const remain=s.left+(hold?' intentos':' giros');vRight(s);if(hold)rwHoldSet(s.t?s.fixed:{0:2,6:1,12:3},s.worlds*20,s.left,'guardado');rwBonusMoment(s.t?'Siguiente giro':'Bono preparado',vGoals[k],0,'spin')
    announce(s.t?title+' · '+remain:vGoals[k])
    let opt=k===6?null:vChoices[k]
    if(k===19&&(!s.t||s.t%2))opt=null
@@ -223,6 +223,7 @@ async function vRun(demo,buy){
    const frames=vStep(s,pick,rnd,opening)
    for(const [i,f] of frames.entries()){
     if(!i&&opening)continue
+    if(hold&&i===0){const next=frames[1]||f,prior=f.state.fixed,cap=f.boards.length*20,landed={...next,boards:next.boards.slice(0,f.boards.length),tags:Object.fromEntries(Object.entries(next.tags).filter(([n])=>+n<cap)),displayTags:f.tags,hot:[]};const values=Object.fromEntries(Object.entries(next.state.fixed).filter(([n])=>+n<cap));vPresent(s,f,null,0,false);vPaint(landed,true);rwBonusMoment('Rodillos libres','Las fichas guardadas no se mueven',0,'spin');await rwHoldAnimate(vRange(cap).filter(n=>!prior[n]),f.state.left===0,prior,values,cap,f.state.left+1);vPaint({...landed,displayTags:null},false);continue}
     vPaint(f,i===0);announce((f.route?'Bola '+f.level+' en juego':f.title)+' · '+(f.state?.left??s.left)+(hold?' intentos':' giros'));vPresent(s,f,frames[i-1],i,i===frames.length-1)
     if(i===0){await wait(940);continue}
     if(i===frames.length-1)s.lastFactor=f.factor
@@ -239,7 +240,7 @@ async function vRun(demo,buy){
      await highlight({pay:linePay,groups:f.wins,lit:f.hot},1,total+f.pay-linePay)
     }
     await Promise.all([...vMoving])
-    rwBonusReplace(vBonusMetrics(f.state||s,f),'Giro '+s.t+' · etapa resuelta');counter(total+f.pay)
+    rwBonusReplace(vBonusMetrics(f.state||s,f),'Giro '+s.t+' · etapa resuelta');if(hold)rwHoldSet(f.state.fixed,f.state.worlds*20,f.state.left,f.state.left?'guardado':'cobrado',rwHoldValue(f.state.fixed)-rwHoldValue(frames[i-1]?.state.fixed));counter(total+f.pay)
     const gain=f.pay-(frames[i-1]?.pay||0);if(gain>0){rwBonusMoment(f.title,'Premio de esta etapa',gain,'pay');rwBonusStamp(f.title,gain,'pay');await wait(700)}else if(i>0&&f.hot.length&&!f.wins?.length){rwBonusStamp(f.title,0,'effect');await wait(450)}
     if(i===frames.length-1){
      vRight(s,f)
@@ -249,7 +250,7 @@ async function vRun(demo,buy){
    }
    const outcome=frames.at(-1)
    total+=outcome.pay
-   rwBonusSet({'Último giro':money(Math.floor(outcome.pay*unit))},outcome.title);rwBonusMoment(outcome.pay?'Giro liquidado':'Giro sin premio',outcome.title,outcome.pay,outcome.pay?'pay':'none');await wait(600)
+   if(hold){const delta=rwHoldValue(s.fixed)-rwHoldValue(frames[0].state.fixed);rwHoldSet(s.fixed,s.worlds*20,s.left,s.left?'guardado':'cobrado',delta);rwBonusMoment(s.left?(delta>0?'Depósito guardado':'Sin nuevo depósito'):'Cierre del bono',outcome.title,s.left?0:outcome.pay,s.left?(delta>0?'collect':'none'):'end')}else{rwBonusSet({'Último giro':money(Math.floor(outcome.pay*unit))},outcome.title);rwBonusMoment(outcome.pay?'Giro liquidado':'Giro sin premio',outcome.title,outcome.pay,outcome.pay?'pay':'none')}await wait(hold?300:600)
    s.last=outcome.title+' · '+(outcome.pay?'+'+money(Math.floor(outcome.pay*unit)):'Sin premio')
    s.summary=hold?(s.left?'Guardado '+money(vSum(Object.values(s.fixed))*unit)+' · '+s.left+' intentos':'Cobras '+money(outcome.pay*unit)):outcome.title+(outcome.pay?' · +'+money(Math.floor(outcome.pay*unit)):'')
    if(s.left)$('msg').textContent=s.summary
@@ -461,7 +462,7 @@ async function vBegin(s,hits){
  vBar(s)
  const k=s.k
  if(k===1||k===10){
-  rwBonusReplace(vBonusMetrics({...vVisualState(s),fixed:{0:2,6:1,12:3}}),'Depósitos iniciales');rwBonusMoment('Tres depósitos iniciales','2× + 1× + 3× = 6× guardados',0,'collect');
+  rwBonusReplace(vBonusMetrics({...vVisualState(s),fixed:{0:2,6:1,12:3}}),'Depósitos iniciales');rwHoldSet({0:2,6:1,12:3},20,3,'guardado');rwBonusMoment('Tres depósitos iniciales','2× + 1× + 3× = 6× guardados',0,'collect');
   const cells=$('matrix').querySelectorAll('.cell'),ids=[0,6,12]
   announce('Los tres símbolos se convierten en premios')
   hits.forEach((h,j)=>vTravel(cells[h],cells[ids[j]],vIcon(g,k===1?4:2),540,j*115))
@@ -493,7 +494,7 @@ async function vResolve(s,f,prev,end){
   node.animate([{filter:'brightness(1)'},{filter:'brightness(1.9)',boxShadow:'inset 0 0 24px var(--vTint)'},{filter:'brightness(1)'}],{duration:ms,delay})
  }
  const fly=(i,dest,v,delay=0)=>vTravel(cells[i],dest,vIcon(g,v),510,delay)
- const home=()=>document.querySelector('#rwBonusHud [data-key="Carga guardada"] strong')||bar
+ const home=()=>document.querySelector('#rwBonusHud .rwHoldAmount strong')||bar
  if(k===1||k===10){
   const src=f.hot[0],origin=cells[src]
   if(!end&&k===10){
@@ -532,14 +533,14 @@ async function vResolve(s,f,prev,end){
   if(origin){
    await wait(460)
    for(const [j,i] of (added.length?added:[src]).entries())fly(i,home(),k===1?4:2,Math.min(300,j*52))
-   await wait(640);light(home())
+   await wait(420);light(home())
    announce('Nuevo depósito · recuperas los tres intentos')
   }else announce(s.left?'Sin depósito · queda'+(s.left===1?' un intento':'n '+s.left+' intentos'):'Fin de los intentos')
   if(!s.left){
    const all=Array.from(cells).map((_,i)=>i).filter(i=>value(f,i))
    announce('Cobras todos los '+(k===1?'lingotes':'depósitos'))
    all.forEach((i,j)=>{const t=j*1000/all.length;light(cells[i],430,t);fly(i,document.querySelector('#rwBonusHud [data-key="Premio de ronda"] strong')||$('paid')||home(),k===1?4:2,t)})
-   await wait(1550)
+   await wait(1000)
   }
   vBar(s,f);return
  }
