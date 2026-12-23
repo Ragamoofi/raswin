@@ -163,3 +163,52 @@ dialog.wide:has(#hud) #stage #matrix{width:var(--side)}
 #stage .rwHoldCell.rwHeld :is(.mv,.wVal){top:2%;bottom:auto;margin:0 4%;max-height:34%;z-index:5}#stage .rwHoldCell.rwHeld .wVal img{max-height:100%;max-width:100%;object-fit:contain}
 
 .rwHoldAmount span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.15em}.rwHoldDetails small{white-space:nowrap}
+
+
+/* Vida 2.9 — reel-first HUD. No stacked dashboard over the playfield. */
+#stage #rwBonusHud{box-sizing:border-box;width:min(96%,760px);margin:0 auto;padding:4px 7px;display:flex;flex-direction:column;gap:3px;border-radius:9px;border:1px solid color-mix(in srgb,var(--bonusAccent) 42%,#353d50);background:linear-gradient(165deg,#121827f5,#080c16f5);box-shadow:0 2px 8px #0006}
+#stage #rwBonusHud .rwBonusHdr{margin:0;padding:0 2px;min-height:0;gap:6px;border:0;line-height:1.05}
+#stage #rwBonusHud .rwBonusHdr b{font-size:12px;font-weight:750;text-shadow:none;white-space:normal}
+#stage #rwBonusHud .rwBonusHdr span{font-size:10px;border:0;background:none;padding:0;color:#bdc8da;line-height:1.1}
+#stage #rwBonusHud .rwBonusStats{display:flex;flex-wrap:wrap;gap:4px;align-items:stretch}
+#stage #rwBonusHud .rwBonusStats>div{flex:1 1 90px;display:flex;flex-direction:column;justify-content:center;gap:1px;padding:2px 5px;background:#ffffff08;border:0;border-left:2px solid #ffffff23;border-radius:3px;min-width:0}
+#stage #rwBonusHud .rwBonusStats small{font-size:9px;line-height:1.05;color:#c5d0e0;font-weight:600}
+#stage #rwBonusHud .rwBonusStats strong{font-size:15px;line-height:1.07;text-shadow:none;white-space:normal}
+#stage #rwBonusHud .rwBonusStats>div[data-key="Premio de ronda"]{border-left-color:var(--bonusAccent)}
+#stage #rwBonusHud .rwBonusMoment:not([hidden]){margin:0;padding:1px 3px;gap:5px;min-height:0;border:0;border-top:1px solid #ffffff18;border-radius:0;background:none}
+#stage #rwBonusHud .rwBonusMoment i{width:15px;height:15px;font-size:11px;border-radius:3px;box-shadow:none;flex:none}
+#stage #rwBonusHud .rwBonusMoment div{display:flex;flex-direction:row;align-items:baseline;gap:5px;min-width:0}
+#stage #rwBonusHud .rwBonusMoment b{font-size:11px;line-height:1.1;flex:none;max-width:100%;white-space:normal}
+#stage #rwBonusHud .rwBonusMoment small{font-size:10px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage #rwBonusHud .rwBonusMoment strong{font-size:12px;line-height:1.1}
+#stage #rwBonusHud.rwHoldActive{display:grid;grid-template-columns:minmax(0,3fr) minmax(90px,1fr);gap:2px 7px;align-items:center}
+#stage #rwBonusHud.rwHoldActive .rwBonusHdr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;padding:0;margin:0}
+#stage #rwBonusHud.rwHoldActive .rwHoldPanel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:9px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#stage #rwBonusHud.rwHoldActive .rwHoldAmount{display:grid;grid-template-columns:1fr auto;gap:1px 4px;align-items:baseline}
+#stage #rwBonusHud.rwHoldActive .rwHoldAmount small{grid-column:1/-1;font-size:9px;line-height:1;text-transform:none;letter-spacing:0}
+#stage #rwBonusHud.rwHoldActive .rwHoldAmount strong{grid-column:1/-1;font-size:clamp(15px,1.9vw,24px);line-height:1.05;overflow-wrap:normal;white-space:nowrap;text-shadow:none}
+#stage #rwBonusHud.rwHoldActive .rwHoldAmount span{grid-column:1/-1;font-size:9px;line-height:1;min-height:0}
+#stage #rwBonusHud.rwHoldActive .rwHoldDetails{gap:8px}
+#stage #rwBonusHud.rwHoldActive .rwHoldDetails>div{gap:2px;border-left:1px solid #ffffff21;padding-left:7px}
+#stage #rwBonusHud.rwHoldActive .rwHoldDetails small{font-size:9px;line-height:1;text-transform:none;letter-spacing:0}
+#stage #rwBonusHud.rwHoldActive .rwHoldDetails b{font-size:17px;line-height:1.05}
+#stage #rwBonusHud.rwHoldActive :is(.rwHoldPips i,progress){height:3px;box-shadow:none}
+#stage #rwBonusHud.rwHoldActive .rwBonusStats>div{flex-basis:64px}
+#stage #rwBonusHud.rwHoldActive .rwBonusMoment{grid-column:1/-1}
+#hudMain #stage.inBonus #event:not(:has(button)){padding:3px 8px;margin:0;line-height:1.15;letter-spacing:0;font-size:12px;min-height:24px}
+@media(max-width:600px){
+ #stage #rwBonusHud{width:98%;padding:3px 4px;gap:2px}
+ #stage #rwBonusHud .rwBonusStats{gap:3px}
+ #stage #rwBonusHud .rwBonusStats>div{flex-basis:70px;padding:2px 3px}
+ #stage #rwBonusHud .rwBonusStats strong{font-size:12px}
+ #stage #rwBonusHud .rwBonusStats small{font-size:9px}
+ #stage #rwBonusHud.rwHoldActive{grid-template-columns:minmax(0,3fr) minmax(62px,1fr);gap:2px 4px}
+ #stage #rwBonusHud.rwHoldActive .rwHoldPanel{gap:4px;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr)}
+ #stage #rwBonusHud.rwHoldActive .rwHoldAmount strong{font-size:clamp(12px,3.8vw,17px)}
+ #stage #rwBonusHud.rwHoldActive .rwHoldDetails{gap:3px}
+ #stage #rwBonusHud.rwHoldActive .rwHoldDetails>div{padding-left:3px}
+ #stage #rwBonusHud.rwHoldActive .rwHoldDetails b{font-size:14px}
+ #stage #rwBonusHud.rwHoldActive .rwHoldAmount small,#stage #rwBonusHud.rwHoldActive .rwHoldDetails small{font-size:8px;white-space:normal}
+ #stage #rwBonusHud .rwBonusMoment b{font-size:10px;flex:0 1 auto}
+ #stage #rwBonusHud .rwBonusMoment small{font-size:9px}
+}
