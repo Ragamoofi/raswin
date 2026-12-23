@@ -1,4 +1,4 @@
-<!doctype html><html lang=es data-rw-preview=1><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Vida 2.7 beta</title>
+<!doctype html><html lang=es data-rw-preview=1><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>RasWin · Vida 2.8 beta</title>
 <style>
 *{box-sizing:border-box}body{background:#0c0e16;color:white;font:15px Arial,sans-serif;margin:0}header{background:#131620;border-bottom:1px solid #232735}main,.bar{width:min(1200px,92%);margin:auto}.bar,.row,nav,.controls{display:flex;align-items:center;gap:10px}.bar{height:76px}b.logo{font:italic 1000 30px Arial;letter-spacing:-2px;margin-right:auto}.logo i{display:inline-block;background:#bcff38;width:25px;height:30px;clip-path:polygon(45% 0,100% 0,60% 40%,95% 40%,12% 100%,36% 55%,0 55%);vertical-align:middle}
 button,input,select{font:inherit;color:white;background:#212533;border:0;border-radius:11px;padding:12px 16px;font-weight:bold;cursor:pointer}button:hover{filter:brightness(1.22)}button:active{transform:scale(.97)}button:disabled{opacity:.6;cursor:default}.lime,.active{background:#bbfb42;color:#121806}small,p,footer{color:#adb3c7}#wallet{color:#c3ff56}#wallet:before{content:'◉ ';color:#ffd64d}svg{width:20px;height:20px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
@@ -389,6 +389,24 @@ dialog.wide:has(#hud) #stage #matrix{width:var(--side)}
 .bonusIntro .tap{display:block;opacity:1;animation:none;padding:9px 20px;border-radius:20px;background:var(--tier);color:#17202b;text-shadow:none;font-weight:800;font-style:normal}.bonusIntro em{max-width:91%;line-height:1.32;font-size:clamp(12px,1.25vw,17px);text-wrap:balance}
 @media(max-width:540px){#rwBonusHud{padding:5px 6px}.rwBonusMoment{gap:5px;min-height:23px;padding:3px 4px}.rwBonusMoment i{width:22px;height:22px;font-size:15px}.rwBonusMoment b{font-size:11px}.rwBonusMoment small{font-size:9px}.rwBonusStats strong{font-size:12px}.rwBonusHdr span{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.rwMomentNew i,.rwMomentNew strong,.rwIntroSymbols .cell{animation:none}.rwSceneStamp{display:none}}
+
+/* RASWIN · bonus console: theme accent, clear cash vs. held values */
+#rwBonusHud{--bonusAccent:var(--accent,#bbf773);isolation:isolate;padding:9px 11px;border-radius:14px;background:radial-gradient(ellipse at 8% 0%,color-mix(in srgb,var(--bonusAccent) 16%,transparent),transparent 65%),linear-gradient(165deg,#171c2d,#0c111d 70%);border:1px solid color-mix(in srgb,var(--bonusAccent) 58%,#384255);box-shadow:0 5px 20px #0008,inset 0 1px 0 #ffffff19}
+.rwBonusHdr{display:flex;align-items:center;gap:10px;padding-bottom:5px;margin-bottom:6px;border-bottom:1px solid #ffffff15}.rwBonusHdr b{font-size:clamp(14px,1.55vw,21px);font-weight:900;color:#fff;letter-spacing:.015em;text-shadow:0 0 15px color-mix(in srgb,var(--bonusAccent) 35%,transparent)}.rwBonusHdr span{background:#080d17;border:1px solid #ffffff15;border-radius:7px;padding:4px 7px;color:#cbd5e2;font:650 11px system-ui;text-align:right}
+.rwBonusStats{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:5px}.rwBonusStats>div{border:1px solid #ffffff12;background:linear-gradient(180deg,#ffffff09,#040a11a0);padding:6px 7px;border-radius:8px}.rwBonusStats small{font-size:10px;color:#b9c8df;font-weight:650}.rwBonusStats strong{font-size:clamp(14px,1.65vw,20px);font-weight:850;color:#fff}.rwBonusStats>div[data-key="Premio de ronda"]{background:linear-gradient(135deg,color-mix(in srgb,var(--bonusAccent) 17%,#101827),#111827);border-color:color-mix(in srgb,var(--bonusAccent) 50%,transparent)}.rwBonusStats>div[data-key="Premio de ronda"] strong{font-size:clamp(14px,1.8vw,23px);color:var(--bonusAccent);text-shadow:0 0 9px color-mix(in srgb,var(--bonusAccent) 28%,transparent)}
+.rwBonusMoment{background:#080d18a8;border:1px solid #ffffff14;border-radius:9px;margin-top:6px;padding:5px 7px}.rwBonusMoment i{border-radius:7px;background:color-mix(in srgb,var(--bonusAccent) 19%,#0d1627);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bonusAccent) 35%,transparent)}.rwBonusMoment[data-kind="collect"] i{color:#ffe3a5;background:#625025}.rwBonusMoment b{font-weight:800}.rwBonusMoment strong{color:var(--bonusAccent)}
+.rwHoldPanel[hidden]{display:none}.rwHoldPanel{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;margin-bottom:5px;border:1px solid color-mix(in srgb,var(--bonusAccent) 48%,#3c4658);border-radius:11px;background:linear-gradient(120deg,color-mix(in srgb,var(--bonusAccent) 16%,#0c1321),#080c17 75%);box-shadow:inset 0 1px 0 #ffffff20}
+.rwHoldAmount{min-width:0;display:flex;flex-direction:column;gap:2px}.rwHoldAmount small,.rwHoldDetails small{color:#cbd5e1;text-transform:uppercase;font-size:10px;font-weight:750;letter-spacing:.03em}.rwHoldAmount strong{font:900 clamp(21px,3vw,39px)/1.08 system-ui;color:var(--bonusAccent);font-variant-numeric:tabular-nums;text-shadow:0 0 18px color-mix(in srgb,var(--bonusAccent) 30%,transparent);overflow-wrap:anywhere}.rwHoldAmount span{font-size:11px;color:#d2deef;font-weight:650}
+.rwHoldDetails{display:grid;grid-template-columns:1fr 1fr;gap:9px}.rwHoldDetails>div{min-width:0;display:grid;gap:4px}.rwHoldDetails b{color:white;font-size:clamp(15px,2vw,24px);font-variant-numeric:tabular-nums;line-height:1.05}
+.rwHoldPips{display:flex;gap:3px}.rwHoldPips i{width:30%;height:7px;border-radius:3px;background:#344052}.rwHoldPips i.on{background:var(--bonusAccent);box-shadow:0 0 7px color-mix(in srgb,var(--bonusAccent) 50%,transparent)}.rwHoldDetails progress{appearance:none;width:100%;height:7px;border:none;border-radius:4px;background:#344052;overflow:hidden}.rwHoldDetails progress::-webkit-progress-bar{background:#344052}.rwHoldDetails progress::-webkit-progress-value{background:var(--bonusAccent);border-radius:4px;transition:width .22s}.rwHoldPulse{animation:rwHoldPulse .38s cubic-bezier(.2,.8,.2,1)}@keyframes rwHoldPulse{0%{filter:brightness(1.6);transform:translateY(2px)}100%{filter:none;transform:none}}
+#stage .rwHoldCell{position:relative;isolation:isolate}#stage .rwHoldCell.rwHeld{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 75%,transparent),inset 0 0 14px color-mix(in srgb,var(--accent) 22%,transparent);background:radial-gradient(ellipse at 50% 35%,color-mix(in srgb,var(--accent) 22%,#0a111c),#080d16)}.rwHoldCellMoney{position:absolute;bottom:3%;left:3%;right:3%;z-index:4;display:block;background:#080d18e8;border:1px solid #ffffff29;color:#fff4ca;border-radius:4px;font:800 clamp(9px,1.05vw,14px)/1.1 system-ui;text-align:center;text-shadow:0 1px 3px #000;padding:2px;white-space:nowrap;pointer-events:none}.rwHoldCell.rwHeld .hValue{top:2%;bottom:auto!important;font-size:clamp(12px,1.8vw,25px);z-index:5}.rwHoldCell.rwHeld .vIcon{max-height:72%;max-width:80%}.rwReelPreview{opacity:.82}.rwHoldActive #triesBox{display:none}
+@media(max-width:600px){#rwBonusHud{padding:6px 7px;border-radius:10px}.rwBonusHdr{margin-bottom:4px;padding-bottom:4px}.rwBonusHdr b{font-size:13px}.rwBonusHdr span{font-size:9px;padding:3px 4px}.rwBonusStats{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}.rwBonusStats>div{padding:3px 4px}.rwBonusStats small{font-size:9px}.rwBonusStats strong,.rwBonusStats>div[data-key="Premio de ronda"] strong{font-size:12px}.rwHoldPanel{gap:6px;padding:5px 6px;border-radius:8px}.rwHoldAmount small,.rwHoldDetails small{font-size:8px}.rwHoldAmount strong{font-size:clamp(16px,5vw,25px)}.rwHoldAmount span{font-size:9px}.rwHoldDetails{gap:5px}.rwHoldDetails b{font-size:15px}.rwHoldCellMoney{font-size:8px;padding:1px}.rwHoldCell.rwHeld .hValue{font-size:12px}.rwBonusMoment{padding:3px 4px;margin-top:4px}}
+.vFleet .rwHoldCellMoney{font-size:clamp(6px,.7vw,10px)}.vFleet .rwHoldCell.rwHeld .hValue{font-size:clamp(9px,1vw,16px)}
+@media(prefers-reduced-motion:reduce){.rwHoldPulse{animation:none}.rwHoldDetails progress::-webkit-progress-value{transition:none}}
+
+#stage .rwHoldCell.rwHeld :is(.mv,.wVal){top:2%;bottom:auto;margin:0 4%;max-height:34%;z-index:5}#stage .rwHoldCell.rwHeld .wVal img{max-height:100%;max-width:100%;object-fit:contain}
+
+.rwHoldAmount span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.15em}.rwHoldDetails small{white-space:nowrap}
 
 dialog:not([open]){display:none!important}
 [hidden]{display:none!important}
@@ -1672,7 +1690,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 
 :root{--v57:url(arte/vertice/57.png);--v58:url(arte/vertice/58.png);--v59:url(arte/vertice/59.png);--v60:url(arte/vertice/60.png);--v61:url(arte/vertice/61.png);--v62:url(arte/vertice/62.png);--v63:url(arte/vertice/63.png);--v64:url(arte/vertice/64.png);--v65:url(arte/vertice/65.png);--v66:url(arte/vertice/66.png);--v67:url(arte/vertice/67.png);--v68:url(arte/vertice/68.png);--v69:url(arte/vertice/69.png);--v70:url(arte/vertice/70.png);--v71:url(arte/vertice/71.png);--v72:url(arte/vertice/72.png);--v73:url(arte/vertice/73.png);--v74:url(arte/vertice/74.png);--v75:url(arte/vertice/75.png);--v76:url(arte/vertice/76.png);--vcover0:url(arte/vertice/portada0.jpg);--vcover1:url(arte/vertice/portada1.jpg);--vcover2:url(arte/vertice/portada2.jpg);--vcover3:url(arte/vertice/portada3.jpg);--vact0:url(arte/vertice/acto0.jpg);--vact1:url(arte/vertice/acto1.jpg);--vact2:url(arte/vertice/acto2.jpg);--vact3:url(arte/vertice/acto3.jpg);--vact4:url(arte/vertice/acto4.jpg);--vbonus0:url(arte/vertice/bono0.jpg);--vbonus1:url(arte/vertice/bono1.jpg);--vland0:url(arte/vertice/escena0.jpg);--vland1:url(arte/vertice/escena1.jpg)}/*endcss*/</style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><span id="rwSync" data-mode="local" role="status">Modo local</span><button id="rwRetry" type="button" hidden>Reintentar</button><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
-<main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.7 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
+<main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.8 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
 <nav id=nav></nav><h2 id=heading></h2><section id=grid><p>Para ver las máquinas abre <a href="RasWin.html">RasWin.html</a>.</p></section><footer>RasWin · Simulador con pesos chilenos ficticios · Sin depósitos, compras ni retiros</footer></main>
 <dialog id=modal><div class=row><strong id=title></strong><b id=balance></b><button type=button id=reelMotion aria-label="Cambiar animación de rodillos">Rodillos</button><button id=closeBtn aria-label=Cerrar>✕</button></div><div id=body></div></dialog>
 <script>
@@ -2033,21 +2051,33 @@ function evaluateGrid(id,a){
 }
 /* Panel de seguimiento compartido por los bonos. No calcula premios; muestra
    los datos que entregan los motores. Se inserta en el flujo, no sobre el tablero. */
-let rwBonusMetrics={},rwBonusTitle='',rwBonusStep='',rwBonusRound=0,rwBonusEvent=null
+let rwBonusMetrics={},rwBonusTitle='',rwBonusStep='',rwBonusRound=0,rwBonusEvent=null,rwHoldState=null
+const rwHoldValue=(values)=>Object.values(values||{}).reduce((n,x)=>n+(Number.isFinite(x)&&x>0?x:0),0)
+function rwHoldSet(values,capacity,left,phase='guardado',delta=0,factor=1,extra=0){
+ if(typeof window!=='undefined'&&window.H||!rwBonusTitle)return;
+ rwHoldState={sum:rwHoldValue(values)*factor+extra,count:Object.values(values||{}).filter(x=>x>0).length,capacity,left,phase,delta:delta*factor};rwBonusRender();if(typeof document!=='undefined'&&typeof reelHosts==='function'&&![58,67].includes(g)){const cells=reelHosts().flatMap(reelCells);cells.forEach((cell,i)=>{const val=Number(values?.[i])||0;cell.classList.add('rwHoldCell');cell.classList.toggle('rwHeld',val>0);let label=cell.querySelector('.rwHoldCellMoney');if(val>0){if(!label){label=document.createElement('span');label.className='rwHoldCellMoney';cell.append(label)}label.textContent=money(Math.floor(val*factor*(unit||1)))}else label?.remove()})}
+}
+async function rwHoldAnimate(spin,last,previous,next,capacity,left,factor=1,extra=0){
+ const visible={...previous};rwHoldSet(visible,capacity,left,'girando',0,factor);
+ const before=rwHoldValue(previous);let lives=left;
+ await holdSpin(spin,last,{onLand:i=>{if(next[i]>0&&!visible[i]){visible[i]=next[i];lives=3;rwHoldSet(visible,capacity,lives,'nuevo depósito',rwHoldValue(visible)-before,factor)}}});
+ rwHoldSet(next,capacity,lives,'guardado',rwHoldValue(next)-before,factor,extra)
+}
 function rwBonusRender(){
  if(typeof document==='undefined'||typeof window!=='undefined'&&window.H)return
  const stage=$('stage');if(!stage||!$('matrix')||!rwBonusTitle)return
  let el=$('rwBonusHud')
  if(!el){
   el=document.createElement('section');el.id='rwBonusHud';el.setAttribute('aria-label','Seguimiento de bono')
-  el.innerHTML='<div class="rwBonusHdr"><b></b><span></span></div><div class="rwBonusStats"></div><div class="rwBonusMoment" hidden><i aria-hidden="true"></i><div><b></b><small></small></div><strong></strong></div>'
+  el.innerHTML='<div class="rwBonusHdr"><b></b><span></span></div><div class="rwHoldPanel" hidden><div class="rwHoldAmount"><small>Acumulado · por cobrar al cierre</small><strong></strong><span></span></div><div class="rwHoldDetails"><div><small>Intentos</small><b></b><div class="rwHoldPips"></div></div><div><small>Casillas fijadas</small><b></b><progress max="1" value="0"></progress></div></div></div><div class="rwBonusStats"></div><div class="rwBonusMoment" hidden><i aria-hidden="true"></i><div><b></b><small></small></div><strong></strong></div>'
   const anchor=$('paid')||$('feature');if(anchor)anchor.after(el);else stage.prepend(el)
   if(typeof fitBoard==='function')requestAnimationFrame(()=>{if($('rwBonusHud')===el&&$('matrix'))fitBoard()})
  }
  el.querySelector('.rwBonusHdr b').textContent=rwBonusTitle
  el.querySelector('.rwBonusHdr span').textContent=rwBonusStep||'Ronda en curso'
  const event=el.querySelector('.rwBonusMoment');if(rwBonusEvent){event.hidden=false;const {title,detail,amount,kind}=rwBonusEvent,key=JSON.stringify(rwBonusEvent);if(event.dataset.event!==key){event.dataset.event=key;event.dataset.kind=kind;event.querySelector('i').textContent=({choice:'?',spin:'↻',effect:'✦',pay:'+',collect:'↓',end:'✓',none:'–'})[kind]||'✦';event.querySelector('b').textContent=title;event.querySelector('small').textContent=detail;event.querySelector('strong').textContent=amount>0?'+'+money(Math.floor(amount*(unit||1))):'';event.classList.remove('rwMomentNew');void event.offsetWidth;event.classList.add('rwMomentNew')}}else event.hidden=true;
- const stats=el.querySelector('.rwBonusStats'),data={...rwBonusMetrics,'Premio de ronda':money(Math.floor(Math.max(0,rwBonusRound)*(unit||1)))}
+ const hold=el.querySelector('.rwHoldPanel');el.classList.toggle('rwHoldActive',!!rwHoldState);hold.hidden=!rwHoldState;if(rwHoldState){const h=rwHoldState,amount=hold.querySelector('.rwHoldAmount strong'),txt=money(Math.floor(h.sum*(unit||1)));if(amount.textContent!==txt){amount.textContent=txt;amount.classList.remove('rwHoldPulse');void amount.offsetWidth;amount.classList.add('rwHoldPulse')}hold.querySelector('.rwHoldAmount small').textContent=h.phase==='cobrado'?'Acumulación final':'Acumulado · por cobrar al cierre';hold.querySelector('.rwHoldAmount span').textContent=(+h.sum.toFixed(2))+'×'+(h.delta>0?' · +'+money(Math.floor(h.delta*(unit||1)))+' incorporados':'');const details=hold.querySelectorAll('.rwHoldDetails b');details[0].textContent=h.left+'/3';details[1].textContent=h.count+'/'+h.capacity;hold.querySelector('.rwHoldPips').innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<h.left?'on':'')+'"></i>').join('');const p=hold.querySelector('progress');p.max=Math.max(1,h.capacity);p.value=Math.min(h.count,h.capacity);hold.dataset.phase=h.phase}
+ const stats=el.querySelector('.rwBonusStats'),data={'Premio de ronda':money(Math.floor(Math.max(0,rwBonusRound)*(unit||1))),...rwBonusMetrics};if(rwHoldState)for(const k of ['Intentos','Intentos restantes','Monedas fijadas','Valor guardado','Lingotes','Carga guardada','Piezas fijadas','Reserva','Valor de huellas'])delete data[k]
  // Actualiza los campos sin reiniciar la animación si el valor no cambia.
  for(const child of [...stats.children])if(!Object.hasOwn(data,child.dataset.key))child.remove()
  for(const [key,value] of Object.entries(data)){
@@ -2059,7 +2089,7 @@ function rwBonusRender(){
 }
 function rwBonusBegin(title,metrics={},step=''){
  if(typeof window!=='undefined'&&window.H)return
- rwBonusEvent=null;rwBonusTitle=title;rwBonusMetrics={...metrics};rwBonusStep=step;rwBonusRound=typeof counterTarget==='number'?counterTarget/(unit||1):0;rwBonusRender()
+ rwHoldState=null;rwBonusEvent=null;rwBonusTitle=title;rwBonusMetrics={...metrics};rwBonusStep=step;rwBonusRound=typeof counterTarget==='number'?counterTarget/(unit||1):0;rwBonusRender()
 }
 function rwBonusSet(metrics={},step){
  if(typeof window!=='undefined'&&window.H)return
@@ -2080,7 +2110,7 @@ function rwBonusValue(value){
 }
 function rwBonusClear(){
  if(typeof window!=='undefined'&&window.H)return
- const el=typeof document!=='undefined'&&$('rwBonusHud');el?.remove();rwBonusMetrics={};rwBonusTitle='';rwBonusStep='';rwBonusRound=0;rwBonusEvent=null
+ const el=typeof document!=='undefined'&&$('rwBonusHud');el?.remove();rwBonusMetrics={};rwBonusTitle='';rwBonusStep='';rwBonusRound=0;rwBonusEvent=null;rwHoldState=null
 }
 /* Plan visual de una tirada: piénsalo como un guion de tableros.
    Las extracciones se hacen una sola vez y collapse recibe exactamente sus piezas.
@@ -2228,17 +2258,17 @@ async function runSlot(demo=false,buy=false){
  board=board.map(x=>x===5?5:-2)
  let turns=3,held=()=>seq(20).filter(i=>board[i]===5),hv=board.map(x=>x===5?wolfRoll():0)
  const hsum=()=>hv.reduce((a,b)=>a+b,0),hpaint=(f=[])=>wolfVals(hv,f)
- hpaint(held());await wait(500)
+ hpaint(held());rwHoldSet(hv,20,turns,'guardado');await wait(500)
  let turn=0;triesShow(turns);while(turns&&held().length<20){await manualSpin(++turn);
  displayBoard(board,held());hpaint();announce('Huellas '+held().length+'/20 · suma '+hsum()+'×');await wait(620)
- let empty=seq(20).filter(i=>board[i]!==5),freshIds=empty.filter(()=>rnd(26)===0);freshIds.forEach(i=>{board[i]=5;hv[i]=wolfRoll()})
- displayBoard(board,[]);hpaint();await holdSpin(empty,turns===1);turns=freshIds.length?3:turns-1;triesShow(turns)
+ const prior=hv.slice();let empty=seq(20).filter(i=>board[i]!==5),freshIds=empty.filter(()=>rnd(26)===0);freshIds.forEach(i=>{board[i]=5;hv[i]=wolfRoll()})
+ displayBoard(board,[]);hpaint();await rwHoldAnimate(empty,turns===1,prior,hv,20,turns);turns=freshIds.length?3:turns-1;triesShow(turns);rwHoldSet(hv,20,turns,'guardado',hsum()-rwHoldValue(prior))
  if(freshIds.length){displayBoard(board,freshIds);hpaint(freshIds);await show(freshIds,'¡Congelada! · '+freshIds.map(i=>'×'+hv[i]).join(' · '));hpaint(freshIds)}else{announce('Sin huellas nuevas · suma '+hsum()+'×');await wait(420)}
  }
  await wait(500);triesHide();displayBoard(board,held());hpaint();const full=held().length===20
  announce('Suma de huellas '+hsum()+'×');await wait(900)
  if(full){if(typeof splash==='function')await splash('¡MANADA COMPLETA!','PREMIO EXTRA',0);announce('Manada completa · +'+WOLF_FULL+'×');await wait(900)}
- total+=hsum()+(full?WOLF_FULL:0);detail+=' · '+held().length+' huellas · '+hsum()+'×'
+ rwHoldSet(hv,20,0,'cobrado',0,1,full?WOLF_FULL:0);total+=hsum()+(full?WOLF_FULL:0);detail+=' · '+held().length+' huellas · '+hsum()+'×'
  }break
  case 8:if(bonus){
  displayBoard(board,[]);{const cs=$('matrix').querySelectorAll('.cell');cs.forEach(c=>{c.classList.add('veiled');c.innerHTML='<span class=vq>7</span>'})}
@@ -2913,15 +2943,15 @@ async function modernRound(demo,buy=false){
    await splash('Hold & Win',demo||buy?'BONO':'BONO ACTIVADO')
    window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){if(n)await manualSpin(n);
     const grid=f.vals.map(v=>v?5:-1)
-    if(n){mShow(grid,[],'',f.vals);await holdSpin(seq(15).filter(i=>!res.frames[n-1].vals[i]),res.frames[n-1].respins===1)}
+    const prior=n?res.frames[n-1].vals:[];if(n){mShow(grid,[],'',f.vals);await rwHoldAnimate(seq(15).filter(i=>!prior[i]),res.frames[n-1].respins===1,prior,f.vals,15,res.frames[n-1].respins)}
     mShow(grid,f.fresh,'',f.vals);legacyAccent(f.fresh);triesShow(f.respins)
-    const sum=f.vals.reduce((a,b)=>a+b,0);rwBonusSet({'Monedas fijadas':f.vals.filter(Boolean).length+'/15','Valor guardado':money(Math.floor(sum*unit))})
+    const sum=f.vals.reduce((a,b)=>a+b,0);rwHoldSet(f.vals,15,f.respins,f.respins?'guardado':'cobrado',sum-rwHoldValue(prior));rwBonusMoment(f.fresh.length?'Monedas fijadas':'Sin monedas nuevas',f.fresh.length+' nuevas · '+f.respins+' intentos',0,f.fresh.length?'collect':'none')
     cue('choice',Math.min(11,f.fresh.length*2));if(f.fresh.length)sparks(10)
     announce('Respins '+f.respins+' · monedas '+f.vals.filter(Boolean).length+'/15 · suma '+(+sum.toFixed(2))+'×')
-    counter(running+sum);await T(f.fresh.length?820:560)
+    counter(running);await T(f.fresh.length?420:300)
    }
    await T(400);triesHide()
-   if(res.grand){await splash('¡GRAND!','TABLERO COMPLETO',Math.floor(500*unit))}
+   if(res.grand){rwHoldSet(res.frames.at(-1).vals,15,0,'cobrado',0,1,500);await splash('¡GRAND!','TABLERO COMPLETO',Math.floor(500*unit))}
    running+=res.feature
   }
  }
@@ -4067,7 +4097,7 @@ async function horizonRun(demo,buy){
  cue('spin');hPaint(k,{a:base,lit:[],tags:{},motion:['rain','wave','flip','orbit','pop'][k%5]});await wait(850);await highlight(baseResult)
  if(ids.length>=3){
   hPaint(k,{a:base,lit:ids,tags:{},motion:'score'});await splash(horizons[k][1],practice?'PRÁCTICA':'BONO')
-  const s=hStart(k);rwBonusReplace(hBonusMetrics(k,s),'Bono preparado');rwBonusMoment('Cómo funciona',INFO[g]?.bonus||horizons[k][1],0,'effect')
+  const s=hStart(k);if(k===16||k===17)rwHoldSet({},k===16?20:10,s.left);rwBonusReplace(hBonusMetrics(k,s),'Bono preparado');rwBonusMoment('Cómo funciona',INFO[g]?.bonus||horizons[k][1],0,'effect')
   if(k!==16&&k!==17){const ex=Math.max(0,ids.length-3)*SC_EXTRA;if(ex){s.left+=ex;announce('¡'+ids.length+' SCATTER! +'+ex+' giros gratis');await splash('+'+ex+' giros','SCATTER EXTRA')}}
   announce(horizons[k][1]+' · '+hRemain(k,s))
   if(k===16||k===17)triesShow(s.left)
@@ -4076,7 +4106,7 @@ async function horizonRun(demo,buy){
    const before=total,a=hInput(k,s)
    const tags=k===10?s.beats:k===16||k===17?s.tokens:k===18?s.worlds[0]:{}
    const paths=k===4||k===19?[...hPaths[4],...hPaths[5]]:k===14?[0,6,12,18,15,11,7,3]:[]
-   const hold=k===16||k===17,last=s.left===1,spin=hold?hList(k===16?20:Math.min(20,10+5*Math.floor(Object.keys(s.tokens).length/4))).filter(i=>!s.tokens[i]):[]
+   const hold=k===16||k===17,last=s.left===1,priorTokens=hold?{...s.tokens}:{},priorLife=s.left,capacity=k===16?20:Math.min(20,10+5*Math.floor(Object.keys(s.tokens).length/4)),spin=hold?hList(k===16?20:Math.min(20,10+5*Math.floor(Object.keys(s.tokens).length/4))).filter(i=>!s.tokens[i]):[]
    // Elecciones a ciegas: el jugador elige ANTES de ver el tablero del giro, así la decisión es de verdad (suerte, no habilidad)
    const blind=[1,3,4,6,13,14,19].includes(k)&&hPlayChoice(k,s.t)
    let pick0=0;if(blind){announce('Elige antes de ver el giro · '+hAsk[k]);pick0=await choose(hAsk[k],hPick[k])}
@@ -4085,9 +4115,9 @@ async function horizonRun(demo,buy){
    const pick=blind?pick0:hPlayChoice(k,s.t)?await choose(hAsk[k],hPick[k]):0
    const scenes=hStep(k,a,s,pick)
    for(const [fi,f] of scenes.entries()){
-    if(hold&&fi===0){hPaint(k,{...f,lit:[],motion:''});await holdSpin(spin,last);if(f.lit.length)hPaint(k,{...f,motion:''})}
+    if(hold&&fi===0){hPaint(k,{...f,lit:[],motion:''});await rwHoldAnimate(spin,last,priorTokens,f.state.tokens,capacity,priorLife,SC_FACTOR[g]||1);if(f.lit.length)hPaint(k,{...f,motion:''})}
     else hPaint(k,f)
-    announce(f.msg+(f.pay?' · +'+f.pay+'×':''));rwBonusReplace(hBonusMetrics(k,f.state||s,f),'Giro '+s.t+' · etapa '+(fi+1));rwBonusMoment(f.msg,f.lit.length?f.lit.length+' casillas implicadas':'',0,/sin |retirada/i.test(f.msg)?'none':f.motion==='rain'?'spin':'effect')
+    if(hold)rwHoldSet(f.state.tokens,capacity,f.state.left,f.state.left?'guardado':'cobrado',rwHoldValue(f.state.tokens)-rwHoldValue(priorTokens),SC_FACTOR[g]||1);announce(f.msg+(f.pay?' · +'+f.pay+'×':''));rwBonusReplace(hBonusMetrics(k,f.state||s,f),'Giro '+s.t+' · etapa '+(fi+1));rwBonusMoment(f.msg,f.lit.length?f.lit.length+' casillas implicadas':'',0,/sin |retirada/i.test(f.msg)?'none':f.motion==='rain'?'spin':'effect')
     if(f.pay){
      f.pay*=SC_FACTOR[g]||1;total+=f.pay;counter(total);rwBonusMoment(f.msg,'Premio de esta etapa',f.pay,'pay');rwBonusStamp(f.msg,f.pay,'pay')
      if(typeof document!=='undefined'){
@@ -4100,7 +4130,7 @@ async function horizonRun(demo,buy){
    }
    const gain=total-before
    if(k===16||k===17)triesShow(s.left)
-   rwBonusReplace({...hBonusMetrics(k,s,scenes.at(-1)),'Último giro':money(Math.floor(gain*unit))},'Giro '+s.t+' · '+hRemain(k,s));rwBonusMoment(gain?'Giro liquidado':'Giro sin premio',scenes.at(-1).msg,gain,gain?'pay':'none');await wait(600);
+   if(hold){const delta=rwHoldValue(s.tokens)-rwHoldValue(priorTokens);rwHoldSet(s.tokens,capacity,s.left,s.left?'guardado':'cobrado',delta,SC_FACTOR[g]||1);rwBonusReplace(hBonusMetrics(k,s,scenes.at(-1)),'Intento '+s.t);rwBonusMoment(s.left?(delta>0?'Depósito guardado':'Sin nuevo depósito'):'Cierre del bono',scenes.at(-1).msg,s.left?0:gain,s.left?(delta>0?'collect':'none'):'end')}else{rwBonusReplace({...hBonusMetrics(k,s,scenes.at(-1)),'Último giro':money(Math.floor(gain*unit))},'Giro '+s.t+' · '+hRemain(k,s));rwBonusMoment(gain?'Giro liquidado':'Giro sin premio',scenes.at(-1).msg,gain,gain?'pay':'none')}await wait(hold?300:600);
    announce(([16,17].includes(k)&&s.left?scenes.at(-1).msg:(gain?'+'+gain+'×':'Sin premio')+' · '+hRemain(k,s)))
    if(!s.left){rwBonusMoment('Bono terminado','Premio total de la ronda',total,'end');await wait(1050)}
   }
@@ -5916,29 +5946,29 @@ manualSpin=function(index){reelNew=true;
 // Hold & Win (Gata Faraona, Michi Grafiti, Engranajes): las fichas ganadas quedan fijas y cada casilla vacía es
 // su propio rodillo que gira y se detiene una por una (columna por columna). En la última vida, las dos últimas
 // casillas se encienden en fuego y tardan más, para que se vea si entra o no la ficha que te salva.
-function holdSpin(spin,lastLife){
+function stripPreview(html){const tmp=document.createElement('template');tmp.innerHTML=html;tmp.content.querySelectorAll('.hValue,.mVal,.wolfVal,.wValue,.rwHoldCellMoney,b,strong,em').forEach(x=>x.remove());return tmp.innerHTML}
+function holdSpin(spin,lastLife,options={}){
  if(reelReduced())return Promise.resolve()
- const host=reelHosts()[0];if(!host||!spin.length)return Promise.resolve()
- const cells=reelCells(host),R=c=>c.getBoundingClientRect()
- if(getComputedStyle(host).position==='static')host.style.position='relative'
- const hr=host.getBoundingClientRect()
+ const hosts=reelHosts();if(!hosts.length||!spin.length)return Promise.resolve()
+ const cells=hosts.flatMap(reelCells),R=c=>c.getBoundingClientRect()
+ for(const host of hosts)if(getComputedStyle(host).position==='static')host.style.position='relative'
  const fill=cells.filter((c,i)=>!spin.includes(i)&&!c.classList.contains('hEmpty')&&c.innerHTML.trim()).map(c=>c.innerHTML)
  spin.forEach(i=>{const c=cells[i];if(c&&!c.classList.contains('hEmpty')&&c.innerHTML.trim())fill.push(c.innerHTML)})
  const order=spin.filter(i=>cells[i]).sort((a,b)=>{const A=R(cells[a]),B=R(cells[b]);return Math.round(A.left-B.left)||A.top-B.top})
  const fast=typeof turbo!=='undefined'&&turbo,t=fast?.5:1,n=order.length
- const base=650*t,step=Math.max(70,Math.min(150,2200/Math.max(1,n)))*t,teaseAdd=fast?500:1100
+ const base=520*t,step=Math.max(15,Math.min(95,1150/Math.max(1,n)))*t,teaseAdd=fast?180:340
  const blank=order.map(i=>cells[i]).find(c=>c.classList.contains('hEmpty')||!c.innerHTML.trim())||cells.find(c=>c.classList.contains('hEmpty'))
  const blankCls=(blank?blank.className:'cell hEmpty').replace(/\b(lit|roll|pop|flip|rain|wave|orbit|spin|scHit)\b/g,'')
  let end=0
  order.forEach((i,o)=>{
-  const c=cells[i],r=R(c),tz=lastLife&&o>=n-2?o-(n-3):0
+  const c=cells[i],host=c.parentElement,hr=host.getBoundingClientRect(),r=R(c),tz=lastLife&&o>=n-2?o-(n-3):0
   const D=base+o*step+(lastLife?Math.max(0,o-(n-3))*teaseAdd:0)
   end=Math.max(end,D)
   const box=document.createElement('div');box.className='reelBox'
   box.style.cssText='left:'+(r.left-hr.left-host.clientLeft)+'px;top:'+(r.top-hr.top-host.clientTop)+'px;width:'+r.width+'px;height:'+r.height+'px'
   const P=6,item=(cls,h)=>'<div class="'+cls+'" style="width:'+r.width+'px;height:'+r.height+'px">'+h+'</div>'
-  const rand=()=>fill.length&&Math.random()<.3?item(c.className.replace(/\b(hEmpty|lit|roll|pop|flip|rain|wave|orbit|spin|scHit)\b/g,''),fill[Math.floor(Math.random()*fill.length)]):item(blankCls,'')
-  const B=Array.from({length:P},rand)
+  const rand=j=>fill.length&&(i+j)%4===0?item('cell rwReelPreview',stripPreview(fill[(i+j)%fill.length])):item(blankCls,'')
+  const B=Array.from({length:P},(_,j)=>rand(j))
   const strip=document.createElement('div');strip.className='reelStrip'
   strip.innerHTML=item(c.className.replace(/\b(lit|roll|pop|flip|rain|wave|orbit|spin|scHit)\b/g,''),c.innerHTML)+B[0]+B[1]+B.join('')
   box.append(strip);host.append(box);c.style.visibility='hidden'
@@ -5947,7 +5977,7 @@ function holdSpin(spin,lastLife){
   strip.style.transform='translateY('+(-A-Lp)+'px)'
   reelAnimate(strip,A,Lp,r.height,D,LAND,per)
   if(tz>0){const from=o?base+(o-1)*step+Math.max(0,o-1-(n-3))*teaseAdd:0;setTimeout(()=>{box.classList.add('tease');reelTeaseSound(D-from)},from)}
-  setTimeout(()=>{c.style.visibility='';box.remove()
+  setTimeout(()=>{c.style.visibility='';box.remove();options.onLand?.(i)
    const hit=!c.classList.contains('hEmpty')&&c.innerHTML.trim()
    if(hit){c.classList.add('scHit');reelScatterSound(2,false)}else{reelOwn=true;try{cue('land',o%8)}finally{reelOwn=false}}
   },D)
@@ -6755,7 +6785,7 @@ function vPaint(f,spin=false){
  const previous=$('stage').classList.contains('vActive')&&!spin&&!calm()
   ?Array.from(mx.querySelectorAll('.cell')):[]
  const locked=i=>g===67&&i%20===19&&i===f.boards.length*20-1&&i<79&&f.boards.at(-1)[19]<0
- const card=(v,i)=>'<div class="cell '+(v<0?'hEmpty ':'')+(f.hot.includes(i)?'lit vHit':'')+'">'+(locked(i)?'<i class="vLock" title="Cerradura">'+vIcon(g,0)+'</i>':vIcon(g,v))+(f.tags[i]?'<strong class="hValue">'+f.tags[i]+'</strong>':'')+'</div>'
+ const hold=[58,67].includes(g)&&$('stage').classList.contains('vActive'),card=(v,i)=>{const tag=f.tags[i],value=hold&&tag?Number(tag.slice(1)):0;return '<div class="cell '+(v<0?'hEmpty ':'')+(hold?'rwHoldCell ':'')+(hold&&value?'rwHeld ':'')+(f.hot.includes(i)?'lit vHit':'')+'">'+(locked(i)?'<i class="vLock" title="Cerradura">'+vIcon(g,0)+'</i>':vIcon(g,v))+(tag?'<strong class="hValue">'+tag+'</strong>':'')+(value>0?'<span class="rwHoldCellMoney">'+money(Math.floor(value*unit))+'</span>':'')+'</div>'}
  mx.innerHTML=many?'<div class="hFleet vFleet">'+f.boards.map((b,j)=>'<section>'+b.map((v,i)=>card(v,i+20*j)).join('')+'</section>').join('')+'</div>':'<div class="hDeck" style="--cols:5">'+f.boards[0].map(card).join('')+'</div>'
  if(previous.length){
   const cells=mx.querySelectorAll('.cell')
@@ -6801,7 +6831,7 @@ function vPaint(f,spin=false){
  }
  if(many){
   const strip=document.createElement('div');strip.className='vWorlds'
-  strip.innerHTML=f.boards.map((b,j)=>'<span>'+(g===65?['Mundo violeta','Mundo azul'][j]:'Bóveda '+(j+1)+' · '+vSum(b.map((_,i)=>parseInt((f.tags[20*j+i]||'×0').slice(1))))+'×')+'</span>').join('')
+  strip.innerHTML=f.boards.map((b,j)=>'<span>'+(g===65?['Mundo violeta','Mundo azul'][j]:'Bóveda '+(j+1)+' · '+vSum(b.map((_,i)=>parseInt(((f.displayTags||f.tags)[20*j+i]||'×0').slice(1))))+'×')+'</span>').join('')
   mx.append(strip)
   if(f.boards.length===2){
    const hint=document.createElement('div');hint.className='vHint'
@@ -6810,7 +6840,7 @@ function vPaint(f,spin=false){
   }
  }
  if(spin&&[58,67].includes(g)&&$('stage').classList.contains('vActive')){
-  mx.querySelectorAll('.hEmpty').forEach((e,j)=>e.animate([{background:'var(--glow)'},{background:'transparent'}],{duration:400,delay:450*(j/(20*f.boards.length))}))
+  // El rodillo por casilla se ejecuta de forma coordinada en vRun.
  }else if(spin){reelNew=true;reelAfterPaint('roll',many?null:f.boards[0])}
 }
 function vDrama(k,s,f){
@@ -6882,7 +6912,7 @@ async function vRun(demo,buy){
   vRight(s);rwBonusMoment('Cómo funciona',vGoals[k],0,'effect')
   await vBegin(s,hits)
   while(s.left){
-   const remain=s.left+(hold?' intentos':' giros');vRight(s);rwBonusMoment(s.t?'Siguiente giro':'Bono preparado',vGoals[k],0,'spin')
+   const remain=s.left+(hold?' intentos':' giros');vRight(s);if(hold)rwHoldSet(s.t?s.fixed:{0:2,6:1,12:3},s.worlds*20,s.left,'guardado');rwBonusMoment(s.t?'Siguiente giro':'Bono preparado',vGoals[k],0,'spin')
    announce(s.t?title+' · '+remain:vGoals[k])
    let opt=k===6?null:vChoices[k]
    if(k===19&&(!s.t||s.t%2))opt=null
@@ -6911,6 +6941,7 @@ async function vRun(demo,buy){
    const frames=vStep(s,pick,rnd,opening)
    for(const [i,f] of frames.entries()){
     if(!i&&opening)continue
+    if(hold&&i===0){const next=frames[1]||f,prior=f.state.fixed,cap=f.boards.length*20,landed={...next,boards:next.boards.slice(0,f.boards.length),tags:Object.fromEntries(Object.entries(next.tags).filter(([n])=>+n<cap)),displayTags:f.tags,hot:[]};const values=Object.fromEntries(Object.entries(next.state.fixed).filter(([n])=>+n<cap));vPresent(s,f,null,0,false);vPaint(landed,true);rwBonusMoment('Rodillos libres','Las fichas guardadas no se mueven',0,'spin');await rwHoldAnimate(vRange(cap).filter(n=>!prior[n]),f.state.left===0,prior,values,cap,f.state.left+1);vPaint({...landed,displayTags:null},false);continue}
     vPaint(f,i===0);announce((f.route?'Bola '+f.level+' en juego':f.title)+' · '+(f.state?.left??s.left)+(hold?' intentos':' giros'));vPresent(s,f,frames[i-1],i,i===frames.length-1)
     if(i===0){await wait(940);continue}
     if(i===frames.length-1)s.lastFactor=f.factor
@@ -6927,7 +6958,7 @@ async function vRun(demo,buy){
      await highlight({pay:linePay,groups:f.wins,lit:f.hot},1,total+f.pay-linePay)
     }
     await Promise.all([...vMoving])
-    rwBonusReplace(vBonusMetrics(f.state||s,f),'Giro '+s.t+' · etapa resuelta');counter(total+f.pay)
+    rwBonusReplace(vBonusMetrics(f.state||s,f),'Giro '+s.t+' · etapa resuelta');if(hold)rwHoldSet(f.state.fixed,f.state.worlds*20,f.state.left,f.state.left?'guardado':'cobrado',rwHoldValue(f.state.fixed)-rwHoldValue(frames[i-1]?.state.fixed));counter(total+f.pay)
     const gain=f.pay-(frames[i-1]?.pay||0);if(gain>0){rwBonusMoment(f.title,'Premio de esta etapa',gain,'pay');rwBonusStamp(f.title,gain,'pay');await wait(700)}else if(i>0&&f.hot.length&&!f.wins?.length){rwBonusStamp(f.title,0,'effect');await wait(450)}
     if(i===frames.length-1){
      vRight(s,f)
@@ -6937,7 +6968,7 @@ async function vRun(demo,buy){
    }
    const outcome=frames.at(-1)
    total+=outcome.pay
-   rwBonusSet({'Último giro':money(Math.floor(outcome.pay*unit))},outcome.title);rwBonusMoment(outcome.pay?'Giro liquidado':'Giro sin premio',outcome.title,outcome.pay,outcome.pay?'pay':'none');await wait(600)
+   if(hold){const delta=rwHoldValue(s.fixed)-rwHoldValue(frames[0].state.fixed);rwHoldSet(s.fixed,s.worlds*20,s.left,s.left?'guardado':'cobrado',delta);rwBonusMoment(s.left?(delta>0?'Depósito guardado':'Sin nuevo depósito'):'Cierre del bono',outcome.title,s.left?0:outcome.pay,s.left?(delta>0?'collect':'none'):'end')}else{rwBonusSet({'Último giro':money(Math.floor(outcome.pay*unit))},outcome.title);rwBonusMoment(outcome.pay?'Giro liquidado':'Giro sin premio',outcome.title,outcome.pay,outcome.pay?'pay':'none')}await wait(hold?300:600)
    s.last=outcome.title+' · '+(outcome.pay?'+'+money(Math.floor(outcome.pay*unit)):'Sin premio')
    s.summary=hold?(s.left?'Guardado '+money(vSum(Object.values(s.fixed))*unit)+' · '+s.left+' intentos':'Cobras '+money(outcome.pay*unit)):outcome.title+(outcome.pay?' · +'+money(Math.floor(outcome.pay*unit)):'')
    if(s.left)$('msg').textContent=s.summary
@@ -7149,7 +7180,7 @@ async function vBegin(s,hits){
  vBar(s)
  const k=s.k
  if(k===1||k===10){
-  rwBonusReplace(vBonusMetrics({...vVisualState(s),fixed:{0:2,6:1,12:3}}),'Depósitos iniciales');rwBonusMoment('Tres depósitos iniciales','2× + 1× + 3× = 6× guardados',0,'collect');
+  rwBonusReplace(vBonusMetrics({...vVisualState(s),fixed:{0:2,6:1,12:3}}),'Depósitos iniciales');rwHoldSet({0:2,6:1,12:3},20,3,'guardado');rwBonusMoment('Tres depósitos iniciales','2× + 1× + 3× = 6× guardados',0,'collect');
   const cells=$('matrix').querySelectorAll('.cell'),ids=[0,6,12]
   announce('Los tres símbolos se convierten en premios')
   hits.forEach((h,j)=>vTravel(cells[h],cells[ids[j]],vIcon(g,k===1?4:2),540,j*115))
@@ -7181,7 +7212,7 @@ async function vResolve(s,f,prev,end){
   node.animate([{filter:'brightness(1)'},{filter:'brightness(1.9)',boxShadow:'inset 0 0 24px var(--vTint)'},{filter:'brightness(1)'}],{duration:ms,delay})
  }
  const fly=(i,dest,v,delay=0)=>vTravel(cells[i],dest,vIcon(g,v),510,delay)
- const home=()=>document.querySelector('#rwBonusHud [data-key="Carga guardada"] strong')||bar
+ const home=()=>document.querySelector('#rwBonusHud .rwHoldAmount strong')||bar
  if(k===1||k===10){
   const src=f.hot[0],origin=cells[src]
   if(!end&&k===10){
@@ -7220,14 +7251,14 @@ async function vResolve(s,f,prev,end){
   if(origin){
    await wait(460)
    for(const [j,i] of (added.length?added:[src]).entries())fly(i,home(),k===1?4:2,Math.min(300,j*52))
-   await wait(640);light(home())
+   await wait(420);light(home())
    announce('Nuevo depósito · recuperas los tres intentos')
   }else announce(s.left?'Sin depósito · queda'+(s.left===1?' un intento':'n '+s.left+' intentos'):'Fin de los intentos')
   if(!s.left){
    const all=Array.from(cells).map((_,i)=>i).filter(i=>value(f,i))
    announce('Cobras todos los '+(k===1?'lingotes':'depósitos'))
    all.forEach((i,j)=>{const t=j*1000/all.length;light(cells[i],430,t);fly(i,document.querySelector('#rwBonusHud [data-key="Premio de ronda"] strong')||$('paid')||home(),k===1?4:2,t)})
-   await wait(1550)
+   await wait(1000)
   }
   vBar(s,f);return
  }
