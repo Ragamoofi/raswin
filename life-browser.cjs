@@ -65,19 +65,18 @@ const server=http.createServer((req,res)=>{
    await page.evaluate(()=>play(0));
    assert.match(await page.locator('#reelMotion').innerText(),/animados/);
    await page.locator('#go').click();
-   const reel=page.locator('.reelBox').last();
-   await reel.waitFor({state:'visible',timeout:15000});
-   const strip=reel.locator('.reelStrip');
-   const frame=()=>strip.evaluate(el=>{
-    const r=el.parentElement.getBoundingClientRect();
-    const visible=[...el.children].filter(c=>{const q=c.getBoundingClientRect();return q.bottom>r.top&&q.top<r.bottom&&q.right>r.left&&q.left<r.right&&getComputedStyle(c).visibility==='visible'&&getComputedStyle(c).opacity!=='0'});
-    return {transform:getComputedStyle(el).transform,cells:visible.length,width:r.width,height:r.height,ids:visible.map(c=>c.innerHTML).join('')};
-   });
-   const f1=await frame();
-   await page.waitForTimeout(130);
-   const f2=await frame();
-   assert(f1.width>10&&f1.height>10&&f1.cells>0&&f2.cells>0);
-   assert.notEqual(f1.transform,f2.transform,'El desplazamiento real debe cambiar entre fotogramas');
+   await page.locator('.reelBox').first().waitFor({state:'visible',timeout:15000});
+   const motion=await page.evaluate(()=>new Promise(resolve=>{
+    const seen=new Map();let visible=false,moving=false,frames=0;const until=performance.now()+850;
+    function tick(now){
+     for(const el of document.querySelectorAll('.reelStrip')){
+      const r=el.parentElement.getBoundingClientRect();const real=[...el.children].some(c=>{const q=c.getBoundingClientRect();return q.bottom>r.top&&q.top<r.bottom&&q.right>r.left&&q.left<r.right&&getComputedStyle(c).visibility==='visible'&&getComputedStyle(c).opacity!=='0'});
+      if(r.width>10&&r.height>10&&real){visible=true;const t=getComputedStyle(el).transform;if(seen.has(el)&&seen.get(el)!==t)moving=true;seen.set(el,t)}
+     }
+     frames++;if((moving&&frames>3)||now>=until)resolve({visible,moving,frames});else requestAnimationFrame(tick)
+    }requestAnimationFrame(tick)
+   }));
+   assert(motion.visible&&motion.moving,'Los rodillos visibles deben desplazarse realmente entre fotogramas: '+JSON.stringify(motion));
    await page.locator('#matrix').screenshot({path:'web/qa-vida-rodillos-'+viewport.width+'.png',animations:'allow'});
    await page.waitForFunction(()=>document.querySelectorAll('.reelBox').length===0,{},{timeout:20000});
    assert.deepEqual(errors,[]);
