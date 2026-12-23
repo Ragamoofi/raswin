@@ -141,19 +141,20 @@ function evaluateGrid(id,a){
 }
 /* Panel de seguimiento compartido por los bonos. No calcula premios; muestra
    los datos que entregan los motores. Se inserta en el flujo, no sobre el tablero. */
-let rwBonusMetrics={},rwBonusTitle='',rwBonusStep='',rwBonusRound=0
+let rwBonusMetrics={},rwBonusTitle='',rwBonusStep='',rwBonusRound=0,rwBonusEvent=null
 function rwBonusRender(){
  if(typeof document==='undefined'||typeof window!=='undefined'&&window.H)return
  const stage=$('stage');if(!stage||!$('matrix')||!rwBonusTitle)return
  let el=$('rwBonusHud')
  if(!el){
   el=document.createElement('section');el.id='rwBonusHud';el.setAttribute('aria-label','Seguimiento de bono')
-  el.innerHTML='<div class="rwBonusHdr"><b></b><span></span></div><div class="rwBonusStats"></div>'
+  el.innerHTML='<div class="rwBonusHdr"><b></b><span></span></div><div class="rwBonusStats"></div><div class="rwBonusMoment" hidden><i aria-hidden="true"></i><div><b></b><small></small></div><strong></strong></div>'
   const anchor=$('paid')||$('feature');if(anchor)anchor.after(el);else stage.prepend(el)
   if(typeof fitBoard==='function')requestAnimationFrame(()=>{if($('rwBonusHud')===el&&$('matrix'))fitBoard()})
  }
  el.querySelector('.rwBonusHdr b').textContent=rwBonusTitle
  el.querySelector('.rwBonusHdr span').textContent=rwBonusStep||'Ronda en curso'
+ const event=el.querySelector('.rwBonusMoment');if(rwBonusEvent){event.hidden=false;const {title,detail,amount,kind}=rwBonusEvent,key=JSON.stringify(rwBonusEvent);if(event.dataset.event!==key){event.dataset.event=key;event.dataset.kind=kind;event.querySelector('i').textContent=({choice:'?',spin:'↻',effect:'✦',pay:'+',collect:'↓',end:'✓',none:'–'})[kind]||'✦';event.querySelector('b').textContent=title;event.querySelector('small').textContent=detail;event.querySelector('strong').textContent=amount>0?'+'+money(Math.floor(amount*(unit||1))):'';event.classList.remove('rwMomentNew');void event.offsetWidth;event.classList.add('rwMomentNew')}}else event.hidden=true;
  const stats=el.querySelector('.rwBonusStats'),data={...rwBonusMetrics,'Premio de ronda':money(Math.floor(Math.max(0,rwBonusRound)*(unit||1)))}
  // Actualiza los campos sin reiniciar la animación si el valor no cambia.
  for(const child of [...stats.children])if(!Object.hasOwn(data,child.dataset.key))child.remove()
@@ -166,12 +167,19 @@ function rwBonusRender(){
 }
 function rwBonusBegin(title,metrics={},step=''){
  if(typeof window!=='undefined'&&window.H)return
- rwBonusTitle=title;rwBonusMetrics={...metrics};rwBonusStep=step;rwBonusRound=typeof counterTarget==='number'?counterTarget/(unit||1):0;rwBonusRender()
+ rwBonusEvent=null;rwBonusTitle=title;rwBonusMetrics={...metrics};rwBonusStep=step;rwBonusRound=typeof counterTarget==='number'?counterTarget/(unit||1):0;rwBonusRender()
 }
 function rwBonusSet(metrics={},step){
  if(typeof window!=='undefined'&&window.H)return
  if(!rwBonusTitle)return
  Object.assign(rwBonusMetrics,metrics);if(step!==undefined)rwBonusStep=step;rwBonusRender()
+}
+function rwBonusMoment(title,detail='',amount=0,kind='effect'){
+ if(!rwBonusTitle||typeof window!=='undefined'&&window.H)return;rwBonusEvent={title:String(title),detail:String(detail),amount:Number.isFinite(amount)?amount:0,kind};rwBonusRender()
+}
+function rwBonusReplace(metrics,step){if(!rwBonusTitle)return;rwBonusMetrics={...metrics};if(step!==undefined)rwBonusStep=step;rwBonusRender()}
+function rwBonusStamp(title,amount=0,kind='effect'){
+ if(typeof document==='undefined'||typeof window!=='undefined'&&window.H||!rwBonusTitle||calm())return;const mx=$('matrix');if(!mx)return;mx.querySelector('.rwSceneStamp')?.remove();const el=document.createElement('div');el.className='rwSceneStamp';el.dataset.kind=kind;el.setAttribute('aria-hidden','true');const b=document.createElement('b');b.textContent=title;el.append(b);if(amount>0){const n=document.createElement('strong');n.textContent='+'+money(Math.floor(amount*(unit||1)));el.append(n)}mx.append(el);setTimeout(()=>el.remove(),850)
 }
 function rwBonusValue(value){
  if(typeof window!=='undefined'&&window.H)return
@@ -180,7 +188,7 @@ function rwBonusValue(value){
 }
 function rwBonusClear(){
  if(typeof window!=='undefined'&&window.H)return
- const el=typeof document!=='undefined'&&$('rwBonusHud');el?.remove();rwBonusMetrics={};rwBonusTitle='';rwBonusStep='';rwBonusRound=0
+ const el=typeof document!=='undefined'&&$('rwBonusHud');el?.remove();rwBonusMetrics={};rwBonusTitle='';rwBonusStep='';rwBonusRound=0;rwBonusEvent=null
 }
 /* Plan visual de una tirada: piénsalo como un guion de tableros.
    Las extracciones se hacen una sola vez y collapse recibe exactamente sus piezas.
@@ -202,12 +210,12 @@ function candyPlan(initial,evaluate,generate,bombs,chooseStage){
  bombs.forEach((v,i)=>eligible[i===0?0:Math.max(0,Math.min(eligible.length-1,chooseStage(eligible.length)))].bombs.push(v))
  return frames
 }
-function announce(t){$('event').textContent=(practice?'PRÁCTICA · ':'')+t}
+function announce(t){$('event').textContent=(practice?'PRÁCTICA · ':'')+t;if(rwBonusTitle&&g<37&&t!==rwBonusEvent?.title)rwBonusMoment(t,'',0,/sin premio|sin combinación|sin grupo/i.test(t)?'none':/giro|tirada/i.test(t)?'spin':'effect')}
 function choose(t,labels){
- announce(t);rwBonusSet({},t);return new Promise(resolve=>{
+ announce(t);rwBonusSet({},t);rwBonusMoment('Elige una opción',t,0,'choice');return new Promise(resolve=>{
  let pane=$('decide');pane.replaceChildren()
  labels.forEach((label,i)=>{let b=document.createElement('button');b.textContent=label;if(/^Cofre /.test(label))b.insertAdjacentHTML('afterbegin',prop(4));if(/^Túnel /.test(label))b.insertAdjacentHTML('afterbegin',prop(12))
- b.onclick=()=>{pane.replaceChildren();rwBonusSet({},'Elección: '+label);if(g!==19)cue('choice',i);resolve(i)};pane.append(b)})
+ b.onclick=()=>{pane.replaceChildren();rwBonusSet({},'Elección: '+label);rwBonusMoment(label,'Opción seleccionada',0,'choice');if(g!==19)cue('choice',i);resolve(i)};pane.append(b)})
  connectTargets(pane);pane.scrollIntoView({block:'nearest'})
  })
 }

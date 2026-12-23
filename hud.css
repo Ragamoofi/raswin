@@ -130,3 +130,18 @@ dialog.wide:has(#hud) #stage #matrix{width:var(--side)}
 @media(prefers-reduced-motion:reduce){.rwMetricChanged{animation:none}}
 
 #stage:not(.vStage):has(#rwBonusHud) #triesBox{visibility:hidden;pointer-events:none}
+
+/* Bono 3.0 — información sincronizada con cada escena. */
+#rwBonusHud{border-radius:12px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent,#c6fa70) 11%,#0b1120),#101723);padding:8px 10px}
+.rwBonusHdr b{font-size:clamp(12px,1.35vw,17px);letter-spacing:.015em}.rwBonusHdr span{font-size:11px}.rwBonusStats strong{font-size:clamp(13px,2vw,21px);font-weight:850}
+.rwBonusStats>div[data-key="Premio de ronda"]{border:1px solid color-mix(in srgb,var(--accent) 45%,transparent)}.rwBonusStats>div[data-key="Premio de ronda"] strong{color:var(--accent)}
+.rwBonusMoment[hidden]{display:none}.rwBonusMoment{display:flex;gap:9px;align-items:center;margin-top:5px;padding:5px 7px;min-height:31px;border-top:1px solid #a8b8ce26;color:#f5f6ff}
+.rwBonusMoment i{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:9px;background:color-mix(in srgb,var(--accent) 23%,#101421);color:var(--accent);font:bold 21px system-ui;font-style:normal}
+.rwBonusMoment div{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.rwBonusMoment b{font-size:clamp(11px,1.2vw,15px);line-height:1.15;overflow-wrap:anywhere}.rwBonusMoment small{font-size:10px;line-height:1.2;color:#b6c6d9;overflow-wrap:anywhere}.rwBonusMoment small:empty{display:none}.rwBonusMoment strong{font-size:clamp(13px,1.8vw,21px);color:var(--accent);font-variant-numeric:tabular-nums;flex:none}.rwBonusMoment[data-kind="none"] i{color:#ccd0db;background:#26303e}
+.rwMomentNew i,.rwMomentNew strong{animation:rwMomentPop .46s cubic-bezier(.34,1.42,.64,1)}@keyframes rwMomentPop{0%{scale:.75;opacity:.5}70%{scale:1.12;opacity:1}100%{scale:1}}
+.rwSceneStamp{position:absolute;z-index:30;left:50%;top:5%;translate:-50% 0;max-width:94%;pointer-events:none;padding:5px 12px;border-radius:7px;border:1px solid var(--accent);background:linear-gradient(155deg,#162134ef,#070e18f5);box-shadow:0 3px 15px #0009;color:#fff;display:flex;gap:9px;align-items:center;text-align:center;font:800 clamp(11px,1.4vw,17px)/1.15 system-ui;animation:rwStamp .85s both}.rwSceneStamp strong{color:var(--accent);white-space:nowrap;font-size:1.2em}@keyframes rwStamp{0%{opacity:0;transform:translateY(-12px) scale(.9)}17%,83%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-7px)}}
+#hudMain #stage.inBonus{overflow-y:auto;justify-content:safe center;scrollbar-width:thin}
+.rwIntroSymbols{display:flex;justify-content:center;gap:8px;width:min(85%,340px);margin:4px auto}.rwIntroSymbols .cell{width:clamp(34px,6vw,66px);aspect-ratio:1;border:1px solid var(--tier);background:#1b1a30;border-radius:10px;animation:rwIntroToken .7s calc(var(--i)*.11s) both}.rwIntroSymbols .cell>*{max-width:100%;max-height:100%}@keyframes rwIntroToken{from{transform:translateY(15px) scale(.75);opacity:0}to{transform:none;opacity:1}}
+.bonusIntro .tap{display:block;opacity:1;animation:none;padding:9px 20px;border-radius:20px;background:var(--tier);color:#17202b;text-shadow:none;font-weight:800;font-style:normal}.bonusIntro em{max-width:91%;line-height:1.32;font-size:clamp(12px,1.25vw,17px);text-wrap:balance}
+@media(max-width:540px){#rwBonusHud{padding:5px 6px}.rwBonusMoment{gap:5px;min-height:23px;padding:3px 4px}.rwBonusMoment i{width:22px;height:22px;font-size:15px}.rwBonusMoment b{font-size:11px}.rwBonusMoment small{font-size:9px}.rwBonusStats strong{font-size:12px}.rwBonusHdr span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.rwMomentNew i,.rwMomentNew strong,.rwIntroSymbols .cell{animation:none}.rwSceneStamp{display:none}}

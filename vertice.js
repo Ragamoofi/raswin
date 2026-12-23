@@ -148,31 +148,36 @@ async function vPinball(f){
  note(660,.35,.04,'triangle',0,990);await wait(650);field.remove()
 }
 // Misma caja que en Lobo Boreal y Dulce Explosión. Los valores salen del motor.
-function vRight(s,f){
- const k=s.k,hold=k===1||k===10
- if(hold)triesShow(s.left,3)
- else spinHud(s.t,s.left+s.t)
- const box=$('triesBox')
- if(!box)return
- if(!s.t&&!hold)box.querySelector('em').textContent=VERT[k][3]+' en total'
- const value=f?.factor??1
- let stat=null
- if(hold)stat=['Suma',s.t?vSum(Object.values(s.fixed)):6]
- if(k===0)stat=['Daño',s.power]
- if(k===2||k===11||k===19)stat=['Líneas',value]
- if(k===3)stat=['Niveles',s.t?vSum(Object.values(s.fixed)):1]
- if(k===9)stat=['En cinta',vSum(s.belt)]
- if(k===13)stat=['Este giro',value]
- if(k===16)stat=['Bola',f?.level||1]
- let sum=box.querySelector('.tSum')
- if(stat){
-  if(typeof rwBonusSet==='function')rwBonusSet({[stat[0]]:stat[1]+'×'});
-  if(!sum){sum=document.createElement('div');sum.className='tSum';sum.innerHTML='<small></small><strong></strong>';box.append(sum)}
-  sum.querySelector('small').textContent=stat[0]
-  const num=sum.querySelector('strong'),txt='×'+stat[1]
-  if(num.textContent!==txt){num.textContent=txt;sum.classList.remove('bump');void sum.offsetWidth;sum.classList.add('bump')}
- }
- triesPlace()
+function vBonusMetrics(s,f){
+ const k=s.k,hold=k===1||k===10,m={[hold?'Intentos':'Giros restantes']:String(s.left)},n=s.n,z=s.m,c=s.counts,fixed=Object.values(s.fixed),add=(a,b)=>m[a]=String(b);
+ switch(k){
+ case 0:add('Armadura',Math.max(0,12-n)+'/12');add('Vida del rey',Math.min(12,Math.max(0,24-n))+'/12');add('Próximo ataque',s.power+'×');break;
+ case 1:add('Lingotes',fixed.length+'/20');add('Carga guardada',vSum(fixed)+'×');break;
+ case 2:['Setas · WILD','Varitas · ×2','Libros · extra'].forEach((x,i)=>add(x,c[i]>=4?'Activo':c[i]+'/4'));break;
+ case 3:add('Cultivos fijos',fixed.length);add('Nivel total',vSum(fixed)+'×');break;
+ case 4:add('Casilla',n);add('Llaves',z);add('Lugar',['Templo','Puerto','Isla','Oasis'][n%4]);break;
+ case 5:add('Bases',s.zones.filter(x=>x===1).length+'/20');add('Invasión',s.zones.filter(x=>x<0).length+'/20');break;
+ case 6:add('Acto',f?.title.startsWith('Truco')?'Mago':f?.title.startsWith('Salto')?'Trapecio':'Camerino');if(f?.rail.length)add('Premios revelados',f.rail.join(' · '));break;
+ case 7:add('Martillos',n+'/4');add('Titán siguiente',z?'3×3':'2×2');break;
+ case 8:add('Mundos','2');add('Cruces',f&&/portales/.test(f.title)?parseInt(f.title)||0:'—');break;
+ case 9:add('Valor en cinta',vSum(s.belt)+'×');add('Dulces',s.belt.filter(Boolean).length+'/5');break;
+ case 10:add('Bóvedas',s.worlds+'/4');add('Carga guardada',vSum(fixed)+'×');break;
+ case 11:['Fuego · ×2','Agua · WILD','Tierra · oro','Viento · WILD'].forEach((x,i)=>add(x,c[i]>=4?'Activo':c[i]+'/4'));break;
+ case 12:add('Gravedad',f?.gravity!==undefined?['↓','←','↑','→'][f.gravity]:f?.rail[0]||'—');add('Cadena',f?.title.startsWith('Reacción')?f.title.split('×')[1]:'—');break;
+ case 13:add('Factor del giro',(f?.factor||1)+'×');if(f?.rail.length===2)add('Bronce / León',f.rail.join(' · '));break;
+ case 14:add('Infección',fixed.length+'/20');break;
+ case 15:add('Regiones',z+'/3');add('Reliquias',z===3?'Cámara abierta':n+'/7');break;
+ case 16:add('Bola',f?.level||1);add('Casillero',f?.route?f.route.at(-1)+1:'—');break;
+ case 17:['Frascos','Flores','Sales'].forEach((x,i)=>add(x,c[i]));break;
+ case 18:add('Tú',n);add('Rival',z);add('Nitro',s.z);break;
+ case 19:add('Piso',s.t+'/7');add('WILD',n+1);add('Factor',(f?.factor||s.power)+'×');break;
+ }return m;
+}
+function vRight(s,f){const hold=s.k===1||s.k===10;if(hold)triesShow(s.left,3);else spinHud(s.t,s.left+s.t);rwBonusReplace(vBonusMetrics(s,f),hold?'Depósitos fijados':'Giro '+s.t+' · '+s.left+' restantes')}
+function vPresent(s,f,prev,fi,last){
+ const kind=fi===0?'spin':/sin |derrota|cerrada/i.test(f.title)?'none':'effect';
+ const detail=fi===0?'Se revelan los símbolos':f.route?'La bola recorre los rebotes':f.wins?.length?f.wins.length+' líneas premiadas · factor '+(f.factor||1)+'×':f.rail.filter(Boolean).join(' · ');
+ rwBonusReplace(vBonusMetrics(f.state||s,f),'Giro '+s.t+' · '+(last?'Resultado':'Paso '+(fi+1)));rwBonusMoment(f.title,detail,0,kind);
 }
 async function vRun(demo,buy){
  const k=g-57,[,title]=VERT[k],a=vBase(rnd,demo||buy,k),result=vLines(a,{},k)
@@ -186,10 +191,10 @@ async function vRun(demo,buy){
   vPaint({boards:[a],hot:hits,tags:{},rail:[title]})
   vMotif(k,0);await splash(title,practice?'PRÁCTICA':'BONO')
   const s=vStart(k),hold=k===1||k===10
-  vRight(s)
+  vRight(s);rwBonusMoment('Cómo funciona',vGoals[k],0,'effect')
   await vBegin(s,hits)
   while(s.left){
-   const remain=s.left+(hold?' intentos':' giros')
+   const remain=s.left+(hold?' intentos':' giros');vRight(s);rwBonusMoment(s.t?'Siguiente giro':'Bono preparado',vGoals[k],0,'spin')
    announce(s.t?title+' · '+remain:vGoals[k])
    let opt=k===6?null:vChoices[k]
    if(k===19&&(!s.t||s.t%2))opt=null
@@ -197,7 +202,7 @@ async function vRun(demo,buy){
    const decision=opt?vDecision(s,opt,remain):null
    if(!decision&&s.t)announce(s.summary)
    let pick=decision?await decision:0
-   if(opt)announce(opt[pick+1]+' · '+remain)
+   if(opt){announce(opt[pick+1]+' · '+remain);rwBonusMoment(opt[pick+1],remain,0,'choice')}
    if(decision)cue('spin')
    else {
    const next=vManual(s.t+1)
@@ -216,13 +221,11 @@ async function vRun(demo,buy){
     }
    }
    const frames=vStep(s,pick,rnd,opening)
-   if(!hold)vRight(s,{factor:k===13?1:s.lastFactor})
    for(const [i,f] of frames.entries()){
     if(!i&&opening)continue
-    vPaint(f,i===0);announce(f.title+' · '+s.left+(hold?' intentos':' giros'))
+    vPaint(f,i===0);announce(f.title+' · '+(f.state?.left??s.left)+(hold?' intentos':' giros'));vPresent(s,f,frames[i-1],i,i===frames.length-1)
     if(i===0){await wait(940);continue}
-    if(i===frames.length-1){s.lastFactor=f.factor;if(!hold)vRight(s,f)}
-    else if(f.route)vRight(s,f)
+    if(i===frames.length-1)s.lastFactor=f.factor
     vDrama(k,s,f)
     await vResolve(s,f,frames[i-1],i===frames.length-1)
     if(f.route)await vPinball(f)
@@ -237,20 +240,21 @@ async function vRun(demo,buy){
     }
     await Promise.all([...vMoving])
     counter(total+f.pay)
+    const gain=f.pay-(frames[i-1]?.pay||0);if(gain>0){rwBonusMoment(f.title,'Premio de esta etapa',gain,'pay');rwBonusStamp(f.title,gain,'pay');await wait(700)}else if(i>0&&f.hot.length&&!f.wins?.length){rwBonusStamp(f.title,0,'effect');await wait(450)}
     if(i===frames.length-1){
-     if(hold)vRight(s,f)
+     vRight(s,f)
      vSettled(s,f)
      await wait(760)
     }else await wait(420)
    }
    const outcome=frames.at(-1)
    total+=outcome.pay
-   rwBonusSet({'Último giro':money(Math.floor(outcome.pay*unit)),[hold?'Intentos restantes':'Giros restantes']:String(s.left)},outcome.title)
+   rwBonusSet({'Último giro':money(Math.floor(outcome.pay*unit))},outcome.title);rwBonusMoment(outcome.pay?'Giro liquidado':'Giro sin premio',outcome.title,outcome.pay,outcome.pay?'pay':'none');await wait(600)
    s.last=outcome.title+' · '+(outcome.pay?'+'+money(Math.floor(outcome.pay*unit)):'Sin premio')
    s.summary=hold?(s.left?'Guardado '+money(vSum(Object.values(s.fixed))*unit)+' · '+s.left+' intentos':'Cobras '+money(outcome.pay*unit)):outcome.title+(outcome.pay?' · +'+money(Math.floor(outcome.pay*unit)):'')
    if(s.left)$('msg').textContent=s.summary
   }
-  vEnd();triesHide();vMotif(k,2);await splash(title,practice?'SIMULACIÓN':'FIN DEL BONO',Math.floor(total*unit))
+  rwBonusMoment('Bono terminado','Resultado de la ronda',total,'end');await wait(900);vEnd();triesHide();vMotif(k,2);await splash(title,practice?'SIMULACIÓN':'FIN DEL BONO',Math.floor(total*unit))
  }
  counter(total);fxBonusReset();st.classList.remove('vActive');announce('Fin de ronda · '+money(Math.floor(total*unit)))
  if(demo){$('msg').textContent='Práctica terminada · saldo sin cambios';lock(false)}
@@ -273,7 +277,7 @@ function vCandyRow(values,marked=[]){
 }
 function vDecision(s,opt,remain){
  const k=s.k
- if(k===9)return vCandyChoice(s)
+ if(k===9){rwBonusMoment('Elige el extremo','Cobras el dulce que sale y los iguales se fusionan',0,'choice');return vCandyChoice(s)}
  const descriptions={
   0:['Lanzas y llamas causan daño ahora.','Usas este turno para duplicar el próximo golpe.'],
   4:['Avanza de una a tres casillas.','Avanza de una a seis casillas.'],
@@ -312,16 +316,16 @@ function vDecision(s,opt,remain){
  root.className='vAsk';root.setAttribute('aria-label',opt[0])
  const hints=descriptions[k],icons={0:[1,4],4:[0,2],5:[1,0],6:[5,2],8:[3,3],11:[0,1,2,3],13:[0,1],15:[1,4],17:[1,3,4],18:[4,0],19:[6,4]}
  const names={0:['Atacar','Cargar ×2'],4:['⚀–⚂','⚀–⚅'],5:['🛡 Izquierda','Derecha 🛡'],6:['3 cartas','Trapecio'],8:['Violeta → Azul','Azul → Violeta'],12:['↓','←','↑','→'],14:['↔','↕'],16:['↙','↓','↘'],17:['Guardar','Poción · 2','Piedra · 5'],18:['Guardar nitro','Acelerar'],19:['+1 WILD','Factor +1']}
- const hint=document.createElement('small')
+ const hint=document.createElement('small');hint.className='vChoiceHint'
  hint.textContent=k===9?'Cinta de arriba · cobras el dulce del extremo que elijas. Los demás avanzan un espacio.':k===6?'Mago suma tres cartas. Trapecio dobla cada salto.':opt[0]+' · '+(stats[k]||vGoals[k])
- host.replaceChildren(root,hint)
+ host.replaceChildren(root,hint);rwBonusMoment(opt[0],stats[k]||vGoals[k],0,'choice')
  $('msg').textContent=(s.t&&k!==6?s.summary+' · ':'')+'Elige una opción en el tablero'
  return new Promise(resolve=>{
   opt.slice(1).forEach((label,j)=>{
    const b=document.createElement('button')
    const face=k===9?(j?'Cobrar derecha':'Cobrar izquierda')+' · '+s.belt[j?4:0]+'×':names[k]?.[j]||label
    b.type='button';b.title=hints[j];b.setAttribute('aria-label',face+'. '+hints[j])
-   b.innerHTML=(icons[k]?vIcon(g,icons[k][j]):'')+'<b>'+face+'</b>'
+   b.innerHTML=(icons[k]?vIcon(g,icons[k][j]):'')+'<span><b>'+face+'</b><small>'+hints[j]+'</small></span>'
    const preview=()=>{
     hint.textContent=hints[j]
     vChoicePreview(k,j)
@@ -471,7 +475,7 @@ function vFeaturePay(frame,multiplier){
  const source=$('matrix').querySelectorAll('.cell')[frame.hot[0]]||$('vSceneBar')
  const amount='+'+money(Math.floor(multiplier*unit))
  vPop(source,amount)
- vTravel(source,$('paid'),amount,540,180)
+ vTravel(source,document.querySelector('#rwBonusHud [data-key="Premio de ronda"] strong')||$('paid'),amount,540,180)
 }
 function vSettled(s,f){
  const mx=$('matrix')
@@ -488,7 +492,7 @@ async function vResolve(s,f,prev,end){
   node.animate([{filter:'brightness(1)'},{filter:'brightness(1.9)',boxShadow:'inset 0 0 24px var(--vTint)'},{filter:'brightness(1)'}],{duration:ms,delay})
  }
  const fly=(i,dest,v,delay=0)=>vTravel(cells[i],dest,vIcon(g,v),510,delay)
- const home=()=>document.querySelector('#triesBox .tSum strong')||bar
+ const home=()=>document.querySelector('#rwBonusHud [data-key="Carga guardada"] strong')||bar
  if(k===1||k===10){
   const src=f.hot[0],origin=cells[src]
   if(!end&&k===10){
@@ -533,7 +537,7 @@ async function vResolve(s,f,prev,end){
   if(!s.left){
    const all=Array.from(cells).map((_,i)=>i).filter(i=>value(f,i))
    announce('Cobras todos los '+(k===1?'lingotes':'depósitos'))
-   all.forEach((i,j)=>{const t=j*1000/all.length;light(cells[i],430,t);fly(i,$('paid')||home(),k===1?4:2,t)})
+   all.forEach((i,j)=>{const t=j*1000/all.length;light(cells[i],430,t);fly(i,document.querySelector('#rwBonusHud [data-key="Premio de ronda"] strong')||$('paid')||home(),k===1?4:2,t)})
    await wait(1550)
   }
   vBar(s,f);return
@@ -567,7 +571,7 @@ async function vResolve(s,f,prev,end){
   const {exit,added,merges}=s.delivery,items=bar.querySelectorAll('.vConveyor>div')
   const out=items[f.choice?4:0]
   announce((f.choice?'Sale por la derecha':'Sale por la izquierda')+' · '+(exit?'Cobras '+money(exit*unit):'Ese espacio estaba vacío'))
-  if(exit){vTravel(out,$('paid'),exit+'×');note(510,.36,.035,'sine',0,950)}
+  if(exit){vTravel(out,document.querySelector('#rwBonusHud [data-key="Premio de ronda"] strong')||$('paid'),exit+'×');note(510,.36,.035,'sine',0,950)}
   const moved=s.delivery.before.slice()
   if(f.choice){moved.pop();moved.unshift(added)}else{moved.shift();moved.push(added)}
   const row=out.parentElement
@@ -639,7 +643,7 @@ async function vResolve(s,f,prev,end){
  if(k===12&&f.title.startsWith('Reacción'))f.hot.forEach(i=>light(cells[i]))
  if(k!==6||f.title==='Carpa cerrada'){
   const before=Array.from(bar.children,el=>el.textContent)
-  vBar(s,f)
+  vBar(end?s:(f.state||s),f)
   Array.from(bar.children).forEach((el,i)=>{
    if(before[i]!==el.textContent)light(el,620,i*60)
   })

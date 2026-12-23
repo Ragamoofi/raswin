@@ -343,3 +343,11 @@
 #stage.vStage #vSceneBar .vConveyor>div .vIcon{width:40px;max-width:92%;height:auto;filter:drop-shadow(0 3px 2px #15061dbb)}
 #stage.vStage #vSceneBar .vConveyor.vCandyRolling{overflow:hidden}
 #stage.vStage #vSceneBar .vConveyor.vCandyRolling>div{will-change:transform}
+
+#stage.vStage[data-playing] #event:has(.vAsk){height:auto;min-height:70px;max-height:none;padding:4px 5px;gap:3px}
+#stage.vStage[data-playing] #event .vAsk{position:static;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);bottom:auto;left:auto;gap:5px;max-width:720px;pointer-events:auto}
+#stage.vStage[data-playing] #event .vAsk button{border-radius:9px;padding:6px 7px;min-height:56px;display:flex;justify-content:flex-start;text-align:left;white-space:normal}
+#stage.vStage #event .vAsk button span:not(.vIcon){display:flex;flex-direction:column;gap:3px;min-width:0}#stage.vStage #event .vAsk button b{font-size:clamp(11px,1.25vw,15px);line-height:1.1}#stage.vStage #event .vAsk button small{font-size:clamp(9px,.9vw,12px);line-height:1.18;font-weight:500;color:#deebf3;max-width:none;text-align:left}
+#stage.vStage #event .vChoiceHint{display:none}#stage.vStage[data-playing]:has(#rwBonusHud) #triesBox{visibility:hidden}
+#stage.vStage[data-playing]:has(#rwBonusHud) #feature{padding:0 8px}#stage.vStage[data-playing]:has(#rwBonusHud) #feature #vSceneBar{width:min(620px,98%)}
+@media(max-width:600px){#stage.vStage[data-playing] #event .vAsk{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-columns:auto}#stage.vStage[data-playing] #event .vAsk button{min-height:43px;padding:4px;gap:4px}#stage.vStage #event .vAsk button b{font-size:11px}#stage.vStage #event .vAsk button small{font-size:9px}}

@@ -116,16 +116,17 @@ async function fxBonusIntro(label,sub){
  await introWait(1050)
  // 2) tarjeta de bono
  const o=document.createElement('div');o.className='bigwin bonusIntro';o.style.setProperty('--tier',accent())
- o.innerHTML='<div class=bwRays></div><small>★ '+(/PRÁCTICA|SIMULACI/.test(sub)?'PRÁCTICA':'BONO ACTIVADO')+' ★</small><strong>'+label+'</strong><i class=tap>Toca para continuar</i>'
+ o.innerHTML='<div class=bwRays></div><small>★ '+(/PRÁCTICA|SIMULACI/.test(sub)?'PRÁCTICA':'BONO ACTIVADO')+' ★</small><strong>'+label+'</strong><i class=tap>Entrar al bono</i>'
   if(legacyById[g]){
   const tip=document.createElement('em');tip.textContent=INFO[g]?.bonus||legacyById[g].goal;o.querySelector('.tap').before(tip)
   if(!calm())o.querySelector('strong').animate([{transform:legMotion[g],opacity:0},{transform:'none',opacity:1}],{duration:570,easing:'ease-out'})
  }
  if(!o.querySelector('em')&&typeof INFO!=='undefined'&&INFO[g]?.bonus){const tip=document.createElement('em');tip.textContent=INFO[g].bonus;o.querySelector('.tap').before(tip)}
  if(s.classList.contains('vStage')&&o.querySelector('em')){
-  o.querySelector('em').textContent=vGoals[g-57]
+  o.querySelector('em').textContent=vGoals[g-57]+' '+VERT[g-57][4]
   vOpening(o,g-57)
  }
+ if(!s.classList.contains('vStage')){const hits=[...s.querySelectorAll('#matrix .cell.lit')].slice(0,5);if(hits.length){const symbols=document.createElement('div');symbols.className='rwIntroSymbols';symbols.setAttribute('aria-hidden','true');for(const [i,hit] of hits.entries()){const icon=hit.cloneNode(true);icon.removeAttribute('id');icon.style.setProperty('--i',i);symbols.append(icon)}o.querySelector('.tap').before(symbols)}}
  const hasTip=!!o.querySelector('em')
  if(INFO[g]?.trig){
   const trigger=document.createElement('span')
@@ -134,7 +135,7 @@ async function fxBonusIntro(label,sub){
   o.querySelector('strong').after(trigger)
  }
  s.append(o);let done=false;o.onclick=()=>{done=true}
- const readingTime=Math.max(hasTip?4800:2400,o.innerText.trim().split(/\s+/).length*250)
+ const readingTime=Math.max(hasTip?6800:3000,o.innerText.trim().split(/\s+/).length*300)
  const t0=performance.now();while(performance.now()-t0<readingTime&&!done)await introWait(60)
  o.animate([{opacity:1},{opacity:0}],{duration:260}).onfinish=()=>o.remove()
  await introWait(260)
@@ -148,9 +149,9 @@ function fxBonusReset(){rwBonusClear();FX.bonus=false;const s=$('stage');if(s){s
 function fxInstall(){
  if(FX.installed)return;FX.installed=true
  const hl=highlight;highlight=async function(r,f=1,p=0){
-  if(r&&r.pay){const gain=r.pay*f,n=Math.min(16,Math.round(2+gain*1.6));setTimeout(()=>{fxExplode(r.lit,gain>=2?2:1);const c=fxCanvas();if(c&&gain>=1.5)fxCoins(n,c.width/2,c.height*.55,{power:340,spread:1.3})},60)}
+  if(r&&r.pay){const gain=r.pay*f;if(FX.bonus&&g<37){rwBonusMoment('Combinación ganadora',(r.lit?.length||0)+' símbolos destacados · factor '+f+'×',gain,'pay');rwBonusStamp('Premio de combinación',gain,'pay')}const n=Math.min(16,Math.round(2+gain*1.6));setTimeout(()=>{fxExplode(r.lit,gain>=2?2:1);const c=fxCanvas();if(c&&gain>=1.5)fxCoins(n,c.width/2,c.height*.55,{power:340,spread:1.3})},60)}
   return hl(r,f,p)}
- const co=collapse;collapse=async function(ids,w,h,gen){fxExplode(ids,0);if(ids.length>=9)fxShake(4,300);return co(ids,w,h,gen)}
+ const co=collapse;collapse=async function(ids,w,h,gen){if(FX.bonus&&g<37&&ids.length)rwBonusMoment('Cascada','Se eliminan '+ids.length+' símbolos; entran nuevas piezas',0,'effect');fxExplode(ids,0);if(ids.length>=9)fxShake(4,300);return co(ids,w,h,gen)}
  const sp=splash;splash=async function(label,sub,amount=0){
   if(amount>0){
    const ratio=amount/(unit||bet||1000),was=FX.bonus
@@ -161,10 +162,10 @@ function fxInstall(){
    fxFlash(accent());const c=fxCanvas();if(c)fxCoins(18,c.width/2,c.height*.5,{power:480,spread:1.6})
   }
   return sp(label,sub,amount)}
- const rs=runSlot;runSlot=function(a,b){FX.summary=false;fxBonusReset();return rs(a,b)}
+ const rs=runSlot;runSlot=async function(a,b){FX.summary=false;fxBonusReset();try{return await rs(a,b)}finally{if(a&&FX.bonus&&!FX.summary)rwBonusMoment('Práctica terminada','Premio simulado · saldo sin cambios',0,'end')}}
  const fin=finish;finish=function(n,desc){
   fin(n,desc);if(!$('matrix'))return
-  if(FX.bonus&&!FX.summary&&n>0){FX.summary=true;fxBigWin(n,n/(bet||1),true).then(fxBonusReset)}else if(FX.bonus&&!FX.summary&&n===0){rwBonusSet({},'Bono terminado · sin premio');setTimeout(()=>{if(FX.bonus&&!FX.summary)fxBonusReset()},900)}else fxBonusReset()
+  if(FX.bonus&&!FX.summary&&n>0){FX.summary=true;fxBigWin(n,n/(bet||1),true).then(fxBonusReset)}else if(FX.bonus&&!FX.summary&&n===0){rwBonusSet({},'Bono terminado · sin premio');rwBonusMoment('Bono terminado','Sin premio en esta ronda',0,'none');FX.bonus=false}else fxBonusReset()
   const ratio=n/(bet||1)
   if(n>0&&ratio<5){const c=fxCanvas();if(c){fxCoins(Math.round(3+Math.min(ratio,5)*3),c.width/2,c.height*.6,{power:300+ratio*30,spread:1.1});for(let i=0;i<Math.min(7,2+ratio*2);i++)setTimeout(()=>fxClink(i),i*70)}}
  }

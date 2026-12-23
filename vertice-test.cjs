@@ -16,7 +16,7 @@ for(let k=0;k<VERT.length;k++){
    const maxTurns=k===10?(4*20-3)*3+3:100
    assert(s.t<=maxTurns&&s.left>=0)
    for(let x of f){
-    assert(Number.isFinite(x.pay)&&x.pay>=0)
+    assert(Number.isFinite(x.pay)&&x.pay>=0);assert(x.state&&x.state.t===s.t&&x.state.fixed!==s.fixed&&x.state.counts!==s.counts)
     assert(x.boards.every(b=>b.length===20&&b.every(v=>Number.isInteger(v)&&v>=-1&&v<=7)))
     assert(x.hot.every(i=>i>=0&&i<x.boards.length*20))
    }

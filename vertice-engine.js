@@ -53,12 +53,13 @@ function vStart(k){
  return {k,t:0,left:VERT[k][3],power:1,n:0,m:0,z:0,counts:[0,0,0,0],fixed:{},belt:[1,0,2,0,1],zones:Array(20).fill(0),worlds:1}
 }
 function vAdjacent(i){return [i-5,i+5,...(i%5?[i-1]:[]),...(i%5<4?[i+1]:[])].filter(j=>j>=0&&j<20)}
+function vVisualState(s){return {k:s.k,t:s.t,left:s.left,power:s.power,n:s.n,m:s.m,z:s.z,counts:s.counts.slice(),fixed:{...s.fixed},belt:s.belt.slice(),zones:s.zones.slice(),worlds:s.worlds}}
 function vStep(s,c,r,opening){
  const k=s.k,frames=[],all=vRange(20),pick=a=>a[r(a.length)],roll=()=>all.map(()=>r(25)?r(6):6)
  let a=opening||roll(),boards=[a],pay=0,lit=[],tags={},msg='',track=[],factor=1,lines=true,levels={}
  s.t++;s.left--
  const ids=v=>all.filter(i=>a[i]===v),count=v=>ids(v).length,add=n=>pay+=n
- const frame=(title,hot=[],rail=track,art=boards,labels=tags)=>frames.push({title,hot:[...hot],rail:[...rail],boards:art.map(b=>b.slice()),tags:{...labels},pay})
+ const frame=(title,hot=[],rail=track,art=boards,labels=tags)=>frames.push({title,hot:[...hot],rail:[...rail],boards:art.map(b=>b.slice()),tags:{...labels},pay,state:vVisualState(s)})
  const wild=i=>{a[i]=6;lit.push(i)}
  const randomWild=()=>{const free=all.filter(i=>a[i]!==6);if(free.length)wild(pick(free))}
  const fixed=()=>Object.keys(s.fixed).forEach(i=>{a[i]=6;tags[i]='×'+s.fixed[i]})
