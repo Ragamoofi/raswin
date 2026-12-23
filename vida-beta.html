@@ -1709,6 +1709,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
 #stage:has(.rwHoldPanel:not([hidden])) .rwBonusMoment small{display:none}
 #hudMain #stage:has(.rwHoldPanel:not([hidden])) #triesBox{display:none!important}
 @media(max-width:600px){#stage:has(.rwHoldPanel:not([hidden])) #rwBonusHud{width:98%;grid-template-columns:1fr;padding:3px 5px;gap:2px}#stage:has(.rwHoldPanel:not([hidden])) .rwBonusStats{max-width:none}#stage:has(.rwHoldPanel:not([hidden])) .rwHoldPanel{padding:2px;gap:4px}#stage:has(.rwHoldPanel:not([hidden])) .rwHoldAmount strong{font-size:18px}}
+
+/* Vida 2.8 — lateral Hold & Win HUD; keep board centered and out of HUD flow. */
+@container (min-width: 920px){
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) #rwBonusHud{
+  position:absolute;left:1.2%;top:50%;transform:translateY(-50%);width:16%;max-width:210px;box-sizing:border-box;margin:0;padding:10px 8px;display:flex;flex-direction:column;align-items:stretch;gap:8px;z-index:6;
+ }
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldPanel{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:0;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldAmount{gap:4px;min-width:0;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldAmount strong{font-size:clamp(17px,2.3cqw,30px);overflow-wrap:anywhere;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldAmount span{font-size:15px;height:auto;line-height:1.15;white-space:normal;overflow-wrap:anywhere;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldDetails{grid-template-columns:minmax(0,1fr);gap:10px;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldDetails small,#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldAmount small{font-size:10px;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldDetails b{font-size:20px;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwBonusStats{display:grid;grid-template-columns:minmax(0,1fr);max-width:none;gap:4px;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwBonusMoment:not([hidden]){padding:5px 3px;min-width:0;overflow-wrap:anywhere;}
+ #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwBonusMoment b{white-space:normal;}
+}
 </style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><span id="rwSync" data-mode="local" role="status">Modo local</span><button id="rwRetry" type="button" hidden>Reintentar</button><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
 <main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.8 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
