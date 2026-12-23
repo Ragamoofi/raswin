@@ -1726,6 +1726,16 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid 
  #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwBonusMoment:not([hidden]){padding:5px 3px;min-width:0;overflow-wrap:anywhere;}
  #hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwBonusMoment b{white-space:normal;}
 }
+
+/* Hold & Win: visual-only HUD refinement */
+#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldAmount strong{white-space:nowrap;overflow-wrap:normal;min-width:0;text-align:center;line-height:1.05;overflow:hidden}
+#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldAmount span,#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldAmount small,#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldDetails>div{text-align:center}
+#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldPips{justify-content:center;gap:6px;height:4px;align-items:center}
+#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldPips i{width:9px;height:9px;border-radius:50%;flex:none}
+#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwHoldDetails progress{visibility:hidden}
+#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwBonusStats{visibility:hidden;pointer-events:none}
+#hudMain #stage:has(.rwHoldPanel:not([hidden])) .rwBonusMoment.rwMomentNew:not([hidden]){animation:rwHoldNotice 2s forwards}
+@keyframes rwHoldNotice{0%,75%{opacity:1}100%{opacity:0}}
 </style>
 <header><div class=bar><b class=logo><i></i> RasWin</b><span id="rwSync" data-mode="local" role="status">Modo local</span><button id="rwRetry" type="button" hidden>Reintentar</button><button id=wallet></button><button id=sound aria-label=Sonido></button></div></header>
 <main><section class="rwBetaBanner" id="rwBetaBanner" hidden><div><b>Vida 2.8 · beta pública</b><p>Partida de prueba independiente. No inicia sesión ni toca tu saldo o tus bienes de la versión normal.</p></div><button id="rwBetaDemo" type="button">Cargar perfil de demostración</button><a href="index.html">Volver a RasWin normal</a></section><section class="rwWelcome"><div class="rwHero"><span>RASWIN · MUNDO VIRTUAL</span><h1>Tu vida, tus decisiones.</h1><p>Construye tu colección, administra negocios y explora el salón de juegos. Todo es ficticio.</p><button type="button" data-rw-open="vida">Entrar a Mi vida</button></div><aside class="rwSide"><div><small>Saldo gratuito</small><h2>$50.000 CLP</h2><p>Créditos ficticios disponibles cada 24 horas.</p></div><button class="lime" id="claim"></button></aside></section><section class="rwExplore" aria-label="Explorar RasWin"><button data-rw-open="career"><img src="arte/vida/cat-negocios.png" alt=""><span><b>Negocios</b><small>Arrienda locales, contrata y administra</small></span></button><button data-rw-open="shop"><img src="arte/vida/cat-autos.png" alt=""><span><b>Tienda</b><small>Descubre las colecciones y propiedades</small></span></button><button data-rw-open="catalog"><img src="arte/vida/cat-joyas.png" alt=""><span><b>Salón de juegos</b><small>Máquinas, mesas y demos</small></span></button></section>
@@ -2107,14 +2117,14 @@ function rwBonusRender(){
  let el=$('rwBonusHud')
  if(!el){
   el=document.createElement('section');el.id='rwBonusHud';el.setAttribute('aria-label','Seguimiento de bono')
-  el.innerHTML='<div class="rwBonusHdr"><b></b><span></span></div><div class="rwHoldPanel" hidden><div class="rwHoldAmount"><small>Acumulado</small><strong></strong><span></span></div><div class="rwHoldDetails"><div><small>Intentos</small><b></b><div class="rwHoldPips"></div></div><div><small>Casillas fijadas</small><b></b><progress max="1" value="0"></progress></div></div></div><div class="rwBonusStats"></div><div class="rwBonusMoment" hidden><i aria-hidden="true"></i><div><b></b><small></small></div><strong></strong></div>'
+  el.innerHTML='<div class="rwBonusHdr"><b></b><span></span></div><div class="rwHoldPanel" hidden><div class="rwHoldAmount"><small>Acumulado</small><strong></strong><span></span></div><div class="rwHoldDetails"><div><small>Intentos restantes</small><b></b><div class="rwHoldPips"></div></div><div><small>Casillas fijadas</small><b></b><progress max="1" value="0"></progress></div></div></div><div class="rwBonusStats"></div><div class="rwBonusMoment" hidden><i aria-hidden="true"></i><div><b></b><small></small></div><strong></strong></div>'
   const anchor=$('paid')||$('feature');if(anchor)anchor.after(el);else stage.prepend(el)
   if(typeof fitBoard==='function')requestAnimationFrame(()=>{if($('rwBonusHud')===el&&$('matrix'))fitBoard()})
  }
  el.querySelector('.rwBonusHdr b').textContent=rwBonusTitle
  el.querySelector('.rwBonusHdr span').textContent=rwBonusStep||'Ronda en curso'
  const event=el.querySelector('.rwBonusMoment');if(rwBonusEvent){event.hidden=false;const {title,detail,amount,kind}=rwBonusEvent,key=JSON.stringify(rwBonusEvent);if(event.dataset.event!==key){event.dataset.event=key;event.dataset.kind=kind;event.querySelector('i').textContent=({choice:'?',spin:'↻',effect:'✦',pay:'+',collect:'↓',end:'✓',none:'–'})[kind]||'✦';event.querySelector('b').textContent=title;event.querySelector('small').textContent=detail;event.querySelector('strong').textContent=amount>0?'+'+money(Math.floor(amount*(unit||1))):'';event.classList.remove('rwMomentNew');void event.offsetWidth;event.classList.add('rwMomentNew')}}else event.hidden=true;
- const hold=el.querySelector('.rwHoldPanel');el.classList.toggle('rwHoldActive',!!rwHoldState);hold.hidden=!rwHoldState;if(rwHoldState){const h=rwHoldState,amount=hold.querySelector('.rwHoldAmount strong'),txt=money(Math.floor(h.sum*(unit||1)));if(amount.textContent!==txt){amount.textContent=txt;amount.classList.remove('rwHoldPulse');void amount.offsetWidth;amount.classList.add('rwHoldPulse')}hold.querySelector('.rwHoldAmount small').textContent=h.phase==='cobrado'?'Acumulación final':'Acumulado';hold.querySelector('.rwHoldAmount span').textContent=(+h.sum.toFixed(2))+'×'+(h.delta>0?' · +'+money(Math.floor(h.delta*(unit||1)))+' incorporados':'');const details=hold.querySelectorAll('.rwHoldDetails b');details[0].textContent=h.left+'/3';details[1].textContent=h.count+'/'+h.capacity;hold.querySelector('.rwHoldPips').innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<h.left?'on':'')+'"></i>').join('');const p=hold.querySelector('progress');p.max=Math.max(1,h.capacity);p.value=Math.min(h.count,h.capacity);hold.dataset.phase=h.phase}
+ const hold=el.querySelector('.rwHoldPanel');el.classList.toggle('rwHoldActive',!!rwHoldState);hold.hidden=!rwHoldState;if(rwHoldState){const h=rwHoldState,amount=hold.querySelector('.rwHoldAmount strong'),txt=money(Math.floor(h.sum*(unit||1)));if(amount.textContent!==txt){amount.textContent=txt;amount.classList.remove('rwHoldPulse');void amount.offsetWidth;amount.classList.add('rwHoldPulse')}hold.querySelector('.rwHoldAmount small').textContent=h.phase==='cobrado'?'Acumulación final':'Acumulado';hold.querySelector('.rwHoldAmount span').textContent=(+h.sum.toFixed(2))+'×';const details=hold.querySelectorAll('.rwHoldDetails b');details[0].textContent=String(h.left);details[1].textContent=h.count+'/'+h.capacity;hold.querySelector('.rwHoldPips').innerHTML=Array.from({length:3},(_,i)=>'<i class="'+(i<h.left?'on':'')+'"></i>').join('');const p=hold.querySelector('progress');p.max=Math.max(1,h.capacity);p.value=Math.min(h.count,h.capacity);hold.dataset.phase=h.phase;const fitAmount=()=>{if(!amount.isConnected||!amount.clientWidth)return;amount.style.fontSize='';const base=parseFloat(getComputedStyle(amount).fontSize);const width=amount.clientWidth;const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');if(!ctx)return;const style=getComputedStyle(amount);ctx.font=style.fontWeight+' '+base+'px '+style.fontFamily;const measured=ctx.measureText(amount.textContent).width;if(measured>width-2)amount.style.fontSize=Math.max(1,base*(width-2)/measured)+'px'};fitAmount();if(!amount._rwFitObserver&&typeof ResizeObserver!=='undefined'){amount._rwFitObserver=new ResizeObserver(()=>{if(amount.isConnected)fitAmount();else amount._rwFitObserver.disconnect()});amount._rwFitObserver.observe(amount.parentElement)}}
  const stats=el.querySelector('.rwBonusStats'),data={'Premio de ronda':money(Math.floor(Math.max(0,rwBonusRound)*(unit||1))),...rwBonusMetrics};if(rwHoldState)for(const k of ['Intentos','Intentos restantes','Monedas fijadas','Valor guardado','Lingotes','Carga guardada','Piezas fijadas','Reserva','Valor de huellas'])delete data[k]
  // Actualiza los campos sin reiniciar la animación si el valor no cambia.
  for(const child of [...stats.children])if(!Object.hasOwn(data,child.dataset.key))child.remove()
@@ -2297,7 +2307,7 @@ async function runSlot(demo=false,buy=false){
  let turns=3,held=()=>seq(20).filter(i=>board[i]===5),hv=board.map(x=>x===5?wolfRoll():0)
  const hsum=()=>hv.reduce((a,b)=>a+b,0),hpaint=(f=[])=>wolfVals(hv,f)
  hpaint(held());rwHoldSet(hv,20,turns,'guardado');await wait(500)
- let turn=0;triesShow(turns);while(turns&&held().length<20){await manualSpin(++turn);
+ let turn=0;triesShow(turns);while(turns&&held().length<20){++turn;await rwAutoHoldSpin();
  displayBoard(board,held());hpaint();announce('Huellas '+held().length+'/20 · suma '+hsum()+'×');await wait(620)
  const prior=hv.slice();let empty=seq(20).filter(i=>board[i]!==5),freshIds=empty.filter(()=>rnd(26)===0);freshIds.forEach(i=>{board[i]=5;hv[i]=wolfRoll()})
  displayBoard(board,[]);hpaint();await rwHoldAnimate(empty,turns===1,prior,hv,20,turns);turns=freshIds.length?3:turns-1;triesShow(turns);rwHoldSet(hv,20,turns,'guardado',hsum()-rwHoldValue(prior))
@@ -2979,7 +2989,7 @@ async function modernRound(demo,buy=false){
   if(res.frames.length){
    const coins=seq(15).filter(i=>res.grid[i]===5);mShow(res.grid,coins);await T(600)
    await splash('Hold & Win',demo||buy?'BONO':'BONO ACTIVADO')
-   window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){if(n)await manualSpin(n);
+   window.__spinTotal=res.frames.length;for(const [n,f] of res.frames.entries()){if(n)await rwAutoHoldSpin();
     const grid=f.vals.map(v=>v?5:-1)
     const prior=n?res.frames[n-1].vals:[];if(n){mShow(grid,[],'',f.vals);await rwHoldAnimate(seq(15).filter(i=>!prior[i]),res.frames[n-1].respins===1,prior,f.vals,15,res.frames[n-1].respins)}
     mShow(grid,f.fresh,'',f.vals);legacyAccent(f.fresh);triesShow(f.respins)
@@ -4140,7 +4150,7 @@ async function horizonRun(demo,buy){
   announce(horizons[k][1]+' · '+hRemain(k,s))
   if(k===16||k===17)triesShow(s.left)
   while(s.left){
-   rwBonusMoment('Siguiente giro',hRemain(k,s),0,'spin');window.__spinTotal=s.t+s.left;await manualSpin(s.t+1)
+   rwBonusMoment('Siguiente giro',hRemain(k,s),0,'spin');window.__spinTotal=s.t+s.left;if(k===16||k===17)await rwAutoHoldSpin();else await manualSpin(s.t+1)
    const before=total,a=hInput(k,s)
    const tags=k===10?s.beats:k===16||k===17?s.tokens:k===18?s.worlds[0]:{}
    const paths=k===4||k===19?[...hPaths[4],...hPaths[5]]:k===14?[0,6,12,18,15,11,7,3]:[]
@@ -4673,6 +4683,9 @@ function specialSymbol(id,v){
  const sheet=isWild?2:Math.floor(slot/16),index=isWild?wild:slot%16
  const label=isWild?'WILD · Comodín':block?'BONO':'SCATTER'
  return '<span role="img" aria-label="'+label+'" class="sprite specialArt sheet'+sheet+'" style="background-position:'+index%4*100/3+'% '+Math.floor(index/4)*100/3+'%"></span>'
+}
+async function rwAutoHoldSpin(){
+ autoLeft=0;await wait(650);cue('spin');
 }
 function manualSpin(index){
  if(window.H)return Promise.resolve()
@@ -6961,7 +6974,7 @@ async function vRun(demo,buy){
    if(opt){announce(opt[pick+1]+' · '+remain);rwBonusMoment(opt[pick+1],remain,0,'choice')}
    if(decision)cue('spin')
    else {
-   const next=vManual(s.t+1)
+   const next=hold?rwAutoHoldSpin():vManual(s.t+1)
    if($('go')?.classList?.contains?.('nextSpin'))$('msg').textContent=(s.summary||vGoals[k])+' · Girar gratis'
    await next
    }
